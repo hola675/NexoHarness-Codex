@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
-# Version 0.1.0 | 2026-12-09
+# Version 0.2.0 | 2026-12-09
 import argparse
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"harness-workflow", "context-budget", "team-routing", "team-task-contract",
           "team-coordination", "team-context-recovery", "implementation-discipline", "focused-testing"}
+PILOT_SUPPORT = {"focused-testing": {"references/quality-baseline.md"}}
 ROLES = {"team-atlas", "team-lumen", "team-nexo", "team-prisma", "team-forja",
          "team-faro", "team-veritas", "team-bastion", "team-agora"}
 
@@ -47,13 +48,21 @@ def make_plan():
         relative = f"plugins/nexo-harness/skills/{name}/SKILL.md"
         if (row["kind"] != "skill" or row["status"] != "included" or
                 row["source"]["type"] != "first-party" or row["destination"] != relative or
-                row.get("supportFiles") or row.get("dependencies")):
+                row.get("dependencies")):
             raise ValueError(f"skill needs review before portable copying: {name}")
         data = safe_source(relative)
         header = data.decode("utf-8").split("---", 2)
         if len(header) != 3 or header[0] or not re.search(rf"^name: {name}\s*$", header[1], re.M) or not re.search(r"^description:\s*\S", header[1], re.M):
             raise ValueError(f"invalid skill frontmatter: {name}")
         plan[f".agents/skills/{name}/SKILL.md"] = data
+        prefix = f"plugins/nexo-harness/skills/{name}/"
+        allowed = PILOT_SUPPORT.get(name, set())
+        declared = row.get("supportFiles", [])
+        expected = {prefix + item for item in allowed}
+        if set(declared) != expected or len(declared) != len(expected):
+            raise ValueError(f"unreviewed portable skill support files: {name}")
+        for item in sorted(allowed):
+            plan[f".agents/skills/{name}/{item}"] = safe_source(prefix + item)
     config = safe_source(".codex/config.toml")
     if tomllib.loads(config.decode("utf-8")) != {"agents": {"max_concurrent_threads_per_session": 2}}:
         raise ValueError("review changed project configuration before copying")

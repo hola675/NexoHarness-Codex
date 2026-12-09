@@ -1,5 +1,5 @@
 """Exercise the actual portable preparer and its intentionally incomplete fixture."""
-# Version 0.1.0 | 2026-12-09
+# Version 0.2.0 | 2026-12-09
 import json
 from pathlib import Path
 import subprocess
@@ -32,7 +32,8 @@ class PortablePilotTests(unittest.TestCase):
             self.assertEqual(record["runtime"], "NOT_RUN")
             actual = sorted(p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file())
             self.assertEqual(actual, manifest["paths"])
-            self.assertEqual(len(actual), 23)
+            self.assertEqual(len(actual), 24)
+            self.assertIn(".agents/skills/focused-testing/references/quality-baseline.md", actual)
             for relative in actual:
                 if relative.startswith(".agents/skills/"):
                     source = ROOT / "plugins/nexo-harness" / relative.removeprefix(".agents/")

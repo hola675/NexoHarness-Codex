@@ -1,5 +1,5 @@
 # Piloto C05 — VS Code Windows
-Versión 0.1.0 | 2026-12-09
+Versión 0.2.0 | 2026-12-09
 
 ## Preparación
 Requiere Python 3.11+ y una carpeta padre existente, fuera del repositorio del harness. No requiere red, API, marketplace ni instalación global. Desde el checkout de la rama:
@@ -39,4 +39,6 @@ Registrar comandos, diff, versión y observación nativa, sin incluir historial 
 
 ## Comprobación automatizada del preparador
 
-Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 23 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
+Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 24 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
+
+La CI C07.4 falló en Windows y Linux porque focused-testing pasó a declarar un archivo auxiliar. El preparador ahora admite exactamente la referencia Markdown revisada, conserva rechazo de referencias desconocidas y comprueba copia byte a byte; no se omite la prueba. Nueva ejecución pendiente.
