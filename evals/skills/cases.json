@@ -163,35 +163,60 @@
       "positive": "Añadir comando de pago idempotente.",
       "negative": "Cambiar esquema sin lógica de servicio.",
       "acceptance": "Autoridad, errores, transacción e identidad de operación.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "ERP multiempresa: venta con dos solicitudes concurrentes, pérdida de respuesta tras commit y revocación antes de consultar resultado.",
+        "acceptance": "Misma identidad e intención sin duplicar; conflicto si cambia intención; autorización por objeto/ámbito y recuperación fiel del estado.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "integration-contracts",
       "positive": "Comunicar Tauri IPC con proceso externo.",
       "negative": "Refactorizar función interna.",
       "acceptance": "Versiones, productores, consumidores y conciliación.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Integrar Tauri IPC y un servicio con entrega repetida, versión antigua y respuesta perdida.",
+        "acceptance": "Distingue mensaje, intención y confirmación; contrato compatible; bloqueo selectivo de reenvío incierto.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "database-modeling",
       "positive": "Diseñar inventario SQLite multiempresa.",
       "negative": "Modificar microcopy.",
       "acceptance": "Invariantes exigibles, consultas y restricciones reales.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "SQLite TPV multiempresa: venta/stock concurrentes, FK, dinero exacto, WAL y corte.",
+        "acceptance": "Restricciones efectivas por conexión, aislamiento de ámbitos, invariante bajo carrera y límites reales de WAL.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "data-migrations",
       "positive": "Migrar esquema conservando ventas históricas.",
       "negative": "Diseñar esquema vacío sin transformación.",
       "acceptance": "Equivalencia, restauración y plan de corte comprobables.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Backfill interrumpido y restauración de copia anterior a revocación de usuario.",
+        "acceptance": "Checkpoint ligado a commit, no sobrescribir datos nuevos, equivalencia y barrera de retorno con permisos actuales.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "local-first-sync",
       "positive": "Sincronizar ventas offline con pérdida de ACK.",
       "negative": "Persistencia local sin intercambio.",
       "acceptance": "Cola durable, deduplicación, conflictos y reanudación.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Dos TPV offline, stock limitado, ACK perdido, cursor expirado y tombstone.",
+        "acceptance": "Autoridad explícita, conserva pendientes e identidades, resync sin duplicar ni resucitar registros; no promete stock definitivo sin garantía.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "desktop-tauri",

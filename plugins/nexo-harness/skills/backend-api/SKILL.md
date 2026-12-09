@@ -3,7 +3,7 @@ name: backend-api
 description: "Construye lógica de negocio, servicios y APIs con efectos; no para esquema aislado."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -15,3 +15,7 @@ description: "Construye lógica de negocio, servicios y APIs con efectos; no par
 - Mide rendimiento solo con referencia.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Operaciones con reglas complejas, concurrencia, idempotencia, autorización, trabajo diferido o fallos parciales. Consulta [referencia especializada](references/operation-guarantees.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.

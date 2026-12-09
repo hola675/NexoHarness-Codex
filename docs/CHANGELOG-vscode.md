@@ -1,5 +1,9 @@
 # Historial de migración VS Code
 
+## Plugin 0.5.0 — C07.2, 2026-12-09
+- Nexo y Prisma: cinco skills reforzadas, cinco referencias de carga selectiva y cinco escenarios especializados.
+- Conserva autoridad, idempotencia, aislamiento, recuperación y sincronización; sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. Equivalencia exhaustiva no establecida.
+
 ## Plugin 0.4.0 — C07.1, 2026-12-09
 - Atlas y Lumen: seis skills reforzadas y seis referencias locales bajo demanda; seis escenarios especializados adicionales.
 - Sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. No se acredita equivalencia exhaustiva.

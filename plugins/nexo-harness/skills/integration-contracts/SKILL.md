@@ -3,7 +3,7 @@ name: integration-contracts
 description: "Define fronteras de API, IPC, mensajería, archivos o sistemas con autoridades distintas."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -15,3 +15,7 @@ description: "Define fronteras de API, IPC, mensajería, archivos o sistemas con
 - Verifica contrato en ambos lados, incluidos negativos, caídas y versiones mixtas; entrega límites y ejemplos.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Fronteras entre autoridades, contratos API/IPC/BD, entrega repetida, conciliación y compatibilidad entre versiones. Consulta [referencia especializada](references/architecture-integration-intelligence.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
