@@ -1,5 +1,18 @@
 # Instalación, distribución y operación
 
+## Primera distribución instalable: núcleo global 0.11.0
+Descargar el artefacto NexoHarness-Global-Windows de una ejecución CI aprobada en GitHub Actions. El ZIP exterior de Actions contiene NexoHarness-Global-0.11.0-Windows.zip y su archivo .sha256; extraer ambos, verificar el ZIP interior con `Get-FileHash .\NexoHarness-Global-0.11.0-Windows.zip -Algorithm SHA256` y comparar con el checksum publicado. Extraer el ZIP interior en una carpeta local ordinaria fuera de los proyectos, por ejemplo D:\Herramientas\NexoHarness. PACKAGE.json identifica el commit fuente y SHA-256 por archivo. El checksum verifica integridad, no firma de editor.
+
+Con Python 3.11+ ya disponible y Codex/VS Code cerrados, abrir NexoHarness.cmd; elegir P (preview) y después I (preview + confirmación de instalación) si no hay conflictos. Alternativamente, en PowerShell desde la carpeta extraída:
+```powershell
+.\NexoHarness.cmd preview
+.\NexoHarness.cmd install
+.\NexoHarness.cmd status
+```
+El lanzador también acepta update-preview, update, resume, rollback y remove; recuperación requiere --confirm-quiescent. No instala Python, Codex, Node, marketplace, MCP, hooks ni add-ons. Node es solo para diagnóstico; el núcleo instalable no requiere Node ni Git. No abrir la carpeta de distribución como proyecto Codex: contiene perfiles fuente de la instalación global. Si AGENTS.md/config.toml preexistían, revisar la integración manual descrita abajo antes de probar. No ejecutar como administrador.
+
+Desde el repositorio fuente, `python tools/package-global.py --output <directorio nuevo> --smoke` construye la distribución desde HEAD comprometido, verifica todos los bytes y prueba el paquete extraído con la suite existente. La CI publica ZIP y checksum únicamente después de sus comprobaciones. Es candidato de instalación, no release estable: C05 real sigue pendiente.
+
 ## Instalación global de usuario (VS Code + CLI)
 Ruta elegida por el usuario: una instalación para todos sus proyectos; no necesita privilegios de administrador. Cerrar sesiones activas de Codex y verificar que no haya otro escritor durante instalación o retirada. Python 3.11+; ejecutar desde el checkout revisado.
 ```powershell

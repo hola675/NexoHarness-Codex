@@ -52,6 +52,7 @@ goto finish
 if errorlevel 1 goto finish
 choice /c YN /n /m "Install in the current user profile? [Y/N] "
 if errorlevel 2 exit /b 0
+if not errorlevel 1 exit /b 1
 %PYEXE% "%ROOT%tools\install-codex-global.py" install
 goto finish
 
@@ -60,6 +61,7 @@ goto finish
 if errorlevel 1 goto finish
 choice /c YN /n /m "Apply the proposed update? [Y/N] "
 if errorlevel 2 exit /b 0
+if not errorlevel 1 exit /b 1
 %PYEXE% "%ROOT%tools\install-codex-global.py" update
 goto finish
 

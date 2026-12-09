@@ -18,7 +18,9 @@ Harness local de ingeniería coordinada para la extensión oficial Codex en VS C
 
 Estas diez fuentes son el conjunto activo. Los nombres antiguos se conservan temporalmente como redirecciones breves; no contienen una segunda versión del contrato. Los componentes, referencias de skills, manifests, tests, fixtures, plantillas y licencias son artefactos del producto, no documentos de gestión adicionales.
 
-## Arranque
+## Instalación y arranque
+Primera distribución global Windows: descargar el artefacto de CI aprobado y seguir [instalación](docs/installing.md). Abrir NexoHarness.cmd desde el ZIP extraído; previsualizar antes de instalar. No instalar marketplace ni duplicar capacidades por proyecto. Candidato 0.11.0, pendiente de piloto real en CLI y VS Code.
+
 Desde la raíz: `node tools/validate-catalog.mjs`; `node tools/doctor.mjs`; `python -B tests/test_skill_inventory.py -v`; `python -B tests/test_vscode_pilot.py -v`. Ver instalación y empaquetado en la fuente canónica correspondiente. Para conocer versión, revisión comprobada y próximos pasos, consultar el estado y la evidencia vigentes; no duplicarlos aquí.
 
 ## Política
