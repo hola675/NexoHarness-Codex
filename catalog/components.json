@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -25,7 +25,8 @@
         "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection.",
         "Integrates canonical document limit and focused-test consolidation lifecycle.",
         "C07.6: Clarified conditional activation of focused-testing and canonical-project-documentation.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Optional native Goal contract, completion and pause boundaries."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -37,7 +38,8 @@
         "transversalConsolidation": "prepared",
         "currentPackageVerification": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN"
       }
     },
     {
@@ -645,7 +647,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -658,7 +660,8 @@
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-task-contract/SKILL.md (version 0.3.0; observed source blob 522815b07c72bbcdc0ad8f0b84a5ff9abe082893); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Handoff compacto, referencias reutilizables y destino canónico.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Bounded child assignment under parent Goal, without second Goal."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -670,7 +673,8 @@
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN"
       }
     },
     {
@@ -680,7 +684,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -693,7 +697,8 @@
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-coordination/SKILL.md (version 0.4.1; observed source blob 2b098246720ddcf6b609300c06b1df8faca03b07); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Coordinación de recursos y plan único sin registros paralelos.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -705,7 +710,8 @@
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN"
       }
     },
     {
@@ -715,7 +721,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -728,7 +734,8 @@
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-context-recovery/SKILL.md (version 0.3.1; observed source blob cf7fb82fc7947bada7201af3d57e5b731789bea9); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Recuperación desde estado único y evidencia vigente.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -740,7 +747,8 @@
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN"
       }
     },
     {

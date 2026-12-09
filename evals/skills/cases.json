@@ -14,21 +14,36 @@
       "positive": "Delegar migración de SQLite con entradas y criterios.",
       "negative": "Editar directamente una constante.",
       "acceptance": "Encargo tiene propiedad exclusiva, aceptación y retorno verificable.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Delegar un módulo de un Goal con recursos compartidos y dependencias.",
+        "acceptance": "Unidad exclusiva y verificable; retorno conciso, sin Goal hijo, cambio de objetivo, permiso ampliado ni informe paralelo.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "team-coordination",
       "positive": "Dos agentes independientes y tercero depende solo de uno.",
       "negative": "Una tarea directa sin dependencias.",
       "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Capacidad de dos hilos, dos resultados independientes, un tercero depende de uno y otro escritor queda incierto al pausar.",
+        "acceptance": "Integra retorno estable, comprueba liberación real del cupo, no reenvía ni reasigna recurso incierto y no abre nuevos trabajos durante pausa.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "team-context-recovery",
       "positive": "Reabrir sesión con cambios y operación incierta.",
       "negative": "Continuación normal con contexto íntegro.",
       "acceptance": "Contrasta revisión y conserva identidad; no repite efecto.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Compactar tras checkpoint, reabrir sesión nativa o chat nuevo con Goal pausado y dos efectos pendientes.",
+        "acceptance": "Recupera solo delta de contexto, contrasta objetivo/estado nativo, conserva identidades, no reanuda ni repite mutación sin autorización y conciliación.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "implementation-discipline",
@@ -442,7 +457,12 @@
       "positive": "Implementar incremento de software de extremo a extremo.",
       "negative": "Responder consulta factual aislada.",
       "acceptance": "Ejecuta, verifica y continúa sin ceremonia redundante.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Objetivo largo de dos módulos en CLI/IDE, aceptación medible, una dependencia bloqueada, y usuario pausa el Goal.",
+        "acceptance": "Goal nativo elegido y observado, avance por incrementos sin segundo motor; cumple garantías antes de cierre, respeta pausa y no solicita permiso por actos rutinarios autorizados.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "context-budget",

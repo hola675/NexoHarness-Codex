@@ -23,6 +23,10 @@ class SkillInventoryTests(unittest.TestCase):
                 self.assertTrue(case[key].strip(), (case["skill"], key))
             self.assertEqual(case["status"], "NOT_RUN",
                              "Store observed results separately; the matrix defines scenarios only")
+            if "specialized" in case:
+                for key in ("scenario", "acceptance"):
+                    self.assertTrue(case["specialized"][key].strip(), (case["skill"], key))
+                self.assertEqual(case["specialized"]["status"], "NOT_RUN")
 
 class CanonicalDocumentTests(unittest.TestCase):
     def test_active_map_and_legacy_redirects(self):

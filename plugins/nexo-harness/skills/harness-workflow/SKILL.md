@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Orquesta una tarea de ingeniería multietapa; integra implementación y verificación. No para ajustes simples."
 ---
 
-<!-- Versión 0.8.0 | 2026-12-09 -->
+<!-- Versión 0.9.0 | 2026-12-09 -->
 
 # Flujo de ingeniería Codex
 
@@ -16,3 +16,10 @@ description: "Orquesta una tarea de ingeniería multietapa; integra implementaci
 7. Respeta el máximo de diez documentos canónicos activos y usa canonical-project-documentation cuando debas organizar, consolidar o actualizar fuentes materiales; actualiza fuentes vigentes, estado y registro de calidad existente solo en puntos materiales, con historial mínimo. No crear documentos, suites ni certificados por fase. No guardes transcripciones ni secretos. Continúa incrementos autorizados hasta completar objetivo o bloqueo real; no detengas todo por un bloqueo localizado.
 
 No amplíes alcance, permisos, costes ni acciones externas por iniciativa propia. El usuario autoriza cambios de configuración global y publicación cuando correspondan. No promuevas automáticamente propuestas del harness. Para mantenimiento del catálogo consultar docs/skills-migration.md si existe; no es una dependencia runtime.
+
+## Goal nativo (solo trabajo prolongado autorizado)
+- Para una tarea breve, ejecuta normalmente. Si falta definición material, usa el plan nativo cuando esté disponible; convierte el resultado en objetivo verificable con límites, aceptación, dependencias y condiciones de pausa. No obligues a planificar otra vez un objetivo claro.
+- Si el usuario elige Goal, usa /goal en la interfaz interactiva de CLI o IDE cuando esté expuesto; el usuario puede establecerlo directamente. No escribir slash commands en una terminal de sistema ni fingir que se activó por una instrucción textual. No crear un bucle externo, daemon, cron, otro plan persistente ni autoactivar features.
+- El principal conserva el objetivo; divide en incrementos completos, asigna especialistas con entradas listas y escrituras exclusivas, integra y ejecuta pruebas focalizadas. Después de cada resultado material, actualiza el estado canónico y selecciona la siguiente unidad lista, sin solicitar permiso para actos rutinarios ya autorizados.
+- Criterio de cierre: resultado y garantías obligatorias comprobados, evidencia referenciada, dependencias y escritores conciliados. Si una garantía queda sin verificar, mantenerla pendiente; no completar por agotamiento de turnos, retorno de agente o contador. Si hay bloqueo material, presupuesto agotado, permiso nuevo necesario o pérdida de autoridad, pausa o informa el bloqueo; continúa lo independiente solo dentro del objetivo autorizado.
+- Respeta pausa, cancelación, cambio o cierre del Goal. Nunca sustituirlos por una reanudación autónoma; una pausa no prueba que cesaron todos los efectos. Recupera el estado según team-context-recovery cuando exista incertidumbre. Si Goal no está disponible, utiliza turnos normales y conserva el mismo contrato sin simular persistencia.

@@ -3,11 +3,11 @@ name: team-task-contract
 description: "Define objetivo, alcance, aceptación y retorno de un encargo delegado no trivial."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Versión 0.4.0 | 2026-12-09 -->
 
 # Encargo y retorno
 
-Usa el mensaje nativo de delegación de Codex, no un protocolo nuevo. Para una tarea no trivial incluye:
+Usa el mensaje nativo de delegación de Codex, no un protocolo nuevo. Si el principal ejecuta un Goal, asigna una unidad verificable de ese objetivo, no un Goal separado; el especialista entrega el resultado y no cambia el objetivo global. Para una tarea no trivial incluye:
 - Objetivo y resultado esperado; criterios observables y negativos importantes.
 - Entradas, revisión/base y decisiones conocidas; referencias accesibles, supuestos y dependencias indispensables.
 - Archivos o módulos asignados, escritor único por recurso y exclusiones; permisos efectivos de sesión no se amplían por el encargo.
