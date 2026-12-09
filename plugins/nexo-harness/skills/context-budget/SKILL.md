@@ -1,17 +1,17 @@
 ---
 name: context-budget
-description: "Acota contexto, lecturas y logs extensos sin perder hechos ni evidencia; no optimiza rendimiento del producto."
+description: "Bound context, reads and large logs without losing facts or evidence; not product performance."
 ---
 
-<!-- Versión 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-09 -->
 
-# Presupuesto de contexto y fidelidad
+# Context budget and fidelity
 
-- Empieza por solicitud, instrucciones aplicables, mapa canónico y estado vigente si necesarios. No cargar redirecciones históricas, certificados anteriores o historial Git salvo evidencia decisiva. Busca símbolos antes de leer grandes árboles; amplía solo por dependencia, contradicción o garantía material.
-- Acota logs, filas, diffs y resultados de herramientas. Mantén acceso al detalle original; nunca elimines errores, aserciones fallidas, hallazgos de seguridad ni evidencia contradictoria.
-- Preserva identificadores, versiones, valores, rutas y decisiones necesarias. Cuando filtres, indica qué se omitió y cómo recuperar evidencia. No guardar datos privados ni transcripciones completas.
-- Usa skills y referencias bajo demanda. No repitas lecturas realizadas por un especialista si su evidencia basta; referencia resultados vigentes de CI/pruebas en lugar de copiar logs completos; contrasta resultados críticos de forma focalizada.
-- Delega solo si el contexto separado aporta valor frente al coste de coordinación. Usa resource-optimization únicamente si el desperdicio excede el problema de volumen de contexto.
-- Compara fidelidad y resultado sobre la misma tarea; bytes y estimaciones son indicadores, no tokens facturados. No recortes garantías ni declares ahorro sin medición. Si la síntesis pierde una condición material, recupera el detalle.
+- Start with request, applicable instructions, canonical map and current state as needed. Skip historical redirects, old certificates and Git history unless decisive evidence. Search symbols before reading large trees; expand only for dependencies, contradictions or material guarantees.
+- Bound logs, rows, diffs and tool outputs. Keep original detail accessible; never omit errors, failed assertions, security findings or contradictory evidence.
+- Preserve required IDs, versions, values, paths and decisions. When filtering, state omissions and how to recover evidence. No private data or full transcripts in records.
+- Load skills/references on demand. Avoid repeating specialist reads when evidence suffices; link current CI/test results rather than copying logs; verify critical findings with focused checks.
+- Delegate only when separate context outweighs coordination cost. Use resource-optimization only for waste beyond context volume.
+- Compare fidelity and outcome on the same task. Bytes/estimates are indicators, not billed tokens. No weakened guarantees or unmeasured savings claims. Recover detail if a material condition was lost.
 
-Entrega hechos con rutas, dudas y resultados necesarios para actuar, no una copia del historial.
+Return actionable facts, paths, uncertainties and results, not a history copy.

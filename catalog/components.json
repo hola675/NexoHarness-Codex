@@ -101,7 +101,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -116,7 +116,8 @@
         "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence.",
         "Clarified boundary with resource optimization and retained fidelity safeguards.",
         "C07.6: Reuse current canonical map and evidence; avoid historical logs unless material.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "localValidation": "passed",
@@ -129,7 +130,9 @@
         "transversalConsolidation": "prepared",
         "currentPackageVerification": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     },
     {
@@ -861,7 +864,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -874,7 +877,8 @@
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob dd1978f8fe02049a9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Ciclo focalizado e integración sin acumulación.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -886,7 +890,10 @@
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -939,7 +946,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -952,7 +959,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/requirements-acceptance/SKILL.md v0.3.0, blob 907478044c2c6a1fe8e7650e14eec79bc5668580; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Requisitos vigentes y criterios delta sin informes.",
-        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged."
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -963,7 +971,10 @@
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -1014,7 +1025,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1026,7 +1037,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/systematic-debugging/SKILL.md v0.3.0, blob 50556b12cb57e83898fee52b3bec526624029046; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Diagnóstico reproducible y regresión en suite existente."
+        "C07.6: Diagnóstico reproducible y regresión en suite existente.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1036,7 +1048,10 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -1046,7 +1061,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1058,7 +1073,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/git-workflow/SKILL.md v0.2.0, blob 534bea712137299cd82d7a51fa2745f9e23fa920; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Git como historial, sin duplicar registros."
+        "C07.6: Git como historial, sin duplicar registros.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1068,7 +1084,10 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -1078,7 +1097,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1090,7 +1109,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/tool-mcp-discovery/SKILL.md v0.3.0, blob 82532250118aededcc31c1e740eb8ae31cb89d0a; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Fronteras de descubrimiento y registros mínimos."
+        "C07.6: Fronteras de descubrimiento y registros mínimos.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1100,7 +1120,10 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -2360,7 +2383,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2372,7 +2395,8 @@
       "changes": [
         "Original owner-requested policy: maximum ten active canonical project documents, current state, minimal material change history, no monolithic or duplicate files.",
         "C07.6: Added safe retirement through temporary pointers with historical Git links and removal after checking consumers.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -2384,7 +2408,9 @@
         "currentPackageVerification": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     }
   ]

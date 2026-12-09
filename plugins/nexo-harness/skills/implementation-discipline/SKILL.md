@@ -1,18 +1,18 @@
 ---
 name: implementation-discipline
-description: "Implementa o refactoriza comportamiento real de extremo a extremo; no solo planificación."
+description: "Implement or refactor actual end-to-end behavior; not planning alone."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
-# Implementación de extremo a extremo
+# End-to-end implementation
 
-Antes de editar, confirma objetivo, alcance, contratos, consumidores, convenciones y estado real de archivos. Preserva modificaciones del usuario y de otros agentes. No cambies ramas bajo escritores activos. Comprueba símbolos, APIs, versiones y comandos antes de depender de ellos.
+Before editing: confirm objective, scope, contracts, consumers, conventions and actual file state. Preserve user/agent changes. No branch switches under active writers. Verify symbols, APIs, versions and commands before relying on them.
 
-Elige el incremento mínimo que cubra el criterio completo. Reutiliza capacidades existentes; añade dependencias o abstracciones solo por brecha concreta y compatibilidad demostrada. Para un defecto reproduce el fallo cuando sea viable, corrige la causa y comprueba la regresión; si no puedes reproducirlo, declara el límite. Evita refactorizaciones no relacionadas.
+Choose smallest increment meeting the complete criterion. Reuse capabilities; add dependencies/abstractions only for a concrete gap and proven compatibility. For defects, reproduce when feasible, fix cause and verify regression; disclose reproduction limits. Avoid unrelated refactors.
 
-Implementa el flujo real desde entrada y validación hasta efecto, resultado, errores y consumidores. Trata permisos, transacciones, cancelación, concurrencia y estados de interfaz según el contrato. No declares finalizado un stub, mock, botón sin efecto o éxito ficticio. No desactives seguridad, ocultes excepciones ni uses credenciales embebidas para conseguir una prueba verde. Mantén cualquier alcance parcial explícito.
+Implement real flow from input/validation through effect, result, errors and consumers. Handle permissions, transactions, cancellation, concurrency and UI states per contract. Stub, mock, inert button or fictitious success is not completion. Never disable security, hide exceptions or embed credentials to pass tests. Declare partial scope.
 
-Edita solo recursos asignados; ante colisión inspecciona el delta y coordina. Actualiza consumidores y pruebas cuando cambie un contrato; verifica referencias antes de retirar código y preserva regresiones únicas. No elimines trabajo ajeno ni compatibilidad vigente por estética. Regenera artefactos mediante el mecanismo existente.
+Edit assigned resources only; on collision inspect delta and coordinate. Update consumers/tests for contract changes; check references before removing code, preserve unique regressions. No removal of others' work or current compatibility for aesthetics. Regenerate artifacts via existing mechanism.
 
-Antes y durante cada incremento, localiza y ejecuta pruebas focalizadas sobre garantías afectadas. Integra regresiones útiles en la suite existente y consolida equivalentes con evidencia según focused-testing. Revisa diff, archivos nuevos y consumidores; actualiza documentación canónica existente solo si cambia el contrato o estado material. Entrega evidencia real, decisiones, pendientes y pruebas no realizadas. Los cambios de producción, publicación, instalación global o ampliación de permisos requieren su autorización aplicable. La integración y aceptación corresponden al principal.
+Before/during each increment, locate and run focused tests for affected guarantees. Integrate useful regressions in existing suite; consolidate proven equivalents per focused-testing. Review diff, new files and consumers; update existing canonical docs only for material contract/state changes. Return actual evidence, decisions, pending work and unrun tests. Production changes, publication, global installation or permission expansion require applicable authorization. Lead owns integration and acceptance.

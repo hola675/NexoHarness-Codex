@@ -1,17 +1,17 @@
 ---
 name: systematic-debugging
-description: "Diagnostica fallos de causa desconocida, regresiones o recurrencias; no sustituye recuperación de sesión."
+description: "Diagnose unknown causes, regressions and recurring failures; not session recovery."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Systematic debugging
 
-- Captura resultado esperado/observado, versión, entorno, entrada y primera frontera que falla.
-- Reproduce de forma segura o declara la limitación; conserva evidencia previa a cambios.
-- Formula hipótesis alternativas y elige una comprobación que las distinga; modifica una variable relevante por vez.
-- No reintentes mutaciones inciertas sin conciliación ni suprimas errores.
-- Corrige causa mínima y reutiliza pruebas/fixtures existentes; integra una regresión única si falta, sin relajar el oráculo. Compara antes/después y comprueba efectos colaterales. Conserva evidencia mínima del diagnóstico, no un informe por intento.
-- Si una hipótesis se agota, reevalúa evidencia en lugar de repetir intentos.
+- Capture expected/actual outcome, version, environment, input and first failing boundary.
+- Reproduce safely or disclose limits; preserve pre-change evidence.
+- Form alternative hypotheses; choose discriminating checks, change one relevant variable at a time.
+- Never retry uncertain mutations without reconciliation or suppress errors.
+- Fix smallest root cause; reuse tests/fixtures. Add missing unique regression without weakening oracle. Compare before/after and check side effects. Keep minimal diagnostic evidence, not a report per attempt.
+- When a hypothesis is exhausted, reassess evidence instead of repeating attempts.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

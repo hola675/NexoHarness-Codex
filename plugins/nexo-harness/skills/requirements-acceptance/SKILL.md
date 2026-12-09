@@ -1,16 +1,16 @@
 ---
 name: requirements-acceptance
-description: "Define requisitos, reglas y criterios comprobables ante cambios funcionales; no decide arquitectura."
+description: "Define testable requirements, rules and acceptance for functional changes; not architecture."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
-# Procedimiento
+# Requirements and acceptance
 
-- Separa objetivo, actores, restricciones, hechos, supuestos y decisiones pendientes.
-- Inspecciona comportamiento vigente y evidencia del usuario; no conviertas una hipótesis en regla.
-- Resuelve detalles reversibles con supuestos explícitos y pregunta solo si la decisión material no puede inferirse.
-- Define alcance y exclusiones, criterios positivos, negativos y estados de fallo observables.
-- Vincula criterios al requisito o contrato canónico existente, sin crear un documento de requisitos por tarea. Entrega al constructor y a las pruebas solo el delta; acepta por efecto real, no por actividad.
+- Separate objective, actors, constraints, facts, assumptions and pending decisions.
+- Inspect current behavior and user evidence; do not turn hypotheses into rules.
+- Resolve reversible details with explicit assumptions; ask only when material decisions cannot be inferred.
+- Define scope/exclusions, positive/negative criteria and observable failure states.
+- Link criteria to existing canonical requirement/contract; no per-task requirements document. Give builders/tests only the delta; accept actual effects, not activity.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

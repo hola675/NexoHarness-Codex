@@ -1,18 +1,18 @@
 ---
 name: git-workflow
-description: "Gestiona ramas, commits, worktrees, PR e integración cuando la tarea requiere operaciones Git materiales."
+description: "Manage branches, commits, worktrees, PRs and integration for material Git operations."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Git workflow
 
-- Verifica raíz, rama, HEAD, estado, diff y referencias remotas pertinentes; preserva cambios ajenos y archivos no rastreados.
-- El coordinador controla índice/refs; especialistas mantienen propiedad de archivos.
-- Usa ramas/worktrees solo por aislamiento o integración necesaria, con concurrencia limitada por proyecto.
-- Selecciona cambios explícitamente y revisa diff staged; commits coherentes con evidencia. Usa Git como historial detallado: conserva en documentos solo decisiones vigentes y cambios materiales; no dupliques logs ni informes por commit.
-- No reset destructivo, force-push, limpieza indiscriminada ni cambios de protección.
-- Antes de merge verifica base, conflictos, checks y autorización; elimina ramas únicamente tras comprobar integración y autorización.
-- Si una publicación tuvo resultado incierto, consulta ref/PR antes de repetir.
+- Verify root, branch, HEAD, state, diff and relevant remote refs; preserve others' changes and untracked files.
+- Lead controls index/refs; specialists retain file ownership.
+- Branch/worktree only for needed isolation or integration, with project concurrency bounded.
+- Select changes explicitly; inspect staged diff, commit coherent changes with evidence. Git is detailed history; docs keep current decisions/material changes, not duplicate logs or per-commit reports.
+- No destructive reset, force-push, indiscriminate cleanup or protection changes.
+- Before merge: verify base, conflicts, checks and authorization. Delete branches only after verified integration and authorization.
+- Uncertain publication: query ref/PR before retry.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

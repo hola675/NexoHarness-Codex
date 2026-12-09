@@ -1,39 +1,39 @@
 ---
 name: canonical-project-documentation
-description: "Consolida hasta diez documentos canónicos vigentes, sin informes por fase; no para entregables externos."
+description: "Consolidate up to ten current canonical docs without per-phase reports; not external deliverables."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
-# Documentación canónica viva
+# Living canonical documentation
 
-## Reglas
-- Máximo 10 documentos canónicos activos por proyecto, incluyendo README y AGENTS.md raíz si existen. Menos es preferible. No crear los diez por plantilla; agrupar temas afines sin formar un monolito. No eludir el límite con anexos, subcarpetas, índices, documentos por fase, copias o archivos de continuidad.
-- Un tema tiene una fuente de verdad y propietario. Reutilizar nombres, ubicaciones y mecanismos existentes; enlazar desde otros documentos, no repetir. README puede ser mapa compacto; no crear índice separado.
-- Mantener estado vigente, requisitos/decisiones aplicables, contratos actuales, evidencia y pendientes reales. Sustituir texto obsoleto en su sitio. No acumular diarios de sesión, planes completados, transcripciones, versiones duplicadas o reportes por tarea.
-- Historial mínimo: fecha/revisión, qué cambió y por qué si necesario, impacto y enlace a commit/PR/evidencia. Pauta: hasta cinco entradas recientes por documento o registro común breve; preservar decisiones antiguas vinculantes, requisitos de auditoría y trazabilidad necesaria. Git conserva historial detallado cuando existe; no inventar historial ni borrar evidencia requerida.
-- Brevedad por propósito: resumen primero, secciones enfocadas, tablas compactas, enlaces al código/contrato/test real. Orientación no rígida: 50–150 líneas, revisar al superar 200. No eliminar información necesaria por cuota. Si diez y contenido indispensable entran en conflicto, consolidar sin pérdida, señalar bloqueo y elevar excepción; no crear el undécimo activo por iniciativa propia.
-- No cuentan código/configuración, schemas y artefactos generados con autoridad propia, licencias/avisos legales, evidencias de prueba requeridas, documentación de terceros ni entregables externos. No usar exclusiones para esconder duplicación interna. AGENTS.md de subárbol con política canónica independiente cuenta; punteros breves sin contenido duplicado no crean fuente nueva. La documentación de certificación interna sí cuenta; utilizar QUALITY.md o equivalente.
+## Rules
+- At most 10 active canonical docs/project, including root README and AGENTS.md if present; fewer preferred. No ten-file template. Group related topics without monoliths. No cap evasion via appendices, subfolders, indexes, phase docs, copies or continuity files.
+- One source of truth and owner/topic. Reuse existing names, paths and mechanisms; link instead of duplicate. README may be compact map, no separate index.
+- Keep current state, applicable requirements/decisions, contracts, evidence and actual pending work. Replace obsolete text in place. No session diaries, completed plans, transcripts, duplicate versions or per-task reports.
+- Minimal history: date/revision, change, reason if needed, impact, commit/PR/evidence link. Aim for up to five recent entries per doc or short shared log; preserve older binding decisions, audit and traceability requirements. Git holds detailed history where available. Never invent history or delete required evidence.
+- Purposeful brevity: summary first, focused sections, compact tables, links to actual code/contract/test. Guideline, not hard limit: 50–150 lines; review above 200. No necessary information removed for quota. If ten-doc cap conflicts with indispensable content, consolidate without loss, report blocker and escalate exception; no unilateral eleventh active doc.
+- Exclude code/config, schemas and generated artifacts with own authority, legal licenses/notices, required test evidence, third-party docs and external deliverables. No exclusion loopholes for internal duplicates. Subtree AGENTS.md with independent canonical policy counts; short pointers without duplicated content do not. Internal certification docs count; use QUALITY.md or equivalent.
 
-## Roles candidatos, no plantilla obligatoria
-1. AGENTS.md — reglas de ingeniería y coordinación.
-2. README.md — propósito, arranque y mapa canónico.
-3. PROJECT.md — alcance, requisitos, reglas de negocio y aceptación.
-4. ARCHITECTURE.md — estructura, decisiones y fronteras.
-5. DATA.md — modelo, autoridad, invariantes y evolución de datos.
-6. INTEGRATIONS.md — contratos, API/IPC, consumidores y compatibilidad.
-7. DESIGN.md — experiencia, identidad, tokens y accesibilidad.
-8. QUALITY.md — estrategia, garantías, pruebas, certificación interna y evidencia vigente.
-9. OPERATIONS.md — build, instalación, configuración, seguridad y recuperación.
-10. PROJECT-STATE.md — avance, roadmap vivo, bloqueos, siguiente acción y registro mínimo de cambios.
+## Candidate roles, not mandatory template
+1. AGENTS.md — engineering/coordination rules.
+2. README.md — purpose, startup, canonical map.
+3. PROJECT.md — scope, requirements, business rules, acceptance.
+4. ARCHITECTURE.md — structure, decisions, boundaries.
+5. DATA.md — model, authority, invariants, evolution.
+6. INTEGRATIONS.md — API/IPC contracts, consumers, compatibility.
+7. DESIGN.md — UX, identity, tokens, accessibility.
+8. QUALITY.md — strategy, guarantees, tests, internal certification, current evidence.
+9. OPERATIONS.md — build, installation, config, security, recovery.
+10. PROJECT-STATE.md — progress, live roadmap, blockers, next action, minimal changes.
 
-Adaptar nombres y combinar roles compatibles en proyectos pequeños. No duplicar roadmap y PROJECT-STATE; si existe CHANGELOG necesario, integrarlo en registro breve o asignarle uno de los diez cupos. Conservar obligaciones legales y de auditoría.
+Adapt names and combine compatible roles in small projects. No duplicate roadmap and PROJECT-STATE; if CHANGELOG is needed, integrate into short log or count among ten. Preserve legal/audit obligations.
 
-## Procedimiento
-1. Identificar raíz, alcance y documentos internos existentes; registrar roles, rutas, propietarios, vigencia y solapamientos en el mapa existente. No asumir que todos los Markdown son canónicos ni que los más recientes son verdaderos.
-2. Seleccionar fuente por autoridad y evidencia. Clasificar conservar/actualizar/consolidar/retirar candidato. Contrastar enlaces, consumidores, contratos y obligaciones antes de retirar; si no se puede acreditar eliminación segura, usar puntero breve a fuente vigente e historial Git, sin duplicar contenido. Retirar el puntero cuando se compruebe que ya no tiene consumidores. no borrar, mover o sobrescribir archivos ajenos sin autorización de alcance. Si el proyecto ya supera diez, no añadir otro; reducir de forma segura por incrementos. Mientras haya bloqueo, declarar cantidad y plan pendiente, no afirmar cumplimiento.
-3. Actualizar solo fuentes afectadas al cerrar un incremento material: estado observado, revisión, garantías comprobadas, pendientes y próxima acción. Si resultado incierto, conservar identidad y estado. Un escritor por documento; especialistas aportan evidencia y Ágora consolida si asignado.
-4. Verificar inventario <=10, roles únicos, enlaces válidos, consistencia con código/contratos/CI, ausencia de información obsoleta y secretos, registro mínimo y posibilidad de retomar. Comprobar conservación de garantías y evidencia. No contar revisión estática como ejecución.
-5. Entregar cantidad, rutas afectadas, material consolidado, evidencia, bloqueos y siguiente acción. No crear otro informe para justificar mantenimiento.
+## Procedure
+1. Identify root, scope and existing internal docs; record roles, paths, owners, currency and overlaps in existing map. Not every Markdown file is canonical; newest is not necessarily true.
+2. Choose sources by authority/evidence. Classify keep/update/consolidate/retirement candidate. Check links, consumers, contracts and obligations before retirement. If safe deletion unproven, use short pointer to current source and Git history, no duplicated content. Remove pointer only after confirming no consumers. No deletion, move or overwrite of others' files outside authorization. If already over ten, add none; reduce safely in increments. While blocked, report count and pending plan, not compliance.
+3. At material increment close, update only affected sources: observed state, revision, verified guarantees, pending work, next action. Preserve identity/state of uncertain outcomes. One writer/doc; specialists supply evidence, Agora consolidates if assigned.
+4. Verify count <=10, unique roles, valid links, consistency with code/contracts/CI, no stale information or secrets, minimal log and resumability. Preserve guarantees/evidence. Static review is not execution.
+5. Return count, affected paths, consolidated material, evidence, blockers and next action. No separate maintenance report.
 
-Al iniciar/retomar, leer instrucciones, mapa y estado vigente; consultar otros documentos solo por necesidad. Contrastar realidad del repositorio. Git/PR y referencias de pruebas son historial recuperable; no cargar historial completo. focused-testing gobierna selección, consolidación y evidencia de pruebas; esta skill gobierna ubicación, concisión y vigencia documental.
+On start/resume, read instructions, map and current state; other docs only as needed. Check repository reality. Git/PR and test references are recoverable history, not bulk context. focused-testing governs test selection, consolidation and evidence; this skill governs doc location, brevity and currency.
