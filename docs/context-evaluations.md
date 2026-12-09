@@ -13,7 +13,7 @@ Durante cada incremento, identificar garantías y suite existentes, ejecutar sel
 | Fidelidad de contexto | Evaluación literal local y posterior evaluación semántica comparable |
 | Proveedores/candidatos | Validadores locales; no instalación ni aprobación por checker |
 
-CI Windows/Linux del commit 479b3bfd7f623af99b11e9e01ef6c7cb6f03fac4: PASS ([ejecución](https://github.com/hola675/NexoHarness-Codex/actions/runs/48284822318)). Catálogo, preparación portable, inventario y empaquetado según workflow. Revisión C07.6 posterior requiere ejecución propia. C05 runtime, evaluación de comportamiento de skills y C06 instalación completa: NOT_RUN.
+CI Windows/Linux del commit edc3b373665964bfc71bce475b38764369e0b91d: PASS ([ejecución](https://github.com/hola675/NexoHarness-Codex/actions/runs/48286525811)). Incluye catálogo, preparación portable, inventario de skills y documentos canónicos, y empaquetado. Consolidación documental 548e3a1: PASS (run 48286277969). Revisión 0.9.0 posterior requiere ejecución propia. C05 runtime, evaluación de comportamiento de skills y C06 instalación completa: NOT_RUN.
 
 Antecedente recuperable: 2026-10-26, CLI 0.164.0-alpha.11.1, marketplace y paquete de tres skills (8 archivos, SHA-256 fuente/caché iguales) en CODEX_HOME aislado; dos ZIP de la misma fuente con hash local igual en Python 3.14.9. Doctor/catalog y parser PowerShell comprobados entonces. No transfiere PASS al plugin actual ni demuestra Desktop/IDE. Evidencia detallada en Git de la revisión 479b3bf, docs/codex-desktop-compatibility.md y docs/packaging.md.
 

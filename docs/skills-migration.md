@@ -13,7 +13,7 @@ Versión 0.2.0 | 2026-12-09
 | Faro/Ágora | 2 |
 | Total | 24 |
 
-Las 24 referencias son adaptaciones originales de secciones y extractos; no equivalencia semántica exhaustiva. Las fuentes y blobs constan en catálogo. Selección por brecha, no por familia/agente ni carga masiva. Sin dependencias runtime nuevas. Las 25 restantes tienen procedimiento base (incluida la nueva política documental); requieren conciliación transversal y evaluación según necesidad, no expansión de referencias por cuota.
+Las 24 referencias son adaptaciones originales de secciones y extractos; no equivalencia semántica exhaustiva. Las fuentes y blobs constan en catálogo. Selección por brecha, no por familia/agente ni carga masiva. Sin dependencias runtime nuevas. Las 25 restantes se han conciliado transversalmente (10 comunes, 5 contextuales, 6 complementarias y 4 de entrada/gestión). Se clarificaron fronteras de activación, entrega canónica, pruebas focalizadas e integración, sin referencias nuevas por cuota. Las 49 tienen adaptación documental; la equivalencia funcional y las mejoras de consumo siguen sin acreditarse.
 
 ## Evaluación vigente
 [49 registros](../evals/skills/cases.json) con activación, exclusión y criterio; 25 escenarios especializados (24 adaptaciones y nueva skill). Son definiciones NOT_RUN, no resultados. El test de inventario comprueba cobertura y unicidad, no comportamiento. Comparar baseline/candidato con mismo modelo, versión, entradas y permisos; distinguir descubrimiento, invocación, consulta, aplicación y efecto probado. Registrar selección, resultado, evidencia, tiempo y uso disponible. C05 piloto de 9 skills, no prueba de las 49. C06 distribución completa debe incluir referencias y evitar duplicación global.
@@ -25,4 +25,4 @@ Antecedentes: A Team/Aegis (MIT) no se copian en bloque por solapamiento; repo-h
 ## Política de documentación y calidad
 Máximo diez documentos canónicos activos por proyecto; actualizar en sitio, registro histórico mínimo y pruebas focalizadas durante implementación. Integrar regresiones únicas en suite existente y consolidar equivalentes comprobados; QUALITY.md o equivalente único, sin certificados por fase. Referencias de skills son contenido distribuible del producto, no documentos canónicos de gestión. La política se aplica al repositorio: mapa de diez fuentes activas en README; redirecciones heredadas no contienen estado duplicado. El retiro físico espera comprobar consumidores.
 
-Siguiente: completar conciliación transversal y distribución. Ver [roadmap](vscode-migration.md).
+Siguiente: distribución y evaluación real de IDE. Ver [roadmap](vscode-migration.md).

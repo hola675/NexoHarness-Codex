@@ -6,7 +6,7 @@ Use this when a repository has multiple Codex instruction surfaces or needs its 
 
 - Choose one root `AGENTS.md` as the primary Codex entrypoint.
 - Keep it to scope, source-of-truth links, hard boundaries, minimum validation, and relevant skill routing.
-- Put stricter local rules in nested `AGENTS.md` files only where a subtree needs them.
+- Put stricter local rules in nested `AGENTS.md` files only where a subtree needs them; independent policy files count toward the canonical document cap. Reuse an existing policy when possible.
 - Treat filename casing as part of the contract; do not create case-only variants.
 
 ## Mirrors and pointers

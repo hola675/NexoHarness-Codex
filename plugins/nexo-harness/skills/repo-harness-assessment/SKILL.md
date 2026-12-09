@@ -20,7 +20,7 @@ Assess how well Codex can find a repository's rules, make safe changes, verify t
 
 ## Selection boundary
 
-Use this only to assess Codex readiness or improve its entrypoint. For ordinary project discovery, code navigation, or implementation, use the relevant existing procedure instead. Reuse an existing state file and validation mechanism; do not generate a second harness by default.
+Use this only to assess Codex readiness or improve its entrypoint. For ordinary project discovery, code navigation, or implementation, use the relevant existing procedure instead. Reuse existing state, quality and validation sources. Follow canonical-project-documentation: at most ten active canonical project documents, no assessment report by default. Return the mapping in the current response or update an assigned existing document.
 
 ## Inputs
 
@@ -31,7 +31,7 @@ Use this only to assess Codex readiness or improve its entrypoint. For ordinary 
 
 ## Assessment sequence
 
-1. Read the root `AGENTS.md`, README, architecture documents, validation commands, CI, and work-state files relevant to the requested scope.
+1. Read the root `AGENTS.md`, README map and current state. Consult architecture, validation commands, CI and evidence only where relevant to the assessment.
 2. Map the existing files to entrypoint, work state, delivery evidence, contracts, validation, runtime evidence, and quality roles before proposing new files.
 3. Identify the canonical Codex entrypoint. Classify other Codex-facing instruction files as subtree overrides, generated mirrors, symlinks, or short pointers.
 4. Check whether a validation command connects failures to useful evidence such as logs, reports, traces, screenshots, or review records.
@@ -48,6 +48,8 @@ Use this only to assess Codex readiness or improve its entrypoint. For ordinary 
 - **Scope:** recommend a small slice before proposing a broad platform or optional infrastructure.
 
 ## Output format
+
+Use this as a concise return, not a new persistent document unless explicitly needed and within the canonical budget.
 
 ```markdown
 # Codex Repository Harness Assessment

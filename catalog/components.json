@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -23,7 +23,8 @@
         "Added conditional selection of six focused workflow skills.",
         "Added family-based activation and explicit avoidance of whole-catalog loading.",
         "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection.",
-        "Integrates canonical document limit and focused-test consolidation lifecycle."
+        "Integrates canonical document limit and focused-test consolidation lifecycle.",
+        "C07.6: Clarified conditional activation of focused-testing and canonical-project-documentation."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -31,7 +32,10 @@
         "vscodeInvocation": "pending",
         "priorEvidenceAppliesToPreviousRevision": true,
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -63,7 +67,8 @@
         "Removed references to other agent clients and to skills not included in this plugin.",
         "Included the required references and corrected the missing profile-file path.",
         "Kept only the local MIT notice; no runtime scripts or external services are included.",
-        "Clarified activation boundary and corrected relative MIT license reference."
+        "Clarified activation boundary and corrected relative MIT license reference.",
+        "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged."
       ],
       "evidence": {
         "upstreamReview": "passed",
@@ -73,9 +78,12 @@
         "desktopInvocation": "pending",
         "priorEvidenceAppliesToPreviousRevision": true,
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending"
       },
-      "adaptationVersion": "0.2.1"
+      "adaptationVersion": "0.2.2"
     },
     {
       "id": "context-budget",
@@ -84,7 +92,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -97,7 +105,8 @@
       "networkAccess": false,
       "changes": [
         "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence.",
-        "Clarified boundary with resource optimization and retained fidelity safeguards."
+        "Clarified boundary with resource optimization and retained fidelity safeguards.",
+        "C07.6: Reuse current canonical map and evidence; avoid historical logs unless material."
       ],
       "evidence": {
         "localValidation": "passed",
@@ -106,7 +115,10 @@
         "desktopInvocation": "pending",
         "priorEvidenceAppliesToPreviousRevision": true,
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -2112,7 +2124,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2122,13 +2134,19 @@
       "permissions": [],
       "networkAccess": false,
       "changes": [
-        "Original owner-requested policy: maximum ten active canonical project documents, current state, minimal material change history, no monolithic or duplicate files."
+        "Original owner-requested policy: maximum ten active canonical project documents, current state, minimal material change history, no monolithic or duplicate files.",
+        "C07.6: Added safe retirement through temporary pointers with historical Git links and removal after checking consumers."
       ],
       "evidence": {
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEvaluation": "pending"
+        "functionalEvaluation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     }
   ]

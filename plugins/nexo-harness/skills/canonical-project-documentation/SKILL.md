@@ -3,7 +3,7 @@ name: canonical-project-documentation
 description: "Establece, consolida y mantiene hasta diez documentos canónicos activos por proyecto; usar al iniciar o retomar un proyecto, cambiar requisitos, arquitectura, contratos, operación o estado material, o detectar documentación duplicada, extensa, contradictoria u obsoleta. No crear informes por tarea ni aplicar a entregables externos o consultas simples."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Documentación canónica viva
 
@@ -31,7 +31,7 @@ Adaptar nombres y combinar roles compatibles en proyectos pequeños. No duplicar
 
 ## Procedimiento
 1. Identificar raíz, alcance y documentos internos existentes; registrar roles, rutas, propietarios, vigencia y solapamientos en el mapa existente. No asumir que todos los Markdown son canónicos ni que los más recientes son verdaderos.
-2. Seleccionar fuente por autoridad y evidencia. Clasificar conservar/actualizar/consolidar/retirar candidato. Contrastar enlaces, consumidores, contratos y obligaciones antes de retirar; no borrar, mover o sobrescribir archivos ajenos sin autorización de alcance. Si el proyecto ya supera diez, no añadir otro; reducir de forma segura por incrementos. Mientras haya bloqueo, declarar cantidad y plan pendiente, no afirmar cumplimiento.
+2. Seleccionar fuente por autoridad y evidencia. Clasificar conservar/actualizar/consolidar/retirar candidato. Contrastar enlaces, consumidores, contratos y obligaciones antes de retirar; si no se puede acreditar eliminación segura, usar puntero breve a fuente vigente e historial Git, sin duplicar contenido. Retirar el puntero cuando se compruebe que ya no tiene consumidores. no borrar, mover o sobrescribir archivos ajenos sin autorización de alcance. Si el proyecto ya supera diez, no añadir otro; reducir de forma segura por incrementos. Mientras haya bloqueo, declarar cantidad y plan pendiente, no afirmar cumplimiento.
 3. Actualizar solo fuentes afectadas al cerrar un incremento material: estado observado, revisión, garantías comprobadas, pendientes y próxima acción. Si resultado incierto, conservar identidad y estado. Un escritor por documento; especialistas aportan evidencia y Ágora consolida si asignado.
 4. Verificar inventario <=10, roles únicos, enlaces válidos, consistencia con código/contratos/CI, ausencia de información obsoleta y secretos, registro mínimo y posibilidad de retomar. Comprobar conservación de garantías y evidencia. No contar revisión estática como ejecución.
 5. Entregar cantidad, rutas afectadas, material consolidado, evidencia, bloqueos y siguiente acción. No crear otro informe para justificar mantenimiento.

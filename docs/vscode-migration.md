@@ -1,29 +1,29 @@
 # Migración NexoHarness Codex — VS Code
-Versión 0.6.0 | 2026-12-09
+Versión 0.7.0 | 2026-12-09
 
 ## Estado y decisión
 Superficie prioritaria: extensión oficial Codex en VS Code Stable Windows, modelo GPT-6 Luna si está disponible. Motor y agentes nativos, sin orquestador externo ni API de pago obligatoria. Codex principal dirige, implementa, asigna recursos exclusivos e integra; los nueve especialistas pueden escribir y probar dentro de permisos efectivos, los tres perfiles genéricos sirven de alternativa. Configuración inicial: límite de dos subagentes según configuración existente; comprobar comportamiento real en IDE. No simular delegación ni ampliar permisos. Fuente de referencia: Kilo-Global-Harness, sin copiar su runtime. Evidencia CLI/desktop histórica no certifica IDE.
 
-Plugin candidato 0.8.0: 49 skills (45 migradas y 4 adicionales), 24 referencias especializadas, 12 perfiles. [Catálogo](../catalog/components.json) y [evaluación](skills-migration.md). Nueva política transversal: hasta diez documentos canónicos activos, estado vigente e historial mínimo; pruebas focalizadas durante implementación, integración y consolidación en suites existentes, registro único de calidad vigente. Aplicada al propio repositorio mediante diez fuentes activas y redirecciones breves para rutas anteriores; eliminación física pendiente de verificar consumidores.
+Plugin candidato 0.9.0: 49 skills (45 migradas y 4 adicionales), 24 referencias especializadas, 12 perfiles. [Catálogo](../catalog/components.json) y [evaluación](skills-migration.md). Nueva política transversal: hasta diez documentos canónicos activos, estado vigente e historial mínimo; pruebas focalizadas durante implementación, integración y consolidación en suites existentes, registro único de calidad vigente. Aplicada al propio repositorio mediante diez fuentes activas y redirecciones breves para rutas anteriores; eliminación física pendiente de verificar consumidores.
 
 ## Roadmap vivo
 | Fase | Entrega | Estado |
 |---|---|---|
 | C01–C04 | Arquitectura, equipo, skills comunes, continuidad y piloto | Implementado; checks previos PASS; runtime pendiente |
 | C07.1–C07.5 | Especialización de nueve agentes y política documental/calidad | Preparada; equivalencia y evaluación funcional pendientes |
-| C07.6 | Conciliación transversal y consolidación documental propia | Primer incremento: mapa canónico y comprobación de inventario; optimización transversal en curso |
+| C07.6 | Conciliación transversal y consolidación documental propia | Implementado: diez fuentes activas, 25 skills transversales conciliadas; nueva CI y runtime pendientes |
 | C05 | Piloto VS Code: modelo, delegación, escritura, pruebas, continuidad | NOT_RUN; [protocolo](vscode-pilot.md) |
 | C06 | Distribución completa, instalación reversible y verificación | Pendiente |
 
 ## Evidencia vigente
-- Evidencia vigente centralizada en [calidad](context-evaluations.md). CI de 0.8.0 (479b3bf) PASS; nueva revisión requiere CI propia. El piloto aún no se ejecutó en VS Code; modelo y delegación no certificados.
+- Evidencia vigente centralizada en [calidad](context-evaluations.md). CI de consolidación documental (548e3a1) y primer bloque transversal (edc3b37) PASS; revisión 0.9.0 requiere CI propia. El piloto aún no se ejecutó en VS Code; modelo y delegación no certificados.
 - Trabajar en work/vscode-coordinated-team, PR #1. MAIN sin fusionar. No publicar como release certificado ni instalar globalmente sin validación y autorización.
 
 ## Próxima acción
-Completar conciliación de skills transversales y verificar mapa canónico, redirecciones y pruebas existentes sin pérdida de garantías. Completar validación de la revisión actual y piloto C05, después instalación completa C06. No crear nuevos informes por fase; actualizar este estado y registro de cambios mínimo. Fuentes técnicas y versiones viven en catálogo y referencias; Git conserva historial detallado.
+Validar CI de 0.9.0, después preparar distribución completa C06 y ejecutar piloto real C05 antes de certificación o fusión. Retirar redirecciones solo tras comprobar consumidores. No crear nuevos informes por fase; actualizar este estado y registro de cambios mínimo. Fuentes técnicas y versiones viven en catálogo y referencias; Git conserva historial detallado.
 
 ## Cambios materiales recientes
-- C07.6 — 2026-12-09: diez fuentes activas, nueve redirecciones heredadas, evidencia vigente centralizada; comprobaciones en suite existente.
+- C07.6 — 2026-12-09: 0.9.0: diez fuentes activas, nueve redirecciones heredadas, evidencia vigente centralizada, 25 skills transversales conciliadas; comprobaciones en suite existente.
 - 0.8.0 — 2026-12-09: Faro/Ágora, documentación canónica y pruebas focalizadas; CI 479b3bf PASS.
 - 0.7.0 — 2026-12-09: Veritas/Bastión; fallo del piloto por referencia, corregido en 60c5a98 y CI PASS.
 - 0.6.0 — 2026-12-09: Forja, cinco referencias.
