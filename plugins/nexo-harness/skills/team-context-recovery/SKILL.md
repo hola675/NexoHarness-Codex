@@ -1,9 +1,9 @@
 ---
 name: team-context-recovery
-description: "Recupera continuidad del proyecto al reabrir, compactar o interrumpir una sesión; usar si falta contexto material, no en cada turno."
+description: "Recupera trabajo tras reapertura, compactación o interrupción; reconcilia efectos pendientes."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Continuidad verificable
 

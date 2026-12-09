@@ -1,9 +1,9 @@
 ---
 name: focused-testing
-description: "Selecciona y mantiene pruebas proporcionales al impacto, detecta regresiones y valida entregas; usar ante cambios materiales, auditoría de pruebas o release."
+description: "Selecciona pruebas por delta, integra regresiones, consolida equivalentes y valida entrega; no diseña suites nuevas."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Versión 0.4.0 | 2026-12-09 -->
 
 # Calidad continua
 

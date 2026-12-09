@@ -1,9 +1,9 @@
 ---
 name: team-task-contract
-description: "Define un encargo delegado verificable y su retorno; usar antes de asignar trabajo no trivial o cuando el handoff sea incompleto."
+description: "Define objetivo, alcance, aceptación y retorno de un encargo delegado no trivial."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Encargo y retorno
 

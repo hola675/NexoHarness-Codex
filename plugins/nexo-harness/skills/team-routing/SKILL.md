@@ -1,9 +1,9 @@
 ---
 name: team-routing
-description: "Selecciona cuándo delegar trabajo de ingeniería y a qué especialista de Codex; usar al dividir tareas complejas, no en cambios locales sencillos."
+description: "Elige ejecución directa, especialista o paralelo antes de delegar; no coordina agentes ya activos."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Reparto proporcional
 

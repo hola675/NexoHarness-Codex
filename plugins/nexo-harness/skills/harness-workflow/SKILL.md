@@ -1,9 +1,9 @@
 ---
 name: harness-workflow
-description: Coordina el trabajo de ingeniería de principio a fin cuando el proyecto necesita planificación, implementación, revisión o verificación y no tiene un procedimiento más específico.
+description: "Orquesta una tarea de ingeniería multietapa; integra implementación y verificación. No para ajustes simples."
 ---
 
-<!-- Versión 0.7.0 | 2026-12-09 -->
+<!-- Versión 0.8.0 | 2026-12-09 -->
 
 # Flujo de ingeniería Codex
 

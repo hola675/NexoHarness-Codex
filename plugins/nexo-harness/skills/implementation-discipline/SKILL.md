@@ -1,9 +1,9 @@
 ---
 name: implementation-discipline
-description: "Construye cambios funcionales completos, incrementales y mantenibles; usar al implementar, corregir o refactorizar comportamiento no trivial."
+description: "Implementa o refactoriza comportamiento real de extremo a extremo; no solo planificación."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Implementación de extremo a extremo
 

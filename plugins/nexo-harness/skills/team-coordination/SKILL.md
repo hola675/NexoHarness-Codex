@@ -1,9 +1,9 @@
 ---
 name: team-coordination
-description: "Coordina subagentes activos y tareas dependientes, evita colisiones y libera trabajo listo; usar en ejecución paralela o por etapas."
+description: "Gestiona subagentes activos, recursos exclusivos, dependencias, integración y efectos inciertos."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Coordinación activa
 

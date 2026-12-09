@@ -1,9 +1,9 @@
 ---
 name: context-budget
-description: Reduce el volumen de contexto y salidas de herramientas en tareas largas, logs extensos o investigación amplia sin perder evidencia decisiva; no mide rendimiento del producto.
+description: "Acota contexto, lecturas y logs extensos sin perder hechos ni evidencia; no optimiza rendimiento del producto."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Versión 0.4.0 | 2026-12-09 -->
 
 # Presupuesto de contexto y fidelidad
 

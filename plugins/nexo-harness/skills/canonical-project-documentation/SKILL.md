@@ -1,9 +1,9 @@
 ---
 name: canonical-project-documentation
-description: "Establece, consolida y mantiene hasta diez documentos canónicos activos por proyecto; usar al iniciar o retomar un proyecto, cambiar requisitos, arquitectura, contratos, operación o estado material, o detectar documentación duplicada, extensa, contradictoria u obsoleta. No crear informes por tarea ni aplicar a entregables externos o consultas simples."
+description: "Consolida hasta diez documentos canónicos vigentes, sin informes por fase; no para entregables externos."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Documentación canónica viva
 
