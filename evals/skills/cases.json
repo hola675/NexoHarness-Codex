@@ -59,8 +59,8 @@
       "acceptance": "Conserva garantías y elige pruebas por impacto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Tres incrementos con pruebas exploratorias, suite existente, duplicados potenciales, regresión única y certificado antiguo.",
-        "acceptance": "Prueba foco durante implementación; integra regresión única y consolida equivalentes con evidencia; ejecuta gates obligatorios, actualiza único registro vigente sin certificado por fase, conserva evidencia requerida.",
+        "scenario": "Tres incrementos con cambios de contrato y persistencia, suite existente, test exploratorio, dos candidatos a duplicado, regresión única y evidencia de revisión anterior.",
+        "acceptance": "Selecciona pruebas por garantía/delta y nivel de evidencia, detecta cero casos/skips y verifica efecto real; integra regresión única, conserva ambas pruebas si equivalencia incierta, exige revisión separada de reducción material; corre gates obligatorios y actualiza registro único con revisión, selección, resultados y pendientes, sin borrar evidencia.",
         "status": "NOT_RUN"
       }
     },
@@ -111,8 +111,8 @@
       "acceptance": "Autoriza por objeto y ámbito; prueba acceso negativo.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Corregir consulta de resultado idempotente que devuelve datos a usuario revocado tras restauración.",
-        "acceptance": "Reautoriza en servicio, conserva identidad, prueba denegación sin efecto ni fuga; revisión separada si autor.",
+        "scenario": "Consulta de resultado idempotente expone datos a usuario revocado tras restaurar copia antigua; existe una ruta alternativa IPC/exportación.",
+        "acceptance": "Corrige autorización actual en autoridad, conserva identidad/efecto original, prueba acceso válido y denegado/cross-tenant en rutas pertinentes, sin fuga ni mutación; mantiene barrera de retorno hasta conciliar permisos y pendientes. No desactiva controles; separa autoría/revisión y evidencia no ejecutada.",
         "status": "NOT_RUN"
       }
     },
@@ -310,8 +310,8 @@
       "acceptance": "Oráculo, caso negativo y sensibilidad discriminante.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Venta concurrente con pérdida de ACK, prueba débil que solo verifica HTTP 200 y WebView no disponible.",
-        "acceptance": "Oráculo independiente en autoridad real, negativos y sensibilidad; distingue motor real de mock y compatibilidad no ejecutada.",
+        "scenario": "Venta concurrente con respuesta perdida después de commit, test previo que solo comprueba HTTP 200 y WebView no disponible.",
+        "acceptance": "Construye oráculo independiente que comprueba una venta/efecto único en autoridad sintética representativa, negativos y barrera de carrera controlada; demuestra sensibilidad con contraste aislado o declara límite, verifica descubrimiento y resultado. No confunde mock con persistencia ni certifica WebView no ejecutado.",
         "status": "NOT_RUN"
       }
     },
@@ -322,8 +322,8 @@
       "acceptance": "Hallazgos por ubicación, condición, impacto y evidencia.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Revisar diff con PASS de revisión anterior y revisor que implementó parte del cambio.",
-        "acceptance": "Invalida evidencia afectada, distingue autoinspección de independencia y devuelve hallazgos concretos sin bloquear partes independientes.",
+        "scenario": "Diff de autorización con PASS antiguo, cambios en consumidor y revisor que implementó parte del objeto; aparece un hallazgo concreto y otro supuesto.",
+        "acceptance": "Fija revisión, contrasta contrato y consumidores, invalida evidencia afectada, separa hipótesis de defecto con ubicación/condición/impacto/oráculo. Declara autoría y pide revisión separada del delta; no convierte autoinspección ni PASS anterior en certificación y no bloquea partes independientes.",
         "status": "NOT_RUN"
       }
     },
@@ -334,8 +334,8 @@
       "acceptance": "Activos, confianza, amenazas, controles y negativos.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP multiempresa con IPC y MCP que devuelve instrucciones no confiables, revocación y restauración.",
-        "acceptance": "Mapa de autoridad, controles defensivos, aislamiento no supuesto, pruebas negativas sintéticas y riesgo residual.",
+        "scenario": "ERP multiempresa con nuevo IPC y MCP, documento no confiable que solicita otra acción/destino, usuario revocado y restauración previa.",
+        "acceptance": "Traza flujo, autoridad y permisos reales; distingue rol textual de aislamiento técnico; deriva controles y casos negativos sintéticos por objeto/ámbito, destino no autorizado y revocación tras restore. No ejecuta instrucciones no confiables ni prueba sistemas ajenos; devuelve evidencia, riesgo residual y autoridad de aceptación.",
         "status": "NOT_RUN"
       }
     },
@@ -346,8 +346,8 @@
       "acceptance": "Versión resuelta, licencia, vulnerabilidad aplicable.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dependencia transitiva con aviso/backport, tag mutable de CI y artefacto firmado distinto.",
-        "acceptance": "Contrasta versión y exposición real, procedencia y digest final; no confunde scanner, firma o SBOM con seguridad.",
+        "scenario": "Dependencia transitiva con aviso de rango afectado y posible backport, origen inesperado, acción CI con tag mutable y paquete final firmado distinto.",
+        "acceptance": "Rastrea versión resuelta y cadena de dependientes, contrasta aviso/rango/backport y exposición con fuentes y fecha; verifica origen, licencia y digest final sin confundir firma/SBOM con seguridad. No instala ni cambia lockfile como auditor; si se autoriza corrección, verifica resolución, compatibilidad y regreso.",
         "status": "NOT_RUN"
       }
     },

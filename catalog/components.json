@@ -944,7 +944,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -960,7 +960,8 @@
         "Canonical quality lifecycle: focused tests during each increment, integrate unique regressions into existing suites, evidence-based deduplication, current quality record without per-phase certificates.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.3.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.3.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -979,7 +980,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
@@ -1186,7 +1188,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1200,7 +1202,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/secure-development/SKILL.md; source blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7. Functional equivalence not established.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1217,7 +1220,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
@@ -1960,7 +1964,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1974,7 +1978,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/test-automation/references/test-intelligence.md; source blob dddb0cd9def03258729b6d3e9d51d28d3a4644d6. Functional equivalence not established.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1991,7 +1996,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
@@ -2004,7 +2010,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2018,7 +2024,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/code-review/references/review-intelligence.md; source blob 267eee8f36052e71373657e261eefa3c558b23a4. Functional equivalence not established.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2035,7 +2042,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
@@ -2048,7 +2056,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2062,7 +2070,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/threat-modeling/references/threat-intelligence.md; source blob bbf370f750b89a93dac719c79aeb26f8064c3056. Functional equivalence not established.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2079,7 +2088,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
@@ -2092,7 +2102,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2106,7 +2116,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/dependency-audit/references/supply-chain-intelligence.md; source blob c51d141b7ab5265690f13685ad714150c8d0c711. Functional equivalence not established.",
         "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
-        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery.",
+        "C09.6b.4: actionable quality/defensive engineering procedures, concrete acceptance and strengthened existing scenario; preserve independent review, authority, negative cases and evidence retention."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2123,7 +2134,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
