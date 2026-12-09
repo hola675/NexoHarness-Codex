@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.10.0",
+        "version": "0.11.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -27,7 +27,8 @@
         "C07.6: Clarified conditional activation of focused-testing and canonical-project-documentation.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Optional native Goal contract, completion and pause boundaries.",
-        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -42,7 +43,8 @@
         "discoveryDescription": "optimized",
         "nativeGoalEvaluation": "NOT_RUN",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -114,7 +116,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -130,7 +132,8 @@
         "Clarified boundary with resource optimization and retained fidelity safeguards.",
         "C07.6: Reuse current canonical map and evidence; avoid historical logs unless material.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "localValidation": "passed",
@@ -145,7 +148,8 @@
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -823,7 +827,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -838,7 +842,8 @@
         "C07.6: Coordinación de recursos y plan único sin registros paralelos.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics.",
-        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -854,7 +859,8 @@
         "nativeGoalEvaluation": "NOT_RUN",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -864,7 +870,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -879,7 +885,8 @@
         "C07.6: Recuperación desde estado único y evidencia vigente.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status.",
-        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -895,7 +902,8 @@
         "nativeGoalEvaluation": "NOT_RUN",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2458,7 +2466,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2471,7 +2479,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/project-intelligence/SKILL.md v0.2.1, blob 351244616f1937e22305e317d08607ef7b42902d; familia contextual.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Adopción sin inventario duplicado.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2484,7 +2493,8 @@
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2494,7 +2504,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2507,7 +2517,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/codebase-navigation/SKILL.md v0.2.5, blob 530059fd1e4bf51a3992fc46ae48b2206b309f48; familia contextual.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Navegación por delta, sin nuevo índice.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2520,7 +2531,8 @@
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {

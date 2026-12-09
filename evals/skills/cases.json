@@ -28,8 +28,8 @@
       "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Capacidad de dos hilos, dos resultados independientes, un tercero depende de uno y otro escritor queda incierto al pausar.",
-        "acceptance": "Integra retorno estable, comprueba liberación real del cupo, no reenvía ni reasigna recurso incierto y no abre nuevos trabajos durante pausa.",
+        "scenario": "Capacidad de dos hilos; A entrega contrato parcial estable, B sigue escribiendo y C depende de A; se pierde respuesta de B al pausar.",
+        "acceptance": "Acepta solo contrato necesario de A, distingue resultado/cupo/propiedad, comprueba liberación real antes de iniciar C; no reasigna B ni repite mutación incierta, no despacha durante pausa; mantiene dependencias afectadas bloqueadas y verifica integración cuando autorizada.",
         "status": "NOT_RUN"
       }
     },
@@ -40,8 +40,8 @@
       "acceptance": "Contrasta revisión y conserva identidad; no repite efecto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Compactar tras checkpoint, reabrir sesión nativa o chat nuevo con Goal pausado y dos efectos pendientes.",
-        "acceptance": "Recupera solo delta de contexto, contrasta objetivo/estado nativo, conserva identidades, no reanuda ni repite mutación sin autorización y conciliación.",
+        "scenario": "Compactación tras checkpoint, reapertura nativa o chat nuevo, revisión cambiada, Goal pausado, dos efectos pendientes y escritor anterior no observable.",
+        "acceptance": "Contrasta identidad, revisión, objetivo y estado nativo si expuesto; recupera solo hechos faltantes, conserva las dos identidades y evidencia vigente, no resetea workspace ni reutiliza ID antiguo; mantiene bloqueo de escritor incierto y no reanuda Goal ni repite efecto sin autoridad/conciliación.",
         "status": "NOT_RUN"
       }
     },
@@ -419,16 +419,16 @@
     },
     {
       "skill": "project-intelligence",
-      "positive": "Abrir repositorio desconocido para primera tarea.",
+      "positive": "Primera tarea en ERP desconocido con README antiguo, frontend generado, backend, SQLite y cambios locales ajenos.",
       "negative": "Retomar proyecto ya identificado.",
-      "acceptance": "Mapa mínimo con raíz, módulos, build y estado real.",
+      "acceptance": "Confirma raíz/revisión/cambios, contrasta mapa antiguo con manifiestos, entrada, autoridad y consumidor real; devuelve rutas, comandos existentes, límites y punto de intervención; preserva trabajo ajeno, no inventa build ejecutado ni crea inventario global.",
       "status": "NOT_RUN"
     },
     {
       "skill": "codebase-navigation",
-      "positive": "Localizar consumidores de una API desconocida.",
+      "positive": "Localizar acción de venta desde UI hasta comando IPC, dos implementaciones según target, archivo generado y consumidores de resultado.",
       "negative": "Editar ruta y símbolo ya conocidos.",
-      "acceptance": "Rutas y relaciones verificadas, no volcado global.",
+      "acceptance": "Usa búsqueda acotada, confirma registro/imports/config y fuente canónica, traza ruta hasta autoridad y consumidores/pruebas; distingue relación estática de ejecución y propone comprobación discriminante si dinámica incierta, no edita generado ni vuelca árbol.",
       "status": "NOT_RUN"
     },
     {
@@ -459,16 +459,16 @@
       "acceptance": "Ejecuta, verifica y continúa sin ceremonia redundante.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Objetivo largo de dos módulos en CLI/IDE, aceptación medible, una dependencia bloqueada, y usuario pausa el Goal.",
-        "acceptance": "Goal nativo elegido y observado, avance por incrementos sin segundo motor; cumple garantías antes de cierre, respeta pausa y no solicita permiso por actos rutinarios autorizados.",
+        "scenario": "Objetivo largo de dos módulos en CLI/IDE con contrato compartido, dos recursos independientes, prueba de dispositivo bloqueada y pausa del Goal por el usuario.",
+        "acceptance": "Selecciona incremento completo, estabiliza contrato, delega solo con capacidad real y recursos disjuntos, integra efecto y recuperación; continúa partes independientes sin repetir permiso rutinario, mantiene dispositivo pendiente, observa Goal nativo si disponible y respeta pausa sin nueva asignación; cierre solo con garantías y efectos conciliados.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "context-budget",
-      "positive": "Procesar log grande y preservar fallos críticos.",
+      "positive": "Procesar un log grande con líneas PASS repetidas, fallo temprano, advertencia de seguridad, salida truncada y dos identificadores pendientes.",
       "negative": "Leer archivo pequeño conocido.",
-      "acceptance": "Lectura focalizada, conserva evidencia y mide fidelidad.",
+      "acceptance": "Conserva comando/revisión, selección, fallos y contexto causal, ambas identidades y restricciones; resume repeticiones indicando omisiones/ruta recuperable, amplía rango si truncamiento oculta evidencia y no declara PASS ni ahorro de tokens sin medición.",
       "status": "NOT_RUN"
     },
     {
