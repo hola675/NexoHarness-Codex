@@ -1,5 +1,5 @@
-# Piloto C05 — VS Code Windows
-Versión 0.3.0 | 2026-12-09
+# Piloto C05 — Codex local en Windows
+Versión 0.4.0 | 2026-12-09
 
 ## Preparación
 Requiere Python 3.11+ y una carpeta padre existente, fuera del repositorio del harness. No requiere red, API, marketplace ni instalación global. Desde el checkout de la rama:
@@ -42,3 +42,6 @@ Registrar comandos, diff, versión y observación nativa, sin incluir historial 
 Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 25 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
 
 La evidencia vigente del preparador y CI se mantiene en [calidad](context-evaluations.md). Esta guía no acumula resultados por ejecución.
+
+## Extensión del piloto a las tres superficies
+Usar destinos nuevos separados, mismos inputs y revisión del harness; no repetir la prueba sobre funciones ya implementadas ni compartir escritores. Registrar preflight de [instalación](installing.md). CLI interactiva, VS Code y Desktop local: comprobar descubrimiento de nueve roles y nueve skills, modelo/effort si observables, permisos y origen único; ejecutar el mismo encargo y comprobar diff/test. Usar mecanismos nativos de reapertura, /compact y Goal en un objetivo posterior acotado si están expuestos; no afirmar persistencia de efectos por chat recuperado. Desktop worktree: comprobar aislamiento de archivos y no compartir recursos mutables externos. CLI exec/review opcionales con presupuesto/autorización; no son sustitutos de tests. Capacidades ausentes: BLOCKED/N/A justificado según criterio; no transferir resultados entre superficies. Registrar solo evidencia material en calidad/estado existente.

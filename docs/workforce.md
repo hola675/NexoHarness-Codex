@@ -15,10 +15,13 @@ Codex principal conserva dirección, integración y aceptación. Perfiles en .co
 | team-agora | Documentación canónica, comunicación y UX writing |
 | nexo-scout / nexo-reviewer / nexo-worker | Exploración, revisión o implementación auxiliar según perfil |
 
+## Selección de modelo y esfuerzo
+Preferencia del usuario: GPT-6 Luna para tareas acotadas y de alto volumen. GPT-6.2 Sol/Astra son candidatos para coordinación o problemas difíciles cuando cliente y cuenta los ofrezcan; GPT-6.1 Sol es candidato de compatibilidad común. No sustituir Luna ni fijar ID de modelo global sin autorización. Configuración nativa permite model/model_reasoning_effort por agente o defaults de spawn; comparar calidad, retrabajo y consumo antes de aplicar. Ultra no está disponible para Luna; la delegación nativa explícita es distinta. Dos agentes más el principal no equivalen a menor consumo ni a aislamiento. [Modelos](https://learn.chatgpt.com/docs/models) y [selección](https://learn.chatgpt.com/docs/model-selection).
+
 ## Trabajo coordinado
 - Directo para cambios cohesivos pequeños; especialista por competencia; paralelo solo con entradas listas y escrituras sin conflicto. Secuenciar contratos compartidos.
 - Encargo: objetivo, entradas, recurso exclusivo, aceptación, dependencias y retorno. Un escritor por recurso, incluyendo índice, lockfile, fixtures y bases.
-- El principal verifica e integra resultados reales, libera dependientes listos y continúa hasta el objetivo o bloqueo localizado. No simular agentes. El límite configurado es dos; comprobar semántica real del runtime. Preferencia Luna si disponible, sin fijar modelo por perfil.
+- El principal verifica e integra resultados reales, libera dependientes listos y continúa hasta el objetivo o bloqueo localizado. No simular agentes. El límite configurado es dos hilos de subagente abiertos, excluye principal según documentación actual; comprobar en runtime. Preferencia Luna si disponible, sin fijar modelo por perfil. Usar default/worker/explorer nativos como fallback antes de instalar los tres perfiles genéricos, conservados por compatibilidad y sujetos a evaluación antes de retiro.
 - El revisor puede corregir como escritor asignado; si independencia es requisito, otro agente/coordinador independiente comprueba el delta. No certificar cambios propios por cambiar de sesión o nombre.
 - Pruebas focalizadas durante implementación; al integrar, suite existente, regresiones únicas y gates. Actualizar documentación canónica existente y evidencia mínima, sin informes por agente/fase.
 - Si falta un perfil o herramienta, resolver directo o secuencialmente y declarar limitación. No ampliar permisos por delegación.

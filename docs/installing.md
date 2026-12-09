@@ -33,3 +33,22 @@ node tools/validate-providers.mjs
 El doctor es inspección local, no acredita invocación. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales o publicación no autorizados.
 
 Estado y evidencias: [roadmap](vscode-migration.md), [calidad](context-evaluations.md).
+
+## Preflight de los tres clientes
+Fecha de consulta: 2026-12-09. CLI estable publicada: 0.175.0 ([release](https://github.com/openai/codex/releases/latest)); hay prereleases 0.176.0-alpha, no convertirlas en requisito. Versiones instaladas de IDE/CLI/Desktop desconocidas. Instalar extensión oficial [openai.chatgpt](https://marketplace.visualstudio.com/items?itemName=OpenAI.chatgpt) en VS Code Stable. No reemplazar su CLI embebida.
+```powershell
+code --version
+code --list-extensions --show-versions | Select-String '^openai\.chatgpt@'
+codex --version
+codex features list
+codex exec --help
+node tools/doctor.mjs --static --json
+```
+Registrar versión Desktop desde interfaz. Comparar selector de modelo y capacidades efectivas por cliente; no recopilar tokens, auth.json, historial completo o configuración privada. En proyecto confiable, seleccionar Auto/workspace-write con aprobación on-request cuando corresponda; permite edición y pruebas sin aprobación por cada archivo. Red y rutas adicionales solo por necesidad y autorización. No usar danger-full-access por defecto. No cambiar config global, sandbox de máquina o proxy automáticamente.
+
+## Comandos nativos por superficie
+- IDE: contexto de selección/archivo y /ide-context cuando expuesto; /goal para objetivo largo autorizado; /compact, /model, panel de agentes según versión. Mantener chat activo del proyecto, no duplicar hilos escritores.
+- CLI: /subagents, /review, /compact, codex resume, codex review --uncommitted, codex exec --json o --output-schema según ayuda instalada. --strict-config cuando soportado. Exec usa consumo real y requiere autenticación autorizada; no añadir a gates obligatorios por defecto. No automatizar login.
+- Desktop: proyecto local para misma carpeta, worktree para cambios aislados y browser/visualización si disponible. Cloud es otra superficie, no reproduce Windows automáticamente. Inspeccionar resultados y diffs; un worktree no protege servicios/DB compartidos.
+
+C06: instalar perfiles y skills por proyecto con origen único (filesystem o plugin, no ambos), actualización y retiro por manifiesto y contenido; detectar colisiones y preservar configuración. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).

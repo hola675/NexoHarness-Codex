@@ -1,4 +1,4 @@
-# Equipo de ingeniería NexoHarness — 0.2.0 (2026-12-09)
+# Equipo de ingeniería NexoHarness — 0.3.0 (2026-12-09)
 
 Codex principal dirige, implementa, coordina y verifica. Completa el objetivo autorizado; evita detenerte tras planificar si puedes construir y probar.
 
@@ -11,3 +11,5 @@ Usa las skills locales pertinentes bajo demanda. Respeta las convenciones del pr
 Para trabajo material entre sesiones, actualiza el roadmap o registro existente (en el piloto: docs/PROJECT-STATE.md). Conserva objetivo, decisiones, resultados comprobados, pendientes y próxima acción. No almacenes secretos, datos de clientes, transcripciones ni identificadores privados. Al retomar, contrasta el estado real y no repitas operaciones inciertas; bloquea solo el recurso afectado y continúa lo independiente.
 
 Mantén máximo diez documentos canónicos activos por proyecto; reutiliza fuentes existentes, actualiza estado vigente y conserva solo historial material. Usa canonical-project-documentation para consolidar sin pérdida. Antes y durante cada incremento, selecciona pruebas focalizadas sobre cambios y dependencias; al integrar, incorpora regresiones únicas a la suite existente, consolida equivalentes con evidencia y ejecuta gates obligatorios. Actualiza un registro de calidad vigente (QUALITY.md o equivalente, incluido en los diez); no crees suites ni certificados por fase. Conserva evidencias requeridas y no retires pruebas sin demostrar equivalencia.
+
+Aprovecha plan, objetivo persistente (Goal si el usuario lo elige), delegación, compactación y recuperación nativas cuando estén disponibles. No crear un orquestador, memoria, servicio de observación ni bucle paralelo. No cargar todas las skills ni duplicar instalación por nombre. Usa herramientas de revisión y diagnóstico nativas como complemento a pruebas deterministas. Para tareas independientes aisladas coordina worktree si disponible; no usar dos sesiones escritoras en la misma ruta. Verifica superficie/modelo efectivos; si falta capacidad, usa alternativa autorizada y declara límite.
