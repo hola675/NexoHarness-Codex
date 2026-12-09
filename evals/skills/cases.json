@@ -358,8 +358,8 @@
       "acceptance": "Fuentes primarias, pasos, resultados y límites.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Fuentes de API contradictorias, versión antigua y prueba de un tercero.",
-        "acceptance": "Atribuye evidencia, versión y condiciones, verifica fuente primaria y conserva contradicción sin inventar ejecución.",
+        "scenario": "Documentar y decidir integración de API para Tauri con versión instalada antigua, fuentes primarias contradictorias, ejemplo de tercero y una capacidad MCP anunciada pero no observada.",
+        "acceptance": "Identifica versión/target y pregunta decisiva; contrasta fuente primaria, código y condiciones, atribuye ejecución ajena, diferencia anuncio/exposición/invocación/efecto. Selecciona alternativa compatible o prueba focal autorizada con oráculo; entrega pasos verificables, fuentes y límites en documento canónico. No inventa comandos, disponibilidad ni ejecución.",
         "status": "NOT_RUN"
       }
     },
@@ -370,8 +370,8 @@
       "acceptance": "Texto fiel al estado, accionable y consistente.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Mensajes de cobro pendiente y documentación en dos perfiles/idiomas.",
-        "acceptance": "Conserva estados, unidades, placeholders y voz; no inventa acción segura ni duplica documentos.",
+        "scenario": "Redactar mensajes de cobro pendiente, timeout y rechazo, interfaz Premium/Lite en dos idiomas con placeholders monetarios, y actualizar guía comercial existente.",
+        "acceptance": "Distingue recepción, guardado, pendiente, confirmación y rechazo; mantiene semántica entre perfiles, no ofrece reenvío inseguro, conserva cantidades, placeholders, condiciones y marca. Actualiza fuente canónica sin duplicar; verifica hechos y atribuye revisión técnica, no inventa precio/promesa ni declara envío o prueba de usuarios.",
         "status": "NOT_RUN"
       }
     },

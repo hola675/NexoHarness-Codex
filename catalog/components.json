@@ -2148,7 +2148,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2162,7 +2162,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Original selective adaptation of team/skills/technical-documentation/references/research-documentation-intelligence.md; source blob 9ffd0fa35c2c2e94dd173b5f1217249af20f3c78. Functional equivalence not established.",
         "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5.",
-        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization."
+        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization.",
+        "C09.6b.5: decision-oriented research or actionable editorial workflow with source verification, observable acceptance and strengthened existing scenario; no new authority or duplicated knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2179,7 +2180,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/technical-documentation/references/research-documentation-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/technical-documentation/references/research-documentation-intelligence.md"
@@ -2192,7 +2194,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2206,7 +2208,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Original selective adaptation of team/skills/editorial-writing/references/editorial-intelligence.md; source blob d58b722e6e540bb9569db3c7fa26dcd06ad7a425. Functional equivalence not established.",
         "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5.",
-        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization."
+        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization.",
+        "C09.6b.5: decision-oriented research or actionable editorial workflow with source verification, observable acceptance and strengthened existing scenario; no new authority or duplicated knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2223,7 +2226,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/editorial-writing/references/editorial-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/editorial-writing/references/editorial-intelligence.md"
