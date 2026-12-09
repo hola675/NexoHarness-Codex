@@ -56,3 +56,7 @@ Se añade la prueba automatizada tests/test_vscode_pilot.py y el workflow vscode
 ## Catálogo ampliado
 
 Plugin candidato 0.3.0: 48 skills (45 correspondientes al inventario Kilo y tres previas de Codex). Se registran 39 adaptaciones originales adicionales por familia. Ver [matriz de migración](skills-migration.md). C05 mantiene su alcance mínimo de 8 skills y no certifica el resto. La CI del commit 213a31f3efdcc1d486db594858fe24df0d73d7ae concluyó success; la nueva revisión necesita su propia ejecución. Próximos pasos: comprobar CI del catálogo ampliado, preparar instalación completa y evaluar cada skill con casos reales.
+
+## C07.1 — especialización Atlas y Lumen
+
+CI del commit 9762aa53e47ddddc7bb1ce3764d12f5dc05e536e: success. Plugin candidato 0.4.0: seis skills reforzadas y seis referencias internas con seis escenarios especializados. El inventario sigue en 48. Próxima especialización: Nexo y Prisma (servicio, integración, persistencia, migraciones y sincronización). C05/C06 y equivalencia funcional siguen pendientes; la CI anterior no se transfiere.

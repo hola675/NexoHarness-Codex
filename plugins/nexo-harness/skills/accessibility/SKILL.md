@@ -3,7 +3,7 @@ name: accessibility
 description: "Construye o evalúa accesibilidad ante interacción, semántica, color o layout material."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -14,3 +14,7 @@ description: "Construye o evalúa accesibilidad ante interacción, semántica, c
 - Combina análisis automatizado con interacción manual y tecnología asistiva cuando disponible; distingue defectos concretos de conformidad integral y declara pruebas no ejecutadas.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Interacción compleja, contraste compuesto, teclado y comprobaciones de accesibilidad. Consulta [referencia especializada](references/accessible-interaction.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.

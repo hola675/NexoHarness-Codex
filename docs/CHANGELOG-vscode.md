@@ -1,5 +1,9 @@
 # Historial de migración VS Code
 
+## Plugin 0.4.0 — C07.1, 2026-12-09
+- Atlas y Lumen: seis skills reforzadas y seis referencias locales bajo demanda; seis escenarios especializados adicionales.
+- Sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. No se acredita equivalencia exhaustiva.
+
 ## Plugin 0.3.0 — 2026-12-09
 - 39 nuevas adaptaciones originales concisas; cobertura del inventario Kilo 45/45, total 48 skills del plugin.
 - Selección por necesidad, matriz de familias y roadmap C07 de evaluación. Sin nuevos MCP ni dependencias.

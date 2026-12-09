@@ -56,7 +56,12 @@
       "positive": "Elegir arquitectura de ERP offline.",
       "negative": "Ajustar margen CSS.",
       "acceptance": "Alternativas, contratos, reversibilidad y decisión trazable.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "ERP offline con corte eléctrico, necesidad de módulos y opción de microservicios.",
+        "acceptance": "Distingue cuatro ejes, autoridad, recuperación, alternativa y oráculo; no presume distribución ni RTO/RPO.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "systematic-debugging",
@@ -98,35 +103,60 @@
       "positive": "Diseñar flujo de reserva con timeout.",
       "negative": "Ajustar un icono decorativo.",
       "acceptance": "Estados y recuperación sin reenvío de resultado incierto.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Dos reservas inciertas, recarga y cambio de perfil.",
+        "acceptance": "Preserva cada identidad, no reenvía sin garantía, mantiene acciones independientes y estados accesibles.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "design-system",
       "positive": "Crear identidad Crystal World accesible.",
       "negative": "Cambiar una frase sin efecto visual.",
       "acceptance": "Tokens, variantes, contraste y alternativas opacas.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Pantalla de TPV en Premium, Professional y Lite, misma marca y tema oscuro.",
+        "acceptance": "Firma material, bisel/luz/contacto en muestra, fallback sólido, contraste y equivalencia funcional; no afirma render sin evidencia.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "frontend-engineering",
       "positive": "Implementar interfaz offline en WebView antiguo.",
       "negative": "Diseñar API de backend sin interfaz.",
       "acceptance": "Comportamiento real y fallbacks comprobables por target.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "WebView Chromium 61/120 con cambio de perfil durante operación pendiente.",
+        "acceptance": "Fallback, compatibilidad comprobada por target, estado/identidad preservados y reduced motion.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "accessibility",
       "positive": "Crear diálogo con teclado y foco.",
       "negative": "Cambiar consulta SQL interna.",
       "acceptance": "Comprueba foco, semántica, contraste y navegación.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Diálogo sobre cristal con fondo variable, teclado y zoom.",
+        "acceptance": "Mide contraste compuesto, verifica foco inicial/retorno, reflow y estado anunciado; no certifica por captura.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "visual-ui-review",
       "positive": "Comparar capturas del render con referencia.",
       "negative": "Modificar servicio sin interfaz.",
       "acceptance": "Hallazgos por viewport, estado y evidencia; no simula render.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Evaluar Premium y Lite a partir de código y una captura sin interacción.",
+        "acceptance": "Distingue evidencia y nueve dimensiones; no compensa barrera funcional con acabado ni certifica interacción.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "backend-api",
