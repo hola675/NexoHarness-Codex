@@ -2,7 +2,7 @@
 Revisión 0.3.0 | 2026-12-09
 
 ## Producto y alcance
-Equipo nativo de ingeniería coordinada en Codex IDE para VS Code Stable Windows. Preferencia GPT-6 Luna si está disponible; no fijar modelos ni atribuir ejecución a uno no observado. Mantener paquete local portable, agentes de proyecto, skills con referencias bajo demanda, catálogo con procedencia, herramientas de diagnóstico y evaluación. El checkout anterior y la especificación Desktop de 2026-10-26 son antecedentes, no dependencias. La experiencia base no requiere comprar API, SaaS, MCP comercial ni copiar credenciales.
+Equipo nativo de ingeniería coordinada en Codex IDE para VS Code Stable y Codex CLI en Windows. Desktop queda fuera del alcance de soporte. Preferencia GPT-6 Luna si está disponible; no fijar modelos ni atribuir ejecución a uno no observado. Mantener paquete local portable, agentes de proyecto, skills con referencias bajo demanda, catálogo con procedencia, herramientas de diagnóstico y evaluación. El checkout anterior y la especificación Desktop de 2026-10-26 son antecedentes, no dependencias. La experiencia base no requiere comprar API, SaaS, MCP comercial ni copiar credenciales.
 
 ## Requisitos
 | ID | Garantía |
@@ -19,7 +19,7 @@ Equipo nativo de ingeniería coordinada en Codex IDE para VS Code Stable Windows
 
 ## Criterios de aceptación
 - Validación de catálogo, rutas, referencias, licencias y paquete en CI; instalación aislada y retiro sin dependencia global.
-- VS Code Windows real: descubrir skills/perfiles, ejecutar encargo de referencia con delegación y escritura independiente, integrar, probar y recuperar continuidad. Confirmar modelo y runtime efectivos; no sustituir con evidencia CLI.
+- VS Code y CLI Windows reales: descubrir skills/perfiles, ejecutar encargo de referencia con delegación y escritura independiente, integrar, probar y recuperar continuidad. Confirmar modelo y runtime efectivos; no sustituir evidencia de una superficie por la otra.
 - Comparar baseline/candidato en tareas iguales antes de afirmar ahorro o calidad; conservar evidencia y garantías. Probar no-promoción si se añade observación automatizada.
 - Ningún componente externo es requisito de funcionamiento base; las integraciones aprobadas requieren pruebas propias y degradación explícita.
 

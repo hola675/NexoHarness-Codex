@@ -111,7 +111,7 @@ if (!codexVersion.error && codexVersion.status === 0) {
 }
 add("PENDING", "cli-runtime", "verify effective config, discovery and execution in the actual CLI");
 add("PENDING", "ide-runtime", "verify extension version, discovery, delegation and session continuity in VS Code");
-add("PENDING", "desktop-runtime", "verify local project, discovery, worktree isolation and optional visual capabilities in desktop");
+add("N/A", "desktop-runtime", "outside the supported target scope; not certified");
 add("PENDING", "effective-skill-catalog", "source catalog does not establish visible or enabled skills, duplicates, truncation or model usage");
 
 const failed = results.some((result) => result.status === "FAIL");

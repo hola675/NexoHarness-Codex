@@ -1,6 +1,6 @@
 # NexoHarness Codex
 
-Harness local de ingeniería coordinada para la extensión oficial Codex en VS Code sobre Windows. Motor y agentes nativos, sin orquestador externo ni API de pago obligatoria.
+Harness local de ingeniería coordinada para la extensión oficial Codex en VS Code y Codex CLI sobre Windows. Desktop no es requisito. Motor y agentes nativos, sin orquestador externo ni API de pago obligatoria.
 
 ## Mapa canónico vigente
 <!-- canonical-documents:start -->

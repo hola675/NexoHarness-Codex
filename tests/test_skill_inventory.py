@@ -77,9 +77,10 @@ class NativeDoctorTests(unittest.TestCase):
         self.assertGreater(record["skillMetadata"]["sourceBytes"], 0)
         self.assertIsNone(record["skillMetadata"]["runtimeTokens"])
         checks = {r["check"]: r["status"] for r in record["results"]}
-        for check in ("cli-runtime", "ide-runtime", "desktop-runtime",
+        for check in ("cli-runtime", "ide-runtime",
                       "effective-skill-catalog", "codex-cli-version"):
             self.assertEqual(checks[check], "PENDING")
+        self.assertEqual(checks["desktop-runtime"], "N/A")
 
 if __name__ == "__main__":
     unittest.main()

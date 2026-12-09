@@ -22,7 +22,7 @@ Preferir capacidad nativa o CLI acotada; incorporar dependencias solo por brecha
 
 Referencias de formato consultadas durante la migración: [Subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents) y [Skills](https://learn.chatgpt.com/docs/build-skills). Aplicar a versión efectiva; no son evidencia de ejecución.
 
-## Núcleo nativo común y diferencias de cliente (2026-12-09)
+## Núcleo nativo común — VS Code y CLI (2026-12-09)
 | Capacidad | Decisión |
 |---|---|
 | AGENTS.md y config.toml | Una fuente por proyecto confiable; instrucciones por ruta y precedencia nativas. Límite de instrucciones distinto de diez documentos de gestión. |
@@ -31,10 +31,10 @@ Referencias de formato consultadas durante la migración: [Subagentes](https://l
 | Goals, plan, compactación, resume | Mecanismos nativos si expuestos; estado canónico breve como recuperación independiente de la sesión. No implementar loops, scheduler ni compactador propio. |
 | Hooks | Candidato opt-in: SessionStart/PreCompact/PostCompact para continuidad, Stop/SubagentStop para comprobaciones acotadas. Exigen confianza de definición y prueba por cliente; nunca ejecutar suite completa por herramienta ni elevar permisos. No habilitados. |
 | CLI | exec, salida JSONL/schema, review y diagnóstico. Automatización opcional con autenticación y presupuesto autorizados; CI determinista sin modelo sigue siendo base. |
-| Desktop | Local, worktree y cloud. Browser integrado y capacidades visuales según host/plan; no disponibles por igual en IDE/CLI. |
+| Desktop | Fuera del alcance de soporte y del gate de entrega; antecedente histórico. No se requiere para el flujo. |
 | Observabilidad | Eventos nativos, diff, resultados y CI primero. OTel y memoria local opcionales; no exportar prompts, leer SQLite privado ni duplicar estado. OTel es configuración de usuario, no proyecto. |
 | Windows/WSL | Windows nativo para Tauri/MSVC/PowerShell/periféricos; WSL2 solo para toolchain Linux real. No mezclar rutas/cachés. Proxy/TLS por proceso, sin deshabilitar controles. |
 
-La extensión incluye su propio ejecutable Codex; no forzar chatgpt.cliExecutable para igualar CLI. Una sesión escritora sobre la misma ruta; worktree para trabajo independiente, no para eludir permisos. Confirmar versión, flags y cuenta efectivos. Cloud no acredita build/driver/periférico Windows.
+La extensión incluye su propio ejecutable Codex; no forzar chatgpt.cliExecutable para igualar CLI. Una sesión escritora sobre la misma ruta; worktree para trabajo independiente, no para eludir permisos. Confirmar versión, flags y cuenta efectivos en IDE y CLI; cloud y Desktop no acreditan el target Windows local.
 
 Fuentes oficiales: [configuración](https://learn.chatgpt.com/docs/config-file/config-basic), [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [skills](https://learn.chatgpt.com/docs/build-skills), [hooks](https://learn.chatgpt.com/docs/hooks), [entornos](https://learn.chatgpt.com/docs/environments/modes), [browser](https://learn.chatgpt.com/docs/browser), [configuración avanzada](https://learn.chatgpt.com/docs/config-file/config-advanced), [sandbox Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), [goals](https://learn.chatgpt.com/docs/long-running-work). Disponibilidad documental, no ejecución certificada.
