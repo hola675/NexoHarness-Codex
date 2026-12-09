@@ -3,13 +3,13 @@ name: team-coordination
 description: "Coordina subagentes activos y tareas dependientes, evita colisiones y libera trabajo listo; usar en ejecución paralela o por etapas."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Coordinación activa
 
 Usa las herramientas de subagentes y plan nativos realmente expuestos por Codex. No introduzcas Task, Swarm, polling, un segundo tablero o un motor externo. El principal controla asignaciones, dependencias, integración y estado. Mantén identificadores nativos solo cuando estén disponibles y sean necesarios.
 
-Para cada unidad conserva objetivo, dueño, entradas pendientes, recurso de escritura y estado. Considera también puertos, bases, fixtures, lockfiles, migraciones y artefactos generados. Un escritor por recurso; asignación textual no es un lock técnico. Si falta aislamiento, secuencia el conflicto, no toda la misión.
+Para cada unidad conserva objetivo, dueño, entradas pendientes, recurso de escritura y estado en el plan nativo disponible; no crear archivos de seguimiento por agente. Una unidad de prueba puede compartir garantía con otra, pero no duplicar runner, fixture ni evidencia sin necesidad. Considera también puertos, bases, fixtures, lockfiles, migraciones y artefactos generados. Un escritor por recurso; asignación textual no es un lock técnico. Si falta aislamiento, secuencia el conflicto, no toda la misión.
 
 Despacha unidades listas con entradas aceptadas y capacidad efectiva. Aprovecha resultados parciales estables sin esperar una ola completa, solo para dependientes que los necesitan. El principal trabaja en partes no solapadas o espera mediante la capacidad nativa, sin preguntas de progreso ni bucles artificiales. Integra cada retorno útil y abre la siguiente unidad habilitada. Si no existen subagentes, ejecuta de forma directa o secuencial y decláralo.
 

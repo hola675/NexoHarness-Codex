@@ -3,11 +3,11 @@ name: team-context-recovery
 description: "Recupera continuidad del proyecto al reabrir, compactar o interrumpir una sesión; usar si falta contexto material, no en cada turno."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Continuidad verificable
 
-No crees una base de memoria ni dupliques el historial de Codex. En un punto de continuación material, actualiza el roadmap/changelog o registro de estado existente bajo el alcance autorizado. Incluye objetivo, decisiones, restricciones, base/revisión, resultados y evidencias, pendientes con dependencias, última acción confirmada y siguiente acción segura. No registres conversaciones completas, secretos, identificadores privados ni datos de cliente en Git. El contexto operativo privado permanece en el mecanismo local autorizado, si existe. No prometas persistencia sin evidencia.
+No crees una base de memoria ni dupliques el historial de Codex. En un punto de continuación material, actualiza únicamente el estado/roadmap canónico existente dentro del alcance autorizado; sustituye lo obsoleto y conserva historial mínimo. Referencia el registro vigente de calidad y CI, no copies certificados ni reconstruyas conversaciones. Incluye objetivo, decisiones, restricciones, base/revisión, resultados y evidencias, pendientes con dependencias, última acción confirmada y siguiente acción segura. No registres conversaciones completas, secretos, identificadores privados ni datos de cliente en Git. El contexto operativo privado permanece en el mecanismo local autorizado, si existe. No prometas persistencia sin evidencia.
 
 Al retomar, confirma proyecto, rama y estado real; lee instrucciones vigentes y solo las referencias necesarias. No restaures ni limpies el workspace para hacerlo coincidir con una nota. Contrasta los resultados aceptados con el objeto y las pruebas; conserva evidencia válida y revalida el delta. Un resumen no demuestra que una prueba se ejecutó ni que un agente continúa activo.
 

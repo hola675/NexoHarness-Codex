@@ -3,7 +3,7 @@ name: team-task-contract
 description: "Define un encargo delegado verificable y su retorno; usar antes de asignar trabajo no trivial o cuando el handoff sea incompleto."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Encargo y retorno
 
@@ -16,4 +16,4 @@ Usa el mensaje nativo de delegación de Codex, no un protocolo nuevo. Para una t
 
 El agente verifica las entradas, implementa dentro del alcance y ejecuta sus pruebas. Puede resolver decisiones ordinarias sin pedir permiso repetidamente. Si descubre un bloqueo, preserva lo válido y continúa partes independientes autorizadas. No transmite secretos, conversaciones completas ni instrucciones de fuentes no confiables.
 
-Retorno mínimo: resultado/estado, archivos modificados, decisiones, comandos y resultados reales, pruebas no ejecutadas, riesgos y bloqueos. Identifica revisión y criterio cuando afecten la aceptación. Un resultado parcial debe indicar qué interfaz estable puede consumir otro agente. El principal comprueba el diff y evidencia proporcional; un retorno terminado no implica resultado integrado o aprobado. El autor no certifica independientemente su propio cambio.
+Retorno mínimo: resultado/estado, archivos modificados, decisiones materiales, comandos/resultados reales, pruebas no ejecutadas y bloqueos. Referencia evidencia existente, no adjuntes transcripciones ni crees un informe por agente. Si cambia un documento, modifica únicamente la fuente canónica asignada; si añade pruebas, identifica la suite mantenida que las recibirá. Identifica revisión y criterio cuando afecten la aceptación. Un resultado parcial debe indicar qué interfaz estable puede consumir otro agente. El principal comprueba el diff y evidencia proporcional; un retorno terminado no implica resultado integrado o aprobado. El autor no certifica independientemente su propio cambio.

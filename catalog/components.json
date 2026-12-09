@@ -592,7 +592,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -603,14 +603,19 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-routing/SKILL.md (version 0.6.0; observed source blob 0b39374a23fb70020323b1aef087d773c90b6dec); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Distingue selección de encargado, contrato y coordinación activa."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -620,7 +625,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -631,14 +636,19 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-task-contract/SKILL.md (version 0.3.0; observed source blob 522815b07c72bbcdc0ad8f0b84a5ff9abe082893); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Handoff compacto, referencias reutilizables y destino canónico."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -648,7 +658,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -659,14 +669,19 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-coordination/SKILL.md (version 0.4.1; observed source blob 2b098246720ddcf6b609300c06b1df8faca03b07); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Coordinación de recursos y plan único sin registros paralelos."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -676,7 +691,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -687,14 +702,19 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-context-recovery/SKILL.md (version 0.3.1; observed source blob cf7fb82fc7947bada7201af3d57e5b731789bea9); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Recuperación desde estado único y evidencia vigente."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -704,7 +724,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -715,14 +735,19 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob dd1978f8fe02049a9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Ciclo focalizado e integración sin acumulación."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -769,7 +794,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -780,14 +805,18 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/requirements-acceptance/SKILL.md v0.3.0, blob 907478044c2c6a1fe8e7650e14eec79bc5668580; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Requisitos vigentes y criterios delta sin informes."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
@@ -832,7 +861,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -843,14 +872,18 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/systematic-debugging/SKILL.md v0.3.0, blob 50556b12cb57e83898fee52b3bec526624029046; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Diagnóstico reproducible y regresión en suite existente."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
@@ -860,7 +893,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -871,14 +904,18 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/git-workflow/SKILL.md v0.2.0, blob 534bea712137299cd82d7a51fa2745f9e23fa920; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Git como historial, sin duplicar registros."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
@@ -888,7 +925,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -899,14 +936,18 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/tool-mcp-discovery/SKILL.md v0.3.0, blob 82532250118aededcc31c1e740eb8ae31cb89d0a; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Fronteras de descubrimiento y registros mínimos."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
@@ -951,7 +992,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -962,14 +1003,18 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/skill-authoring/SKILL.md v0.3.0, blob e07a4c5f90a9045677705ea1249b6f868167fa5f; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Optimización de catálogo, activación y evaluación existente."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
