@@ -131,5 +131,74 @@ class NativeDoctorTests(unittest.TestCase):
             self.assertEqual(before, {p.relative_to(home).as_posix(): p.read_bytes()
                                       for p in home.rglob("*") if p.is_file()})
 
+class NativeEventSummaryTests(unittest.TestCase):
+    def invoke(self, events):
+        import sys
+        return subprocess.run(
+            [sys.executable, "-B", str(ROOT / "tools/summarize-codex-events.py")],
+            input=events, capture_output=True, timeout=15)
+
+    def jsonl(self, *events):
+        return ("\n".join(json.dumps(event) for event in events) + "\n").encode()
+
+    def test_usage_and_content_are_separated(self):
+        marker = "SYNTHETIC_PRIVATE_MARKER"
+        data = self.jsonl(
+            {"type": "thread.started", "thread_id": marker},
+            {"type": "turn.started"},
+            {"type": "item.completed", "item": {"type": "command_execution",
+                "command": marker, "aggregated_output": marker, "exit_code": 1}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": marker}},
+            {"type": "turn.completed", "usage": {"input_tokens": 100,
+                "cached_input_tokens": 80, "output_tokens": 20, "reasoning_output_tokens": 5}},
+            {"type": "turn.started"},
+            {"type": "turn.completed", "usage": {"input_tokens": 60, "output_tokens": 10}},
+            {"type": "future." + marker, "content": marker})
+        result = self.invoke(data)
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn(marker.encode(), result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "COMPLETE_TURN_EVENTS")
+        self.assertFalse(report["runtimeCertified"])
+        self.assertEqual(report["counts"]["turnsCompleted"], 2)
+        self.assertEqual(report["counts"]["nonzeroCommandExits"], 1)
+        self.assertEqual(report["counts"]["unknownEvents"], 1)
+        usage = report["completedTurnUsage"]
+        self.assertEqual(usage["input_tokens"]["reportedSum"], 160)
+        self.assertEqual(usage["output_tokens"]["reportedSum"], 30)
+        self.assertEqual(usage["cached_input_tokens"]["reportedSum"], 80)
+        self.assertFalse(usage["cached_input_tokens"]["allCompletedTurnsReported"])
+        self.assertEqual(usage["reasoning_output_tokens"]["reportedTurns"], 1)
+
+    def test_incomplete_failure_and_invalid_usage_not_certified(self):
+        start = ({"type": "thread.started"}, {"type": "turn.started"})
+        for tail, status in (
+            ([], "INCOMPLETE_OR_AMBIGUOUS"),
+            ([{"type": "turn.failed", "error": {"message": "PRIVATE"}}], "FAILURE_OBSERVED"),
+            ([{"type": "error", "message": "PRIVATE"}], "FAILURE_OBSERVED"),
+            ([{"type": "turn.completed"}, {"type": "turn.completed"}], "INCOMPLETE_OR_AMBIGUOUS"),
+            ([{"type": "thread.started"}, {"type": "turn.completed"}], "INCOMPLETE_OR_AMBIGUOUS"),
+        ):
+            with self.subTest(status=status, tail=tail):
+                result = self.invoke(self.jsonl(*start, *tail))
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(json.loads(result.stdout)["status"], status)
+                self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
+        result = self.invoke(self.jsonl(*start, {"type": "turn.completed",
+            "usage": {"input_tokens": True, "output_tokens": 1}}))
+        report = json.loads(result.stdout)
+        self.assertEqual(report["counts"]["invalidUsageRecords"], 1)
+        self.assertIsNone(report["completedTurnUsage"]["input_tokens"]["reportedSum"])
+        self.assertFalse(report["completedTurnUsage"]["output_tokens"]["allCompletedTurnsReported"])
+
+    def test_invalid_input_never_echoes_content(self):
+        for data in (b'{"PRIVATE":', b'{"type":NaN}\n', b'[]\n',
+                     b'\xffPRIVATE\n', b'x' * (1024 * 1024 + 1)):
+            with self.subTest(size=len(data)):
+                result = self.invoke(data)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(json.loads(result.stdout)["status"], "INVALID_INPUT")
+                self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
+
 if __name__ == "__main__":
     unittest.main()
