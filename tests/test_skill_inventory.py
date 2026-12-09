@@ -200,5 +200,29 @@ class NativeEventSummaryTests(unittest.TestCase):
                 self.assertEqual(json.loads(result.stdout)["status"], "INVALID_INPUT")
                 self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
 
+class AgentProfileContractTests(unittest.TestCase):
+    def test_native_agent_contracts_and_migration_inventory(self):
+        import tomllib
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        agents = [row for row in catalog["components"] if row["kind"] == "agent"]
+        self.assertEqual(len(agents), 12)
+        for row in agents:
+            with self.subTest(agent=row["id"]):
+                profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
+                self.assertEqual(set(profile), {"name", "description", "developer_instructions"})
+                self.assertEqual(profile["name"], row["id"])
+                self.assertTrue(profile["description"].strip())
+                self.assertTrue(profile["developer_instructions"].strip())
+                self.assertEqual(row["evidence"]["linguisticMigration"], "candidate")
+                self.assertEqual(row["source"]["version"], "0.2.0")
+                self.assertFalse(row["networkAccess"])
+                if row["id"].startswith("team-"):
+                    self.assertIn("within effective session permissions", profile["developer_instructions"])
+                    self.assertIn("Never fabricate evidence", profile["developer_instructions"])
+                    self.assertIn("independently spawn subagents", profile["developer_instructions"])
+                elif row["id"] in ("nexo-scout", "nexo-reviewer"):
+                    self.assertIn("Read-only" if row["id"] == "nexo-scout" else "read-only",
+                                  profile["description"])
+
 if __name__ == "__main__":
     unittest.main()

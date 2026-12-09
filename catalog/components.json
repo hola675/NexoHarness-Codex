@@ -258,7 +258,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -271,13 +271,20 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for bounded, read-only exploration."
+        "Project-scoped Codex agent for bounded, read-only exploration.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -287,7 +294,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -300,13 +307,20 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for independent read-only review."
+        "Project-scoped Codex agent for independent read-only review.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -316,7 +330,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -329,13 +343,20 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for one bounded implementation assignment."
+        "Project-scoped Codex agent for one bounded implementation assignment.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -345,7 +366,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -358,14 +379,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -375,7 +403,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -388,14 +416,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -442,7 +477,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -455,14 +490,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -472,7 +514,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -485,14 +527,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -502,7 +551,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -515,14 +564,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -569,7 +625,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -582,14 +638,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -599,7 +662,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -612,14 +675,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
