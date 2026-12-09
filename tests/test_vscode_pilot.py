@@ -61,6 +61,18 @@ class PortablePilotTests(unittest.TestCase):
             self.assertIn("Ran 4 tests", baseline.stderr)
             self.assertNotIn("ImportError", baseline.stderr)
 
+    def test_global_fixture_does_not_duplicate_capabilities(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp).resolve() / "global-pilot"
+            result = self.run_prepare(target, "--global-install")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads(result.stdout)
+            self.assertEqual((manifest["profiles"], manifest["skills"], manifest["files"]), (0, 0, 5))
+            self.assertEqual(manifest["discovery"], "user-global")
+            self.assertFalse((target / ".agents").exists())
+            self.assertFalse((target / ".codex").exists())
+            self.assertTrue((target / "test_acceptance.py").is_file())
+
     def test_missing_parent(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp).resolve() / "missing" / "pilot"

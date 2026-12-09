@@ -5,7 +5,7 @@
 - Este producto apunta exclusivamente a OpenAI Codex.
 - Usa el NexoHarness anterior como evidencia y material de evaluación, no como árbol de origen ni dependencia de ejecución.
 - Revisa y migra componentes uno por uno. No copies un catálogo completo ni dupliques una capacidad ya presente en el entorno Codex.
-- Mantén los componentes seleccionados y sus archivos de soporte dentro de este repositorio o dentro del proyecto donde se instale el harness. No dependas de symlinks ni de rutas personales externas.
+- Mantén los componentes seleccionados y sus archivos de soporte dentro de este repositorio como fuente, con instalación global de usuario explícita para CLI y VS Code. No copiar catálogo por proyecto. No dependas de symlinks ni de rutas personales externas.
 - Las credenciales nunca se copian, registran ni incluyen en paquetes. Los MCP remotos o servicios con cuenta se declaran opcionales.
 
 ## Reglas de trabajo
@@ -25,7 +25,7 @@ Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.m
 
 ## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
 
-- La extensión Codex de VS Code en Windows es la nueva superficie prioritaria. Codex principal es el único coordinador; no crear un orquestador externo.
+- La extensión Codex de VS Code y Codex CLI en Windows son las superficies objetivo. Desktop queda fuera de alcance. Codex principal es el único coordinador; no crear un orquestador externo.
 - Para tareas con partes independientes y beneficio claro, delega proactivamente mediante los subagentes nativos: team-atlas, team-lumen, team-nexo, team-prisma, team-forja, team-faro, team-veritas, team-bastion, team-agora. Elige solo los pertinentes; usa los perfiles nexo-scout/reviewer/worker como alternativas si corresponde. No obligues a que intervenga todo el equipo.
 - Cada asignación incluye objetivo, archivos o módulo exclusivo, dependencias, criterios de aceptación y retorno. Un escritor por archivo; las tareas que comparten archivos van en secuencia. El principal integra, comprueba los resultados y sigue con el siguiente incremento desbloqueado sin pedir permiso para acciones rutinarias ya autorizadas.
 - Los perfiles nuevos heredan los permisos de la sesión; pueden implementar y probar dentro del alcance. La separación de responsabilidades es operativa, no aislamiento técnico. Cuando un revisor corrija el mismo objeto, el coordinador verifica después o delega una revisión distinta.

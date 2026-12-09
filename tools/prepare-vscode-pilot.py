@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
-# Version 0.3.0 | 2026-12-09
+# Version 0.4.0 | 2026-12-09
 import argparse
 import json
 from pathlib import Path
@@ -74,7 +74,7 @@ def make_plan():
         plan[name] = safe_source(f"evals/vscode-pilot/{name}")
     return plan
 
-def prepare(target, preview):
+def prepare(target, preview, global_install=False):
     # Only a new child of an existing parent, outside this checkout.
     target = target.absolute()
     parent = target.parent.resolve(strict=True)
@@ -91,7 +91,13 @@ def prepare(target, preview):
         protected.append(Path(os.environ["CODEX_HOME"]))
     if any(target.is_relative_to(p.resolve()) for p in protected):
         raise ValueError("refusing global Codex or agent directories")
-    plan = make_plan()
+    if global_install:
+        plan = {"AGENTS.md": safe_source("evals/vscode-pilot/AGENTS.md"),
+                "docs/PROJECT-STATE.md": safe_source("templates/vscode/PROJECT-STATE.md")}
+        for name in ("price.py", "stock.py", "test_acceptance.py"):
+            plan[name] = safe_source(f"evals/vscode-pilot/{name}")
+    else:
+        plan = make_plan()
     if not preview:
         target.mkdir()
         # Exclusive writes. On interruption preserve partial directory for inspection.
@@ -103,16 +109,19 @@ def prepare(target, preview):
             if dest.read_bytes() != data:
                 raise ValueError(f"copy verification failed: {relative}")
     return {"status": "PREVIEW" if preview else "PREPARED",
-            "profiles": len(ROLES), "skills": len(SKILLS), "files": len(plan),
+            "profiles": 0 if global_install else len(ROLES),
+            "skills": 0 if global_install else len(SKILLS), "files": len(plan),
+            "discovery": "user-global" if global_install else "isolated-local-fixture",
             "paths": sorted(plan), "runtime": "NOT_RUN"}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True, type=Path)
     parser.add_argument("--preview", action="store_true")
+    parser.add_argument("--global-install", action="store_true", help="fixture only; rely on previously installed user-global capabilities")
     args = parser.parse_args()
     try:
-        print(json.dumps(prepare(args.target, args.preview), indent=2))
+        print(json.dumps(prepare(args.target, args.preview, args.global_install), indent=2))
     except (OSError, ValueError, KeyError) as error:
         print(f"Pilot preparation failed: {error}", file=sys.stderr)
         return 1

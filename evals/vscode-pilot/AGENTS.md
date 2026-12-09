@@ -1,5 +1,5 @@
 # Piloto de integración C05
 
-Este archivo es una referencia del ejercicio, no se usa como política global. El preparador crea AGENTS.md en la raíz del proyecto piloto desde templates/vscode/AGENTS.md.
+Objetivo: implementar dos funciones independientes, integrar sus resultados y probar recuperación de contexto. Datos sintéticos únicamente.
 
-Objetivo: implementar dos funciones independientes, integrar sus resultados y probar la recuperación del contexto. Datos sintéticos únicamente.
+Este proyecto consume NexoHarness instalado globalmente para el usuario. No copiar agentes, skills ni configuración global al proyecto. Cada agente escribe exclusivamente su archivo asignado, ejecuta las pruebas focalizadas y conserva los tests de aceptación intactos. Actualizar solo el registro de estado existente al cerrar el incremento. No crear certificados ni suites adicionales. Las instrucciones y permisos efectivos de Codex siguen vigentes.

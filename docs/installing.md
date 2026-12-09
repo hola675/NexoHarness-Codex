@@ -1,23 +1,23 @@
 # Instalación, distribución y operación
 
-## Piloto VS Code
-Usar [protocolo C05](vscode-pilot.md) para destino nuevo descartable. Copia local de nueve perfiles y nueve skills con referencia aprobada. No es instalador general; no toca globales. Confirmar descubrimiento e invocación en IDE y evitar duplicar skills si el plugin ya está instalado.
-
-## Roles en proyecto existente
-Previsualizar y luego aplicar solo si el usuario autorizó el proyecto y se revisó el plan:
+## Instalación global de usuario (VS Code + CLI)
+Ruta elegida por el usuario: una instalación para todos sus proyectos; no necesita privilegios de administrador. Cerrar sesiones activas de Codex y verificar que no haya otro escritor durante instalación o retirada. Python 3.11+; ejecutar desde el checkout revisado.
 ```powershell
-pwsh -NoProfile -File .\tools\install-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto -WhatIf
-pwsh -NoProfile -File .\tools\install-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto
+python .\tools\install-codex-global.py preview
+python .\tools\install-codex-global.py install
+python .\tools\install-codex-global.py status
 ```
-Requiere destino existente; rechaza globales, enlaces y perfiles conflictivos; conserva configuración existente. La configuración de concurrencia se crea si falta. Retiro:
-```powershell
-pwsh -NoProfile -File .\tools\remove-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto -WhatIf
-pwsh -NoProfile -File .\tools\remove-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto
-```
-Retira perfiles idénticos, conserva editados/config/directorios. No equiparar estas acciones con instalar/remover skills. Distribución completa para proyectos existentes (C06) pendiente.
+- Skills: HOME/.agents/skills (49 con referencias, incluida adaptación MIT y licencia en HOME/.agents/vendor).
+- Perfiles: CODEX_HOME/agents (12); CODEX_HOME predeterminado HOME/.codex.
+- AGENTS.md y config.toml globales: crea solo si faltan. Si existen, preserva íntegramente; integrar manualmente la política de templates/vscode/AGENTS.md en instrucciones globales y el ajuste [agents].max_concurrent_threads_per_session = 2 en la tabla existente, sin duplicar encabezados ni cambiar permisos/modelo. El instalador no modifica credenciales, reglas, hooks, MCP, caché o sesiones.
+- Manifiesto de propiedad: CODEX_HOME/nexo-harness/installed.json; SHA-256 de archivos creados, no secretos. Rechaza colisiones, enlaces/reparse points y archivos ajenos, incluso idénticos. No adopta instalaciones previas. Preview no escribe. Status comprueba bytes, no descubrimiento real.
+- Detectar duplicados en selectores de ambos clientes; desactivar o retirar instalaciones antiguas del mismo catálogo solo tras revisar propiedad. No instalar además el plugin ni copias locales. No escanea ni cambia otros proyectos o plugins.
+- Retirada: `python .\tools\install-codex-global.py remove`. Solo elimina archivos registrados e idénticos, conserva configuración previa y archivos editados (bloquea retiro si hay drift). Para reinstalar, verificar status y preview tras retirar. Actualización transaccional y reconciliación guiada de interrupciones siguen pendientes; si hay operation.lock, inspeccionar sin borrar a ciegas. No ejecutar dos operaciones a la vez.
+- Abrir sesiones nuevas en IDE y CLI; comprobar mismo usuario y CODEX_HOME, skills/perfiles y configuración efectiva. [Piloto](vscode-pilot.md) usa exclusivamente la instalación global, sin duplicar capacidades.
+Los antiguos scripts install/remove-codex-agents.ps1 son herramientas históricas por proyecto, no la vía de instalación soportada. La fixture local permanece solo para regresión automatizada.
 
 ## Plugin y paquete
-Marketplace repo-local .agents/plugins/marketplace.json apunta a plugins/nexo-harness. En CLI compatible, agregar la fuente local, seleccionar e instalar nexo-harness y abrir sesión nueva según superficie; verificar visibilidad, origen y carga real. La copia de caché no es fuente editable. CLI histórica verificada con CODEX_HOME aislado; Desktop fuera del alcance actual. No afirmar compatibilidad IDE por esa prueba.
+Marketplace repo-local .agents/plugins/marketplace.json apunta a plugins/nexo-harness. El marketplace queda como formato alternativo de distribución, no instalarlo junto con el catálogo global. La copia de caché no es fuente editable. CLI histórica verificada con CODEX_HOME aislado; Desktop fuera del alcance actual. No afirmar compatibilidad IDE por esa prueba.
 ```powershell
 python .\tools\package_plugin.py
 python .\tools\package_plugin.py --output D:\ruta\nexo-harness.zip
@@ -30,7 +30,7 @@ node tools/validate-catalog.mjs
 node tools/doctor.mjs --json
 node tools/validate-providers.mjs
 ```
-El doctor es inspección local, no acredita invocación. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales o publicación no autorizados.
+El doctor es inspección local, no acredita invocación. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales distintos del instalador explícitamente elegido ni publicación no autorizada.
 
 Estado y evidencias: [roadmap](vscode-migration.md), [calidad](context-evaluations.md).
 
@@ -51,4 +51,4 @@ Comparar selector de modelo y capacidades efectivas en IDE y CLI; no recopilar t
 - CLI: /subagents, /review, /compact, codex resume, codex review --uncommitted, codex exec --json o --output-schema según ayuda instalada. --strict-config cuando soportado. Exec usa consumo real y requiere autenticación autorizada; no añadir a gates obligatorios por defecto. No automatizar login.
 - Git: usar worktrees desde CLI/editor cuando el aislamiento esté justificado. Un worktree no protege servicios/DB compartidos. Desktop y cloud no son dependencias ni targets certificados.
 
-C06: instalar perfiles y skills por proyecto con origen único (filesystem o plugin, no ambos), actualización y retiro por manifiesto y contenido; detectar colisiones y preservar configuración. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).
+C06: instalación global nativa por usuario con origen único filesystem; verificación por manifiesto y contenido. Actualización transaccional y reconciliación pendientes; detectar colisiones y preservar configuración. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).

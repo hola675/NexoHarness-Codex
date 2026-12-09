@@ -1,6 +1,6 @@
 # Equipo de ingeniería Codex
 
-Codex principal conserva dirección, integración y aceptación. Perfiles en .codex/agents; roles auxiliares son alternativa, no una segunda jerarquía. Todos los especialistas pueden leer, implementar, probar y corregir dentro de asignación y permisos efectivos.
+Codex principal conserva dirección, integración y aceptación. Perfiles fuente en .codex/agents del harness; instalación en CODEX_HOME/agents del usuario; roles auxiliares son alternativa, no una segunda jerarquía. Todos los especialistas pueden leer, implementar, probar y corregir dentro de asignación y permisos efectivos.
 
 | Perfil | Responsabilidad |
 |---|---|
@@ -21,7 +21,7 @@ Preferencia del usuario: GPT-6 Luna para tareas acotadas y de alto volumen. GPT-
 ## Trabajo coordinado
 - Directo para cambios cohesivos pequeños; especialista por competencia; paralelo solo con entradas listas y escrituras sin conflicto. Secuenciar contratos compartidos.
 - Encargo: objetivo, entradas, recurso exclusivo, aceptación, dependencias y retorno. Un escritor por recurso, incluyendo índice, lockfile, fixtures y bases.
-- El principal verifica e integra resultados reales, libera dependientes listos y continúa hasta el objetivo o bloqueo localizado. No simular agentes. El límite configurado es dos hilos de subagente abiertos, excluye principal según documentación actual; comprobar en runtime. Preferencia Luna si disponible, sin fijar modelo por perfil. Usar default/worker/explorer nativos como fallback antes de instalar los tres perfiles genéricos, conservados por compatibilidad y sujetos a evaluación antes de retiro.
+- El principal verifica e integra resultados reales, libera dependientes listos y continúa hasta el objetivo o bloqueo localizado. No simular agentes. El límite configurado es dos hilos de subagente abiertos, excluye principal según documentación actual; comprobar en runtime. Preferencia Luna si disponible, sin fijar modelo por perfil. Preferir agentes default/worker/explorer nativos como fallback; los tres perfiles genéricos se conservan en instalación global por compatibilidad, sujetos a evaluación antes de retiro.
 - El revisor puede corregir como escritor asignado; si independencia es requisito, otro agente/coordinador independiente comprueba el delta. No certificar cambios propios por cambiar de sesión o nombre.
 - Pruebas focalizadas durante implementación; al integrar, suite existente, regresiones únicas y gates. Actualizar documentación canónica existente y evidencia mínima, sin informes por agente/fase.
 - Si falta un perfil o herramienta, resolver directo o secuencialmente y declarar limitación. No ampliar permisos por delegación.

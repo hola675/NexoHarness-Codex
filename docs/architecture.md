@@ -8,11 +8,11 @@
 | Adaptador | .agents/plugins/marketplace.json y plugins/nexo-harness; paquete local |
 | Workforce | .codex/agents/*.toml y .codex/config.toml; roles nativos por proyecto |
 | Eficiencia de contexto | skills selectivas, tools/evaluate-context.mjs, evals |
-| Instalación/diagnóstico | tools/install-codex-agents.ps1, remove-codex-agents.ps1, doctor.mjs, package_plugin.py, preparador de piloto |
+| Instalación/diagnóstico | tools/install-codex-global.py, doctor.mjs, package_plugin.py, preparador de piloto |
 | MCP/providers | catalog/providers.json; registro, no configuración de ejecución |
 | Mejora | Evaluación local y candidatos; observación persistente no implementada como servicio nuevo |
 
-El plugin contiene skills y soportes; el ZIP no instala perfiles .codex/agents. El piloto copia perfiles y skills seleccionados dentro de un destino nuevo, no modifica proyectos existentes. Ver [instalación](installing.md) y [equipo](workforce.md). La configuración de concurrencia es una restricción local, su efecto en IDE debe comprobarse. Los perfiles heredan permisos efectivos: asignación de archivos no es aislamiento técnico.
+El plugin contiene skills y soportes; el ZIP no instala perfiles .codex/agents. El instalador copia el catálogo global de usuario; el piloto de aceptación global crea solo la fixture del proyecto. Las copias aisladas por proyecto quedan para regresión del preparador. Ver [instalación](installing.md) y [equipo](workforce.md). La configuración de concurrencia es una restricción local, su efecto en IDE debe comprobarse. Los perfiles heredan permisos efectivos: asignación de archivos no es aislamiento técnico.
 
 ## Integraciones y límites
 No MCP empaquetado ni API adicional obligatoria. Codebase Memory, Playwright y REA figuran como host-managed observados en la sesión original; no son pruebas de disponibilidad en el IDE actual. OpenAI Developer Docs MCP es candidato, sin verificación de coste/descubrimiento; no conectado. Conservar autoridad en [registro de providers](../catalog/providers.json); requisitos de incorporación en [catálogo](skills-migration.md). Servicios con cuenta requieren autorización y no contienen secretos distribuidos. No duplicar GitHub u otros conectores nativos.
@@ -25,8 +25,8 @@ Referencias de formato consultadas durante la migración: [Subagentes](https://l
 ## Núcleo nativo común — VS Code y CLI (2026-12-09)
 | Capacidad | Decisión |
 |---|---|
-| AGENTS.md y config.toml | Una fuente por proyecto confiable; instrucciones por ruta y precedencia nativas. Límite de instrucciones distinto de diez documentos de gestión. |
-| Skills | .agents/skills como ruta común; plugin/marketplace como alternativa comprobada por cliente. Una sola instalación activa por nombre. Los metadatos iniciales consumen contexto. |
+| AGENTS.md y config.toml | Defaults de usuario en CODEX_HOME; proyecto confiable conserva sus reglas y overrides; instrucciones por ruta y precedencia nativas. Límite de instrucciones distinto de diez documentos de gestión. |
+| Skills | HOME/.agents/skills como instalación global; plugin/marketplace solo como alternativa no simultánea. Una sola instalación activa por nombre. Los metadatos iniciales consumen contexto. |
 | Agentes y permisos | Orquestación nativa; cap 2 excluye principal según documentación actual. Instrucciones de rol no sustituyen sandbox. Modelo y esfuerzo se heredan o asignan al spawn si disponible. |
 | Goals, plan, compactación, resume | Mecanismos nativos si expuestos; estado canónico breve como recuperación independiente de la sesión. No implementar loops, scheduler ni compactador propio. |
 | Hooks | Candidato opt-in: SessionStart/PreCompact/PostCompact para continuidad, Stop/SubagentStop para comprobaciones acotadas. Exigen confianza de definición y prueba por cliente; nunca ejecutar suite completa por herramienta ni elevar permisos. No habilitados. |

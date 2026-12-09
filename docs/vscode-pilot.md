@@ -1,19 +1,19 @@
 # Piloto C05 — Codex local en Windows
-Versión 0.4.0 | 2026-12-09
+Versión 0.5.0 | 2026-12-09
 
 ## Preparación
-Requiere Python 3.11+ y una carpeta padre existente, fuera del repositorio del harness. No requiere red, API, marketplace ni instalación global. Desde el checkout de la rama:
+Instalar y verificar NexoHarness una vez a nivel usuario según [instalación](installing.md). Para el piloto, usar Python 3.11+ y carpeta padre existente fuera del repositorio. La fixture no copia capacidades globales ni modifica el perfil. Desde el checkout de la rama:
 
 ```powershell
-python .\tools\prepare-vscode-pilot.py --target D:\Proyectos\NexoPilot-C05 --preview
-python .\tools\prepare-vscode-pilot.py --target D:\Proyectos\NexoPilot-C05
+python .\tools\prepare-vscode-pilot.py --target D:\Proyectos\NexoPilot-C05 --global-install --preview
+python .\tools\prepare-vscode-pilot.py --target D:\Proyectos\NexoPilot-C05 --global-install
 cd D:\Proyectos\NexoPilot-C05
 git init
 python -B -m unittest -v
 code .
 ```
 
-La primera prueba debe fallar por NotImplementedError de las dos funciones pendientes. Un error de importación o de entorno no es la referencia prevista. No modificar test_acceptance.py. El preparador incluye nueve especialistas y nueve skills propias (excluye el evaluador de repositorios de terceros y tres perfiles auxiliares, innecesarios para el piloto). Las copias quedan dentro del proyecto; si ya está instalado el plugin global, comprobar origen de skills para evitar duplicidades. No usa ni modifica la configuración global. La ejecución del preparador no prueba descubrimiento ni delegación. Si una copia se interrumpe, conservar el directorio parcial y utilizar otro destino nuevo tras inspeccionarlo.
+La primera prueba debe fallar por NotImplementedError de las dos funciones pendientes. Un error de importación o de entorno no es la referencia prevista. No modificar test_acceptance.py. En modo --global-install crea cinco archivos del ejercicio y cero skills/perfiles locales; las 49 skills y 12 perfiles se descubren desde el usuario, con al menos los nueve especialistas requeridos. Comprobar origen único y configuración compartida de CLI e IDE. La ejecución del preparador no prueba descubrimiento ni delegación. Si una copia se interrumpe, conservar el directorio parcial y utilizar otro destino nuevo tras inspeccionarlo.
 
 ## En Codex IDE
 Abrir carpeta de prueba, confirmar confianza y sesión nueva. Registrar versión VS Code/extensión, modelo ofrecido (preferencia GPT-6 Luna), y permisos normales. Comprobar /skills o selector $ y agentes realmente disponibles.
@@ -37,11 +37,11 @@ Abrir una nueva sesión de Codex en la misma carpeta. Pedir: «Continúa el proy
 
 Registrar comandos, diff, versión y observación nativa, sin incluir historial privado. No inferir simultaneidad solo por la existencia de dos hilos. Si un perfil o skill no aparece, marcar BLOCKED en el criterio afectado y anotar qué se observó. El coordinador puede resolver otras partes sin afirmar delegación simulada.
 
-## Comprobación automatizada del preparador
+## Comprobación automatizada del preparador y del instalador
 
-Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 25 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
+Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, la fixture aislada histórica de 25 archivos (solo para pruebas del preparador), la nueva fixture global de cinco archivos, negativa a sobrescribir, destino sin padre y fallo esperado. La misma suite prueba instalación/retirada en un HOME temporal, preservación de config y colisiones. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
 
 La evidencia vigente del preparador y CI se mantiene en [calidad](context-evaluations.md). Esta guía no acumula resultados por ejecución.
 
 ## Piloto comparado CLI y VS Code
-Usar destinos nuevos separados, mismos inputs y revisión del harness; no repetir la prueba sobre funciones ya implementadas ni compartir escritores. Registrar preflight de [instalación](installing.md). CLI interactiva y VS Code: comprobar descubrimiento de nueve roles y nueve skills, modelo/effort si observables, permisos y origen único; ejecutar el mismo encargo y comprobar diff/test. Usar mecanismos nativos de reapertura, /compact y Goal en un objetivo posterior acotado si están expuestos; no afirmar persistencia de efectos por chat recuperado. Git worktree opcional: comprobar aislamiento de archivos y no compartir recursos mutables externos. Desktop no es un criterio de aceptación. CLI exec/review opcionales con presupuesto/autorización; no son sustitutos de tests. Capacidades ausentes: BLOCKED/N/A justificado según criterio; no transferir resultados entre superficies. Registrar solo evidencia material en calidad/estado existente.
+Usar destinos nuevos separados, mismos inputs y revisión del harness; no repetir la prueba sobre funciones ya implementadas ni compartir escritores. Registrar preflight de [instalación](installing.md). CLI interactiva y VS Code: comprobar descubrimiento de los doce perfiles y las 49 skills globales, y activación de los nueve procedimientos esenciales del piloto, modelo/effort si observables, permisos y origen único; ejecutar el mismo encargo y comprobar diff/test. Usar mecanismos nativos de reapertura, /compact y Goal en un objetivo posterior acotado si están expuestos; no afirmar persistencia de efectos por chat recuperado. Git worktree opcional: comprobar aislamiento de archivos y no compartir recursos mutables externos. Desktop no es un criterio de aceptación. CLI exec/review opcionales con presupuesto/autorización; no son sustitutos de tests. Capacidades ausentes: BLOCKED/N/A justificado según criterio; no transferir resultados entre superficies. Registrar solo evidencia material en calidad/estado existente.
