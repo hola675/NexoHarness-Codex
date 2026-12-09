@@ -1,5 +1,7 @@
 """Check evaluation coverage against the plugin catalog; not a runtime test."""
 import json
+import os
+import tempfile
 import re
 import subprocess
 from pathlib import Path
@@ -76,11 +78,54 @@ class NativeDoctorTests(unittest.TestCase):
         self.assertEqual(record["skillMetadata"]["count"], count)
         self.assertGreater(record["skillMetadata"]["sourceBytes"], 0)
         self.assertIsNone(record["skillMetadata"]["runtimeTokens"])
+        descriptions = []
+        for component in catalog["components"]:
+            if component["kind"] == "skill":
+                text = (ROOT / component["destination"]).read_text(encoding="utf-8")
+                descriptions.append(re.search(r"^description:[ \t]*(.+)$", text, re.M)[1].strip())
+        self.assertEqual(record["skillMetadata"]["descriptionCharacters"], sum(map(len, descriptions)))
+        self.assertEqual(record["skillMetadata"]["descriptionBytes"], sum(len(d.encode("utf-8")) for d in descriptions))
+        instructions = (ROOT / "templates/vscode/AGENTS.md").read_bytes().decode("utf-8")
+        self.assertEqual(record["skillMetadata"]["globalInstructionCharacters"], len(instructions))
+        self.assertIsNone(record["globalDiscovery"])
+        print("Source metadata:", json.dumps(record["skillMetadata"], ensure_ascii=True))
         checks = {r["check"]: r["status"] for r in record["results"]}
         for check in ("cli-runtime", "ide-runtime",
                       "effective-skill-catalog", "codex-cli-version"):
             self.assertEqual(checks[check], "PENDING")
         self.assertEqual(checks["desktop-runtime"], "N/A")
+
+    def test_optional_global_discovery_is_read_only_and_bounded(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            project = home / "project"
+            user = home / ".agents/skills/design-system"
+            local = project / ".agents/skills/design-system"
+            for directory in (user, local):
+                directory.mkdir(parents=True)
+                (directory / "SKILL.md").write_text(
+                    "---\nname: design-system\ndescription: synthetic\n---\n", encoding="utf-8")
+            profile = home / ".codex/agents/team-lumen.toml"
+            profile.parent.mkdir(parents=True)
+            profile.write_text("# synthetic profile\n", encoding="utf-8")
+            before = {p.relative_to(home).as_posix(): p.read_bytes()
+                      for p in home.rglob("*") if p.is_file()}
+            env = dict(os.environ, HOME=str(home), USERPROFILE=str(home),
+                       CODEX_HOME=str(home / ".codex"))
+            result = subprocess.run(
+                ["node", str(ROOT / "tools/doctor.mjs"), "--static", "--json",
+                 "--global-discovery", "--project-root", str(project)],
+                cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=40)
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            report = json.loads(result.stdout)["globalDiscovery"]
+            self.assertEqual(report["userSkillCount"], 1)
+            self.assertEqual(report["projectSkillCount"], 1)
+            self.assertEqual(report["duplicateCandidates"], ["design-system"])
+            self.assertEqual(len(report["missingUserSkills"]), 48)
+            self.assertEqual(len(report["missingProfileFiles"]), 11)
+            self.assertFalse(report["runtimeCertified"])
+            self.assertEqual(before, {p.relative_to(home).as_posix(): p.read_bytes()
+                                      for p in home.rglob("*") if p.is_file()})
 
 if __name__ == "__main__":
     unittest.main()
