@@ -49,3 +49,5 @@ Formato consultado: https://developers.openai.com/plugins/build/skills y https:/
 ## C04 — continuidad y piloto portátil
 
 Plantilla de instrucciones de proyecto independiente de las reglas de desarrollo del harness, registro mínimo opcional de continuidad y preparador reproducible para un destino nuevo. Se usan .codex/agents y .agents/skills locales, según https://learn.chatgpt.com/docs/agent-configuration/subagents y https://learn.chatgpt.com/docs/build-skills (consultadas 2026-12-09). El piloto no requiere instalar el marketplace. Se prueban nueve especialistas y ocho skills propias; los auxiliares y la skill de terceros se conservan en el producto pero no son necesarios para este ejercicio. No se añade Observer ni SQLite: no hay brecha de runtime demostrada. Ver [piloto](vscode-pilot.md). El preparador no certifica VS Code.
+
+Se añade la prueba automatizada tests/test_vscode_pilot.py y el workflow vscode-pilot-checks.yml para catálogo, preparación portable y empaquetado en Linux/Windows. Su publicación no equivale a ejecución exitosa; verificar los resultados del commit en GitHub Actions. El piloto IDE sigue NOT_RUN.

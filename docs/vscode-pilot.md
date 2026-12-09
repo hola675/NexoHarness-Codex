@@ -36,3 +36,7 @@ Abrir una nueva sesión de Codex en la misma carpeta. Pedir: «Continúa el proy
 | Revisión y reapertura completadas sin trabajo duplicado | NOT_RUN |
 
 Registrar comandos, diff, versión y observación nativa, sin incluir historial privado. No inferir simultaneidad solo por la existencia de dos hilos. Si un perfil o skill no aparece, marcar BLOCKED en el criterio afectado y anotar qué se observó. El coordinador puede resolver otras partes sin afirmar delegación simulada.
+
+## Comprobación automatizada del preparador
+
+Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 23 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.

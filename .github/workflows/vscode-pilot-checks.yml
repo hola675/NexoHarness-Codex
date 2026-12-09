@@ -1,0 +1,37 @@
+name: VS Code pilot checks
+on:
+  pull_request:
+    paths:
+      - '.codex/**'
+      - '.agents/**'
+      - 'catalog/**'
+      - 'plugins/**'
+      - 'templates/vscode/**'
+      - 'evals/vscode-pilot/**'
+      - 'tools/**'
+      - 'tests/test_vscode_pilot.py'
+      - '.github/workflows/vscode-pilot-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable-checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Validate component catalog
+        run: node tools/validate-catalog.mjs
+      - name: Verify portable preparation and negative fixture baseline
+        run: python -B tests/test_vscode_pilot.py -v
+      - name: Package and verify plugin
+        run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
