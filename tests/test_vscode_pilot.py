@@ -198,5 +198,61 @@ class GlobalInstallTests(unittest.TestCase):
                 self.assertEqual(json.loads(self.invoke(home, "update").stdout)["status"], "UNCHANGED")
                 self.assertEqual(json.loads(self.invoke(home, "remove").stdout)["status"], "REMOVED")
 
+    def test_update_add_remove_and_manifest_boundary(self):
+        spec = importlib.util.spec_from_file_location("nexo_global", ROOT / "tools/install-codex-global.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            codex = home / ".codex"
+            codex.mkdir()
+            config = codex / "config.toml"
+            config.write_bytes(b"# personal settings\n")
+            self.assertEqual(self.invoke(home, "install").returncode, 0)
+            manifest = codex / "nexo-harness/installed.json"
+            record = json.loads(manifest.read_text(encoding="utf-8"))
+            legacy = codex / "agents/team-legacy.toml"
+            legacy.write_bytes(b"# synthetic retired component\n")
+            record["files"]["codex/agents/team-legacy.toml"] = module.digest(legacy.read_bytes())
+            new = codex / "agents/team-agora.toml"
+            desired = new.read_bytes()
+            new.unlink()
+            del record["files"]["codex/agents/team-agora.toml"]
+            record["version"] = "0.0.1-fixture"
+            manifest.write_text(json.dumps(record), encoding="utf-8")
+            prior = manifest.read_bytes()
+            result = self.invoke(home, "update-preview")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            preview = json.loads(result.stdout)
+            self.assertEqual((preview["added"], preview["removed"]), (1, 1))
+            self.assertFalse(new.exists())
+            self.assertTrue(legacy.exists())
+            original = module.transition_file
+            def interrupt(path, before, after, operation):
+                original(path, before, after, operation)
+                if path == manifest:
+                    raise OSError("synthetic interruption after manifest")
+            with patch.object(module, "roots", return_value=(home, codex)):
+                with patch.object(module, "transition_file", side_effect=interrupt):
+                    with self.assertRaisesRegex(OSError, "synthetic interruption"):
+                        module.run("update")
+            self.assertEqual(new.read_bytes(), desired)
+            self.assertFalse(legacy.exists())
+            self.assertNotEqual(manifest.read_bytes(), prior)
+            # Even after manifest publication the pending journal supports rollback.
+            result = self.invoke(home, "rollback", "--confirm-quiescent")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(manifest.read_bytes(), prior)
+            self.assertFalse(new.exists())
+            self.assertTrue(legacy.exists())
+            result = self.invoke(home, "update")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(new.read_bytes(), desired)
+            self.assertFalse(legacy.exists())
+            self.assertEqual(config.read_bytes(), b"# personal settings\n")
+            self.assertFalse(list(home.rglob("*.nexo-*.tmp")))
+            self.assertFalse((codex / "nexo-harness/operation.lock").exists())
+            self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "MANAGED")
+
 if __name__ == "__main__":
     unittest.main()
