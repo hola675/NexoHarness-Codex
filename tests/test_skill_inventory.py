@@ -1,6 +1,7 @@
 """Check evaluation coverage against the plugin catalog; not a runtime test."""
 import json
 import re
+import subprocess
 from pathlib import Path
 import unittest
 
@@ -59,6 +60,26 @@ class CanonicalDocumentTests(unittest.TestCase):
                 self.assertTrue(destination.is_file(), (relative, link))
                 if destination.suffix == ".md":
                     self.assertIn(destination.relative_to(ROOT).as_posix(), active)
+
+class NativeDoctorTests(unittest.TestCase):
+    def test_static_doctor_distinguishes_source_from_runtime(self):
+        result = subprocess.run(
+            ["node", str(ROOT / "tools/doctor.mjs"), "--static", "--json"],
+            cwd=ROOT, capture_output=True, encoding="utf-8", timeout=40)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        record = json.loads(result.stdout)
+        self.assertTrue(record["staticOnly"])
+        self.assertFalse(record["runtimeCertified"])
+        self.assertEqual(record["scope"], "repository checks only")
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        count = sum(c["kind"] == "skill" for c in catalog["components"])
+        self.assertEqual(record["skillMetadata"]["count"], count)
+        self.assertGreater(record["skillMetadata"]["sourceBytes"], 0)
+        self.assertIsNone(record["skillMetadata"]["runtimeTokens"])
+        checks = {r["check"]: r["status"] for r in record["results"]}
+        for check in ("cli-runtime", "ide-runtime", "desktop-runtime",
+                      "effective-skill-catalog", "codex-cli-version"):
+            self.assertEqual(checks[check], "PENDING")
 
 if __name__ == "__main__":
     unittest.main()
