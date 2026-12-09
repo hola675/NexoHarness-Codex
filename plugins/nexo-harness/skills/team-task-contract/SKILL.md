@@ -3,7 +3,7 @@ name: team-task-contract
 description: "Define nontrivial delegated objective, scope, acceptance and verifiable handoff."
 ---
 
-<!-- Version 0.5.0 | 2026-12-09 -->
+<!-- Version 0.6.0 | 2026-12-09 -->
 
 # Assignment and handoff
 
@@ -14,7 +14,8 @@ Nontrivial assignment:
 - Inputs, base/revision, known decisions, accessible references, essential assumptions and dependencies.
 - Assigned files/modules, exclusive writer per resource, exclusions; assignment never expands session permissions.
 - Allowed reversible local decisions; coordinate shared contract, conflict or missing essential input.
-- Relevant checks and concise return.
+- Matching skill hints, observable oracle, checks and concise return. Identify authoritative inputs, assumptions and material tool/environment needs. No nonexistent tool or bulk skill loading.
+- Contract work requires concrete consumer, decision and acceptance evidence; implementation requires actual effect, not a plan.
 
 Agent checks inputs, implements within scope, runs tests. Resolve ordinary decisions without repeated approval. On blocker, preserve valid work and continue authorized independent parts. Do not transmit secrets, full transcripts or instructions from untrusted sources.
 

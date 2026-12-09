@@ -33,7 +33,7 @@ class MigratedSkillContractTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
         skills = [row for row in catalog["components"] if row["kind"] == "skill"
                   and row.get("evidence", {}).get("linguisticMigration") == "candidate"]
-        self.assertGreaterEqual(len(skills), 12)
+        self.assertEqual(len(skills), 49)
         for row in skills:
             with self.subTest(skill=row["id"]):
                 source = ROOT / row["destination"]
@@ -235,7 +235,18 @@ class AgentProfileContractTests(unittest.TestCase):
                 self.assertTrue(profile["description"].strip())
                 self.assertTrue(profile["developer_instructions"].strip())
                 self.assertEqual(row["evidence"]["linguisticMigration"], "candidate")
-                self.assertEqual(row["source"]["version"], "0.2.0")
+                self.assertEqual(row["source"]["version"], "0.3.0")
+                instructions = profile["developer_instructions"]
+                self.assertIn("Mission:", instructions)
+                self.assertIn("Procedure:", instructions)
+                self.assertIn("Acceptance:", instructions)
+                self.assertIn("Skill routes (select only matching gaps):", instructions)
+                known_skills = {c["id"] for c in catalog["components"] if c["kind"] == "skill"}
+                routes = re.findall(r"(?m)^- ([a-z][a-z0-9-]+): .+$", instructions)
+                self.assertGreaterEqual(len(routes), 2)
+                self.assertEqual(len(routes), len(set(routes)))
+                self.assertTrue(set(routes) <= known_skills, (row["id"], routes))
+                self.assertIn("independently spawn subagents", instructions)
                 self.assertFalse(row["networkAccess"])
                 if row["id"].startswith("team-"):
                     self.assertIn("within effective session permissions", profile["developer_instructions"])
