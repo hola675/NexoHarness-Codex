@@ -48,7 +48,11 @@ node tools/validate-catalog.mjs
 node tools/doctor.mjs --json
 node tools/validate-providers.mjs
 ```
-El doctor es inspección local, no acredita invocación. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales distintos del instalador explícitamente elegido ni publicación no autorizada.
+El doctor es inspección local, no acredita invocación. Para detectar posibles duplicados del catálogo global frente a un proyecto, ejecutar desde el checkout revisado:
+```powershell
+node tools/doctor.mjs --static --json --global-discovery --project-root D:\Proyectos\MiProyecto
+```
+Sin --project-root solo inspecciona usuario. Lee encabezados de SKILL.md de las carpetas directas y existencia de perfiles por nombre; no inspecciona credenciales, sesiones, cachés de plugins ni ámbitos admin/system o carpetas anidadas. No modifica archivos. Un candidato duplicado requiere comprobar el selector real, no eliminar automáticamente. La plantilla global compactada se aplica en instalaciones nuevas; si AGENTS.md ya existe se preserva incluso durante update, y se integra el cambio manualmente tras revisión. No aumentar el presupuesto nativo de skills sin evidencia. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales distintos del instalador explícitamente elegido ni publicación no autorizada.
 
 Estado y evidencias: [roadmap](vscode-migration.md), [calidad](context-evaluations.md).
 

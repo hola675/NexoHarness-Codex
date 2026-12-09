@@ -15,6 +15,9 @@ Versión 0.2.0 | 2026-12-09
 
 Las 24 referencias son adaptaciones originales de secciones y extractos; no equivalencia semántica exhaustiva. Las fuentes y blobs constan en catálogo. Selección por brecha, no por familia/agente ni carga masiva. Sin dependencias runtime nuevas. Las 25 restantes se han conciliado transversalmente (10 comunes, 5 contextuales, 6 complementarias y 4 de entrada/gestión). Se clarificaron fronteras de activación, entrega canónica, pruebas focalizadas e integración, sin referencias nuevas por cuota. Las 49 tienen adaptación documental; la equivalencia funcional y las mejoras de consumo siguen sin acreditarse.
 
+## Descubrimiento y consumo
+C08.1: revisión de las 49 descripciones; 13 compactadas con fronteras de activación y 36 conservadas. La descripción debe decir qué hace y cuándo aplica, exclusión solo si discrimina. Los cuerpos especializados y referencias se conservan; skill-authoring incorpora este criterio. Mediciones reproducibles en doctor y evidencia en [calidad](context-evaluations.md), no repetir cifras aquí. No confundir lista de metadatos con carga real ni aumentar presupuesto de Codex sin medir. Mantener catálogo global único y comprobar duplicados efectivos en los dos clientes.
+
 ## Evaluación vigente
 [49 registros](../evals/skills/cases.json) con activación, exclusión y criterio; 25 escenarios especializados (24 adaptaciones y nueva skill). Son definiciones NOT_RUN, no resultados. El test de inventario comprueba cobertura y unicidad, no comportamiento. Comparar baseline/candidato con mismo modelo, versión, entradas y permisos; distinguir descubrimiento, invocación, consulta, aplicación y efecto probado. Registrar selección, resultado, evidencia, tiempo y uso disponible. C05 utiliza el catálogo de 49 skills instalado globalmente y evalúa tareas representativas; no acredita comportamiento de todas. C06 incluye referencias y licencia; no copiar skills por proyecto ni duplicar marketplace.
 
