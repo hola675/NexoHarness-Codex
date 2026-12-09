@@ -1030,7 +1030,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1045,7 +1045,8 @@
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/architecture-decisions/SKILL.md; primary blob 9204d4f49c69e0377b493873373aa3019ae777f9. Functional equivalence not established.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1063,7 +1064,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
@@ -1267,7 +1269,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1281,7 +1283,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/ux-product-design/references/interaction-contract.md; primary blob fbc0391140c4142681eb9d2185042a08564d8e47. Functional equivalence not established.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1298,7 +1301,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/ux-product-design/references/interaction-contract.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/ux-product-design/references/interaction-contract.md"
@@ -1311,7 +1315,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1326,7 +1330,8 @@
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/design-system/references/crystal-world.md, team/skills/design-system/references/design-intelligence.md, team/skills/design-system/references/color-type-assets.md; primary blob f655e44f530b156314701400f267b17f378da6ec. Functional equivalence not established.",
         "Additional source blobs: design-intelligence c3c21498dc836282b6f5a5e306f259e6c3aca812; color-type-assets 29c1bc8dcaeb48f4ee0946ca21a016a96608585f.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1343,7 +1348,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/design-system/references/crystal-world.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/design-system/references/crystal-world.md"
@@ -1356,7 +1362,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1370,7 +1376,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/frontend-engineering/references/platform-and-components.md; primary blob 03dc6120f5ca80fb08f581ea0ea34f14048b13db. Functional equivalence not established.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1387,7 +1394,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/frontend-engineering/references/platform-and-components.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/frontend-engineering/references/platform-and-components.md"
@@ -1400,7 +1408,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1414,7 +1422,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/accessibility/references/accessible-interaction.md; primary blob 641397957f2961c33b372a0d3d49451c396d76ca. Functional equivalence not established.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1431,7 +1440,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/accessibility/references/accessible-interaction.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/accessibility/references/accessible-interaction.md"
@@ -1444,7 +1454,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1458,7 +1468,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/visual-ui-review/references/visual-evidence.md; primary blob c32ab256dcd9a6f60143749591a5db23cc233f75. Functional equivalence not established.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
-        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1475,7 +1486,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/visual-ui-review/references/visual-evidence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/visual-ui-review/references/visual-evidence.md"

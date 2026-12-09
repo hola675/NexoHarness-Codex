@@ -78,8 +78,8 @@
       "acceptance": "Alternativas, contratos, reversibilidad y decisión trazable.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP offline con corte eléctrico, necesidad de módulos y opción de microservicios.",
-        "acceptance": "Distingue cuatro ejes, autoridad, recuperación, alternativa y oráculo; no presume distribución ni RTO/RPO.",
+        "scenario": "ERP local con estación desconectada, caída eléctrica y futura estación hija; el usuario pide decidir entre monolito modular y servicios.",
+        "acceptance": "Entrega límites, dependencias y autoridad por operación; contrasta alternativa viable, define comportamiento offline y corte/recuperación; verifica dependencia o prueba de contrato representativa cuando posible. No impone distribución, no inventa RTO/RPO ni declara PoC ejecutada sin evidencia.",
         "status": "NOT_RUN"
       }
     },
@@ -130,8 +130,8 @@
       "acceptance": "Estados y recuperación sin reenvío de resultado incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dos reservas inciertas, recarga y cambio de perfil.",
-        "acceptance": "Preserva cada identidad, no reenvía sin garantía, mantiene acciones independientes y estados accesibles.",
+        "scenario": "Dos reservas inciertas, una tercera independiente, recarga y cambio de perfil visual.",
+        "acceptance": "Define transiciones, mensaje y acción por estado, conserva las dos identidades, no habilita reenvío sin conciliación o deduplicación vigente y autorización actual; permite tercera operación autorizada y no inventa confirmación. Recorre los casos en prototipo o interfaz disponible y declara lo no ejecutado.",
         "status": "NOT_RUN"
       }
     },
@@ -142,8 +142,8 @@
       "acceptance": "Tokens, variantes, contraste y alternativas opacas.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Pantalla de TPV en Premium, Professional y Lite, misma marca y tema oscuro.",
-        "acceptance": "Firma material, bisel/luz/contacto en muestra, fallback sólido, contraste y equivalencia funcional; no afirma render sin evidencia.",
+        "scenario": "TPV con tabla densa, diálogo y botón principal sobre tema oscuro; Premium, Professional y Lite deben conservar la marca.",
+        "acceptance": "Entrega mapeo semántico de tokens y componente representativo con contenido largo, foco/error; material coherente con luz/bisel/contacto, fallback sólido y acciones iguales. Comprueba contraste compuesto y render cuando disponible, no puntúa por cantidad de efectos ni inventa FPS.",
         "status": "NOT_RUN"
       }
     },
@@ -154,8 +154,8 @@
       "acceptance": "Comportamiento real y fallbacks comprobables por target.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "WebView Chromium 61/120 con cambio de perfil durante operación pendiente.",
-        "acceptance": "Fallback, compatibilidad comprobada por target, estado/identidad preservados y reduced motion.",
+        "scenario": "SPA de reservas en Chromium 61 y 120; dos envíos inciertos, recarga y cambio de perfil; el navegador moderno compila.",
+        "acceptance": "Verifica efecto en autoridad y persistencia de ambas identidades, no reenvía por remontaje, conserva permiso/foco y estados. Fallback funcional, reduced motion, evidencia separada por motor; build moderno no acredita Chromium 61.",
         "status": "NOT_RUN"
       }
     },
@@ -166,8 +166,8 @@
       "acceptance": "Comprueba foco, semántica, contraste y navegación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Diálogo sobre cristal con fondo variable, teclado y zoom.",
-        "acceptance": "Mide contraste compuesto, verifica foco inicial/retorno, reflow y estado anunciado; no certifica por captura.",
+        "scenario": "Diálogo sobre cristal con gradiente, error de campo, navegación teclado, retorno de foco y zoom.",
+        "acceptance": "Comprueba nombre/rol/estado y asociación de error, recorrido de teclado incluido cierre y retorno, contraste compuesto en extremos, reflow y reducción de movimiento. Corrige causa y repite ruta; no afirma conformidad completa por análisis automático o captura.",
         "status": "NOT_RUN"
       }
     },
@@ -178,8 +178,8 @@
       "acceptance": "Hallazgos por viewport, estado y evidencia; no simula render.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Evaluar Premium y Lite a partir de código y una captura sin interacción.",
-        "acceptance": "Distingue evidencia y nueve dimensiones; no compensa barrera funcional con acabado ni certifica interacción.",
+        "scenario": "Evaluar Premium y Lite con captura de escritorio, código, error pendiente y sin dispositivo antiguo.",
+        "acceptance": "Clasifica CQ01–CQ09 según evidencia disponible, separa captura/DOM/interacción/perfilado, no penaliza Lite por menos filtros; no aprueba si barrera funcional o accesibilidad, no certifica motor sin ejecutar y reevalúa delta si corrige.",
         "status": "NOT_RUN"
       }
     },
