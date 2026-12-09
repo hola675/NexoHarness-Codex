@@ -2077,7 +2077,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/technical-documentation/SKILL.md v0.12.4, blob ec5f6364193666c0b7c57b2e0b75d0813d2648fb; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Original selective adaptation of team/skills/technical-documentation/references/research-documentation-intelligence.md; source blob 9ffd0fa35c2c2e94dd173b5f1217249af20f3c78. Functional equivalence not established.",
-        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5."
+        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5.",
+        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2090,7 +2091,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/technical-documentation/references/research-documentation-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/technical-documentation/references/research-documentation-intelligence.md"
@@ -2116,7 +2121,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/editorial-writing/SKILL.md v0.12.1, blob 8f9048e9e7d224264fdf9f1f74f9b8cec6636d55; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Original selective adaptation of team/skills/editorial-writing/references/editorial-intelligence.md; source blob d58b722e6e540bb9569db3c7fa26dcd06ad7a425. Functional equivalence not established.",
-        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5."
+        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5.",
+        "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2129,7 +2135,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/editorial-writing/references/editorial-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/editorial-writing/references/editorial-intelligence.md"

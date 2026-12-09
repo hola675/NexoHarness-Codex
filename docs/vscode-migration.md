@@ -1,10 +1,10 @@
 # Migración NexoHarness Codex — VS Code
-Versión 0.28.0 | 2026-12-09
+Versión 0.29.0 | 2026-12-09
 
 ## Estado y decisión
 Superficies objetivo: extensión oficial Codex en VS Code Stable y Codex CLI, Windows local; GPT-6 Luna si está disponible. Decisión explícita del usuario: Desktop fuera del alcance y no bloquea entrega. Instalación global de usuario compartida, no por proyecto. Motor y agentes nativos, sin orquestador externo ni API de pago obligatoria. Codex principal dirige, implementa, asigna recursos exclusivos e integra; los nueve especialistas pueden escribir y probar dentro de permisos efectivos, los tres perfiles genéricos sirven de alternativa. Configuración inicial: límite de dos subagentes según configuración existente; comprobar comportamiento real en IDE. No simular delegación ni ampliar permisos. Fuente de referencia: Kilo-Global-Harness, sin copiar su runtime. Evidencia CLI/desktop histórica no certifica IDE.
 
-Base instalable 0.11.0; candidato experimental 0.12.0 (C09.5d): 49 skills (45 migradas y 4 adicionales), 24 referencias especializadas, 12 perfiles. [Catálogo](../catalog/components.json) y [evaluación](skills-migration.md). Nueva política transversal: hasta diez documentos canónicos activos, estado vigente e historial mínimo; pruebas focalizadas durante implementación, integración y consolidación en suites existentes, registro único de calidad vigente. Aplicada al propio repositorio mediante diez fuentes activas y redirecciones breves para rutas anteriores; eliminación física pendiente de verificar consumidores.
+Base instalable 0.11.0; candidato experimental 0.12.0 (C09.5e): 49 skills (45 migradas y 4 adicionales), 24 referencias especializadas, 12 perfiles. [Catálogo](../catalog/components.json) y [evaluación](skills-migration.md). Nueva política transversal: hasta diez documentos canónicos activos, estado vigente e historial mínimo; pruebas focalizadas durante implementación, integración y consolidación en suites existentes, registro único de calidad vigente. Aplicada al propio repositorio mediante diez fuentes activas y redirecciones breves para rutas anteriores; eliminación física pendiente de verificar consumidores.
 
 ## Roadmap vivo
 | Fase | Entrega | Estado |
@@ -13,21 +13,21 @@ Base instalable 0.11.0; candidato experimental 0.12.0 (C09.5d): 49 skills (45 mi
 | C07.1–C07.5 | Especialización de nueve agentes y política documental/calidad | Preparada; equivalencia y evaluación funcional pendientes |
 | C07.6 | Conciliación transversal y consolidación documental propia | Implementado: diez fuentes activas, 25 skills transversales conciliadas; nueva CI y runtime pendientes |
 | C08 | Native First, descubrimiento y consumo | C08.1 PASS; C08.2 Goal, coordinación y recuperación nativas preparadas, CI de procedimientos PASS; runtime pendiente. C08.3 evaluación y resumidor JSONL PASS; sin hooks por defecto; uso real pendiente |
-| C09 | Optimización lingüística: STE interno, salidas en español | C09.1 y C09.2 PASS (48301190708); C09.3a Atlas/Lumen PASS (48301816582); C09.3b Nexo/Prisma PASS (48302422912); C09.3c Forja PASS (48303353800); C09.3d Veritas/Bastión PASS (48314417081); C09.3e Faro/Ágora PASS (48315042399); C09.4a PASS (48317007944); C09.4b PASS (48317821066): 49 skills, doce perfiles y AGENTS global. C09.5a PASS (48319133867); C09.5b PASS (48321258002); C09.5c PASS (48325855126); C09.5d: 22 de 24 referencias especializadas migradas; CI propia/runtime pendientes. Siguiente: Faro/Ágora |
+| C09 | Optimización lingüística: STE interno, salidas en español | C09.1 y C09.2 PASS (48301190708); C09.3a Atlas/Lumen PASS (48301816582); C09.3b Nexo/Prisma PASS (48302422912); C09.3c Forja PASS (48303353800); C09.3d Veritas/Bastión PASS (48314417081); C09.3e Faro/Ágora PASS (48315042399); C09.4a PASS (48317007944); C09.4b PASS (48317821066): 49 skills, doce perfiles y AGENTS global. C09.5a PASS (48319133867); C09.5b PASS (48321258002); C09.5c PASS (48325855126); C09.5d PASS (48326818904); C09.5e: 24/24 referencias especializadas migradas; CI propia/runtime pendientes. Siguiente: C09.5f auxiliares MIT |
 | C05 | Piloto CLI y VS Code: modelo, delegación, escritura, pruebas, continuidad | NOT_RUN; [protocolo](vscode-pilot.md) |
 | C06 | Instalación global de usuario, retiro y actualización recuperable | Instalador y recuperación PASS; C06.3 paquete global 0.11.0 y lanzador publicados en rama, CI de distribución PASS (48296407162); runtime pendiente |
 
 ## Evidencia vigente
-- Evidencia vigente centralizada en [calidad](context-evaluations.md). CI de recuperación C06.2, optimización C08.1 y C08.2 completa (5f849a7) PASS; C08.3 (0d3bd35) PASS; distribución 0.11.0 PASS; C09.1–C09.5c PASS; C09.5d requiere CI propia. El piloto aún no se ejecutó en VS Code; modelo y delegación no certificados.
+- Evidencia vigente centralizada en [calidad](context-evaluations.md). CI de recuperación C06.2, optimización C08.1 y C08.2 completa (5f849a7) PASS; C08.3 (0d3bd35) PASS; distribución 0.11.0 PASS; C09.1–C09.5d PASS; C09.5e requiere CI propia. El piloto aún no se ejecutó en VS Code; modelo y delegación no certificados.
 - Base instalable en work/vscode-coordinated-team, PR #1; C09 en research/c09-language-benchmark, aislada. MAIN sin fusionar. No publicar como release certificado; instalación global de usuario es la decisión autorizada, ejecución real en equipo aún pendiente.
 
 ## Próxima acción
 Continuar C09 por bloques, medir y revisar fidelidad antes de promover. Mantener artefacto 0.11.0 intacto. Instalar núcleo global 0.11.0 y ejecutar C05 con catálogo, delegación, Goal y continuidad en ambos clientes. MCP, plugins externos y add-ons quedan para fase posterior, tras validar el núcleo. No introducir hooks ni OTel sin carencia reproducible; si el piloto demuestra una, evaluar el mínimo mecanismo nativo. Ejecutar piloto C05 en IDE y CLI antes de certificar o fusionar; usar capacidades nativas antes de añadir infraestructura. Retirar redirecciones solo tras comprobar consumidores. No crear nuevos informes por fase; actualizar este estado y registro de cambios mínimo. Fuentes técnicas y versiones viven en catálogo y referencias; Git conserva historial detallado.
 
 ## Cambios materiales recientes
-- C09.5d — 2026-12-09: seis referencias Veritas/Bastión en STE; oráculos, independencia, calidad y controles defensivos; CI pendiente.
+- C09.5e — 2026-12-09: dos referencias Faro/Ágora en STE; 86/86 archivos principales adaptados; CI y runtime pendientes.
+- C09.5d — 2026-12-09: seis referencias Veritas/Bastión en STE; CI PASS, runtime pendiente.
 - C09.5c — 2026-12-09: cinco referencias Forja en STE; CI PASS, runtime pendiente.
 - C09.5b — 2026-12-09: cinco referencias Nexo/Prisma en STE; CI PASS, runtime pendiente.
 - C09.5a — 2026-12-09: seis referencias Atlas/Lumen en STE; CI PASS, runtime pendiente.
-- C09.4b — 2026-12-09: doce skills restantes en STE; 49/49 implementadas, MIT conservada, CI PASS, runtime pendiente.
 Historial detallado en Git, incluyendo especialización Atlas/Lumen 0.4.0 y base anterior.
