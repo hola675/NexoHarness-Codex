@@ -1,5 +1,10 @@
 # Historial de migración VS Code
 
+## Plugin 0.3.0 — 2026-12-09
+- 39 nuevas adaptaciones originales concisas; cobertura del inventario Kilo 45/45, total 48 skills del plugin.
+- Selección por necesidad, matriz de familias y roadmap C07 de evaluación. Sin nuevos MCP ni dependencias.
+- Se preservan las seis adaptaciones C03; no se certifica equivalencia ni invocación IDE. CI nueva pendiente.
+
 ## C04 — 2026-12-09
 - Plantillas portátiles AGENTS.md y PROJECT-STATE.md, preparador Python 3.11+ y fixture sintético con pruebas de aceptación.
 - Piloto C05 documentado; nueve especialistas, ocho skills propias, sin nuevas dependencias ni servicios.

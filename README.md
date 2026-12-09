@@ -54,3 +54,5 @@ La prioridad nueva es un equipo coordinado de implementación en VS Code sobre W
 C03 (2026-12-09): plugin candidato 0.2.0 con seis skills de coordinación e ingeniería adicionales (nueve en total); selección bajo demanda. La comprobación de paquete de 0.1.0 es histórica; la nueva versión requiere nueva verificación. Consultar el roadmap de migración antes de instalar.
 
 C04 (2026-12-09): [piloto VS Code local](docs/vscode-pilot.md), con plantilla de proyecto, estado de continuidad y preparación reproducible sin marketplace. El preparador y el runtime todavía requieren ejecución verificada.
+
+Catálogo ampliado (plugin candidato 0.3.0): [45 habilidades adaptadas de Kilo + 3 de Codex](docs/skills-migration.md). C05 sigue siendo piloto reducido; la revisión funcional individual y distribución completa están pendientes.

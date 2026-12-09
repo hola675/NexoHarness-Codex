@@ -42,3 +42,7 @@ Use this skill when the user asks to plan or carry out software work and the pro
 ## Procedimientos especializados (v0.3.0, 2026-12-09)
 
 Usa bajo demanda: team-routing para reparto complejo; team-task-contract para delegación no trivial; team-coordination para ejecución concurrente/dependiente; team-context-recovery para pérdida de contexto; implementation-discipline para construcción material; focused-testing para garantías y regresiones. No cargar todas por defecto ni repetir el flujo base. Si no están disponibles, aplica AGENTS.md y el mecanismo nativo. Las skills no conceden permisos.
+
+## Selección del catálogo ampliado (v0.4.0)
+
+Selecciona según el resultado y la incertidumbre real, no por el nombre del agente. Las skills comunes cubren dirección y ejecución; las especializadas cubren garantías del dominio; las contextuales se activan ante hechos desconocidos; las complementarias solo ante una brecha de razonamiento o eficiencia que no cubre el procedimiento principal. No cargues el catálogo completo ni encadenes skills por referencias. El flujo general ya cubre coordinación sencilla. Las descripciones nativas son la entrada de selección; consultar docs/skills-migration.md solo durante mantenimiento del harness, no como dependencia runtime.

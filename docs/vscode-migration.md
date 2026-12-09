@@ -1,5 +1,5 @@
 # Migración NexoHarness Codex — VS Code
-Versión 0.3.0 | 2026-12-09
+Versión 0.4.0 | 2026-12-09
 
 ## Decisión
 Superficie principal: extensión oficial Codex en VS Code Stable, Windows. Motor: Codex nativo. Modelo preferido GPT-6 Luna seleccionado por el usuario si está disponible en esa superficie. No requerir API de pago ni motor externo. La autorización del usuario prioriza el equipo coordinado, no permisos granulares por agente. Los cambios normales de implementación, pruebas y documentación dentro del alcance se ejecutan sin confirmación repetida. Las acciones externas o de mayor alcance conservan sus autorizaciones.
@@ -22,6 +22,7 @@ Fuente de referencia: https://github.com/hola675/Kilo-Global-Harness/blob/main/t
 | C04 | Continuidad mínima, plantilla portable y preparador del piloto | Implementado; ejecución pendiente |
 | C05 | Instalación piloto en proyecto desechable y prueba real VS Code Windows: modelo, delegación, ediciones independientes, revisión, recuperación | Protocolo preparado; runtime NOT_RUN |
 | C06 | Integración y distribución reversible; actualizar instalación y evidencias | Pendiente |
+| C07 | Evaluación individual de skills, referencias profundas y optimización por evidencia | Catálogo de 45 adaptaciones preparado; equivalencia pendiente |
 
 ## Prueba de aceptación C05
 Registrar versión de extensión y modelo seleccionado. Abrir un proyecto de prueba confiable, instalar perfiles mediante el instalador existente (primero -WhatIf), abrir sesión nueva y asignar dos cambios independientes con archivos distintos. Confirmar nombres de los agentes, sus resultados reales, diff final, tests, ausencia de sobrescrituras y continuidad al reabrir. Si la extensión no expone Luna o subagentes, registrar BLOCKED, no afirmar éxito ni sustituir modelo silenciosamente. Usar permisos normales del usuario sin intentar evadir el sandbox.
@@ -51,3 +52,7 @@ Formato consultado: https://developers.openai.com/plugins/build/skills y https:/
 Plantilla de instrucciones de proyecto independiente de las reglas de desarrollo del harness, registro mínimo opcional de continuidad y preparador reproducible para un destino nuevo. Se usan .codex/agents y .agents/skills locales, según https://learn.chatgpt.com/docs/agent-configuration/subagents y https://learn.chatgpt.com/docs/build-skills (consultadas 2026-12-09). El piloto no requiere instalar el marketplace. Se prueban nueve especialistas y ocho skills propias; los auxiliares y la skill de terceros se conservan en el producto pero no son necesarios para este ejercicio. No se añade Observer ni SQLite: no hay brecha de runtime demostrada. Ver [piloto](vscode-pilot.md). El preparador no certifica VS Code.
 
 Se añade la prueba automatizada tests/test_vscode_pilot.py y el workflow vscode-pilot-checks.yml para catálogo, preparación portable y empaquetado en Linux/Windows. Su publicación no equivale a ejecución exitosa; verificar los resultados del commit en GitHub Actions. El piloto IDE sigue NOT_RUN.
+
+## Catálogo ampliado
+
+Plugin candidato 0.3.0: 48 skills (45 correspondientes al inventario Kilo y tres previas de Codex). Se registran 39 adaptaciones originales adicionales por familia. Ver [matriz de migración](skills-migration.md). C05 mantiene su alcance mínimo de 8 skills y no certifica el resto. La CI del commit 213a31f3efdcc1d486db594858fe24df0d73d7ae concluyó success; la nueva revisión necesita su propia ejecución. Próximos pasos: comprobar CI del catálogo ampliado, preparar instalación completa y evaluar cada skill con casos reales.
