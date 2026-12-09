@@ -3,7 +3,7 @@ name: resource-optimization
 description: "Reduce desperdicio del trabajo de agentes, contexto, tiempo y herramientas; no rendimiento del producto."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -11,6 +11,6 @@ description: "Reduce desperdicio del trabajo de agentes, contexto, tiempo y herr
 - Elimina trabajo duplicado antes de paralelizar; usa búsqueda focalizada, referencias y resultados breves.
 - Reutiliza evidencia vigente y separa tareas independientes solo si compensa contexto/integración.
 - Adapta esfuerzo a riesgo y presupuesto autorizado; no cambiar modelo ni estimar tokens facturados sin datos.
-- Compara éxito, retrabajo y medidas disponibles; conserva garantías y fidelidad, no optimizar por cantidad de llamadas sola.
+- Compara éxito, retrabajo y medidas disponibles; conserva garantías y fidelidad, no optimizar por cantidad de llamadas sola. Optimiza flujo, delegación y duplicación de trabajo; context-budget trata volumen de entradas/salidas, focused-testing conserva equivalencia de pruebas y performance-profiling rendimiento del producto.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.

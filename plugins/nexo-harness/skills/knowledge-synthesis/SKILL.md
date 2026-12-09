@@ -3,7 +3,7 @@ name: knowledge-synthesis
 description: "Integra evidencias existentes heterogéneas que cambian una decisión; no para resumen rutinario."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -11,6 +11,6 @@ description: "Integra evidencias existentes heterogéneas que cambian una decisi
 - Agrupa hechos compatibles, conserva contradicciones y distingue evidencia independiente de repetición de la misma fuente.
 - No convertir varios informes en prueba objetiva.
 - Resuelve diferencias materiales con verificación focalizada si autorizada.
-- Entrega síntesis accionable con referencias recuperables, límites y pendientes; actualiza solo delta cuando cambia una fuente.
+- Entrega síntesis accionable con referencias recuperables, límites y pendientes; actualiza solo delta en fuente canónica cuando cambia una fuente. No convertir síntesis en documento adicional ni investigar de nuevo sin discrepancia material.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
