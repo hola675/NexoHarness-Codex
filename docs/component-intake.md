@@ -1,14 +1,5 @@
-# Candidate component intake
+# Retirado — referencia de compatibilidad
 
-Use `catalog/candidate-template.json` to record a skill, plugin, agent role, MCP server, or local utility before considering it for the runtime package.
+No es fuente canónica activa. Consultar [docs/skills-migration.md](../docs/skills-migration.md).
 
-```powershell
-node .\tools\check-candidate.mjs .\catalog\candidate-template.json
-node .\tools\check-candidate.mjs .\catalog\candidate-template.json --json
-```
-
-The checker reads one JSON file (up to 1 MiB) and writes its report to standard output. It performs no network access, source checkout, installer invocation, package installation, or file modification. The template intentionally reports blockers until its unknown values are replaced with verified evidence.
-
-The highest possible result is `READY_FOR_HUMAN_REVIEW`. It is not an approval or an instruction to install. The reviewer still decides whether the source is trustworthy, whether the license permits the intended use, whether the capability duplicates Codex or another included component, and whether its runtime and permissions fit the project.
-
-Record service-account requirements and network purposes explicitly. Account-backed services stay optional and require separate free-tier and terms checks. Do not place credentials or private project data in candidate records. Never run an unreviewed installer to inspect a source.
+[Contenido anterior en Git](https://github.com/hola675/NexoHarness-Codex/blob/479b3bfd7f623af99b11e9e01ef6c7cb6f03fac4/docs/component-intake.md). Se conserva esta ruta breve para no romper consumidores existentes; no añadir contenido nuevo.

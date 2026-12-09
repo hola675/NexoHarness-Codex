@@ -21,7 +21,7 @@
 
 ## Estado actual
 
-VS Code Windows es la prioridad. La rama de migración contiene 49 skills candidatas y doce perfiles (nueve especialistas y tres auxiliares). El paquete, la CI y el runtime tienen evidencias distintas; consultar docs/vscode-migration.md para estado y próxima acción. No trasladar PASS de la CLI anterior a la IDE.
+Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.md); las pruebas vigentes viven en docs/context-evaluations.md. No duplicar versiones, inventario o evidencias en estas instrucciones.
 
 ## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
 

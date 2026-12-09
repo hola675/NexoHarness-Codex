@@ -1,36 +1,35 @@
-# Installing NexoHarness into a Codex project
+# Instalación, distribución y operación
 
-Installation has two independent parts because Codex loads plugin skills and custom agents from different locations.
+## Piloto VS Code
+Usar [protocolo C05](vscode-pilot.md) para destino nuevo descartable. Copia local de nueve perfiles y nueve skills con referencia aprobada. No es instalador general; no toca globales. Confirmar descubrimiento e invocación en IDE y evitar duplicar skills si el plugin ya está instalado.
 
-## Plugin skills
-
-Add this repository as a local marketplace in Codex Desktop or the CLI, then install `nexo-harness`. The Codex CLI marketplace and cache path were verified in an isolated profile; the Desktop UI still needs a visual check. See [the compatibility record](codex-desktop-compatibility.md).
-
-## Project-scoped agent roles
-
-The Codex agent TOML files belong in the target project's `.codex/agents/` directory. Preview the planned change first:
-
+## Roles en proyecto existente
+Previsualizar y luego aplicar solo si el usuario autorizó el proyecto y se revisó el plan:
 ```powershell
 pwsh -NoProfile -File .\tools\install-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto -WhatIf
-```
-
-Install into a project after reviewing the preview:
-
-```powershell
 pwsh -NoProfile -File .\tools\install-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto
 ```
-
-The installer requires an existing project directory, refuses global Codex agent directories and symlinked paths, and does not overwrite a different profile with the same filename. It creates a project concurrency cap of two only when the target has no `.codex/config.toml`; an existing project config is preserved.
-
-Remove only unchanged NexoHarness role files with:
-
+Requiere destino existente; rechaza globales, enlaces y perfiles conflictivos; conserva configuración existente. La configuración de concurrencia se crea si falta. Retiro:
 ```powershell
 pwsh -NoProfile -File .\tools\remove-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto -WhatIf
 pwsh -NoProfile -File .\tools\remove-codex-agents.ps1 -TargetPath D:\Proyectos\MiProyecto
 ```
+Retira perfiles idénticos, conserva editados/config/directorios. No equiparar estas acciones con instalar/remover skills. Distribución completa para proyectos existentes (C06) pendiente.
 
-Removal preserves edited role files, `.codex/config.toml`, and directories. Reinstall from this repository to restore removed roles.
+## Plugin y paquete
+Marketplace repo-local .agents/plugins/marketplace.json apunta a plugins/nexo-harness. En CLI/Desktop compatible, agregar la fuente local, seleccionar e instalar nexo-harness y abrir sesión nueva según superficie; verificar visibilidad, origen y carga real. La copia de caché no es fuente editable. CLI histórica verificada con CODEX_HOME aislado; Desktop UI no verificada. No afirmar compatibilidad IDE por esa prueba.
+```powershell
+python .\tools\package_plugin.py
+python .\tools\package_plugin.py --output D:\ruta\nexo-harness.zip
+```
+Python 3.9+ para empaquetar; 3.11+ para preparador. ZIP contiene plugin.json, skills, soportes y avisos/licencias, no perfiles ni marketplace ni credenciales. Rechaza destino existente salvo --force explícito; valida listado, bytes, CRC, rutas, enlaces y catálogo. Orden y metadatos normalizados; el hash comprimido puede variar entre toolchains, comparar hashes internos. Firma, instalación y runtime son garantías distintas.
 
-## Piloto independiente para VS Code (C05)
+## Diagnóstico local
+```powershell
+node tools/validate-catalog.mjs
+node tools/doctor.mjs --json
+node tools/validate-providers.mjs
+```
+El doctor es inspección local, no acredita invocación. Proveedor inválido de prueba: `node tools/validate-providers.mjs catalog/providers-invalid-included.json` debe fallar por coste desconocido. No conectar proveedores por diagnóstico. Antes de actualización/retiro comprobar destino, propiedad, versión, conflictos y recuperación. Sin cambios globales o publicación no autorizados.
 
-Para un destino nuevo y descartable, usar el [preparador del piloto](vscode-pilot.md). Copia instrucciones, agentes y skills propias a las rutas de descubrimiento nativas, sin depender del marketplace ni modificar proyectos existentes. No es todavía un instalador general para proyectos existentes; ese alcance pertenece a C06.
+Estado y evidencias: [roadmap](vscode-migration.md), [calidad](context-evaluations.md).

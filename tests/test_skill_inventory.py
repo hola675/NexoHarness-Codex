@@ -1,5 +1,6 @@
 """Check evaluation coverage against the plugin catalog; not a runtime test."""
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -19,6 +20,45 @@ class SkillInventoryTests(unittest.TestCase):
                 self.assertTrue(case[key].strip(), (case["skill"], key))
             self.assertEqual(case["status"], "NOT_RUN",
                              "Store observed results separately; the matrix defines scenarios only")
+
+class CanonicalDocumentTests(unittest.TestCase):
+    def test_active_map_and_legacy_redirects(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("<!-- canonical-documents:start -->", 1)[1].split(
+            "<!-- canonical-documents:end -->", 1)[0]
+        paths = re.findall(r"^\- \[[^\]]+\]\(([^)]+)\)", section, re.M)
+        self.assertGreater(len(paths), 0)
+        self.assertLessEqual(len(paths), 10)
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertIn("README.md", paths)
+        self.assertIn("AGENTS.md", paths)
+        active = set(paths)
+        for relative in paths:
+            candidate = ROOT / relative
+            self.assertTrue(candidate.resolve().is_relative_to(ROOT), relative)
+            self.assertTrue(candidate.is_file(), relative)
+            self.assertFalse(candidate.read_text(encoding="utf-8").startswith("# Retirado —"), relative)
+        managed = list(ROOT.glob("*.md"))
+        for directory in ("docs", "tasks", "catalog"):
+            managed.extend((ROOT / directory).rglob("*.md"))
+        legal = {"THIRD-PARTY-NOTICES.md", "LICENSE.md", "NOTICE.md"}
+        for candidate in managed:
+            relative = candidate.relative_to(ROOT).as_posix()
+            if relative in active or relative in legal:
+                continue
+            content = candidate.read_text(encoding="utf-8")
+            self.assertTrue(content.startswith("# Retirado — referencia de compatibilidad"), relative)
+            self.assertLessEqual(len(content.splitlines()), 10, relative)
+            self.assertIn("Contenido anterior en Git", content)
+            links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", content)
+            local = [link for link in links if "://" not in link]
+            self.assertTrue(local, relative)
+            for link in local:
+                destination = (candidate.parent / link).resolve()
+                self.assertTrue(destination.is_relative_to(ROOT), relative)
+                self.assertTrue(destination.is_file(), (relative, link))
+                if destination.suffix == ".md":
+                    self.assertIn(destination.relative_to(ROOT).as_posix(), active)
 
 if __name__ == "__main__":
     unittest.main()

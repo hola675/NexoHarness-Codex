@@ -5,6 +5,9 @@ on:
       - '.codex/**'
       - '.agents/**'
       - 'catalog/**'
+      - '*.md'
+      - 'docs/**'
+      - 'tasks/**'
       - 'plugins/**'
       - 'templates/vscode/**'
       - 'evals/vscode-pilot/**'
@@ -35,7 +38,7 @@ jobs:
         run: node tools/validate-catalog.mjs
       - name: Verify portable preparation and negative fixture baseline
         run: python -B tests/test_vscode_pilot.py -v
-      - name: Verify skill evaluation inventory
+      - name: Verify skill and canonical document inventory
         run: python -B tests/test_skill_inventory.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip

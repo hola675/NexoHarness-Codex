@@ -1,19 +1,28 @@
 # NexoHarness Codex
 
-Harness local de ingeniería coordinada para la extensión oficial Codex en VS Code sobre Windows. Usa capacidades nativas, sin motor externo. La CLI y Desktop anteriores se conservan como referencia histórica.
+Harness local de ingeniería coordinada para la extensión oficial Codex en VS Code sobre Windows. Motor y agentes nativos, sin orquestador externo ni API de pago obligatoria.
 
-## Estado
-Plugin candidato 0.8.0: nueve especialistas, tres agentes auxiliares y 49 skills con carga selectiva, incluidas 24 referencias especializadas. Modelo preferido GPT-6 Luna si está disponible. CI de la corrección del piloto anterior PASS; nueva revisión y runtime IDE pendientes. [Estado y roadmap](docs/vscode-migration.md).
+## Mapa canónico vigente
+<!-- canonical-documents:start -->
+- [AGENTS.md](AGENTS.md) — Instrucciones de ingeniería.
+- [README.md](README.md) — Entrada y mapa canónico.
+- [SPEC.md](SPEC.md) — Alcance y requisitos.
+- [docs/architecture.md](docs/architecture.md) — Arquitectura y fronteras.
+- [docs/workforce.md](docs/workforce.md) — Equipo y coordinación.
+- [docs/skills-migration.md](docs/skills-migration.md) — Catálogo y evaluación de habilidades.
+- [docs/installing.md](docs/installing.md) — Instalación, empaquetado y operación.
+- [docs/vscode-pilot.md](docs/vscode-pilot.md) — Procedimiento de prueba de IDE.
+- [docs/context-evaluations.md](docs/context-evaluations.md) — Calidad, pruebas y evidencia vigente.
+- [docs/vscode-migration.md](docs/vscode-migration.md) — Estado, roadmap e historial mínimo.
+<!-- canonical-documents:end -->
 
-## Arranque y fuentes de verdad
-- [Reglas del repositorio](AGENTS.md), [catálogo](catalog/components.json) y [evaluación de skills](docs/skills-migration.md).
-- [Piloto local VS Code](docs/vscode-pilot.md), [instalación](docs/installing.md), [empaquetado](docs/packaging.md).
-- [Especificación previa](SPEC.md), [arquitectura](docs/architecture.md), [roles](docs/workforce.md), [avisos de terceros](THIRD-PARTY-NOTICES.md). Consolidación de documentación heredada pendiente; no declarar todos estos documentos vigentes sin conciliación.
+Estas diez fuentes son el conjunto activo. Los nombres antiguos se conservan temporalmente como redirecciones breves; no contienen una segunda versión del contrato. Los componentes, referencias de skills, manifests, tests, fixtures, plantillas y licencias son artefactos del producto, no documentos de gestión adicionales.
 
-Validar catálogo: `node tools/validate-catalog.mjs`. Doctor: `node tools/doctor.mjs`. Pruebas focalizadas del piloto: `python -B tests/test_vscode_pilot.py -v`. Inventario: `python -B tests/test_skill_inventory.py -v`. Empaquetar: `python tools/package_plugin.py`. Ejecutar desde raíz con runtimes compatibles.
+## Arranque
+Desde la raíz: `node tools/validate-catalog.mjs`; `node tools/doctor.mjs`; `python -B tests/test_skill_inventory.py -v`; `python -B tests/test_vscode_pilot.py -v`. Ver instalación y empaquetado en la fuente canónica correspondiente. Para conocer versión, revisión comprobada y próximos pasos, consultar el estado y la evidencia vigentes; no duplicarlos aquí.
 
 ## Política
-Hasta diez documentos canónicos activos por proyecto; estado vigente e historial mínimo. Durante implementación, pruebas focalizadas; al integrar, consolidar con suite existente sin perder regresiones o garantías. Un registro vigente de calidad, no certificados por fase. No autoaprobar cambios de permisos, reglas o componentes canónicos. No registrar secretos.
+Pruebas focalizadas durante implementación; al integrar, consolidar con la suite existente sin perder garantías. Actualizar fuentes canónicas en sitio, no crear informes por fase. No autoaprobar cambios de reglas/permisos, registrar secretos ni publicar sin autorización aplicable.
 
 ## Licencia
-Licencia propia pendiente de decisión; no se concede permiso general para reutilizar contenido propio. Componentes de terceros conservan licencias y avisos, incluida la adaptación MIT de Agent Harness Skills.
+Licencia propia pendiente de decisión; no se concede permiso general para reutilizar contenido propio. Componentes de terceros conservan sus licencias y [avisos](THIRD-PARTY-NOTICES.md), incluida la adaptación MIT de Agent Harness Skills.

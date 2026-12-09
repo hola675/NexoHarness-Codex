@@ -1,14 +1,27 @@
-# Context evaluation (local)
+# Calidad y evaluación vigente
 
-`tools/evaluate-context.mjs` compares two UTF-8 text artifacts and checks a user-curated list of decision-critical phrases. It is read-only, makes no network calls, writes no run history, and has no external dependencies.
+## Ciclo
+Durante cada incremento, identificar garantías y suite existentes, ejecutar selección focalizada, corregir y conservar regresiones únicas. Al integrar, incorporar casos útiles en la suite mantenida, consolidar equivalentes solo con evidencia, ejecutar vecinos y gates obligatorios. Un registro vigente aquí; no crear certificados por fase. Conservar evidencias de CI/release/auditoría necesarias y enlazarlas. No confundir ejecución estática, instalación, invocación y efecto.
 
+## Verificación y alcance
+| Garantía | Comprobación |
+|---|---|
+| Catálogo y paquete | node tools/validate-catalog.mjs; python tools/package_plugin.py --output <destino nuevo> |
+| Piloto portable | python -B tests/test_vscode_pilot.py -v |
+| Inventario de skills y documentos | python -B tests/test_skill_inventory.py -v |
+| IDE y continuidad | Protocolo [C05](vscode-pilot.md) |
+| Fidelidad de contexto | Evaluación literal local y posterior evaluación semántica comparable |
+| Proveedores/candidatos | Validadores locales; no instalación ni aprobación por checker |
+
+CI Windows/Linux del commit 479b3bfd7f623af99b11e9e01ef6c7cb6f03fac4: PASS ([ejecución](https://github.com/hola675/NexoHarness-Codex/actions/runs/48284822318)). Catálogo, preparación portable, inventario y empaquetado según workflow. Revisión C07.6 posterior requiere ejecución propia. C05 runtime, evaluación de comportamiento de skills y C06 instalación completa: NOT_RUN.
+
+Antecedente recuperable: 2026-10-26, CLI 0.164.0-alpha.11.1, marketplace y paquete de tres skills (8 archivos, SHA-256 fuente/caché iguales) en CODEX_HOME aislado; dos ZIP de la misma fuente con hash local igual en Python 3.14.9. Doctor/catalog y parser PowerShell comprobados entonces. No transfiere PASS al plugin actual ni demuestra Desktop/IDE. Evidencia detallada en Git de la revisión 479b3bf, docs/codex-desktop-compatibility.md y docs/packaging.md.
+
+## Contexto
 ```powershell
-node .\tools\evaluate-context.mjs .\evals\fixtures\baseline.txt .\evals\fixtures\candidate.txt .\evals\fixtures\required-facts.txt
-node .\tools\evaluate-context.mjs .\evals\fixtures\baseline.txt .\evals\fixtures\candidate.txt .\evals\fixtures\required-facts.txt --json
+node tools/evaluate-context.mjs evals/fixtures/baseline.txt evals/fixtures/candidate.txt evals/fixtures/required-facts.txt --json
 ```
+Lee UTF-8 (máximo 10 MiB por entrada), informa bytes, líneas y frases requeridas, falla si falta una frase en cualquiera de las entradas; sin red ni historial. Es cribado literal, no prueba de significado, calidad o tokens facturados. Fixtures sintéticas. Para una optimización real, comparar misma tarea, modelo, versión, entradas/permisos, resultado, fidelidad, errores, retrabajo y uso disponible. Preservar detalle recuperable. No afirmar ahorro sin medición.
 
-The tool reports file bytes, line counts, byte delta, and literal preservation of each required phrase. It exits nonzero if a required phrase is absent from either input. Inputs are capped at 10 MiB each. Pass project or user artifacts only when they are suitable to read locally; the tool neither redacts nor retains them.
-
-This is a screening measure, not a quality benchmark. A phrase may be preserved while its meaning changes, and a useful paraphrase may fail the exact-text check. A passing result does not establish semantic fidelity, task success, or billed-token savings. Before accepting any compression method, evaluate it on matched tasks with human-reviewed meaning, decision outcomes, errors, and task quality; preserve the raw artifact for recovery.
-
-The bundled example is synthetic and exists only to make the command reproducible. Do not use it to claim a measured product improvement.
+## Evaluaciones de skills
+Fuente: evals/skills/cases.json. Casos positivos, negativos y especializados son definiciones NOT_RUN, no certificados. Distinguir descubrimiento, invocación, consulta, aplicación y efecto real. Registrar resultados observados por criterio y revisión, no alterar definiciones para aprobar. Ver [catálogo](skills-migration.md).

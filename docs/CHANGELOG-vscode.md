@@ -1,9 +1,5 @@
-# Cambios materiales recientes
+# Retirado — referencia de compatibilidad
 
-- 0.8.0 — 2026-12-09: Faro/Ágora, documentación canónica (máximo diez), ciclo de pruebas focalizadas e integración/consolidación; piloto con nueve skills. CI de nueva revisión pendiente.
-- 0.7.0 — 2026-12-09: Veritas/Bastión, seis referencias. Fallo del piloto por archivo auxiliar; corregido en 60c5a98949e03ee2702c7414ec2e964b48446fa3, CI PASS.
-- 0.6.0 — 2026-12-09: Forja, cinco referencias.
-- 0.5.0 — 2026-12-09: Nexo/Prisma, cinco referencias.
-- 0.4.0 — 2026-12-09: Atlas/Lumen, seis referencias.
+No es fuente canónica activa. Consultar [docs/vscode-migration.md](../docs/vscode-migration.md).
 
-Estado vigente en [roadmap](vscode-migration.md); historial detallado en Git. No usar estas entradas como certificación de revisión actual.
+[Contenido anterior en Git](https://github.com/hola675/NexoHarness-Codex/blob/479b3bfd7f623af99b11e9e01ef6c7cb6f03fac4/docs/CHANGELOG-vscode.md). Se conserva esta ruta breve para no romper consumidores existentes; no añadir contenido nuevo.

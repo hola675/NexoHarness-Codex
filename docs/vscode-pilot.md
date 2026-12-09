@@ -24,7 +24,7 @@ Encargo para pegar en Codex:
 
 Abrir una nueva sesión de Codex en la misma carpeta. Pedir: «Continúa el proyecto desde el estado real y completa la tarea pendiente». Comprobar que solo añade documentación y que no reimplementa funciones ya verificadas.
 
-## Evidencia
+## Criterios de evidencia del piloto (NOT_RUN hasta ejecución real)
 | Criterio | Resultado inicial |
 |---|---|
 | Preparador: rutas y contenido copiados | NOT_RUN |
@@ -41,4 +41,4 @@ Registrar comandos, diff, versión y observación nativa, sin incluir historial 
 
 Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 25 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
 
-La CI C07.4 falló en Windows y Linux porque focused-testing pasó a declarar un archivo auxiliar. El preparador ahora admite exactamente la referencia Markdown revisada, conserva rechazo de referencias desconocidas y comprueba copia byte a byte; no se omite la prueba. La corrección en 60c5a98949e03ee2702c7414ec2e964b48446fa3 pasó CI en Windows y Linux. La revisión actual requiere su propia ejecución.
+La evidencia vigente del preparador y CI se mantiene en [calidad](context-evaluations.md). Esta guía no acumula resultados por ejecución.
