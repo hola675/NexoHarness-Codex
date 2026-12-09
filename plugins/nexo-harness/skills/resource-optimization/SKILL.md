@@ -1,9 +1,9 @@
 ---
 name: resource-optimization
-description: "Reduce desperdicio del trabajo de agentes, contexto, tiempo y herramientas; no rendimiento del producto."
+description: "Reduce retrabajo y coste de coordinación, herramientas y agentes; no volumen de contexto aislado."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Procedimiento
 

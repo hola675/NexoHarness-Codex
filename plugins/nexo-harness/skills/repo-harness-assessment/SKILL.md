@@ -1,6 +1,6 @@
 ---
 name: repo-harness-assessment
-description: Assess whether a repository gives Codex clear instructions, safe edit boundaries, useful validation, and reviewable evidence; recommend the smallest useful harness improvement.
+description: "Assess missing or conflicting Codex repo instructions, edit boundaries and validation; not routine onboarding."
 ---
 
 # Repo Harness Assessment

@@ -70,7 +70,8 @@
         "Included the required references and corrected the missing profile-file path.",
         "Kept only the local MIT notice; no runtime scripts or external services are included.",
         "Clarified activation boundary and corrected relative MIT license reference.",
-        "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged."
+        "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged."
       ],
       "evidence": {
         "upstreamReview": "passed",
@@ -83,9 +84,10 @@
         "currentVscodeInvocation": "pending",
         "transversalConsolidation": "prepared",
         "currentPackageVerification": "pending",
-        "functionalEquivalence": "pending"
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized"
       },
-      "adaptationVersion": "0.2.2"
+      "adaptationVersion": "0.2.3"
     },
     {
       "id": "context-budget",
@@ -823,7 +825,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -835,7 +837,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/requirements-acceptance/SKILL.md v0.3.0, blob 907478044c2c6a1fe8e7650e14eec79bc5668580; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Requisitos vigentes y criterios delta sin informes."
+        "C07.6: Requisitos vigentes y criterios delta sin informes.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -845,7 +848,8 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "discoveryDescription": "optimized"
       }
     },
     {
@@ -855,7 +859,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -867,7 +871,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/architecture-decisions/SKILL.md v0.9.1, blob 9204d4f49c69e0377b493873373aa3019ae777f9; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/architecture-decisions/SKILL.md; primary blob 9204d4f49c69e0377b493873373aa3019ae777f9. Functional equivalence not established."
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/architecture-decisions/SKILL.md; primary blob 9204d4f49c69e0377b493873373aa3019ae777f9. Functional equivalence not established.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -877,7 +882,9 @@
         "functionalEquivalence": "pending",
         "deepReferenceAdaptation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "discoveryDescription": "optimized",
+        "currentVscodeInvocation": "pending"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
@@ -1021,7 +1028,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1033,7 +1040,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/skill-authoring/SKILL.md v0.3.0, blob e07a4c5f90a9045677705ea1249b6f868167fa5f; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Optimización de catálogo, activación y evaluación existente."
+        "C07.6: Optimización de catálogo, activación y evaluación existente.",
+        "C08.1: concise descriptions by activation boundary and measured fidelity; no arbitrary quota."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1949,7 +1957,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1961,7 +1969,8 @@
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/resource-optimization/SKILL.md v0.2.1, blob a4ab0d47239e01ba8b966d40fae08f7624a16a51; familia complementaria.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
-        "C07.6: Separa consumo operativo, contexto, calidad y rendimiento."
+        "C07.6: Separa consumo operativo, contexto, calidad y rendimiento.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1971,7 +1980,8 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "discoveryDescription": "optimized"
       }
     },
     {

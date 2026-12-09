@@ -1,9 +1,9 @@
 ---
 name: architecture-decisions
-description: "Selecciona o evoluciona arquitectura ante decisiones estructurales, contratos o despliegue; no para ajustes locales."
+description: "Decide estructura, fronteras, dependencias o topología de despliegue; no ajustes locales."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Procedimiento
 

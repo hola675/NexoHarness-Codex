@@ -1,9 +1,9 @@
 ---
 name: requirements-acceptance
-description: "Define requisitos y criterios comprobables ante funcionalidad nueva, ambigüedad o cambios de comportamiento; no selecciona arquitectura."
+description: "Define requisitos, reglas y criterios comprobables ante cambios funcionales; no decide arquitectura."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Versión 0.3.0 | 2026-12-09 -->
 
 # Procedimiento
 
