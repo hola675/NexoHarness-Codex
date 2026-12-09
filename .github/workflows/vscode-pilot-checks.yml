@@ -6,6 +6,7 @@ on:
       - '.agents/**'
       - 'catalog/**'
       - '*.md'
+      - 'NexoHarness.cmd'
       - 'docs/**'
       - 'tasks/**'
       - 'plugins/**'
@@ -28,6 +29,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -42,3 +45,14 @@ jobs:
         run: python -B tests/test_skill_inventory.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
+      - name: Build and verify global Windows installation candidate
+        if: runner.os == 'Windows'
+        run: python tools/package-global.py --output "${{ runner.temp }}/nexo-global" --smoke
+      - name: Publish verified installation candidate
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexoHarness-Global-Windows
+          path: ${{ runner.temp }}/nexo-global/*
+          if-no-files-found: error
+          retention-days: 30
