@@ -112,6 +112,9 @@ class GlobalInstallTests(unittest.TestCase):
             self.assertEqual(config.read_text(encoding="utf-8"), "# existing settings\n")
             self.assertEqual(instructions.read_text(encoding="utf-8"), "# existing instructions\n")
             self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "NOT_MANAGED")
+            reinstalled = self.invoke(home, "install")
+            self.assertEqual(reinstalled.returncode, 0, reinstalled.stderr)
+            self.assertEqual(json.loads(self.invoke(home, "remove").stdout)["status"], "REMOVED")
 
     def test_global_collision_refuses_before_write(self):
         with tempfile.TemporaryDirectory() as temp:

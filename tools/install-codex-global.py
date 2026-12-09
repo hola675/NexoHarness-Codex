@@ -170,10 +170,17 @@ def run(action):
         conflicts = [key for key in files if destination(key, home, codex).exists()]
         if conflicts:
             raise ValueError("existing unowned files; no adoption or overwrite: " + ", ".join(conflicts))
-        # Also refuse preexisting skill directories, including ones with only references.
+        # Empty directories left by a previous removal are harmless. Never mix
+        # managed files with preexisting skill content or linked directories.
         for key in files:
-            if key.endswith("/SKILL.md") and destination(key, home, codex).parent.exists():
-                raise ValueError(f"existing skill directory requires reconciliation: {key}")
+            if key.endswith("/SKILL.md"):
+                directory = destination(key, home, codex).parent
+                if directory.exists():
+                    for current, dirs, names in os.walk(directory, followlinks=False):
+                        for child in dirs + names:
+                            checked(Path(current) / child)
+                        if names:
+                            raise ValueError(f"existing skill directory requires reconciliation: {key}")
         record = {"schema": 1, "version": json.loads(source("plugins/nexo-harness/plugin.json"))["version"],
                   "files": {key: digest(data) for key, data in sorted(files.items())}}
         result = {"status": "PREVIEW" if action == "preview" else "INSTALLED",
