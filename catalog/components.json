@@ -1730,7 +1730,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1744,7 +1744,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/desktop-tauri/references/native-platforms.md; source blob 1f4a6314221a2d11af5a96eca18d6090e328619f. Functional equivalence not established.",
         "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5.",
-        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees."
+        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees.",
+        "C09.6b.3: operational diagnostic and implementation sequence, target-specific tools and observable acceptance; preserve authority, recovery and existing specialized knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1761,7 +1762,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/desktop-tauri/references/native-platforms.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/desktop-tauri/references/native-platforms.md"
@@ -1774,7 +1776,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1788,7 +1790,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/windows-powershell/references/windows-automation.md; source blob 4282ab5c933de0ca85e497b18fc6856797ada6e7. Functional equivalence not established.",
         "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5.",
-        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees."
+        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees.",
+        "C09.6b.3: operational diagnostic and implementation sequence, target-specific tools and observable acceptance; preserve authority, recovery and existing specialized knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1805,7 +1808,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/windows-powershell/references/windows-automation.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/windows-powershell/references/windows-automation.md"
@@ -1818,7 +1822,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1832,7 +1836,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/linux-infrastructure/references/linux-operations.md; source blob cfa7189ed5c42df951accd82a853bb449247f3c3. Functional equivalence not established.",
         "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5.",
-        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees."
+        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees.",
+        "C09.6b.3: operational diagnostic and implementation sequence, target-specific tools and observable acceptance; preserve authority, recovery and existing specialized knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1849,7 +1854,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/linux-infrastructure/references/linux-operations.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/linux-infrastructure/references/linux-operations.md"
@@ -1862,7 +1868,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1876,7 +1882,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/devops-ci/references/delivery-intelligence.md; source blob 8e7a204364f448119fec84ab29053047ed1a7a34. Functional equivalence not established.",
         "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5.",
-        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees."
+        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees.",
+        "C09.6b.3: operational diagnostic and implementation sequence, target-specific tools and observable acceptance; preserve authority, recovery and existing specialized knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1893,7 +1900,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/devops-ci/references/delivery-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/devops-ci/references/delivery-intelligence.md"
@@ -1906,7 +1914,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1920,7 +1928,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/performance-profiling/references/performance-intelligence.md; source blob 22cbe1c07f35b9e0b96c99f6f60025de2d5a22e5. Functional equivalence not established.",
         "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5.",
-        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees."
+        "C09.5c: reference translated to compact technical English; retain target-specific compatibility, native boundaries, authorization, uncertain-operation recovery, release integrity, trust and measurement guarantees.",
+        "C09.6b.3: operational diagnostic and implementation sequence, target-specific tools and observable acceptance; preserve authority, recovery and existing specialized knowledge."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1937,7 +1946,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/performance-profiling/references/performance-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/performance-profiling/references/performance-intelligence.md"

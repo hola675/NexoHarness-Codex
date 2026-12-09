@@ -250,8 +250,8 @@
       "acceptance": "Capabilities, IPC, target y build verificados por separado.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Tauri 2 Windows + Android TPV: Cargo falla por TLS, WebView antiguo y actualización firmada.",
-        "acceptance": "Separa etapas, identifica proxy/CA sin debilitar TLS, capacidades mínimas, matriz por target y evidencia de instalación/actualización.",
+        "scenario": "Tauri 2 Windows y Android TPV: Cargo falla por TLS, WebView antiguo, comando IPC con acceso restringido y actualización firmada.",
+        "acceptance": "Localiza etapa y causa de compilación con evidencia de proxy/CA sin debilitar TLS; implementa IPC autorizado y prueba rechazo; separa Windows/Android y compatibilidad WebView por target; identifica artefacto final, firma, preservación de datos y retorno. Declara dispositivo, instalación y actualización no ejecutados si faltan.",
         "status": "NOT_RUN"
       }
     },
@@ -262,8 +262,8 @@
       "acceptance": "Preview, errores nativos, rutas y pruebas de no sobrescritura.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Instalador CMD/PS 5.1/7 con ruta Unicode, WhatIf, fallo parcial y hotspot con proxy por proceso.",
-        "acceptance": "Preview sin efectos, no sobrescribe ajenos, exit code fiel, reconciliación y prueba por capa en cliente real.",
+        "scenario": "Instalador CMD/PS 5.1/7 con ruta Unicode, archivo ajeno, WhatIf, fallo nativo parcial y hotspot que no comparte proxy por proceso.",
+        "acceptance": "Verifica preview sin efectos, rechazo de colisión, exit code fiel, repetición y recuperación sin sobrescribir ajenos; separa DNS/TCP/proxy/TLS y comprueba cliente real o declara ausencia. No modifica controles globales sin autorización ni certifica PS 5.1 desde parser 7.",
         "status": "NOT_RUN"
       }
     },
@@ -274,8 +274,8 @@
       "acceptance": "Diagnóstico por capas y cambio reversible autorizado.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Servicio Linux activo pero no funcional tras restauración de respaldo anterior a revocación.",
-        "acceptance": "Diagnóstico por capas y estado efectivo; conserva barrera de retorno hasta conciliar datos, permisos y efectos; no reinicia ni relaja controles por rutina.",
+        "scenario": "Servicio Linux activo pero operación falla desde un cliente tras restaurar respaldo anterior a revocación; dependencia inaccesible y disco limitado.",
+        "acceptance": "Diagnostica servicio, almacenamiento, dependencia y conexión por capas; conserva evidencia y el gate de retorno hasta conciliar permisos, datos y efectos. Valida corrección mínima y operación desde cliente autorizado, sin reinicio rutinario ni relajar controles; separa comprobaciones no ejecutadas.",
         "status": "NOT_RUN"
       }
     },
@@ -286,8 +286,8 @@
       "acceptance": "Versiones, permisos mínimos, checks y artefactos.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "PR no confiable, build Windows/Linux y promoción de artefacto tras gate fallido o paquete firmado distinto.",
-        "acceptance": "Separa privilegios, valida procedencia/digest del artefacto final y bloquea promoción incompleta; no oculta skips ni fallos.",
+        "scenario": "PR no confiable con matriz Windows/Linux, caché y job privilegiado; gate fallido y paquete final firmado con digest distinto.",
+        "acceptance": "Inspecciona flujo de confianza y privilegios, separa jobs y datos no confiables, comprueba lockfile/target, ejecuta gates existentes y verifica identidad del artefacto final. Bloquea promoción fallida/incompleta, no transfiere hash ni PASS del paquete anterior; distingue build/instalación/runtime.",
         "status": "NOT_RUN"
       }
     },
@@ -298,8 +298,8 @@
       "acceptance": "Baseline comparable, cuello y medición posterior.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "TPV con arranque lento, CPU baja y memoria creciente; comparación frío/caliente en WebView.",
-        "acceptance": "Baseline comparable, separa espera de CPU y retención de caché, mide target y resultado funcional; no inventa mejora ni activa telemetría por defecto.",
+        "scenario": "TPV con arranque lento, CPU baja y memoria creciente; se propone optimizar WebView con caché y menos efectos visuales.",
+        "acceptance": "Fija dispositivo, revisión, escenario frío/caliente y resultado funcional, mide baseline y discrimina esperas de CPU, caché de fuga y render de IPC. Aplica cambio mínimo y compara muestras equivalentes con errores, memoria y coste; conserva accesibilidad/función. No afirma mejora si no hay medición comparable.",
         "status": "NOT_RUN"
       }
     },
