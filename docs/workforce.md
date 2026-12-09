@@ -25,5 +25,9 @@ Preferencia del usuario: GPT-6 Luna para tareas acotadas y de alto volumen. GPT-
 - El revisor puede corregir como escritor asignado; si independencia es requisito, otro agente/coordinador independiente comprueba el delta. No certificar cambios propios por cambiar de sesión o nombre.
 - Pruebas focalizadas durante implementación; al integrar, suite existente, regresiones únicas y gates. Actualizar documentación canónica existente y evidencia mínima, sin informes por agente/fase.
 - Si falta un perfil o herramienta, resolver directo o secuencialmente y declarar limitación. No ampliar permisos por delegación.
+- Goal nativo solo para objetivos prolongados elegidos por el usuario. El principal mantiene aceptación, criterios y estado; especialistas reciben unidades, no Goals separados. Usar espera, seguimiento y cierre de hilos nativos si están expuestos; reutilizar contexto relacionado y verificar cupo/efectos antes de reasignar.
+- Pausa/cancelación no demuestra cese de escritores; no abrir nuevas unidades tras pausa y reconciliar efectos antes de reanudar. Preferir misma sesión para recuperación; tras compactación o reapertura recuperar solo información material ausente desde estado canónico. No iniciar nuevos Goals automáticamente.
+
+Guías: [Goal](https://learn.chatgpt.com/docs/long-running-work) y [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents). Comportamiento real pendiente del piloto.
 
 Fuente de perfiles y versiones: catálogo y TOML. [Arquitectura](architecture.md), [instalación](installing.md), [piloto](vscode-pilot.md). Descubrimiento e invocación requieren prueba real.
