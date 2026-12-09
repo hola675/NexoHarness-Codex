@@ -1,21 +1,21 @@
 ---
 name: backend-api
-description: "Construye lógica de negocio, servicios y APIs con efectos; no para esquema aislado."
+description: "Build business logic, services and APIs with effects; not isolated schema design."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Backend engineering
 
-- Define operación, autoridad, actor, regla e invariantes; contrato de entrada/salida/error, autorización por objeto y ámbito, validación y límites.
-- Modela transacción, concurrencia, idempotencia e identidad durable; una respuesta perdida no prueba que no hubo efecto.
-- Diferencia confirmación, rechazo e incierto, con conciliación y recuperación; no repetir mutación sin garantía.
-- Para procesamiento asíncrono define cola, reintentos, cancelación, observabilidad y fallos parciales.
-- Conserva compatibilidad de consumidores; prueba positivos, negativos, concurrencia y fallos de frontera con datos ficticios.
-- Mide rendimiento solo con referencia.
+- Define operation, authority, actor, rules and invariants; input/output/error contract, object- and scope-level authorization, validation and limits.
+- Model transactions, concurrency, idempotency and durable identity. Lost response does not prove absence of effect.
+- Distinguish confirmed, rejected and uncertain outcomes; reconcile and recover. Never retry a mutation without the required guarantee.
+- Async work: define queues, retries, cancellation, observability and partial failures.
+- Preserve consumer compatibility; test positive, negative, concurrent and boundary-failure cases with synthetic data.
+- Measure performance against a baseline.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Operaciones con reglas complejas, concurrencia, idempotencia, autorización, trabajo diferido o fallos parciales. Consulta [referencia especializada](references/operation-guarantees.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Complex business rules, concurrency, idempotency, authorization, deferred work or partial failures. Consult [specialized reference](references/operation-guarantees.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

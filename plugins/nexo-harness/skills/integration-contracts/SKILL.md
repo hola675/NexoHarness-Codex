@@ -1,21 +1,21 @@
 ---
 name: integration-contracts
-description: "Define fronteras de API, IPC, mensajería, archivos o sistemas con autoridades distintas."
+description: "Define API, IPC, messaging, file and system boundaries across distinct authorities."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Integration contracts
 
-- Identifica productores, consumidores, dueño de cada dato y efecto, garantías del canal y versión.
-- Define esquema, unidades, identidad, autenticación/autorización, errores y compatibilidad, mapeos y orden.
-- Distingue entrega, aceptación y efecto confirmado; maneja duplicados, pérdida de respuesta, fallos parciales, reconciliación y deduplicación.
-- Evalúa canal según restricciones reales; no asumir exactly-once.
-- Planifica coexistencia y retiro de consumidores viejos.
-- Verifica contrato en ambos lados, incluidos negativos, caídas y versiones mixtas; entrega límites y ejemplos.
+- Identify producers, consumers, data/effect owners, channel guarantees and version.
+- Define schema, units, identity, authentication/authorization, errors, compatibility, mapping and order.
+- Distinguish delivery, acceptance and confirmed effect. Handle duplicates, lost responses, partial failures, reconciliation and deduplication.
+- Choose channel by actual constraints; never assume exactly-once delivery or effects.
+- Plan coexistence and retirement of old consumers.
+- Verify both sides: negative cases, outages and mixed versions. Return limits and examples.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Fronteras entre autoridades, contratos API/IPC/BD, entrega repetida, conciliación y compatibilidad entre versiones. Consulta [referencia especializada](references/architecture-integration-intelligence.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Cross-authority boundaries, API/IPC/database contracts, repeated delivery, reconciliation and version compatibility. Consult [specialized reference](references/architecture-integration-intelligence.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

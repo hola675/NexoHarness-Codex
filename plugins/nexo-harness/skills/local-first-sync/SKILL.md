@@ -1,20 +1,20 @@
 ---
 name: local-first-sync
-description: "Diseña operación offline y sincronización durable entre réplicas; no para almacenamiento local sin réplica."
+description: "Design offline operation and durable replica synchronization; not local storage alone."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Local-first synchronization
 
-- Fija qué funciona sin red, autoridad por dato/operación, identidad y reglas de conflicto.
-- Persiste cambio local y outbox de forma atómica si el motor lo permite; registra progreso y deduplicación en autoridad correspondiente.
-- Distingue guardado local, pendiente, confirmado, rechazado e incierto; no reenvíes identidad nueva para esconder un timeout.
-- Define causalidad/versiones, tombstones, resolución determinista o humana, recuperación tras cierre, límites y aislamiento por empresa.
-- Prueba desconexión, duplicados, reorder, conflicto, pérdida de ACK y reinicio; conserva evidencia de convergencia y operaciones aún pendientes.
+- Define offline capabilities, authority per datum/operation, identity and conflict rules.
+- Persist local change and outbox atomically where supported; record progress and deduplication at the responsible authority.
+- Distinguish local save, pending, confirmed, rejected and uncertain. Never send a new identity to conceal timeout.
+- Define causality/versions, tombstones, deterministic or human resolution, restart recovery, limits and tenant isolation.
+- Test disconnection, duplication, reordering, conflicts, lost ACK and restart. Preserve evidence of convergence and unresolved operations.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Operación offline, replicación, conflictos, cursor, resync, desconexión prolongada o revocación. Consulta [referencia especializada](references/sync-intelligence.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Offline work, replication, conflicts, cursors, resync, prolonged disconnection or revocation. Consult [specialized reference](references/sync-intelligence.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
