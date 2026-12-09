@@ -731,7 +731,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -742,15 +742,23 @@
       "networkAccess": false,
       "changes": [
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/focused-testing/SKILL.md (version 0.3.0; observed source blob 9c5ece1bb04d43320fb63efbfcd8e793b52dbd9c); no copied runtime dependencies.",
-        "Native mechanisms preferred; no Kilo-specific tools required."
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/focused-testing/references/quality-baseline.md; source blob 6c635852a9735e8da0de4eff2cce6dd84b6786de. Functional equivalence not established."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "remoteStructureCheck": "passed"
-      }
+        "remoteStructureCheck": "passed",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
+      ]
     },
     {
       "id": "requirements-acceptance",
@@ -906,7 +914,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -917,15 +925,22 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/secure-development/SKILL.md v0.3.1, blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7; familia comun.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/secure-development/SKILL.md; source blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7. Functional equivalence not established."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
-      }
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
+      ]
     },
     {
       "id": "skill-authoring",
@@ -1488,7 +1503,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1499,15 +1514,22 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/test-automation/SKILL.md v0.7.1, blob 5cee6fc11b6878e39b04d2e585f71d99018f1c13; familia especializada.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/test-automation/references/test-intelligence.md; source blob dddb0cd9def03258729b6d3e9d51d28d3a4644d6. Functional equivalence not established."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
-      }
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
+      ]
     },
     {
       "id": "code-review",
@@ -1516,7 +1538,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1527,15 +1549,22 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/code-review/SKILL.md v0.5.1, blob a73f016e2fef918a8ffad011ed03a6a33d917ace; familia especializada.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/code-review/references/review-intelligence.md; source blob 267eee8f36052e71373657e261eefa3c558b23a4. Functional equivalence not established."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
-      }
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
+      ]
     },
     {
       "id": "threat-modeling",
@@ -1544,7 +1573,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1555,15 +1584,22 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/threat-modeling/SKILL.md v0.11.0, blob 1d21663d25983b93aa5d59b4452d85dfd8035fe5; familia especializada.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/threat-modeling/references/threat-intelligence.md; source blob bbf370f750b89a93dac719c79aeb26f8064c3056. Functional equivalence not established."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
-      }
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
+      ]
     },
     {
       "id": "dependency-audit",
@@ -1572,7 +1608,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1583,15 +1619,22 @@
       "networkAccess": false,
       "changes": [
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/dependency-audit/SKILL.md v0.2.2, blob c620e21bd0a0777063dfcaa5dd98fdb6c6244ec5; familia especializada.",
-        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual."
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/dependency-audit/references/supply-chain-intelligence.md; source blob c51d141b7ab5265690f13685ad714150c8d0c711. Functional equivalence not established."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
         "vscodeInvocation": "pending",
-        "functionalEquivalence": "pending"
-      }
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
+      ]
     },
     {
       "id": "technical-documentation",

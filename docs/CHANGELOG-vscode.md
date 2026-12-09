@@ -1,5 +1,9 @@
 # Historial de migración VS Code
 
+## Plugin 0.7.0 — C07.4, 2026-12-09
+- Veritas y Bastión: seis skills reforzadas, seis referencias de carga selectiva y seis escenarios especializados.
+- Autoría y revisión por delta, oráculos, calidad focalizada, seguridad de agentes y cadena de suministro; sin marcador obligatorio ni dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. Equivalencia exhaustiva no establecida.
+
 ## Plugin 0.6.0 — C07.3, 2026-12-09
 - Forja: cinco skills reforzadas, cinco referencias de carga selectiva y cinco escenarios especializados.
 - Compatibilidad nativa por target, automatización recuperable, confianza CI, distribución y medición real; sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. Equivalencia exhaustiva no establecida.

@@ -68,3 +68,7 @@ CI del commit 8a9c1faae5c92f616d6b1c67fd0c14cb3ad22ff5: success. Plugin candidat
 ## C07.3 — especialización Forja
 
 CI del commit 60e6325b2fbc5121c08a425d14a2ee67f9ae7b30: success. Plugin candidato 0.6.0: cinco skills reforzadas, cinco referencias internas y cinco escenarios especializados adicionales. Inventario: 48 skills; 16 reforzadas acumuladas. Próxima especialización: Veritas y Bastión (pruebas, revisión y seguridad); después Faro y Ágora. Validación runtime, instalación completa y equivalencia funcional pendientes. No transferir CI previa.
+
+## C07.4 — especialización Veritas y Bastión
+
+CI del commit 0f445395bd2673196bd496bb843f23e06d17a54d: success. Plugin candidato 0.7.0: seis skills reforzadas, seis referencias internas y seis escenarios especializados adicionales. Inventario: 48 skills; 22 reforzadas acumuladas. Próxima especialización: Faro y Ágora (investigación, documentación y edición); después conciliación transversal de skills comunes/contextuales/complementarias y distribución. Validación runtime, instalación completa y equivalencia funcional pendientes. No transferir CI previa.

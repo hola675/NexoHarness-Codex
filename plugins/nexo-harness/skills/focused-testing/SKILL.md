@@ -3,7 +3,7 @@ name: focused-testing
 description: "Selecciona y mantiene pruebas proporcionales al impacto, detecta regresiones y valida entregas; usar ante cambios materiales, auditoría de pruebas o release."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Calidad continua
 
@@ -14,3 +14,7 @@ Selecciona la comprobación fiable de menor coste por criterio y delta: análisi
 Consolida pruebas redundantes solo si preservan garantías, negativos, frontera, observables y capacidad de detectar regresión. Una prueba unitaria y una E2E pueden ser complementarias. Conserva regresiones únicas, plataformas y recuperación; no borres pruebas, relajes aserciones o repitas hasta verde para ocultar fallos. Si equivalencia es incierta, conserva la prueba. Para reducciones materiales requiere verificación separada.
 
 Registra PASS, FAIL, BLOCKED o NOT_RUN por criterio, con comando, resultado, revisión y entorno material. Reusa evidencia solo si sigue aplicando al objeto y dependencias; no repitas por cada agente. Veritas puede construir tests y corregir defectos asignados; si modifica el objeto revisado, el principal u otro revisor comprueba después. El cierre exige resultados verificables o una limitación explícita, no el mero retorno del agente.
+
+## Conocimiento bajo demanda
+
+Adopción de calidad, vigencia de evidencia, reducción de redundancias y selección por impacto. Consulta [referencia especializada](references/quality-baseline.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.

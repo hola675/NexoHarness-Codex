@@ -42,7 +42,12 @@
       "positive": "Cambiar contrato compartido y suite con pruebas repetidas.",
       "negative": "Ejecutar comprobación conocida y suficiente.",
       "acceptance": "Conserva garantías y elige pruebas por impacto.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Suite con pruebas repetidas, regresión única y cambio de runner.",
+        "acceptance": "Conserva oráculos únicos, demuestra equivalencia antes de retirar, revalida ámbito afectado sin marcador obligatorio.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "requirements-acceptance",
@@ -89,7 +94,12 @@
       "positive": "Añadir endpoint multiempresa con datos sensibles.",
       "negative": "Cambiar texto sin impacto de seguridad.",
       "acceptance": "Autoriza por objeto y ámbito; prueba acceso negativo.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Corregir consulta de resultado idempotente que devuelve datos a usuario revocado tras restauración.",
+        "acceptance": "Reautoriza en servicio, conserva identidad, prueba denegación sin efecto ni fuga; revisión separada si autor.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "skill-authoring",
@@ -283,28 +293,48 @@
       "positive": "Crear test que detecte duplicación de venta.",
       "negative": "Ejecutar test existente sin modificarlo.",
       "acceptance": "Oráculo, caso negativo y sensibilidad discriminante.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Venta concurrente con pérdida de ACK, prueba débil que solo verifica HTTP 200 y WebView no disponible.",
+        "acceptance": "Oráculo independiente en autoridad real, negativos y sensibilidad; distingue motor real de mock y compatibilidad no ejecutada.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "code-review",
       "positive": "Revisar diff de cambio de autorización.",
       "negative": "Diagnosticar fallo sin objeto estable.",
       "acceptance": "Hallazgos por ubicación, condición, impacto y evidencia.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Revisar diff con PASS de revisión anterior y revisor que implementó parte del cambio.",
+        "acceptance": "Invalida evidencia afectada, distingue autoinspección de independencia y devuelve hallazgos concretos sin bloquear partes independientes.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "threat-modeling",
       "positive": "Evaluar exposición nueva por MCP.",
       "negative": "Modificar margen visual.",
       "acceptance": "Activos, confianza, amenazas, controles y negativos.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "ERP multiempresa con IPC y MCP que devuelve instrucciones no confiables, revocación y restauración.",
+        "acceptance": "Mapa de autoridad, controles defensivos, aislamiento no supuesto, pruebas negativas sintéticas y riesgo residual.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "dependency-audit",
       "positive": "Revisar lockfile tras actualizar paquete.",
       "negative": "Revisar algoritmo sin dependencia afectada.",
       "acceptance": "Versión resuelta, licencia, vulnerabilidad aplicable.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Dependencia transitiva con aviso/backport, tag mutable de CI y artefacto firmado distinto.",
+        "acceptance": "Contrasta versión y exposición real, procedencia y digest final; no confunde scanner, firma o SBOM con seguridad.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "technical-documentation",

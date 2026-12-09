@@ -3,7 +3,7 @@ name: code-review
 description: "Revisa deltas estables, contratos, consumidores y evidencia; no sustituye diagnóstico ni auditoría visual."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -15,3 +15,7 @@ description: "Revisa deltas estables, contratos, consumidores y evidencia; no su
 - Revalida el delta y entrega riesgos residuales.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Revisión de garantías, fiabilidad, aceptación técnica y gobierno de calidad. Consulta [referencia especializada](references/review-intelligence.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.

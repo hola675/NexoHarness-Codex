@@ -3,7 +3,7 @@ name: dependency-audit
 description: "Audita versiones, lockfiles, licencias, procedencia y vulnerabilidades de dependencias."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -14,3 +14,7 @@ description: "Audita versiones, lockfiles, licencias, procedencia y vulnerabilid
 - Si autorizado a corregir, verifica resolución, build y regresiones y solicita revisión separada.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Procedencia, vulnerabilidades, licencias, SBOM/VEX, artefactos, CI y dependencias de agentes. Consulta [referencia especializada](references/supply-chain-intelligence.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.
