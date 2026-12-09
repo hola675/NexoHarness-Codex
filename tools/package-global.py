@@ -91,8 +91,17 @@ def build(output, smoke):
         raise ValueError("unexpected version")
     catalog = json.loads(files["catalog/components.json"])["components"]
     for row in catalog:
-        if row["kind"] not in ("skill", "agent"):
-            raise ValueError("base package accepts only skills and agent profiles")
+        internal_tools = {"context-evaluator": "tools/evaluate-context.mjs",
+                          "candidate-intake-checker": "tools/check-candidate.mjs",
+                          "plugin-packager": "tools/package_plugin.py",
+                          "provider-registry-validator": "tools/validate-providers.mjs"}
+        if row["kind"] == "tool":
+            if (internal_tools.get(row["id"]) != row["destination"]
+                    or row["source"]["type"] != "first-party"
+                    or row["networkAccess"] is not False):
+                raise ValueError("unreviewed internal tool")
+        elif row["kind"] not in ("skill", "agent"):
+            raise ValueError("base package rejects external component kinds")
         for path in [row["destination"], *row.get("supportFiles", [])]:
             if path not in files:
                 raise ValueError(f"missing catalog source: {path}")
