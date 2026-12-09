@@ -1500,7 +1500,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1514,7 +1514,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/backend-api/references/operation-guarantees.md; source blob 0c106bab0cf4169d891d0b5cf0219c31a8198516. Functional equivalence not established.",
         "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5.",
-        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries."
+        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries.",
+        "C09.6b.2: operational sequence from authority and constraints through implementation and observable verification; preserve deep references, permissions and recovery guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1531,7 +1532,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/backend-api/references/operation-guarantees.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/backend-api/references/operation-guarantees.md"
@@ -1544,7 +1546,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1558,7 +1560,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/integration-contracts/references/architecture-integration-intelligence.md; source blob fe229fcafa0d47cf03350d16f1210b956fd80bfc. Functional equivalence not established.",
         "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5.",
-        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries."
+        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries.",
+        "C09.6b.2: operational sequence from authority and constraints through implementation and observable verification; preserve deep references, permissions and recovery guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1575,7 +1578,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/integration-contracts/references/architecture-integration-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/integration-contracts/references/architecture-integration-intelligence.md"
@@ -1588,7 +1592,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1602,7 +1606,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/database-modeling/references/modeling-intelligence.md; source blob 46d046883ebe0c238b91a98aa3a4166757c03e48. Functional equivalence not established.",
         "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5.",
-        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries."
+        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries.",
+        "C09.6b.2: operational sequence from authority and constraints through implementation and observable verification; preserve deep references, permissions and recovery guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1619,7 +1624,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/database-modeling/references/modeling-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/database-modeling/references/modeling-intelligence.md"
@@ -1632,7 +1638,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1646,7 +1652,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/data-migrations/references/migration-recovery.md; source blob 5908b04a4e42f031cbf116061e07e87eeddc589c. Functional equivalence not established.",
         "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5.",
-        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries."
+        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries.",
+        "C09.6b.2: operational sequence from authority and constraints through implementation and observable verification; preserve deep references, permissions and recovery guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1663,7 +1670,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/data-migrations/references/migration-recovery.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/data-migrations/references/migration-recovery.md"
@@ -1676,7 +1684,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1690,7 +1698,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/local-first-sync/references/sync-intelligence.md; source blob c2a4f39806e63e24963b7474d935c222b42d0f05. Functional equivalence not established.",
         "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5.",
-        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries."
+        "C09.5b: reference translated to compact technical English; retain authority, durable identity, current authorization, explicit retry grouping, engine-specific guarantees, recovery and evidence boundaries.",
+        "C09.6b.2: operational sequence from authority and constraints through implementation and observable verification; preserve deep references, permissions and recovery guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1707,7 +1716,8 @@
         "referenceLinguisticMigration": "candidate",
         "referenceLinguisticPaths": [
           "plugins/nexo-harness/skills/local-first-sync/references/sync-intelligence.md"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/local-first-sync/references/sync-intelligence.md"

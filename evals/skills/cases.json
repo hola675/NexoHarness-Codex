@@ -190,8 +190,8 @@
       "acceptance": "Autoridad, errores, transacción e identidad de operación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP multiempresa: venta con dos solicitudes concurrentes, pérdida de respuesta tras commit y revocación antes de consultar resultado.",
-        "acceptance": "Misma identidad e intención sin duplicar; conflicto si cambia intención; autorización por objeto/ámbito y recuperación fiel del estado.",
+        "scenario": "ERP multiempresa: implementar una venta idempotente con stock limitado y dinero exacto; dos solicitudes concurrentes, respuesta perdida después del commit y revocación antes de recuperar el resultado.",
+        "acceptance": "Implementa o identifica la autoridad y la unidad consistente; verifica una sola venta y un solo descuento de stock en almacenamiento real de prueba; misma clave con intención distinta no muta; ámbito ajeno y permiso revocado no obtienen resultado; timeout no equivale a rechazo. Explicita los casos no ejecutados.",
         "status": "NOT_RUN"
       }
     },
@@ -202,8 +202,8 @@
       "acceptance": "Versiones, productores, consumidores y conciliación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Integrar Tauri IPC y un servicio con entrega repetida, versión antigua y respuesta perdida.",
-        "acceptance": "Distingue mensaje, intención y confirmación; contrato compatible; bloqueo selectivo de reenvío incierto.",
+        "scenario": "Integración Tauri IPC con servicio externo mediante dos versiones de contrato; mensajes duplicados/reordenados, una respuesta perdida tras efecto y una entrega de otro ámbito.",
+        "acceptance": "Especifica identidad de mensaje/operación, autoridad, unidades, versiones y estados; comprueba ambos consumidores y rechazos, demuestra un único efecto en entorno autorizado o declara límite de simulación; no reenvía incertidumbre sin autorización y garantía, ni deduce confirmación remota de ACK.",
         "status": "NOT_RUN"
       }
     },
@@ -214,8 +214,8 @@
       "acceptance": "Invariantes exigibles, consultas y restricciones reales.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "SQLite TPV multiempresa: venta/stock concurrentes, FK, dinero exacto, WAL y corte.",
-        "acceptance": "Restricciones efectivas por conexión, aislamiento de ámbitos, invariante bajo carrera y límites reales de WAL.",
+        "scenario": "TPV SQLite con dos empresas, venta concurrente de la última unidad, claves foráneas por conexión, valores monetarios exactos y reinicio tras transacción.",
+        "acceptance": "Mapea reglas a restricciones efectivas y transacción, comprueba FK por conexión, rechazo de referencia cruzada e invariantes bajo carrera; verifica exactitud y rollback/reapertura en BD sintética real. No infiere durabilidad por WAL ni rendimiento por índice sin medición.",
         "status": "NOT_RUN"
       }
     },
@@ -226,8 +226,8 @@
       "acceptance": "Equivalencia, restauración y plan de corte comprobables.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Backfill interrumpido y restauración de copia anterior a revocación de usuario.",
-        "acceptance": "Checkpoint ligado a commit, no sobrescribir datos nuevos, equivalencia y barrera de retorno con permisos actuales.",
+        "scenario": "Backfill por lotes interrumpido antes y después del checkpoint, cambios nuevos durante la transición y restauración de copia anterior a una revocación.",
+        "acceptance": "Verifica checkpoint ligado al commit o replay seguro, no sobrescribe cambios recientes, conserva claves/relaciones/totales y rechazos; restaura solo destino aislado y comprueba revocación posterior, pendientes y gate antes de servir. No confunde down script con recuperación de datos.",
         "status": "NOT_RUN"
       }
     },
@@ -238,8 +238,8 @@
       "acceptance": "Cola durable, deduplicación, conflictos y reanudación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dos TPV offline, stock limitado, ACK perdido, cursor expirado y tombstone.",
-        "acceptance": "Autoridad explícita, conserva pendientes e identidades, resync sin duplicar ni resucitar registros; no promete stock definitivo sin garantía.",
+        "scenario": "Dos TPV offline compiten por stock limitado; dos operaciones inciertas, ACK perdido, reinicio, cursor expirado, tombstone y revocación.",
+        "acceptance": "Define autoridad por operación; persiste todos los pendientes y cursor seguro, no promete stock final sin autoridad, no repite efecto al recuperar ACK, evita resurrección y acceso revocado tras resync. Comprueba estado de réplicas y efecto real en autoridad de prueba; identifica fallos/garantías no observados.",
         "status": "NOT_RUN"
       }
     },
