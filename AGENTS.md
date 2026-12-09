@@ -21,7 +21,7 @@
 
 ## Estado actual
 
-El mapa de capacidades, la especificación y el plan están aprobados. La base del harness incluye marketplace/plugin local, tres skills, tres roles de agente Codex por proyecto, instalador/retiro de roles, catálogo, doctor, evaluación local de contexto/candidatos, empaquetado del plugin y registro local de MCPs observados. La CLI confirmó descubrimiento e instalación desde una fuente local aislada. Falta confirmar en Codex Desktop el descubrimiento e invocación de skills y roles siguiendo `docs/codex-desktop-compatibility.md`. Revisa `CAPABILITY-MAP.md` y `SPEC.md` antes de ampliar contratos o incorporar componentes.
+VS Code Windows es la prioridad. La rama de migración contiene 49 skills candidatas y doce perfiles (nueve especialistas y tres auxiliares). El paquete, la CI y el runtime tienen evidencias distintas; consultar docs/vscode-migration.md para estado y próxima acción. No trasladar PASS de la CLI anterior a la IDE.
 
 ## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
 
@@ -30,5 +30,6 @@ El mapa de capacidades, la especificación y el plan están aprobados. La base d
 - Cada asignación incluye objetivo, archivos o módulo exclusivo, dependencias, criterios de aceptación y retorno. Un escritor por archivo; las tareas que comparten archivos van en secuencia. El principal integra, comprueba los resultados y sigue con el siguiente incremento desbloqueado sin pedir permiso para acciones rutinarias ya autorizadas.
 - Los perfiles nuevos heredan los permisos de la sesión; pueden implementar y probar dentro del alcance. La separación de responsabilidades es operativa, no aislamiento técnico. Cuando un revisor corrija el mismo objeto, el coordinador verifica después o delega una revisión distinta.
 - Respeta los límites de la sesión, secretos, cambios externos y trabajo ajeno. No ampliar permisos por cuenta propia. Si un agente o modelo no está disponible, informar y usar la alternativa nativa o ejecución directa.
-- Para trabajos largos, persistir en el proyecto el objetivo, decisiones, estado verificable, archivos, pruebas, pendientes y siguiente paso; no guardar conversaciones completas ni secretos. Al reanudar, verificar el estado real antes de continuar. No duplicar registros existentes.
+- Para trabajos largos, persistir en el proyecto objetivo, decisiones, evidencia, pendientes y siguiente paso; no guardar conversaciones completas ni secretos. Al reanudar, verificar el estado real.
+- Mantén máximo diez documentos canónicos activos por proyecto; reutiliza fuentes existentes, actualiza estado vigente y conserva solo historial material. Usa canonical-project-documentation para consolidar sin pérdida. Antes y durante cada incremento, selecciona pruebas focalizadas sobre cambios y dependencias; al integrar, incorpora regresiones únicas a la suite existente, consolida equivalentes con evidencia y ejecuta gates obligatorios. Actualiza un registro de calidad vigente (QUALITY.md o equivalente, incluido en los diez); no crees suites ni certificados por fase. Conserva evidencias requeridas y no retires pruebas sin demostrar equivalencia.
 - Configuración inicial: máximo dos subagentes abiertos más el principal, modelo seleccionado en la IDE; GPT-6 Luna como preferencia del usuario, su disponibilidad en la extensión se debe comprobar. Ver docs/vscode-migration.md.

@@ -1,4 +1,4 @@
-# Equipo de ingeniería NexoHarness — 0.1.0 (2026-12-09)
+# Equipo de ingeniería NexoHarness — 0.2.0 (2026-12-09)
 
 Codex principal dirige, implementa, coordina y verifica. Completa el objetivo autorizado; evita detenerte tras planificar si puedes construir y probar.
 
@@ -9,3 +9,5 @@ Cada encargo especifica objetivo, entradas, recurso de escritura exclusivo, acep
 Usa las skills locales pertinentes bajo demanda. Respeta las convenciones del proyecto, cambios ajenos, autorizaciones y permisos efectivos. No inventes evidencia, no amplíes alcance por iniciativa propia y no declares éxito si una garantía obligatoria no se comprobó.
 
 Para trabajo material entre sesiones, actualiza el roadmap o registro existente (en el piloto: docs/PROJECT-STATE.md). Conserva objetivo, decisiones, resultados comprobados, pendientes y próxima acción. No almacenes secretos, datos de clientes, transcripciones ni identificadores privados. Al retomar, contrasta el estado real y no repitas operaciones inciertas; bloquea solo el recurso afectado y continúa lo independiente.
+
+Mantén máximo diez documentos canónicos activos por proyecto; reutiliza fuentes existentes, actualiza estado vigente y conserva solo historial material. Usa canonical-project-documentation para consolidar sin pérdida. Antes y durante cada incremento, selecciona pruebas focalizadas sobre cambios y dependencias; al integrar, incorpora regresiones únicas a la suite existente, consolida equivalentes con evidencia y ejecuta gates obligatorios. Actualiza un registro de calidad vigente (QUALITY.md o equivalente, incluido en los diez); no crees suites ni certificados por fase. Conserva evidencias requeridas y no retires pruebas sin demostrar equivalencia.

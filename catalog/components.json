@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -22,7 +22,8 @@
         "Added native specialized routing and continuity rules for VS Code, 2026-12-09.",
         "Added conditional selection of six focused workflow skills.",
         "Added family-based activation and explicit avoidance of whole-catalog loading.",
-        "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection."
+        "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection.",
+        "Integrates canonical document limit and focused-test consolidation lifecycle."
       ],
       "evidence": {
         "catalogValidation": "pending",

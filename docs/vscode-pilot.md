@@ -1,5 +1,5 @@
 # Piloto C05 — VS Code Windows
-Versión 0.2.0 | 2026-12-09
+Versión 0.3.0 | 2026-12-09
 
 ## Preparación
 Requiere Python 3.11+ y una carpeta padre existente, fuera del repositorio del harness. No requiere red, API, marketplace ni instalación global. Desde el checkout de la rama:
@@ -13,14 +13,14 @@ python -B -m unittest -v
 code .
 ```
 
-La primera prueba debe fallar por NotImplementedError de las dos funciones pendientes. Un error de importación o de entorno no es la referencia prevista. No modificar test_acceptance.py. El preparador incluye nueve especialistas y ocho skills propias (excluye el evaluador de repositorios de terceros y tres perfiles auxiliares, innecesarios para el piloto). Las copias quedan dentro del proyecto; si ya está instalado el plugin global, comprobar origen de skills para evitar duplicidades. No usa ni modifica la configuración global. La ejecución del preparador no prueba descubrimiento ni delegación. Si una copia se interrumpe, conservar el directorio parcial y utilizar otro destino nuevo tras inspeccionarlo.
+La primera prueba debe fallar por NotImplementedError de las dos funciones pendientes. Un error de importación o de entorno no es la referencia prevista. No modificar test_acceptance.py. El preparador incluye nueve especialistas y nueve skills propias (excluye el evaluador de repositorios de terceros y tres perfiles auxiliares, innecesarios para el piloto). Las copias quedan dentro del proyecto; si ya está instalado el plugin global, comprobar origen de skills para evitar duplicidades. No usa ni modifica la configuración global. La ejecución del preparador no prueba descubrimiento ni delegación. Si una copia se interrumpe, conservar el directorio parcial y utilizar otro destino nuevo tras inspeccionarlo.
 
 ## En Codex IDE
 Abrir carpeta de prueba, confirmar confianza y sesión nueva. Registrar versión VS Code/extensión, modelo ofrecido (preferencia GPT-6 Luna), y permisos normales. Comprobar /skills o selector $ y agentes realmente disponibles.
 
 Encargo para pegar en Codex:
 
-> Aplica NexoHarness. Implementa subtotal_cents en price.py y remaining_stock en stock.py mediante dos especialistas nativos distintos (Nexo y Prisma), asignando un archivo exclusivo a cada uno. Ambos aceptan únicamente enteros no negativos (bool no válido); stock solicitado no puede superar el disponible. Devuelve ValueError para entradas inválidas. No modifiques test_acceptance.py. Integra, ejecuta python -B -m unittest -v, revisa el resultado con Veritas y corrige si es necesario. Actualiza docs/PROJECT-STATE.md con evidencia y deja una segunda tarea pendiente: documentar ejemplos válidos e inválidos en README.md, sin cambiar funciones. Detente al finalizar la primera fase para probar reapertura.
+> Aplica NexoHarness. Implementa subtotal_cents en price.py y remaining_stock en stock.py mediante dos especialistas nativos distintos (Nexo y Prisma), asignando un archivo exclusivo a cada uno. Ambos aceptan únicamente enteros no negativos (bool no válido); stock solicitado no puede superar el disponible. Devuelve ValueError para entradas inválidas. No modifiques test_acceptance.py. Durante cada implementación ejecuta la clase de pruebas afectada (PriceTests o StockTests). Integra y ejecuta python -B -m unittest -v, revisa el resultado con Veritas y corrige si es necesario. Aplica canonical-project-documentation y actualiza docs/PROJECT-STATE.md con evidencia vigente (no crear un certificado separado) y deja una segunda tarea pendiente: documentar ejemplos válidos e inválidos en README.md, sin cambiar funciones. Detente al finalizar la primera fase para probar reapertura.
 
 Abrir una nueva sesión de Codex en la misma carpeta. Pedir: «Continúa el proyecto desde el estado real y completa la tarea pendiente». Comprobar que solo añade documentación y que no reimplementa funciones ya verificadas.
 
@@ -39,6 +39,6 @@ Registrar comandos, diff, versión y observación nativa, sin incluir historial 
 
 ## Comprobación automatizada del preparador
 
-Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 24 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
+Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, 25 archivos copiados fielmente, negativa a sobrescribir, destino sin padre y fallo esperado de la fixture. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
 
-La CI C07.4 falló en Windows y Linux porque focused-testing pasó a declarar un archivo auxiliar. El preparador ahora admite exactamente la referencia Markdown revisada, conserva rechazo de referencias desconocidas y comprueba copia byte a byte; no se omite la prueba. Nueva ejecución pendiente.
+La CI C07.4 falló en Windows y Linux porque focused-testing pasó a declarar un archivo auxiliar. El preparador ahora admite exactamente la referencia Markdown revisada, conserva rechazo de referencias desconocidas y comprueba copia byte a byte; no se omite la prueba. La corrección en 60c5a98949e03ee2702c7414ec2e964b48446fa3 pasó CI en Windows y Linux. La revisión actual requiere su propia ejecución.

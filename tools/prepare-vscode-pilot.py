@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
-# Version 0.2.0 | 2026-12-09
+# Version 0.3.0 | 2026-12-09
 import argparse
 import json
 from pathlib import Path
@@ -10,7 +10,8 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"harness-workflow", "context-budget", "team-routing", "team-task-contract",
-          "team-coordination", "team-context-recovery", "implementation-discipline", "focused-testing"}
+          "team-coordination", "team-context-recovery", "implementation-discipline", "focused-testing",
+          "canonical-project-documentation"}
 PILOT_SUPPORT = {"focused-testing": {"references/quality-baseline.md"}}
 ROLES = {"team-atlas", "team-lumen", "team-nexo", "team-prisma", "team-forja",
          "team-faro", "team-veritas", "team-bastion", "team-agora"}

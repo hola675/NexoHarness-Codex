@@ -1,5 +1,5 @@
 """Exercise the actual portable preparer and its intentionally incomplete fixture."""
-# Version 0.2.0 | 2026-12-09
+# Version 0.3.0 | 2026-12-09
 import json
 from pathlib import Path
 import subprocess
@@ -22,7 +22,7 @@ class PortablePilotTests(unittest.TestCase):
             self.assertEqual(preview.returncode, 0, preview.stderr)
             manifest = json.loads(preview.stdout)
             self.assertEqual(manifest["status"], "PREVIEW")
-            self.assertEqual((manifest["profiles"], manifest["skills"]), (9, 8))
+            self.assertEqual((manifest["profiles"], manifest["skills"]), (9, 9))
             self.assertFalse(target.exists())
 
             prepared = self.run_prepare(target)
@@ -32,8 +32,10 @@ class PortablePilotTests(unittest.TestCase):
             self.assertEqual(record["runtime"], "NOT_RUN")
             actual = sorted(p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file())
             self.assertEqual(actual, manifest["paths"])
-            self.assertEqual(len(actual), 24)
+            self.assertEqual(len(actual), 25)
             self.assertIn(".agents/skills/focused-testing/references/quality-baseline.md", actual)
+            self.assertIn(".agents/skills/canonical-project-documentation/SKILL.md", actual)
+            self.assertIn("máximo diez documentos", (target / "AGENTS.md").read_text(encoding="utf-8").lower())
             for relative in actual:
                 if relative.startswith(".agents/skills/"):
                     source = ROOT / "plugins/nexo-harness" / relative.removeprefix(".agents/")
