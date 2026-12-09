@@ -1,21 +1,21 @@
 ---
 name: linux-infrastructure
-description: "Diseña y diagnostica servicios, red, permisos y almacenamiento Linux en hosts autorizados."
+description: "Design and diagnose Linux services, networking, permissions and storage on authorized hosts."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Linux operations
 
-- Confirma distribución, versión, init, contenedor/host, usuario y rutas.
-- Inspecciona estado y logs focalizados, CPU/memoria/disco, permisos, DNS, rutas, sockets y TLS según síntoma.
-- No aplicar sudo, firewall, paquetes o reinicios indiscriminados.
-- Prepara cambio mínimo, valida configuración antes de recargar, conserva respaldo y reversión.
-- Considera unidad de servicio, reinicio, señales, salud, límites y consistencia de datos.
-- Comprueba proceso, puerto y operación de extremo a extremo desde cliente correcto; registra alcance y recuperación.
+- Confirm distribution, version, init, container/host, user and paths.
+- Inspect targeted state/logs, CPU/memory/disk, permissions, DNS, routes, sockets and TLS as symptoms warrant.
+- No indiscriminate sudo, firewall changes, package changes or restarts.
+- Prepare minimal change; validate config before reload; retain backup and reversal path.
+- Consider service unit, restart behavior, signals, health, limits and data consistency.
+- Verify process, port and end-to-end operation from the correct client; record scope and recovery.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Servicios, red, almacenamiento, aislamiento Linux, incidentes y recuperación operativa. Consulta [referencia especializada](references/linux-operations.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Linux services, networking, storage, isolation, incidents and operational recovery. Consult [specialized reference](references/linux-operations.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

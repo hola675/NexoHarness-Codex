@@ -1,20 +1,20 @@
 ---
 name: performance-profiling
-description: "Optimiza rendimiento del producto solo ante síntoma o presupuesto medible."
+description: "Optimize product performance only against a measurable symptom or budget."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Performance profiling
 
-- Fija escenario, dispositivo/target, carga, baseline y métricas (latencia, memoria, CPU, I/O, render o arranque).
-- Mide con condiciones comparables y perfiles apropiados; distingue caché fría/caliente, red y datos.
-- Identifica cuello dominante, formula hipótesis y aplica cambio mínimo sin degradar garantías.
-- Repite medición, compara distribución y efectos laterales; evita conclusiones por una sola muestra.
-- No añadir telemetría ni dependencias por defecto; si no hay perfil real, presenta hipótesis y prueba pendiente.
+- Fix scenario, device/target, workload, baseline and metrics: latency, memory, CPU, I/O, rendering or startup.
+- Measure under comparable conditions with suitable profiles; distinguish cold/warm cache, network and data.
+- Identify dominant bottleneck; form hypothesis and apply minimal change without degrading guarantees.
+- Repeat measurements; compare distributions and side effects. No conclusions from one sample.
+- No default telemetry or dependencies. Without actual profiling, report hypotheses and pending tests.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Medición de CPU, memoria, I/O, red, render, arranque, hardware limitado y observabilidad puntual. Consulta [referencia especializada](references/performance-intelligence.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+CPU, memory, I/O, network, rendering, startup, constrained hardware and targeted observability. Consult [specialized reference](references/performance-intelligence.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

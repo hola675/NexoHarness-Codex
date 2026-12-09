@@ -1,20 +1,20 @@
 ---
 name: windows-powershell
-description: "Construye o diagnostica PowerShell, CMD y conectividad Windows con efectos operativos."
+description: "Build or diagnose operational PowerShell, CMD and Windows connectivity."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Windows engineering
 
-- Confirma Windows, PowerShell 5.1/7, arquitectura, usuario y rutas; usa -LiteralPath y argumentos explícitos, respeta junctions/symlinks y ACL.
-- Para scripts mutantes usa preview/ShouldProcess cuando pertinente, preflight y escrituras idempotentes; controla $ErrorActionPreference y $LASTEXITCODE de nativos.
-- No eleves privilegios ni cambies proxy/firewall/TLS globalmente sin autorización.
-- Diagnostica DNS, ruta, TCP, proxy y TLS por capas; un puerto abierto no prueba servicio correcto.
-- Prueba con destino descartable, negativos, codificación y espacios en rutas; registra comandos y salidas relevantes.
+- Confirm Windows, PowerShell 5.1/7, architecture, user and paths. Use -LiteralPath and explicit arguments; respect junctions, symlinks and ACLs.
+- Mutating scripts: preview/ShouldProcess where relevant, preflight and idempotent writes. Handle $ErrorActionPreference and native $LASTEXITCODE.
+- No privilege escalation or global proxy/firewall/TLS changes without authorization.
+- Diagnose DNS, routing, TCP, proxy and TLS by layer. Open port does not prove correct service.
+- Test disposable targets, negative cases, encoding and paths with spaces; record relevant commands and outputs.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Automatización recuperable, CMD/PowerShell 5.1/7, permisos, proxy, VPN, TUN y conectividad compartida. Consulta [referencia especializada](references/windows-automation.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Recoverable automation, CMD/PowerShell 5.1/7, permissions, proxy, VPN, TUN and shared connectivity. Consult [specialized reference](references/windows-automation.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
