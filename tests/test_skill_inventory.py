@@ -28,6 +28,27 @@ class SkillInventoryTests(unittest.TestCase):
                     self.assertTrue(case["specialized"][key].strip(), (case["skill"], key))
                 self.assertEqual(case["specialized"]["status"], "NOT_RUN")
 
+class MigratedSkillContractTests(unittest.TestCase):
+    def test_migrated_skill_metadata_and_support_links(self):
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        skills = [row for row in catalog["components"] if row["kind"] == "skill"
+                  and row.get("evidence", {}).get("linguisticMigration") == "candidate"]
+        self.assertGreaterEqual(len(skills), 12)
+        for row in skills:
+            with self.subTest(skill=row["id"]):
+                source = ROOT / row["destination"]
+                body = source.read_text(encoding="utf-8")
+                header = body.split("---", 2)[1]
+                self.assertIn("name: " + row["id"], header)
+                self.assertRegex(header, r"(?m)^description: .+")
+                if row["source"]["type"] == "first-party":
+                    self.assertIn("Version " + row["source"]["version"], body)
+                for relative in row.get("supportFiles", []):
+                    target = ROOT / relative
+                    self.assertTrue(target.is_file())
+                    if target.is_relative_to(source.parent):
+                        self.assertIn("](" + target.relative_to(source.parent).as_posix() + ")", body)
+
 class CanonicalDocumentTests(unittest.TestCase):
     def test_active_map_and_legacy_redirects(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

@@ -1,20 +1,20 @@
 ---
 name: design-system
-description: "Define tokens, componentes y lenguaje visual compartido; usa Crystal World solo cuando el proyecto lo adopta."
+description: "Define shared visual language, tokens and components; Crystal World only if adopted."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Design system
 
-- Parte de identidad vigente, audiencia, plataformas y contraste.
-- Define tokens semánticos para color, tipografía, espacio, radio, elevación, foco y movimiento; componentes con variantes y estados reutilizables.
-- Crystal World: cristal y biseles con iluminación coherente, profundidad por capas, paleta azul/cian y acentos controlados, transparencias legibles, sombras y reflejos moderados.
-- Ofrece alternativas opacas, reduced motion y compatibilidad en dispositivos modestos; no sacrifiques accesibilidad por blur.
-- Verifica tema claro/oscuro cuando aplique, responsive y componentes reales; documenta tokens y decisiones, no imponer estilo a marca existente.
+- Start from existing identity, audience, platforms and contrast.
+- Semantic tokens: color, typography, spacing, radius, elevation, focus, motion. Reusable components with variants/states.
+- Crystal World: glass, bevels, consistent lighting, layered depth, blue/cyan palette with controlled accents, legible translucency, restrained shadows/reflections.
+- Provide opaque alternatives, reduced motion and modest-device compatibility. Never trade accessibility for blur.
+- Verify applicable light/dark themes, responsive layouts and actual components. Document tokens and decisions in existing sources; do not override existing brand identity.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Creación visual original, contrato de material, acabado Premium, perfiles y recursos Crystal World. Consulta [referencia especializada](references/crystal-world.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Original visual design, material contract, Premium finish, profiles and Crystal World assets. Consult [specialized reference](references/crystal-world.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

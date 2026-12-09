@@ -1,20 +1,20 @@
 ---
 name: frontend-engineering
-description: "Implementa interfaces web o WebView en el stack real, estados y compatibilidad; no para diseño sin código."
+description: "Implement web/WebView UI in the actual stack, including state and compatibility; not design-only."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Frontend engineering
 
-- Confirma framework, versiones, target de navegador/WebView y convenciones antes de usar APIs o CSS.
-- Implementa HTML semántico, estado y componentes reutilizables, contrato real de datos, validación, carga/error/vacío y cancelación.
-- Conserva identidad de operación, bloquea duplicados y no simules confirmaciones.
-- Traduce tokens y Crystal World si adoptado a CSS con fallbacks y coste de render medido; evita dependencias por estética.
-- Comprueba teclado, responsive, zoom, movimiento reducido, consola, build y comportamiento real en targets pertinentes; no asumir compatibilidad de Chromium por prueba en otro.
+- Confirm framework, versions, browser/WebView targets and conventions before choosing APIs/CSS.
+- Implement semantic HTML, reusable state/components, actual data contracts, validation, loading/error/empty states and cancellation.
+- Preserve operation identity; prevent duplicates and fabricated confirmations.
+- Translate tokens and adopted Crystal World into CSS with fallbacks and measured rendering cost; avoid aesthetic-only dependencies.
+- Verify keyboard, responsive layout, zoom, reduced motion, console, build and actual behavior on relevant targets. One Chromium version does not prove another compatible.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Compatibilidad WebView, Crystal Engineering, componentes y perfiles adaptativos. Consulta [referencia especializada](references/platform-and-components.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+WebView compatibility, Crystal Engineering, components and adaptive profiles. Consult [specialized reference](references/platform-and-components.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.

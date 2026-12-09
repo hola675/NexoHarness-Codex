@@ -1,21 +1,21 @@
 ---
 name: ux-product-design
-description: "Diseña recorridos, navegación y formularios cuando cambia cómo se cumple una tarea; no para estética aislada."
+description: "Design task flows, navigation and forms when task completion changes; not isolated styling."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Product interaction
 
-- Identifica usuario, tarea, contexto, dispositivo, restricciones y criterios; diseña recorrido mínimo completo y jerarquía de información.
-- Define estados inicial, vacío, carga, error, éxito, permiso, desconexión y operación incierta; no convertir timeout en rechazo ni éxito ficticio.
-- Prevén errores, duplicaciones y acciones irreversibles; facilita recuperación, teclado y feedback.
-- Valida escenarios con prototipo o render real cuando disponible.
-- Para Crystal World, usa profundidad y claridad para orientar la tarea, no decoración que oculte jerarquía.
-- Entrega flujo, estados y aceptación a Lumen.
+- Identify user, task, context, device, constraints and acceptance; design the smallest complete flow and information hierarchy.
+- Define initial, empty, loading, error, success, permission, offline and uncertain-operation states. Timeout does not imply rejection or success.
+- Prevent errors, duplicates and irreversible actions; support recovery, keyboard use and feedback.
+- Validate scenarios with a prototype or actual render when available.
+- Crystal World: use depth and clarity to guide the task, not decoration that hides hierarchy.
+- Hand off flow, states and acceptance to Lumen.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Flujos con persistencia, latencia, operaciones inciertas, navegación o recuperación. Consulta [referencia especializada](references/interaction-contract.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.
+Flows involving persistence, latency, uncertain effects, navigation or recovery. Consult [specialized reference](references/interaction-contract.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
