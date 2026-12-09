@@ -1,26 +1,26 @@
 ---
 name: focused-testing
-description: "Selecciona pruebas por delta, integra regresiones, consolida equivalentes y valida entrega; no diseña suites nuevas."
+description: "Select tests by delta, integrate regressions, consolidate equivalents and validate delivery; not new-suite design."
 ---
 
-<!-- Versión 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-09 -->
 
-# Calidad continua
+# Continuous quality
 
-En el primer trabajo material del proyecto identifica sus pruebas, scripts, CI y garantías obligatorias. Reutiliza evidencia reciente válida; no impongas un marcador nuevo, runner o auditoría global por rutina. Para proyecto sin pruebas, establece comprobaciones mínimas y declara cobertura pendiente. Distingue defectos previos de regresiones nuevas.
+On first material work, identify project tests, scripts, CI and mandatory guarantees. Reuse recent valid evidence; no routine new marker, runner or global audit. If no tests exist, establish minimal checks and declare coverage gaps. Distinguish pre-existing defects from new regressions.
 
-Selecciona la comprobación fiable de menor coste por criterio y delta: análisis estático, tipos, unidad, contrato, integración, UI/E2E o distribución según corresponda. Amplía por cambios compartidos, datos, seguridad, dependencias o incertidumbre. Ejecuta las puertas obligatorias del proyecto; no sustituyas integración real por mocks. Verifica selección, casos, resultado y entorno; cero casos, skips, timeouts o salida parcial no prueban la garantía. Usa fixtures y recursos aislados para concurrencia; evita producción y efectos externos sin autorización.
+Select cheapest reliable check per criterion/delta: static, types, unit, contract, integration, UI/E2E or distribution. Broaden for shared changes, data, security, dependencies or uncertainty. Run mandatory gates; mocks cannot replace real integration. Verify selection, cases, outcome and environment; zero cases, skips, timeouts or partial output do not prove a guarantee. Isolate fixtures/resources for concurrency; no production or external effects without authorization.
 
-Consolida pruebas redundantes solo si preservan garantías, negativos, frontera, observables y capacidad de detectar regresión. Una prueba unitaria y una E2E pueden ser complementarias. Conserva regresiones únicas, plataformas y recuperación; no borres pruebas, relajes aserciones o repitas hasta verde para ocultar fallos. Si equivalencia es incierta, conserva la prueba. Para reducciones materiales requiere verificación separada.
+Merge redundant tests only if guarantees, negatives, boundaries, observables and regression sensitivity survive. Unit/E2E may complement each other. Retain unique regressions, platform and recovery coverage. Never delete tests, weaken assertions or rerun until green to conceal failures. Uncertain equivalence: retain. Material reductions require separate verification.
 
-Registra PASS, FAIL, BLOCKED o NOT_RUN por criterio, con comando, resultado, revisión y entorno material. Reusa evidencia solo si sigue aplicando al objeto y dependencias; no repitas por cada agente. Veritas puede construir tests y corregir defectos asignados; si modifica el objeto revisado, el principal u otro revisor comprueba después. El cierre exige resultados verificables o una limitación explícita, no el mero retorno del agente.
+Record PASS, FAIL, BLOCKED or NOT_RUN per criterion, command, result, revision and material environment. Reuse evidence only while applicable to object and dependencies; no per-agent repetition. Veritas may write tests and fix assigned defects; if modifying reviewed object, lead or another reviewer checks afterward. Close on verifiable results or explicit limitation, not agent return alone.
 
-## Ciclo focalizado y consolidación canónica
+## Focused cycle and canonical consolidation
 
-Antes de implementar, localizar suite y regresiones existentes; delimitar garantías afectadas y seleccionar casos. Durante implementación, añadir o adaptar casos en los archivos existentes cuando sea natural, ejecutar pruebas focalizadas por incremento y corregir. Pruebas exploratorias temporales en espacio descartable propio, no una suite permanente por fase. Al integrar, incorporar regresiones únicas al conjunto mantenido, consolidar equivalentes con evidencia, actualizar fixtures y ejecutar pruebas de vecinos, contratos y gates obligatorios según impacto. Comparar resultados antes/después cuando proceda. No retirar pruebas que cubran una frontera distinta ni debilitar oráculos.
+Before implementation: locate existing suite/regressions, delimit affected guarantees, select cases. During: add/adapt cases in existing files where natural, run focused tests per increment, fix defects. Exploratory tests use disposable isolated space, not permanent per-phase suites. Integration: merge unique regressions into maintained suite, consolidate proven equivalents, update fixtures; run neighboring tests, contracts and mandatory gates by impact. Compare before/after when relevant. Retain distinct boundaries; never weaken oracles.
 
-Mantener familias de pruebas estables por garantía, con objetivo de hasta diez grupos lógicos cuando sea viable, no límite de casos o archivos físicos ni un archivo monolítico. Un runner/comando canónico por finalidad, reutilizar fixtures y configuración. No acumular carpetas por sesión, informes de certificación ni copias de resultados. Mantener un registro vigente de calidad en QUALITY.md o equivalente dentro de los diez documentos; resultados CI y artefactos requeridos se referencian, no se duplican. Conservar historial mínimo y evidencia legal, de release o auditoría exigida. No eliminar ni sobrescribir evidencia válida sin autorización. 
+Maintain stable test families by guarantee; aim for up to ten logical groups where viable, not a cap on cases/physical files or a monolith. One canonical runner/command per purpose; reuse fixtures/config. No per-session folders, certification reports or duplicate results. Keep one current quality record in QUALITY.md or equivalent within ten canonical docs; link CI and required artifacts rather than copy. Minimal history; retain required legal/release/audit evidence. Never delete/overwrite valid evidence without authorization.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Adopción de calidad, vigencia de evidencia, reducción de redundancias y selección por impacto. Consulta [referencia especializada](references/quality-baseline.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.
+Quality adoption, evidence freshness, redundancy reduction and impact-based selection. Consult [specialized reference](references/quality-baseline.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.

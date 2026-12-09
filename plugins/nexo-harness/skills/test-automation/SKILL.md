@@ -1,21 +1,21 @@
 ---
 name: test-automation
-description: "Diseña pruebas automatizadas sensibles a defectos, no para ejecutar una prueba conocida."
+description: "Design defect-sensitive automated tests; not routine execution of known tests."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Test automation
 
-- Define garantía, oráculo observable y defecto que debe detectar; selecciona unidad, contrato, integración, E2E o compatibilidad por frontera real.
-- Usa fixtures aisladas, determinismo, tiempos controlados, datos sintéticos, casos positivos, negativos, límites y concurrencia.
-- Mock solo fuera de frontera que se quiere probar.
-- Demuestra sensibilidad con reproducción roja/verde o contraste discriminante cuando viable; no inventar resultado previo.
-- Controla flaky por causa, no reintentos hasta verde; comprueba descubrimiento y número de casos.
-- Entrega comandos, cobertura semántica y brechas.
+- Define guarantee, observable oracle and defect to detect. Select unit, contract, integration, E2E or compatibility test by actual boundary.
+- Use isolated fixtures, determinism, controlled timing, synthetic data, positive/negative, boundary and concurrency cases.
+- Mock only outside the boundary under test.
+- Demonstrate sensitivity via red/green reproduction or discriminating contrast when feasible; never invent prior results.
+- Address flaky tests by cause, not rerun-until-green. Verify discovery and case count.
+- Return commands, semantic coverage and gaps.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Diseño de pruebas con oráculos independientes, integración, E2E, regresión y compatibilidad. Consulta [referencia especializada](references/test-intelligence.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.
+Independent oracles, integration, E2E, regression and compatibility test design. Consult [specialized reference](references/test-intelligence.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.

@@ -1,21 +1,21 @@
 ---
 name: threat-modeling
-description: "Modela amenazas defensivamente cuando cambian activos, confianza o exposición."
+description: "Model threats defensively when assets, trust or exposure change."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Threat modeling
 
-- Dibuja límites, activos, actores, identidades, flujo de datos y capacidades de agentes/MCP.
-- Identifica escenarios de suplantación, manipulación, fuga, abuso de privilegios, denegación y supply chain relevantes; incluye multitenancy e instrucciones no confiables.
-- Prioriza por impacto y condiciones de explotación sin inventar probabilidades.
-- Deriva controles y casos negativos verificables; distingue diseño, implementación y enforcement observado.
-- No ejecutar pruebas intrusivas fuera de autorización.
-- Registra amenazas, mitigaciones, evidencia, riesgo residual y dueño de aceptación.
+- Map boundaries, assets, actors, identities, data flows and agent/MCP capabilities.
+- Identify relevant spoofing, tampering, disclosure, privilege abuse, denial and supply-chain scenarios; include multitenancy and untrusted instructions.
+- Prioritize by impact and exploitation conditions; never invent probabilities.
+- Derive verifiable controls and negative cases. Distinguish design, implementation and observed enforcement.
+- No intrusive testing outside authorization.
+- Record threats, mitigations, evidence, residual risk and acceptance owner.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Amenazas, arquitectura de seguridad, identidad, privacidad, infraestructura, agentes/MCP, incidentes y gobierno. Consulta [referencia especializada](references/threat-intelligence.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.
+Threats, security architecture, identity, privacy, infrastructure, agents/MCP, incidents and governance. Consult [specialized reference](references/threat-intelligence.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.

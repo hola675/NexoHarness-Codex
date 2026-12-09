@@ -1,20 +1,20 @@
 ---
 name: dependency-audit
-description: "Audita versiones, lockfiles, licencias, procedencia y vulnerabilidades de dependencias."
+description: "Audit resolved dependencies, lockfiles, licenses, provenance and vulnerabilities."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Dependency audit
 
-- Inventaría versiones realmente resueltas, directas/transitivas, origen, integridad, plataforma y scripts de instalación.
-- Contrasta avisos y licencias en fuentes oficiales vigentes; verifica aplicabilidad al uso real y no confundir ausencia de aviso con seguridad.
-- Evalúa permisos, mantenimiento y alternativas.
-- Propón actualización mínima compatible, retiro o mitigación con pruebas y rollback; no instalar ni cambiar lockfiles automáticamente como auditor.
-- Si autorizado a corregir, verifica resolución, build y regresiones y solicita revisión separada.
+- Inventory actual resolved direct/transitive versions, origin, integrity, platform and install scripts.
+- Check current official advisories/licenses and applicability to actual usage. Absence of advisory does not prove safety.
+- Assess permissions, maintenance and alternatives.
+- Propose minimal compatible update, removal or mitigation with tests and rollback. Auditor must not automatically install or edit lockfiles.
+- If authorized to fix, verify resolution, build and regressions; request separate review.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Procedencia, vulnerabilidades, licencias, SBOM/VEX, artefactos, CI y dependencias de agentes. Consulta [referencia especializada](references/supply-chain-intelligence.md) únicamente cuando corresponda. Selecciona secciones pertinentes; no cargar todas por rutina. Distingue autoría, revisión y evidencia real.
+Provenance, vulnerabilities, licenses, SBOM/VEX, artifacts, CI and agent dependencies. Consult [specialized reference](references/supply-chain-intelligence.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.
