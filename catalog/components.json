@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.9.0",
+        "version": "0.10.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -26,7 +26,8 @@
         "Integrates canonical document limit and focused-test consolidation lifecycle.",
         "C07.6: Clarified conditional activation of focused-testing and canonical-project-documentation.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C08.2: Optional native Goal contract, completion and pause boundaries."
+        "C08.2: Optional native Goal contract, completion and pause boundaries.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -39,7 +40,9 @@
         "currentPackageVerification": "pending",
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
-        "nativeGoalEvaluation": "NOT_RUN"
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     },
     {
@@ -402,7 +405,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -415,14 +418,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -522,7 +532,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -535,14 +545,21 @@
       "networkAccess": false,
       "changes": [
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
-        "VS Code discovery and invocation pending."
+        "VS Code discovery and invocation pending.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -612,7 +629,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -625,7 +642,8 @@
         "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-routing/SKILL.md (version 0.6.0; observed source blob 0b39374a23fb70020323b1aef087d773c90b6dec); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Distingue selección de encargado, contrato y coordinación activa.",
-        "C08.1: concise discovery description; procedure and supporting references unchanged."
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -637,7 +655,10 @@
         "currentCatalogValidation": "pending",
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
-        "discoveryDescription": "optimized"
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -647,7 +668,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -661,7 +682,8 @@
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Handoff compacto, referencias reutilizables y destino canónico.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C08.2: Bounded child assignment under parent Goal, without second Goal."
+        "C08.2: Bounded child assignment under parent Goal, without second Goal.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -674,7 +696,10 @@
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
-        "nativeGoalEvaluation": "NOT_RUN"
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -684,7 +709,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -698,7 +723,8 @@
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Coordinación de recursos y plan único sin registros paralelos.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics."
+        "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -711,7 +737,10 @@
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
-        "nativeGoalEvaluation": "NOT_RUN"
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -721,7 +750,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -735,7 +764,8 @@
         "Native mechanisms preferred; no Kilo-specific tools required.",
         "C07.6: Recuperación desde estado único y evidencia vigente.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status."
+        "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -748,7 +778,10 @@
         "currentVscodeInvocation": "pending",
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
-        "nativeGoalEvaluation": "NOT_RUN"
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {
@@ -1036,7 +1069,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1049,7 +1082,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/skill-authoring/SKILL.md v0.3.0, blob e07a4c5f90a9045677705ea1249b6f868167fa5f; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Optimización de catálogo, activación y evaluación existente.",
-        "C08.1: concise descriptions by activation boundary and measured fidelity; no arbitrary quota."
+        "C08.1: concise descriptions by activation boundary and measured fidelity; no arbitrary quota.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1059,7 +1093,10 @@
         "functionalEquivalence": "pending",
         "transversalConsolidation": "prepared",
         "currentCatalogValidation": "pending",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
       }
     },
     {

@@ -1,19 +1,19 @@
 ---
 name: team-routing
-description: "Elige ejecución directa, especialista o paralelo antes de delegar; no coordina agentes ya activos."
+description: "Choose direct, specialist, parallel or staged execution before delegation; not active agent coordination."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
-# Reparto proporcional
+# Proportional routing
 
-Codex principal conserva dirección, integración y aceptación. Identifica objetivo, resultado verificable, restricciones y dependencias antes de delegar. No distribuyas trabajo solo para ocupar agentes.
+Lead owns direction, integration and acceptance. Identify objective, verifiable outcome, constraints and dependencies. Never delegate merely to fill agent slots.
 
-- Directo: cambio cohesivo y acotado sin beneficio claro de delegación.
-- Especialista: una competencia dominante, contexto separado útil o contraste independiente.
-- Paralelo: entregables independientes con entradas listas y escrituras sin conflicto.
-- Por etapas: resuelve primero contratos o resultados imprescindibles; libera consumidores cuando su entrada esté aceptada.
+- Direct: bounded cohesive edit without clear delegation benefit.
+- Specialist: dominant expertise, useful isolated context or independent check.
+- Parallel: independent outcomes, ready inputs, nonconflicting writes.
+- Staged: resolve essential contracts/results first; release consumers after input acceptance.
 
-Selecciona perfiles efectivamente disponibles: Atlas arquitectura, Lumen interfaz, Nexo servicios, Prisma datos, Forja plataforma, Faro investigación, Veritas calidad, Bastión seguridad, Ágora documentación. Los perfiles genéricos o el trabajo directo son alternativas explícitas; no simules que un especialista intervino. Conserva un propietario por resultado y evita duplicar investigación, implementación o pruebas. Respeta límite de concurrencia real y presupuesto del usuario; no cambies modelo por iniciativa propia.
+Use available profiles: Atlas architecture, Lumen UI, Nexo services, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs. Generic profiles or direct execution are explicit fallbacks; never claim an unused specialist participated. One owner per outcome; avoid duplicate research, implementation and tests. Respect effective concurrency and user budget; do not change model unilaterally.
 
-Una unidad debe entregar un resultado coherente, no una colección arbitraria de archivos. Si dos agentes necesitan decidir o editar la misma interfaz, fija primero el contrato o secuencia las partes. La revisión de riesgo material se realiza sobre un objeto identificable y estable. El coordinador puede resolver trabajo útil mientras espera. No requiere cargar otras skills ni emitir informe de routing separado. El reparto termina al elegir responsable y modalidad; team-task-contract solo si el encargo necesita precisión adicional, team-coordination solo cuando haya trabajos activos o dependencias materiales.
+Assign coherent outcomes, not arbitrary file batches. Shared interface decisions/writes: agree contract first or sequence. Material-risk review needs an identifiable stable object. Lead may do independent work while waiting. No routine extra skill loading or routing report. Routing ends at owner and mode selection; team-task-contract for nontrivial assignment precision, team-coordination for active work or material dependencies.

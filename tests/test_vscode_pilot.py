@@ -38,7 +38,9 @@ class PortablePilotTests(unittest.TestCase):
             self.assertEqual(len(actual), 25)
             self.assertIn(".agents/skills/focused-testing/references/quality-baseline.md", actual)
             self.assertIn(".agents/skills/canonical-project-documentation/SKILL.md", actual)
-            self.assertIn("máximo diez documentos", (target / "AGENTS.md").read_text(encoding="utf-8").lower())
+            instructions = (target / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn("At most ten active canonical docs", instructions)
+            self.assertIn("neutral Spanish", instructions)
             for relative in actual:
                 if relative.startswith(".agents/skills/"):
                     source = ROOT / "plugins/nexo-harness" / relative.removeprefix(".agents/")

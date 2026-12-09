@@ -24,7 +24,6 @@ permissions:
   contents: read
 jobs:
   portable-checks:
-    if: github.ref != 'refs/heads/research/c09-language-benchmark'
     strategy:
       fail-fast: false
       matrix:
@@ -49,10 +48,10 @@ jobs:
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
       - name: Build and verify global Windows installation candidate
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && github.ref != 'refs/heads/research/c09-language-benchmark'
         run: python tools/package-global.py --output "${{ runner.temp }}/nexo-global" --smoke
       - name: Publish verified installation candidate
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && github.ref != 'refs/heads/research/c09-language-benchmark'
         uses: actions/upload-artifact@v4
         with:
           name: NexoHarness-Global-Windows
@@ -64,6 +63,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -1,18 +1,18 @@
 ---
 name: skill-authoring
-description: "Crea, revisa, optimiza o retira skills ante una brecha reutilizable demostrable."
+description: "Create, review, optimize or retire skills for a demonstrated reusable gap."
 ---
 
-<!-- Versión 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
-# Procedimiento
+# Skill authoring
 
-- Identifica tareas representativas y capacidades nativas/existentes antes de crear.
-- Compara fuentes primarias y licencia, registra origen y versión.
-- Escribe instrucciones originales con name y description discriminante, procedimiento corto, exclusiones y referencias bajo demanda; no introducir dependencias implícitas.
-- Prueba activación positiva y negativa, comportamiento, seguridad, coste de contexto y fidelidad contra referencia.
-- No equipares estructura válida a eficacia.
-- Versiona y actualiza el catálogo y la evaluación existente. Usa una descripción breve, específica y discriminante: qué hace, cuándo se activa y exclusión solo si aporta valor. Mide caracteres de metadatos y comprueba casos positivos/negativos existentes antes de reducir; no confundir caracteres con tokens ni recortar garantías; extrae conocimiento profundo a referencias selectivas solo por brecha. Consolida duplicados únicamente con cobertura equivalente; no crees un registro o test por cada versión.
-- Ningún agente promueve sus cambios canónicos automáticamente.
+- Identify representative tasks and native/existing capabilities before creating.
+- Check primary sources/license; record provenance and version.
+- Original instructions: stable name, discriminating description, concise procedure, relevant exclusions, on-demand references. No implicit dependencies.
+- Internal language: compact technical English; structured rules for precise conditions, plain English where clearer. Follow global Spanish output policy; preserve technical IDs, paths, commands, schemas and literal protocol terms. No invented DSL, cryptic abbreviations or parallel language copies.
+- Preserve authority, negations, exceptions, AND/OR grouping, acceptance, safety and evidence. Compare against source; test positive/negative activation, behavior, security, context cost and fidelity. Character count is not token count; tokenization is not runtime efficacy. Never remove guarantees for size.
+- Version and update existing catalog/evaluation. Description: what/when, exclusion only if discriminating. Measure metadata; extract deep references only for demonstrated gaps. Merge duplicates only with equivalent coverage. No per-version report/test file.
+- No automatic promotion of canonical changes.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Return evidence and limits; no routine loading of other skills.
