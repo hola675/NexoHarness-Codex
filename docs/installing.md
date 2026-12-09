@@ -30,3 +30,7 @@ pwsh -NoProfile -File .\tools\remove-codex-agents.ps1 -TargetPath D:\Proyectos\M
 ```
 
 Removal preserves edited role files, `.codex/config.toml`, and directories. Reinstall from this repository to restore removed roles.
+
+## Piloto independiente para VS Code (C05)
+
+Para un destino nuevo y descartable, usar el [preparador del piloto](vscode-pilot.md). Copia instrucciones, agentes y skills propias a las rutas de descubrimiento nativas, sin depender del marketplace ni modificar proyectos existentes. No es todavía un instalador general para proyectos existentes; ese alcance pertenece a C06.

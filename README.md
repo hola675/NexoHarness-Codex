@@ -52,3 +52,5 @@ La licencia del contenido propio del repositorio está pendiente de decisión. H
 La prioridad nueva es un equipo coordinado de implementación en VS Code sobre Windows. Se conserva la base CLI/desktop y se incorpora un equipo de nueve perfiles especializados nativos; ver [migración y roadmap](docs/vscode-migration.md) y [workforce](docs/workforce.md). Los perfiles están preparados en la rama de trabajo, no certificados en la IDE. La instalación y la validación real de GPT-6 Luna, delegación, escritura y pruebas permanecen pendientes.
 
 C03 (2026-12-09): plugin candidato 0.2.0 con seis skills de coordinación e ingeniería adicionales (nueve en total); selección bajo demanda. La comprobación de paquete de 0.1.0 es histórica; la nueva versión requiere nueva verificación. Consultar el roadmap de migración antes de instalar.
+
+C04 (2026-12-09): [piloto VS Code local](docs/vscode-pilot.md), con plantilla de proyecto, estado de continuidad y preparación reproducible sin marketplace. El preparador y el runtime todavía requieren ejecución verificada.

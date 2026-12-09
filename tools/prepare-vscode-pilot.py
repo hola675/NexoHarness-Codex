@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
+# Version 0.1.0 | 2026-12-09
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = {"harness-workflow", "context-budget", "team-routing", "team-task-contract",
+          "team-coordination", "team-context-recovery", "implementation-discipline", "focused-testing"}
+ROLES = {"team-atlas", "team-lumen", "team-nexo", "team-prisma", "team-forja",
+         "team-faro", "team-veritas", "team-bastion", "team-agora"}
+
+def safe_source(relative):
+    candidate = ROOT / relative
+    if not candidate.resolve().is_relative_to(ROOT):
+        raise ValueError(f"source outside repository: {relative}")
+    for part in (candidate, *candidate.parents):
+        if part == ROOT:
+            break
+        if part.is_symlink() or getattr(part, "is_junction", lambda: False)():
+            raise ValueError(f"linked source: {relative}")
+    return candidate.read_bytes()
+
+def make_plan():
+    catalog = json.loads(safe_source("catalog/components.json"))["components"]
+    ids = [row["id"] for row in catalog]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate component identifiers")
+    index = {row["id"]: row for row in catalog}
+    plan = {}
+    for name in sorted(ROLES):
+        row = index[name]
+        relative = f".codex/agents/{name}.toml"
+        if row["kind"] != "agent" or row["status"] != "included" or row["destination"] != relative:
+            raise ValueError(f"invalid role record: {name}")
+        data = safe_source(relative)
+        agent = tomllib.loads(data.decode("utf-8"))
+        if agent.get("name") != name or not agent.get("description") or not agent.get("developer_instructions"):
+            raise ValueError(f"invalid agent profile: {name}")
+        plan[relative] = data
+    for name in sorted(SKILLS):
+        row = index[name]
+        relative = f"plugins/nexo-harness/skills/{name}/SKILL.md"
+        if (row["kind"] != "skill" or row["status"] != "included" or
+                row["source"]["type"] != "first-party" or row["destination"] != relative or
+                row.get("supportFiles") or row.get("dependencies")):
+            raise ValueError(f"skill needs review before portable copying: {name}")
+        data = safe_source(relative)
+        header = data.decode("utf-8").split("---", 2)
+        if len(header) != 3 or header[0] or not re.search(rf"^name: {name}\s*$", header[1], re.M) or not re.search(r"^description:\s*\S", header[1], re.M):
+            raise ValueError(f"invalid skill frontmatter: {name}")
+        plan[f".agents/skills/{name}/SKILL.md"] = data
+    config = safe_source(".codex/config.toml")
+    if tomllib.loads(config.decode("utf-8")) != {"agents": {"max_concurrent_threads_per_session": 2}}:
+        raise ValueError("review changed project configuration before copying")
+    plan[".codex/config.toml"] = config
+    plan["AGENTS.md"] = safe_source("templates/vscode/AGENTS.md")
+    plan["docs/PROJECT-STATE.md"] = safe_source("templates/vscode/PROJECT-STATE.md")
+    for name in ("price.py", "stock.py", "test_acceptance.py"):
+        plan[name] = safe_source(f"evals/vscode-pilot/{name}")
+    return plan
+
+def prepare(target, preview):
+    # Only a new child of an existing parent, outside this checkout.
+    target = target.absolute()
+    parent = target.parent.resolve(strict=True)
+    if not parent.is_dir() or target.parent != parent:
+        raise ValueError("use a direct, existing, non-linked parent path")
+    target = parent / target.name
+    if target.exists() or target.is_symlink() or getattr(target, "is_junction", lambda: False)():
+        raise ValueError("target must not exist; no existing project is modified")
+    if target.is_relative_to(ROOT):
+        raise ValueError("target must be outside harness repository")
+    import os
+    protected = [Path.home() / ".codex", Path.home() / ".agents"]
+    if os.environ.get("CODEX_HOME"):
+        protected.append(Path(os.environ["CODEX_HOME"]))
+    if any(target.is_relative_to(p.resolve()) for p in protected):
+        raise ValueError("refusing global Codex or agent directories")
+    plan = make_plan()
+    if not preview:
+        target.mkdir()
+        # Exclusive writes. On interruption preserve partial directory for inspection.
+        for relative, data in sorted(plan.items()):
+            dest = target / relative
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("xb") as handle:
+                handle.write(data)
+            if dest.read_bytes() != data:
+                raise ValueError(f"copy verification failed: {relative}")
+    return {"status": "PREVIEW" if preview else "PREPARED",
+            "profiles": len(ROLES), "skills": len(SKILLS), "files": len(plan),
+            "paths": sorted(plan), "runtime": "NOT_RUN"}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", required=True, type=Path)
+    parser.add_argument("--preview", action="store_true")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(prepare(args.target, args.preview), indent=2))
+    except (OSError, ValueError, KeyError) as error:
+        print(f"Pilot preparation failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

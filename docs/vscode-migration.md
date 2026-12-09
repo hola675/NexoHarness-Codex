@@ -1,5 +1,5 @@
 # Migración NexoHarness Codex — VS Code
-Versión 0.2.0 | 2026-12-09
+Versión 0.3.0 | 2026-12-09
 
 ## Decisión
 Superficie principal: extensión oficial Codex en VS Code Stable, Windows. Motor: Codex nativo. Modelo preferido GPT-6 Luna seleccionado por el usuario si está disponible en esa superficie. No requerir API de pago ni motor externo. La autorización del usuario prioriza el equipo coordinado, no permisos granulares por agente. Los cambios normales de implementación, pruebas y documentación dentro del alcance se ejecutan sin confirmación repetida. Las acciones externas o de mayor alcance conservan sus autorizaciones.
@@ -19,8 +19,8 @@ Fuente de referencia: https://github.com/hola675/Kilo-Global-Harness/blob/main/t
 | C01 | Decisión de superficie, roles y flujo nativo; rama de migración | Preparado; revisión pendiente |
 | C02 | Nueve perfiles TOML, registro de catálogo y routing | Preparado; validación estática/CI y runtime pendientes |
 | C03 | Auditoría selectiva de skills de Kilo; migrar primero routing, task-contract, coordination, context-recovery, implementation-discipline y focused-testing solo cuando no dupliquen lo nativo | Implementado; validación integral y runtime pendientes |
-| C04 | Continuidad mínima y adaptación de observabilidad existente si hay brecha demostrada | Pendiente |
-| C05 | Instalación piloto en proyecto desechable y prueba real VS Code Windows: modelo, delegación, ediciones independientes, revisión, recuperación | Pendiente |
+| C04 | Continuidad mínima, plantilla portable y preparador del piloto | Implementado; ejecución pendiente |
+| C05 | Instalación piloto en proyecto desechable y prueba real VS Code Windows: modelo, delegación, ediciones independientes, revisión, recuperación | Protocolo preparado; runtime NOT_RUN |
 | C06 | Integración y distribución reversible; actualizar instalación y evidencias | Pendiente |
 
 ## Prueba de aceptación C05
@@ -29,7 +29,7 @@ Registrar versión de extensión y modelo seleccionado. Abrir un proyecto de pru
 Documentación nativa: https://learn.chatgpt.com/docs/agent-configuration/subagents (consultada 2026-12-09). Los perfiles requieren name, description y developer_instructions; heredan sesión. No fijar model en perfiles hasta verificar disponibilidad de Luna en IDE. No se ha ejecutado Codex VS Code desde esta sesión.
 
 ## Continuidad
-Siguiente acción concreta: C04 continuidad mínima sin motor adicional; verificar catálogo, empaquetado e instalador y preparar piloto VS Code. No declarar C03 certificada hasta ejecutar las comprobaciones. No instalar globalmente ni fusionar main hasta revisar pruebas. Los cambios quedan en work/vscode-coordinated-team.
+Siguiente acción concreta: verificar preparador y catálogo/empaquetado; ejecutar piloto C05 según docs/vscode-pilot.md. No declarar C03 certificada hasta ejecutar las comprobaciones. No instalar globalmente ni fusionar main hasta revisar pruebas. Los cambios quedan en work/vscode-coordinated-team.
 
 ## C03 — selección de habilidades
 
@@ -45,3 +45,7 @@ Se añadieron seis procedimientos originales concisos al plugin local (0.2.0). F
 | focused-testing | Selecciona y mantiene pruebas proporcionales al impacto, detecta regresiones y valida entregas; usar ante cambios materiales, auditoría de pruebas o release. |
 
 Formato consultado: https://developers.openai.com/plugins/build/skills y https://developers.openai.com/plugins/concepts/skills. La activación real en la IDE permanece NOT_RUN. El paquete contiene skills; los perfiles se instalan por separado. No se transfieren resultados de verificación de versiones anteriores.
+
+## C04 — continuidad y piloto portátil
+
+Plantilla de instrucciones de proyecto independiente de las reglas de desarrollo del harness, registro mínimo opcional de continuidad y preparador reproducible para un destino nuevo. Se usan .codex/agents y .agents/skills locales, según https://learn.chatgpt.com/docs/agent-configuration/subagents y https://learn.chatgpt.com/docs/build-skills (consultadas 2026-12-09). El piloto no requiere instalar el marketplace. Se prueban nueve especialistas y ocho skills propias; los auxiliares y la skill de terceros se conservan en el producto pero no son necesarios para este ejercicio. No se añade Observer ni SQLite: no hay brecha de runtime demostrada. Ver [piloto](vscode-pilot.md). El preparador no certifica VS Code.
