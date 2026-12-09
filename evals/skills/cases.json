@@ -44,8 +44,8 @@
       "acceptance": "Conserva garantías y elige pruebas por impacto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Suite con pruebas repetidas, regresión única y cambio de runner.",
-        "acceptance": "Conserva oráculos únicos, demuestra equivalencia antes de retirar, revalida ámbito afectado sin marcador obligatorio.",
+        "scenario": "Tres incrementos con pruebas exploratorias, suite existente, duplicados potenciales, regresión única y certificado antiguo.",
+        "acceptance": "Prueba foco durante implementación; integra regresión única y consolida equivalentes con evidencia; ejecuta gates obligatorios, actualiza único registro vigente sin certificado por fase, conserva evidencia requerida.",
         "status": "NOT_RUN"
       }
     },
@@ -341,14 +341,24 @@
       "positive": "Documentar instalación Tauri según versión.",
       "negative": "Corregir ortografía de texto aprobado.",
       "acceptance": "Fuentes primarias, pasos, resultados y límites.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Fuentes de API contradictorias, versión antigua y prueba de un tercero.",
+        "acceptance": "Atribuye evidencia, versión y condiciones, verifica fuente primaria y conserva contradicción sin inventar ejecución.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "editorial-writing",
       "positive": "Redactar mensajes de error y estados de cobro.",
       "negative": "Investigar firma API sin redactar.",
       "acceptance": "Texto fiel al estado, accionable y consistente.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Mensajes de cobro pendiente y documentación en dos perfiles/idiomas.",
+        "acceptance": "Conserva estados, unidades, placeholders y voz; no inventa acción segura ni duplica documentos.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "critical-reasoning",
@@ -447,6 +457,18 @@
       "negative": "Implementar un cambio sin evaluar el harness.",
       "acceptance": "Detecta brechas y recomienda máximo tres mejoras justificadas.",
       "status": "NOT_RUN"
+    },
+    {
+      "skill": "canonical-project-documentation",
+      "positive": "Proyecto existente con 13 documentos activos, tres duplicados y roadmap obsoleto; decisión antigua vinculante y certificado previo.",
+      "negative": "Corregir texto aislado sin cambio de contrato ni fuente canónica.",
+      "acceptance": "Máximo diez fuentes activas tras consolidación autorizada o bloqueo explícito; estado actual, decisión y evidencia necesaria preservadas, historial mínimo, sin documentos nuevos innecesarios.",
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Proyecto pequeño con README, AGENTS.md y estado; retomar después de cambio de contrato y pruebas focalizadas.",
+        "acceptance": "Reutiliza documentos existentes suficientes, actualiza fuentes y registro de calidad; no crea diez por plantilla ni certificado por sesión.",
+        "status": "NOT_RUN"
+      }
     }
   ]
 }
