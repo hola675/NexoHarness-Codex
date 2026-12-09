@@ -1,17 +1,17 @@
-# Accesibilidad — interacción y evidencia
+# Accessibility — interaction and evidence
 
-Versión 0.1.0 | 2026-12-09
+Version 0.2.0 | 2026-12-09
 
-Para web usar WCAG 2.2 AA como referencia cuando aplique; comprobar alcance y excepciones. APG es guía de patrones, no certificación. Referencia de origen: https://www.w3.org/TR/2024/REC-WCAG22-20241212/
+Web: WCAG 2.2 AA reference where applicable; check scope/exceptions. APG is pattern guidance, not certification. Source: https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 
-| Garantía | Comprobación focalizada |
+| Guarantee | Focused check |
 |---|---|
-| Nombre y semántica | Etiqueta persistente, nombre/rol/valor, encabezados, idioma, alternativas y anuncio de estados. |
-| Contraste | Texto normal 4.5:1, grande 3:1; información necesaria de controles y gráficos 3:1 según criterio y excepciones. Medir fondo compuesto y extremos de gradiente/imagen. |
-| Teclado y foco | Recorrido real, foco visible y no totalmente oculto; diálogo con foco inicial, salida y retorno lógico. ARIA no implementa teclado. |
-| Adaptación | Texto al 200%, reflow a 320 CSS px de ancho en scroll vertical cuando aplica, espaciado y objetivo de 24×24 CSS px según excepciones de 2.5.8; mayor si contexto táctil lo requiere. |
-| Entrada y movimiento | Alternativa a arrastre cuando requerida, no destellos peligrosos, pausa según criterio; reduced motion y forced colors cuando compatibles. |
+| Name and semantics | Persistent label, name/role/value, headings, language, alternatives and state announcements. |
+| Contrast | Normal text 4.5:1, large 3:1; required control/graphic information 3:1 per criterion/exceptions. Measure composited background and gradient/image extremes. |
+| Keyboard and focus | Actual traversal, visible focus not entirely obscured; dialog initial focus, exit and logical return. ARIA does not implement keyboard behavior. |
+| Adaptation | Text at 200%, reflow at 320 CSS px width for vertical scrolling where applicable, spacing and 24×24 CSS px target per 2.5.8 exceptions; larger when touch context needs it. |
+| Input and motion | Drag alternative when required, no dangerous flashes, pause per criterion; reduced motion and forced colors where supported. |
 
-Crystal World: estabilizar superficie cuando transparencia impida contraste; conservar foco, lectura y estados sin efectos. No depender solo de brillo, color o posición. En cambio de perfil mantener orden, semántica y acción. Para operación incierta anunciar estado fiel y acción segura; no ofrecer reintento sin contrato. No presentar control deshabilitado como autorización real.
+Crystal World: stabilize surface if transparency prevents contrast; retain focus, reading and states without effects. No sole reliance on shine, color or position. Profile changes preserve order, semantics and action. Uncertain operation: announce faithful state and safe action; no retry without contract. Disabled control is not actual authorization.
 
-Distinguir análisis de código, árbol accesible, automatización, teclado/manual, lector de pantalla real y usuarios. Registrar criterio, entorno, pasos, observado/esperado e impacto. Cero alertas no prueba conformidad; una captura no prueba foco. Si no hay acceso, declarar criterio afectado NOT_RUN o NOT_VERIFIED. Revisor que modifica vuelve a someter el delta a comprobación separada.
+Separate code analysis, accessibility tree, automation, manual/keyboard, actual screen reader and user evidence. Record criterion, environment, steps, actual/expected and impact. Zero alerts do not prove conformance; screenshot does not prove focus. No access: affected criterion NOT_RUN or NOT_VERIFIED. Reviewer edits require separate delta verification.

@@ -1001,7 +1001,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/architecture-decisions/SKILL.md; primary blob 9204d4f49c69e0377b493873373aa3019ae777f9. Functional equivalence not established.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1015,7 +1016,11 @@
         "discoveryDescription": "optimized",
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
@@ -1225,7 +1230,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/ux-product-design/SKILL.md v0.4.1, blob a7bc872b2c34e94dbd649a841655439a1538c37f; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/ux-product-design/references/interaction-contract.md; primary blob fbc0391140c4142681eb9d2185042a08564d8e47. Functional equivalence not established.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1238,7 +1244,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/ux-product-design/references/interaction-contract.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/ux-product-design/references/interaction-contract.md"
@@ -1265,7 +1275,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/design-system/references/crystal-world.md, team/skills/design-system/references/design-intelligence.md, team/skills/design-system/references/color-type-assets.md; primary blob f655e44f530b156314701400f267b17f378da6ec. Functional equivalence not established.",
         "Additional source blobs: design-intelligence c3c21498dc836282b6f5a5e306f259e6c3aca812; color-type-assets 29c1bc8dcaeb48f4ee0946ca21a016a96608585f.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1278,7 +1289,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/design-system/references/crystal-world.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/design-system/references/crystal-world.md"
@@ -1304,7 +1319,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/frontend-engineering/SKILL.md v0.6.4, blob c612311df4473b4d8e32c0efecfacae8e6b902aa; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/frontend-engineering/references/platform-and-components.md; primary blob 03dc6120f5ca80fb08f581ea0ea34f14048b13db. Functional equivalence not established.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1317,7 +1333,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/frontend-engineering/references/platform-and-components.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/frontend-engineering/references/platform-and-components.md"
@@ -1343,7 +1363,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/accessibility/SKILL.md v0.3.0, blob c7a45b6155383ca91b56623602d06f6a32dd5872; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/accessibility/references/accessible-interaction.md; primary blob 641397957f2961c33b372a0d3d49451c396d76ca. Functional equivalence not established.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1356,7 +1377,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/accessibility/references/accessible-interaction.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/accessibility/references/accessible-interaction.md"
@@ -1382,7 +1407,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/visual-ui-review/SKILL.md v0.5.0, blob b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source paths: team/skills/visual-ui-review/references/visual-evidence.md; primary blob c32ab256dcd9a6f60143749591a5db23cc233f75. Functional equivalence not established.",
-        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
+        "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1395,7 +1421,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/visual-ui-review/references/visual-evidence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/visual-ui-review/references/visual-evidence.md"

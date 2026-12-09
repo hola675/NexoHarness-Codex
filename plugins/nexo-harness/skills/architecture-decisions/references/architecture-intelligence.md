@@ -1,23 +1,23 @@
 # Architecture Intelligence — Atlas
 
-Versión 0.1.0 | 2026-12-09
+Version 0.2.0 | 2026-12-09
 
-Seleccionar solo la sección que resuelve la decisión. No exige DDD, microservicios, ADR ni PoC para cambios ordinarios.
+Read only sections resolving the decision. Ordinary changes do not require DDD, microservices, ADR or PoC.
 
-## Estructura
-Separar cuatro ejes: organización lógica (módulos/capas), dirección de dependencias, topología de ejecución y autoridad/consistencia de datos. Comparar preservar, reorganizar o separar procesos. Un monolito modular puede usar puertos y adaptadores; distribución requiere aislamiento o despliegue independiente demostrable y asume red, consistencia y operación. Dibujar un recorrido crítico de entrada a efecto confirmado. Definir responsabilidad, interfaz, dependencias permitidas, propietario de datos e invariante por módulo. Contrastar dependencias reales; carpetas no prueban desacoplamiento.
+## Structure
+Separate four axes: logical organization (modules/layers), dependency direction, runtime topology, data authority/consistency. Compare preserve, reorganize or split processes. Modular monoliths may use ports/adapters; distribution requires demonstrated isolation or independent deployment and incurs network, consistency and operational costs. Trace critical input to confirmed effect. Per module: responsibility, interface, allowed dependencies, data owner, invariant. Verify actual dependencies; directories do not prove decoupling.
 
-## Dominio
-Usar vocabulario y reglas confirmados; una incógnita no se transforma en requisito. Delimitar contextos por significado, reglas y evolución, no por cantidad de servicios. Entidad = identidad y ciclo de vida; objeto de valor = igualdad por valor; agregado = frontera de invariantes; servicio de aplicación = coordinación. No introducir clases sin necesidad. Modelar comando, actor, precondición, efecto, destino y rechazo; separar estado de negocio, transporte y vista. Contrastar identidad duplicada, concurrencia, transiciones inválidas y unidades. Nexo concreta operaciones y Prisma prueba garantías persistentes.
+## Domain
+Use confirmed vocabulary/rules; unknowns are not requirements. Bound contexts by meaning, rules and evolution, not service count. Entity = identity/lifecycle; value object = value equality; aggregate = invariant boundary; application service = coordination. No unnecessary classes. Model command, actor, precondition, effect, destination, rejection; separate domain, transport and view state. Check duplicate identity, concurrency, invalid transitions and units. Nexo specifies operations; Prisma tests persistence guarantees.
 
-## Tecnología
-Filtrar por OS, hardware, runtime, conectividad, compatibilidad, licencias, seguridad y presupuesto. Comparar conservar, ampliar o sustituir con coste de build, distribución, actualización, migración, mantenimiento y salida. Tauri/Electron/nativo no se eligen por reputación; comprobar WebView, IPC, target y periféricos. SQLite u otro motor según autoridad, concurrencia y recuperación. Documentación, build y runtime son evidencias diferentes. Registrar fuente/versiones y prueba discriminante; no inventar benchmarks ni instalar para explorar sin autorización.
+## Technology
+Filter by OS, hardware, runtime, connectivity, compatibility, licenses, security and budget. Compare retain/extend/replace across build, distribution, upgrade, migration, maintenance and exit costs. Choose Tauri/Electron/native by evidence, not reputation; verify WebView, IPC, targets and peripherals. SQLite or another engine by authority, concurrency and recovery. Documentation, build and runtime are distinct evidence. Record sources/versions and discriminating test; no invented benchmarks or unauthorized exploratory installs.
 
-## Evolución
-Diferenciar defecto, deuda con impacto, obsolescencia y gusto. Comparar reparación, refactor incremental, adaptador, modernización o reconstrucción. Caracterizar comportamiento, formatos y consumidores reales. Si versiones coexisten, fijar matriz de compatibilidad y autoridad por fase. Expandir antes de contraer solo si necesario; retirar cuando consumidores ya no dependan. Un flag temporal tiene dueño y condición de retiro. Evitar doble escritura sin garantía. Distinguir reversión de código, recuperación de datos y compensación de efectos. Un respaldo no prueba restauración.
+## Evolution
+Distinguish defect, impactful debt, obsolescence and preference. Compare repair, incremental refactor, adapter, modernization or rebuild. Characterize actual behavior, formats and consumers. Coexisting versions: compatibility matrix and authority per phase. Expand before contract only when needed; retire after consumer dependencies end. Temporary flag needs owner and retirement condition. No dual writes without guarantees. Distinguish code rollback, data recovery and effect compensation. Backup does not prove restore.
 
-## Resiliencia
-Definir funciones esenciales, dominios de fallo, dependencias, invariantes y estado seguro. RTO/RPO solo como requisitos aprobados o propuestas. Para corte eléctrico: commit durable y recuperación de pendientes. Para red perdida: operación local autorizada, sin confirmación remota ficticia. Para saturación: admisión limitada y rechazo explícito. Para corrupción: restauración comprobada. Para actualización: coexistencia y recuperación. Distinguir disponibilidad, integridad, durabilidad y recuperabilidad. Evitar reintentos en cascada, colas ilimitadas y split-brain. Probar escenarios en entorno autorizado, nunca provocar fallos destructivos en producción. En OT no modificar interlocks ni autoridad física.
+## Resilience
+Define essential functions, failure domains, dependencies, invariants and safe state. RTO/RPO only approved requirements or proposals. Power loss: durable commit and pending-work recovery. Network loss: authorized local operation, no fictitious remote confirmation. Saturation: bounded admission and explicit rejection. Corruption: tested restore. Upgrade: coexistence and recovery. Separate availability, integrity, durability and recoverability. Avoid retry cascades, unbounded queues and split-brain. Test in authorized environments; no destructive production faults. In OT, never change interlocks or physical authority.
 
-## Gobierno y entrega
-Decisión material: referencia, estado, requisito/invariante, alternativas, decisión, argumento en contra, consecuencias, evidencia, riesgo, condición de reconsideración y transición. Usar registro existente. Si contrato cambia, señalar consumidores y evidencia invalidada. Contrastar diseño con dependencias y autoridad reales, no con nombres. Excepción autorizada no elimina garantías obligatorias. Codex integra y acepta; Atlas puede implementar lo asignado y la comprobación separada procede cuando sea necesaria.
+## Governance and delivery
+Material decision: reference, status, requirement/invariant, options, choice, counterargument, consequences, evidence, risk, reconsideration condition and transition. Use existing record. Contract change: identify consumers and invalidated evidence. Verify design against actual dependencies/authority, not names. Authorized exceptions do not remove mandatory guarantees. Codex integrates/accepts; Atlas implements assigned work; separate verification when necessary.
