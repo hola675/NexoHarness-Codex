@@ -1,0 +1,249 @@
+"""Check evaluation coverage against the plugin catalog; not a runtime test."""
+import json
+import os
+import tempfile
+import re
+import subprocess
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class SkillInventoryTests(unittest.TestCase):
+    def test_case_coverage(self):
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(matrix["schemaVersion"], 1)
+        expected = [c["id"] for c in catalog["components"] if c["kind"] == "skill"]
+        actual = [c["skill"] for c in matrix["cases"]]
+        self.assertCountEqual(expected, actual)
+        self.assertEqual(len(actual), len(set(actual)))
+        for case in matrix["cases"]:
+            for key in ("positive", "negative", "acceptance"):
+                self.assertTrue(case[key].strip(), (case["skill"], key))
+            self.assertEqual(case["status"], "NOT_RUN",
+                             "Store observed results separately; the matrix defines scenarios only")
+            if "specialized" in case:
+                for key in ("scenario", "acceptance"):
+                    self.assertTrue(case["specialized"][key].strip(), (case["skill"], key))
+                self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+
+class MigratedSkillContractTests(unittest.TestCase):
+    def test_migrated_skill_metadata_and_support_links(self):
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        skills = [row for row in catalog["components"] if row["kind"] == "skill"
+                  and row.get("evidence", {}).get("linguisticMigration") == "candidate"]
+        self.assertGreaterEqual(len(skills), 12)
+        for row in skills:
+            with self.subTest(skill=row["id"]):
+                source = ROOT / row["destination"]
+                body = source.read_text(encoding="utf-8")
+                header = body.split("---", 2)[1]
+                self.assertIn("name: " + row["id"], header)
+                self.assertRegex(header, r"(?m)^description: .+")
+                if row["source"]["type"] == "first-party":
+                    self.assertIn("Version " + row["source"]["version"], body)
+                for relative in row.get("supportFiles", []):
+                    target = ROOT / relative
+                    self.assertTrue(target.is_file())
+                    if target.is_relative_to(source.parent):
+                        self.assertIn("](" + target.relative_to(source.parent).as_posix() + ")", body)
+
+class CanonicalDocumentTests(unittest.TestCase):
+    def test_active_map_and_legacy_redirects(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("<!-- canonical-documents:start -->", 1)[1].split(
+            "<!-- canonical-documents:end -->", 1)[0]
+        paths = re.findall(r"^\- \[[^\]]+\]\(([^)]+)\)", section, re.M)
+        self.assertGreater(len(paths), 0)
+        self.assertLessEqual(len(paths), 10)
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertIn("README.md", paths)
+        self.assertIn("AGENTS.md", paths)
+        active = set(paths)
+        for relative in paths:
+            candidate = ROOT / relative
+            self.assertTrue(candidate.resolve().is_relative_to(ROOT), relative)
+            self.assertTrue(candidate.is_file(), relative)
+            self.assertFalse(candidate.read_text(encoding="utf-8").startswith("# Retirado —"), relative)
+        managed = list(ROOT.glob("*.md"))
+        for directory in ("docs", "tasks", "catalog"):
+            managed.extend((ROOT / directory).rglob("*.md"))
+        legal = {"THIRD-PARTY-NOTICES.md", "LICENSE.md", "NOTICE.md"}
+        for candidate in managed:
+            relative = candidate.relative_to(ROOT).as_posix()
+            if relative in active or relative in legal:
+                continue
+            content = candidate.read_text(encoding="utf-8")
+            self.assertTrue(content.startswith("# Retirado — referencia de compatibilidad"), relative)
+            self.assertLessEqual(len(content.splitlines()), 10, relative)
+            self.assertIn("Contenido anterior en Git", content)
+            links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", content)
+            local = [link for link in links if "://" not in link]
+            self.assertTrue(local, relative)
+            for link in local:
+                destination = (candidate.parent / link).resolve()
+                self.assertTrue(destination.is_relative_to(ROOT), relative)
+                self.assertTrue(destination.is_file(), (relative, link))
+                if destination.suffix == ".md":
+                    self.assertIn(destination.relative_to(ROOT).as_posix(), active)
+
+class NativeDoctorTests(unittest.TestCase):
+    def test_static_doctor_distinguishes_source_from_runtime(self):
+        result = subprocess.run(
+            ["node", str(ROOT / "tools/doctor.mjs"), "--static", "--json"],
+            cwd=ROOT, capture_output=True, encoding="utf-8", timeout=40)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        record = json.loads(result.stdout)
+        self.assertTrue(record["staticOnly"])
+        self.assertFalse(record["runtimeCertified"])
+        self.assertEqual(record["scope"], "repository checks only")
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        count = sum(c["kind"] == "skill" for c in catalog["components"])
+        self.assertEqual(record["skillMetadata"]["count"], count)
+        self.assertGreater(record["skillMetadata"]["sourceBytes"], 0)
+        self.assertIsNone(record["skillMetadata"]["runtimeTokens"])
+        descriptions = []
+        for component in catalog["components"]:
+            if component["kind"] == "skill":
+                text = (ROOT / component["destination"]).read_text(encoding="utf-8")
+                descriptions.append(re.search(r"^description:[ \t]*(.+)$", text, re.M)[1].strip())
+        self.assertEqual(record["skillMetadata"]["descriptionCharacters"], sum(map(len, descriptions)))
+        self.assertEqual(record["skillMetadata"]["descriptionBytes"], sum(len(d.encode("utf-8")) for d in descriptions))
+        instructions = (ROOT / "templates/vscode/AGENTS.md").read_bytes().decode("utf-8")
+        self.assertEqual(record["skillMetadata"]["globalInstructionCharacters"], len(instructions))
+        self.assertIsNone(record["globalDiscovery"])
+        print("Source metadata:", json.dumps(record["skillMetadata"], ensure_ascii=True))
+        checks = {r["check"]: r["status"] for r in record["results"]}
+        for check in ("cli-runtime", "ide-runtime",
+                      "effective-skill-catalog", "codex-cli-version"):
+            self.assertEqual(checks[check], "PENDING")
+        self.assertEqual(checks["desktop-runtime"], "N/A")
+
+    def test_optional_global_discovery_is_read_only_and_bounded(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            project = home / "project"
+            user = home / ".agents/skills/design-system"
+            local = project / ".agents/skills/design-system"
+            for directory in (user, local):
+                directory.mkdir(parents=True)
+                (directory / "SKILL.md").write_text(
+                    "---\nname: design-system\ndescription: synthetic\n---\n", encoding="utf-8")
+            profile = home / ".codex/agents/team-lumen.toml"
+            profile.parent.mkdir(parents=True)
+            profile.write_text("# synthetic profile\n", encoding="utf-8")
+            before = {p.relative_to(home).as_posix(): p.read_bytes()
+                      for p in home.rglob("*") if p.is_file()}
+            env = dict(os.environ, HOME=str(home), USERPROFILE=str(home),
+                       CODEX_HOME=str(home / ".codex"))
+            result = subprocess.run(
+                ["node", str(ROOT / "tools/doctor.mjs"), "--static", "--json",
+                 "--global-discovery", "--project-root", str(project)],
+                cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=40)
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            report = json.loads(result.stdout)["globalDiscovery"]
+            self.assertEqual(report["userSkillCount"], 1)
+            self.assertEqual(report["projectSkillCount"], 1)
+            self.assertEqual(report["duplicateCandidates"], ["design-system"])
+            self.assertEqual(len(report["missingUserSkills"]), 48)
+            self.assertEqual(len(report["missingProfileFiles"]), 11)
+            self.assertFalse(report["runtimeCertified"])
+            self.assertEqual(before, {p.relative_to(home).as_posix(): p.read_bytes()
+                                      for p in home.rglob("*") if p.is_file()})
+
+class NativeEventSummaryTests(unittest.TestCase):
+    def invoke(self, events):
+        import sys
+        return subprocess.run(
+            [sys.executable, "-B", str(ROOT / "tools/summarize-codex-events.py")],
+            input=events, capture_output=True, timeout=15)
+
+    def jsonl(self, *events):
+        return ("\n".join(json.dumps(event) for event in events) + "\n").encode()
+
+    def test_usage_and_content_are_separated(self):
+        marker = "SYNTHETIC_PRIVATE_MARKER"
+        data = self.jsonl(
+            {"type": "thread.started", "thread_id": marker},
+            {"type": "turn.started"},
+            {"type": "item.completed", "item": {"type": "command_execution",
+                "command": marker, "aggregated_output": marker, "exit_code": 1}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": marker}},
+            {"type": "turn.completed", "usage": {"input_tokens": 100,
+                "cached_input_tokens": 80, "output_tokens": 20, "reasoning_output_tokens": 5}},
+            {"type": "turn.started"},
+            {"type": "turn.completed", "usage": {"input_tokens": 60, "output_tokens": 10}},
+            {"type": "future." + marker, "content": marker})
+        result = self.invoke(data)
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn(marker.encode(), result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "COMPLETE_TURN_EVENTS")
+        self.assertFalse(report["runtimeCertified"])
+        self.assertEqual(report["counts"]["turnsCompleted"], 2)
+        self.assertEqual(report["counts"]["nonzeroCommandExits"], 1)
+        self.assertEqual(report["counts"]["unknownEvents"], 1)
+        usage = report["completedTurnUsage"]
+        self.assertEqual(usage["input_tokens"]["reportedSum"], 160)
+        self.assertEqual(usage["output_tokens"]["reportedSum"], 30)
+        self.assertEqual(usage["cached_input_tokens"]["reportedSum"], 80)
+        self.assertFalse(usage["cached_input_tokens"]["allCompletedTurnsReported"])
+        self.assertEqual(usage["reasoning_output_tokens"]["reportedTurns"], 1)
+
+    def test_incomplete_failure_and_invalid_usage_not_certified(self):
+        start = ({"type": "thread.started"}, {"type": "turn.started"})
+        for tail, status in (
+            ([], "INCOMPLETE_OR_AMBIGUOUS"),
+            ([{"type": "turn.failed", "error": {"message": "PRIVATE"}}], "FAILURE_OBSERVED"),
+            ([{"type": "error", "message": "PRIVATE"}], "FAILURE_OBSERVED"),
+            ([{"type": "turn.completed"}, {"type": "turn.completed"}], "INCOMPLETE_OR_AMBIGUOUS"),
+            ([{"type": "thread.started"}, {"type": "turn.completed"}], "INCOMPLETE_OR_AMBIGUOUS"),
+        ):
+            with self.subTest(status=status, tail=tail):
+                result = self.invoke(self.jsonl(*start, *tail))
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(json.loads(result.stdout)["status"], status)
+                self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
+        result = self.invoke(self.jsonl(*start, {"type": "turn.completed",
+            "usage": {"input_tokens": True, "output_tokens": 1}}))
+        report = json.loads(result.stdout)
+        self.assertEqual(report["counts"]["invalidUsageRecords"], 1)
+        self.assertIsNone(report["completedTurnUsage"]["input_tokens"]["reportedSum"])
+        self.assertFalse(report["completedTurnUsage"]["output_tokens"]["allCompletedTurnsReported"])
+
+    def test_invalid_input_never_echoes_content(self):
+        for data in (b'{"PRIVATE":', b'{"type":NaN}\n', b'[]\n',
+                     b'\xffPRIVATE\n', b'x' * (1024 * 1024 + 1)):
+            with self.subTest(size=len(data)):
+                result = self.invoke(data)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(json.loads(result.stdout)["status"], "INVALID_INPUT")
+                self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
+
+class AgentProfileContractTests(unittest.TestCase):
+    def test_native_agent_contracts_and_migration_inventory(self):
+        import tomllib
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        agents = [row for row in catalog["components"] if row["kind"] == "agent"]
+        self.assertEqual(len(agents), 12)
+        for row in agents:
+            with self.subTest(agent=row["id"]):
+                profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
+                self.assertEqual(set(profile), {"name", "description", "developer_instructions"})
+                self.assertEqual(profile["name"], row["id"])
+                self.assertTrue(profile["description"].strip())
+                self.assertTrue(profile["developer_instructions"].strip())
+                self.assertEqual(row["evidence"]["linguisticMigration"], "candidate")
+                self.assertEqual(row["source"]["version"], "0.2.0")
+                self.assertFalse(row["networkAccess"])
+                if row["id"].startswith("team-"):
+                    self.assertIn("within effective session permissions", profile["developer_instructions"])
+                    self.assertIn("Never fabricate evidence", profile["developer_instructions"])
+                    self.assertIn("independently spawn subagents", profile["developer_instructions"])
+                elif row["id"] in ("nexo-scout", "nexo-reviewer"):
+                    self.assertIn("Read-only" if row["id"] == "nexo-scout" else "read-only",
+                                  profile["description"])
+
+if __name__ == "__main__":
+    unittest.main()

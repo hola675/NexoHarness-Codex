@@ -1,30 +1,42 @@
-# Architecture and runtime boundaries
+# Arquitectura y fronteras de ejecución
 
-NexoHarness has one canonical source tree and several Codex-facing surfaces. They remain separate because Codex loads each through a different mechanism.
+## Componentes
+| Componente | Fuente / responsabilidad |
+|---|---|
+| Núcleo y reglas | AGENTS.md, SPEC.md y workflow nativo |
+| Catálogo | catalog/components.json; identidad, procedencia, licencias, referencias |
+| Adaptador | .agents/plugins/marketplace.json y plugins/nexo-harness; paquete local |
+| Workforce | .codex/agents/*.toml y .codex/config.toml; roles nativos por proyecto |
+| Eficiencia de contexto | skills selectivas, tools/evaluate-context.mjs, evals |
+| Instalación/diagnóstico | tools/install-codex-global.py, doctor.mjs, package_plugin.py, preparador de piloto |
+| MCP/providers | catalog/providers.json; registro, no configuración de ejecución |
+| Mejora | Evaluación local y candidatos; observación persistente no implementada como servicio nuevo |
 
-| Surface | Source in this repo | Codex mechanism | Status |
-|---|---|---|---|
-| Skills and references | `plugins/nexo-harness/skills/` | Repo-local plugin marketplace and plugin cache | CLI discovery/install verified; Desktop invocation pending |
-| Custom agent roles | `.codex/agents/*.toml` | Project-scoped Codex agent definitions | Files authored; app/session discovery pending |
-| Agent concurrency | `.codex/config.toml` | Trusted project configuration | Caps concurrent subagent threads at 2 for this repo |
-| Third-party provenance | `catalog/components.json`, `THIRD-PARTY-NOTICES.md` | Local audit and validation tools | Initial catalog in use |
-| MCP providers | Not configured yet | Plugin `mcp.json` or project Codex MCP configuration | Add after a concrete gap and permission review |
+El plugin contiene skills y soportes; el ZIP no instala perfiles .codex/agents. El instalador copia el catálogo global de usuario; el piloto de aceptación global crea solo la fixture del proyecto. Las copias aisladas por proyecto quedan para regresión del preparador. Ver [instalación](installing.md) y [equipo](workforce.md). La configuración de concurrencia es una restricción local, su efecto en IDE debe comprobarse. Los perfiles heredan permisos efectivos: asignación de archivos no es aislamiento técnico.
 
-## Agent roles
+## Integraciones y límites
+No MCP empaquetado ni API adicional obligatoria. Codebase Memory, Playwright y REA figuran como host-managed observados en la sesión original; no son pruebas de disponibilidad en el IDE actual. OpenAI Developer Docs MCP es candidato, sin verificación de coste/descubrimiento; no conectado. Conservar autoridad en [registro de providers](../catalog/providers.json); requisitos de incorporación en [catálogo](skills-migration.md). Servicios con cuenta requieren autorización y no contienen secretos distribuidos. No duplicar GitHub u otros conectores nativos.
 
-- **`nexo-scout`** explores one bounded scope and returns paths, symbols, evidence, and open questions without edits.
-- **`nexo-reviewer`** reviews a diff independently and returns only concrete risks with file and line references.
-- **`nexo-worker`** implements one assigned slice within coordinator-set file boundaries and returns verification evidence.
+## Evolución
+Preferir capacidad nativa o CLI acotada; incorporar dependencias solo por brecha. La mejora puede generar candidatos y evaluaciones, no alterar reglas, permisos o componentes sin aceptación. No establecer un segundo orquestador, servicio de memoria ni almacenamiento de logs por defecto. El registro de estado vive en documentos canónicos, la evidencia en CI/Git/artefactos requeridos. No afirmar aislamiento, compatibilidad o ahorro por configuración sola.
 
-These are project-scoped custom Codex agents, separate from plugin skills. The plugin marketplace does not install files under `.codex/agents/` into other projects. A later installer must copy selected role files into a target project only when the user requests that installation; no global agent files are modified here.
+Referencias de formato consultadas durante la migración: [Subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents) y [Skills](https://learn.chatgpt.com/docs/build-skills). Aplicar a versión efectiva; no son evidencia de ejecución.
 
-The roles inherit the parent session's permissions, provider, and MCP servers. Their instructions define work scope but do not replace Codex sandboxing or user authorization. Delegation is for independent tasks only; every additional agent can increase token use, so the project limit is two concurrent agent threads.
+## Núcleo nativo común — VS Code y CLI (2026-12-09)
+| Capacidad | Decisión |
+|---|---|
+| AGENTS.md y config.toml | Defaults de usuario en CODEX_HOME; proyecto confiable conserva sus reglas y overrides; instrucciones por ruta y precedencia nativas. Límite de instrucciones distinto de diez documentos de gestión. |
+| Skills | HOME/.agents/skills como instalación global; plugin/marketplace solo como alternativa no simultánea. Una sola instalación activa por nombre. Los metadatos iniciales consumen contexto. |
+| Agentes y permisos | Orquestación nativa; cap 2 excluye principal según documentación actual. Instrucciones de rol no sustituyen sandbox. Modelo y esfuerzo se heredan o asignan al spawn si disponible. |
+| Goals, plan, compactación, resume | Mecanismos nativos si expuestos; estado canónico breve como recuperación independiente de la sesión. No implementar loops, scheduler ni compactador propio. |
+| Hooks | C08.3: ninguno instalado ni habilitado. SessionStart tras compactación podría aportar continuidad si el piloto demuestra pérdida; Stop/SubagentStop pueden prolongar turnos, no usarlos para sustituir Goal. Exigir prueba por cliente, confianza y alcance antes de activar. |
+| CLI | exec, salida JSONL/schema, review y diagnóstico. Automatización opcional con autenticación y presupuesto autorizados; CI determinista sin modelo sigue siendo base. |
+| Desktop | Fuera del alcance de soporte y del gate de entrega; antecedente histórico. No se requiere para el flujo. |
+| Observabilidad | Eventos nativos, diff, resultados y CI primero. tools/summarize-codex-events.py resume JSONL CLI suministrado explícitamente, sin persistir contenido. OTel y memoria local no se habilitan; no leer SQLite privado ni duplicar estado. |
+| Windows/WSL | Windows nativo para Tauri/MSVC/PowerShell/periféricos; WSL2 solo para toolchain Linux real. No mezclar rutas/cachés. Proxy/TLS por proceso, sin deshabilitar controles. |
 
-The profile layout and inheritance behavior follow the [Codex subagents guide](https://developers.openai.com/codex/agent-configuration/subagents). The guide notes that parallel agent workflows use more tokens than comparable single-agent runs.
+La extensión incluye su propio ejecutable Codex; no forzar chatgpt.cliExecutable para igualar CLI. Una sesión escritora sobre la misma ruta; worktree para trabajo independiente, no para eludir permisos. Confirmar versión, flags y cuenta efectivos en IDE y CLI; cloud y Desktop no acreditan el target Windows local.
 
-## Dependency boundaries
+Fuentes oficiales: [configuración](https://learn.chatgpt.com/docs/config-file/config-basic), [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [skills](https://learn.chatgpt.com/docs/build-skills), [hooks](https://learn.chatgpt.com/docs/hooks), [entornos](https://learn.chatgpt.com/docs/environments/modes), [browser](https://learn.chatgpt.com/docs/browser), [configuración avanzada](https://learn.chatgpt.com/docs/config-file/config-advanced), [sandbox Windows](https://learn.chatgpt.com/docs/windows/windows-sandbox), [goals](https://learn.chatgpt.com/docs/long-running-work). Disponibilidad documental, no ejecución certificada.
 
-- The plugin uses only the local skills and support files packaged in this repository.
-- The adapted `repo-harness-assessment` skill includes its MIT license and required references.
-- No runtime MCP or external API is required by the current package.
-- Local marketplace and agent source files do not read the old NexoHarness checkout, the global skills library, or downloaded research repos at runtime.
+Decisión C08.3: no copiar hooks de otros harnesses ni crear hooks.json global. SessionStart puede añadir contexto y los hooks Stop pueden continuar turnos; varios hooks coincidentes pueden ejecutarse concurrentemente. Evitar la ejecución por herramienta, nuevas aprobaciones, logs de payload y bucles. La utilidad de resumen es una herramienta manual del checkout, no un hook ni una capacidad runtime obligatoria. Ver [calidad](context-evaluations.md).

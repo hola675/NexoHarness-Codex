@@ -1,31 +1,33 @@
-# Codex workforce roles
+# Equipo de ingeniería Codex
 
-NexoHarness uses Codex's project-scoped custom agents. Each profile is a TOML file in `.codex/agents/`; profiles inherit the parent session's permissions, provider, and MCP servers. The parent remains responsible for scope, permissions, synthesis, and final verification.
+Codex principal conserva dirección, integración y aceptación. Perfiles fuente en .codex/agents del harness; instalación en CODEX_HOME/agents del usuario; roles auxiliares son alternativa, no una segunda jerarquía. Todos los especialistas pueden leer, implementar, probar y corregir dentro de asignación y permisos efectivos.
 
-## Roles
+| Perfil | Responsabilidad |
+|---|---|
+| team-atlas | Arquitectura, requisitos y decisiones |
+| team-lumen | UX/UI, Crystal World, frontend, accesibilidad |
+| team-nexo | Backend, dominio, API e integraciones |
+| team-prisma | Datos, SQLite, migración, sincronización |
+| team-forja | Plataforma, herramientas, build, CI y distribución |
+| team-faro | Investigación, fuentes, compatibilidad, PoC asignada |
+| team-veritas | Calidad, pruebas y corrección de defectos |
+| team-bastion | Seguridad, amenazas y mitigación |
+| team-agora | Documentación canónica, comunicación y UX writing |
+| nexo-scout / nexo-reviewer / nexo-worker | Exploración, revisión o implementación auxiliar según perfil |
 
-| Agent | Work | Handoff |
-|---|---|---|
-| `nexo-scout` | Read-only exploration of a bounded area | Relevant paths/symbols, evidence, and open questions |
-| `nexo-reviewer` | Independent review of a named diff or files | Concrete findings with file/line and impact; no edits |
-| `nexo-worker` | One implementation task with coordinator-assigned file ownership | Changed files, decisions, checks, and blockers |
+## Selección de modelo y esfuerzo
+Preferencia del usuario: GPT-6 Luna para tareas acotadas y de alto volumen. GPT-6.2 Sol/Astra son candidatos para coordinación o problemas difíciles cuando cliente y cuenta los ofrezcan; GPT-6.1 Sol es candidato de compatibilidad común. No sustituir Luna ni fijar ID de modelo global sin autorización. Configuración nativa permite model/model_reasoning_effort por agente o defaults de spawn; comparar calidad, retrabajo y consumo antes de aplicar. Ultra no está disponible para Luna; la delegación nativa explícita es distinta. Dos agentes más el principal no equivalen a menor consumo ni a aislamiento. [Modelos](https://learn.chatgpt.com/docs/models) y [selección](https://learn.chatgpt.com/docs/model-selection).
 
-## Dispatch rules
+## Trabajo coordinado
+- Directo para cambios cohesivos pequeños; especialista por competencia; paralelo solo con entradas listas y escrituras sin conflicto. Secuenciar contratos compartidos.
+- Encargo: objetivo, entradas, recurso exclusivo, aceptación, dependencias y retorno. Un escritor por recurso, incluyendo índice, lockfile, fixtures y bases.
+- El principal verifica e integra resultados reales, libera dependientes listos y continúa hasta el objetivo o bloqueo localizado. No simular agentes. El límite configurado es dos hilos de subagente abiertos, excluye principal según documentación actual; comprobar en runtime. Preferencia Luna si disponible, sin fijar modelo por perfil. Preferir agentes default/worker/explorer nativos como fallback; los tres perfiles genéricos se conservan en instalación global por compatibilidad, sujetos a evaluación antes de retiro.
+- El revisor puede corregir como escritor asignado; si independencia es requisito, otro agente/coordinador independiente comprueba el delta. No certificar cambios propios por cambiar de sesión o nombre.
+- Pruebas focalizadas durante implementación; al integrar, suite existente, regresiones únicas y gates. Actualizar documentación canónica existente y evidencia mínima, sin informes por agente/fase.
+- Si falta un perfil o herramienta, resolver directo o secuencialmente y declarar limitación. No ampliar permisos por delegación.
+- Goal nativo solo para objetivos prolongados elegidos por el usuario. El principal mantiene aceptación, criterios y estado; especialistas reciben unidades, no Goals separados. Usar espera, seguimiento y cierre de hilos nativos si están expuestos; reutilizar contexto relacionado y verificar cupo/efectos antes de reasignar.
+- Pausa/cancelación no demuestra cese de escritores; no abrir nuevas unidades tras pausa y reconciliar efectos antes de reanudar. Preferir misma sesión para recuperación; tras compactación o reapertura recuperar solo información material ausente desde estado canónico. No iniciar nuevos Goals automáticamente.
 
-- Keep small or dependent work in one agent turn.
-- Delegate only tasks that can proceed independently and have separate file ownership or read-only scopes.
-- Provide each subagent a specific question, file boundary, expected result, and handoff format.
-- The coordinator reconciles reports, checks returned claims against the repository, and performs final verification.
-- The project caps concurrent agent threads at two. Avoid adding agents when the extra context and synthesis cost exceeds the saved work.
-- If profiles are not available in a target project, use Codex's built-in agents or a direct sequential workflow. Do not assume these profiles were installed there.
+Guías: [Goal](https://learn.chatgpt.com/docs/long-running-work) y [subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents). Comportamiento real pendiente del piloto.
 
-## Distribution
-
-The profiles are active for this repository when Codex trusts and opens it. Use [the project installer](installing.md) to copy them to another project's `.codex/agents/`. The installer will not write into the personal Codex profile. Profile invocation in Codex Desktop remains a manual compatibility checkpoint.
-
-The exact `MultiAgent Workforce` and `TAC Ops Server` sources have not yet been provided. They are not runtime dependencies; compare them against these native roles once the documents arrive.
-
-## References
-
-- [Codex subagents and custom agents](https://developers.openai.com/codex/agent-configuration/subagents)
-- [Local plugin marketplaces](https://developers.openai.com/plugins/build/plugins)
+Fuente de perfiles y versiones: catálogo y TOML. [Arquitectura](architecture.md), [instalación](installing.md), [piloto](vscode-pilot.md). Descubrimiento e invocación requieren prueba real.

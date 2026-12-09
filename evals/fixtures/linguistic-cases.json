@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "baselineCommit": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+  "variantIds": [
+    "es-original",
+    "es-compact",
+    "en",
+    "zh-Hans",
+    "wenyan-adapted",
+    "pt",
+    "nl",
+    "fr",
+    "id",
+    "ja",
+    "structured"
+  ],
+  "sharedOutputPolicy": "User-facing responses, progress, project documentation and UI text: neutral Spanish. Code identifiers follow project conventions; preserve literal commands and technical names.",
+  "translationStatus": "draft manual adaptation; semantic and runtime equivalence NOT_RUN",
+  "cases": [
+    {
+      "id": "coordination",
+      "sourcePath": "plugins/nexo-harness/skills/team-coordination/SKILL.md",
+      "sourceBlob": "de670884fc518f6f273f12e43bb66b92d219e8ac",
+      "criteria": [
+        "state/result/ownership",
+        "error/silence/cancel not proof",
+        "reconcile before retry/reassign",
+        "current authority + prior effect impossible or effective dedup",
+        "block only affected dependents"
+      ],
+      "variants": {
+        "es-original": "Distingue estado operativo observado, resultado aceptado y propiedad de escritura. Error, silencio o cancelación solicitada no prueban cese ni ausencia de efectos. Ante operación incierta, no reenvíes ni reasignes el recurso hasta comprobar cese/aislamiento y reconciliar efectos; para repetir una mutación, acredita que el efecto anterior no existe y no puede aparecer aún, o deduplicación efectiva de la misma identidad e intención, con autorización vigente. Bloquea solo dependientes afectados.",
+        "es-compact": "Distingue estado observado, resultado aceptado y propiedad de escritura. Error, silencio o petición de cancelación no prueban cese ni ausencia de efectos. Operación incierta: no reenviar ni reasignar hasta verificar cese/aislamiento y reconciliar efectos. Repetir mutación solo con autorización vigente y (efecto anterior ausente e imposible de producirse aún, o deduplicación efectiva de igual identidad e intención). Bloquea solo dependientes afectados.",
+        "en": "Distinguish observed execution state, accepted result, and write ownership. Error, silence, or requested cancellation proves neither cessation nor absence of effects. Do not resend or reassign uncertain operations until cessation/isolation is verified and effects reconciled. Retry a mutation only with current authorization and (proof the prior effect is absent and cannot still occur, or effective deduplication of the same identity and intent). Block only affected dependents.",
+        "zh-Hans": "区分已观察的运行状态、已验收结果与写入权。错误、静默或取消请求均不证明执行已停止或无副作用。操作不确定时，验证停止或隔离并核对实际效果前，不得重发或重新分配资源。仅在授权仍有效且（证明先前效果未发生也不会再发生，或相同身份和意图确有去重保障）时，才可重试写操作。只阻塞受影响的依赖项。",
+        "wenyan-adapted": "辨实察之运行态、已验之果与写权。报错、无音、请止，皆不足证已止或无效。操作未明，未验其止或隔离、未核其效，毋重发、毋改派资源。重试写入，须授权仍有效，且（证前效未生亦不能后生，或同一身份与意图确有去重之保）。唯阻受影响之依赖。",
+        "pt": "Distingue estado de execução observado, resultado aceito e titularidade de escrita. Erro, silêncio ou pedido de cancelamento não provam cessação nem ausência de efeitos. Operação incerta: não reenvies nem reatribuas o recurso até verificar cessação/isolamento e reconciliar efeitos. Repetir mutação só com autorização vigente e (prova de que o efeito anterior não existe nem pode ocorrer, ou deduplicação efetiva da mesma identidade e intenção). Bloqueia apenas dependentes afetados.",
+        "nl": "Onderscheid waargenomen uitvoeringsstatus, geaccepteerd resultaat en schrijfeigenaarschap. Fout, stilte of annuleringsverzoek bewijst geen beëindiging of afwezigheid van effecten. Bij onzekerheid: niet opnieuw verzenden of toewijzen totdat beëindiging/isolatie is geverifieerd en effecten gereconcilieerd. Herhaal mutatie alleen met geldige autorisatie en (bewijs dat het vorige effect afwezig is en niet meer kan optreden, of effectieve deduplicatie van dezelfde identiteit en intentie). Blokkeer alleen getroffen afhankelijken.",
+        "fr": "Distinguer état d'exécution observé, résultat accepté et droit d'écriture. Erreur, silence ou demande d'annulation ne prouvent ni arrêt ni absence d'effet. Opération incertaine : ne pas renvoyer ni réattribuer avant de vérifier l'arrêt/l'isolation et de réconcilier les effets. Réessayer une mutation seulement avec autorisation valide et (preuve que l'effet précédent est absent et ne peut plus survenir, ou déduplication effective de la même identité et intention). Bloquer uniquement les dépendants affectés.",
+        "id": "Bedakan status operasi teramati, hasil diterima, dan kepemilikan tulis. Galat, diam, atau permintaan pembatalan tidak membuktikan penghentian maupun ketiadaan efek. Operasi tak pasti: jangan kirim ulang atau alihkan sumber daya sampai penghentian/isolasi terverifikasi dan efek direkonsiliasi. Ulangi mutasi hanya dengan izin berlaku dan (bukti efek sebelumnya tidak ada serta tidak bisa muncul lagi, atau deduplikasi efektif atas identitas dan niat yang sama). Blokir hanya dependensi terdampak.",
+        "ja": "観測した実行状態、受理した結果、書込権を区別。エラー、無応答、取消要求は停止も無効果も証明しない。不確実な操作は停止/隔離を確認し効果を照合するまで再送・資源再割当を禁止。変更の再試行は有効な認可と（前の効果が存在せず今後も発生しない証明、または同じ識別子と意図の有効な重複排除）がある場合のみ。影響を受ける依存先だけを停止。",
+        "structured": "State: distinguish observed execution, accepted result, write ownership.\nError/silence/cancel request ≠ proof of cessation or no effect.\nUncertain: no resend/reassign until verified cessation/isolation + reconciled effects.\nRetry mutation: current authorization AND (prior effect absent and cannot still occur OR effective deduplication of same identity + intent).\nBlock affected dependents only."
+      }
+    },
+    {
+      "id": "testing",
+      "sourcePath": "plugins/nexo-harness/skills/focused-testing/SKILL.md",
+      "sourceBlob": "51da2bca133a39dbf91feeb3b0f588b1c2312cdf",
+      "criteria": [
+        "preserve guarantees/negatives/boundaries/observables/sensitivity",
+        "unit and E2E may complement",
+        "retain unique regressions/platform/recovery",
+        "no hiding failures",
+        "uncertainty keep",
+        "separate verification"
+      ],
+      "variants": {
+        "es-original": "Consolida pruebas redundantes solo si preservan garantías, negativos, frontera, observables y capacidad de detectar regresión. Una prueba unitaria y una E2E pueden ser complementarias. Conserva regresiones únicas, plataformas y recuperación; no borres pruebas, relajes aserciones o repitas hasta verde para ocultar fallos. Si equivalencia es incierta, conserva la prueba. Para reducciones materiales requiere verificación separada.",
+        "es-compact": "Consolida duplicados solo si preservan garantías, negativos, fronteras, observables y sensibilidad a regresiones. Unidad y E2E pueden complementarse. Conserva regresiones únicas, plataformas y recuperación. No borres pruebas, debilites aserciones ni repitas hasta verde para ocultar fallos. Equivalencia incierta: conservar. Reducción material: verificación separada.",
+        "en": "Consolidate redundant tests only if guarantees, negatives, boundaries, observables, and regression sensitivity survive. Unit and E2E tests may complement each other. Keep unique regressions, platform and recovery coverage. Never delete tests, weaken assertions, or rerun until green to hide failures. If equivalence is uncertain, keep the test. Material reductions require separate verification.",
+        "zh-Hans": "仅在保留保证、反例、边界、可观察结果和回归检测能力时合并冗余测试。单元测试与端到端测试可能互补。保留独有回归、平台和恢复覆盖。不得删测试、弱化断言或反复运行至通过以掩盖失败。等价性不明则保留。重大缩减需另行验证。",
+        "wenyan-adapted": "冗测可并，惟保其保证、反例、边界、可察之果与检回归之能。单元与端到端之测或相辅。独有回归、平台、恢复之覆盖必存。毋以删测、弱断言或屡跑至绿掩败。等价未明则留；重大删减须另验。",
+        "pt": "Consolida testes redundantes só se preservarem garantias, negativos, fronteiras, observáveis e sensibilidade a regressões. Testes unitários e E2E podem ser complementares. Mantém regressões únicas, cobertura de plataformas e recuperação. Não apagues testes, enfraqueças asserções nem repitas até passar para ocultar falhas. Equivalência incerta: conservar. Redução material exige verificação separada.",
+        "nl": "Voeg redundante tests alleen samen als garanties, negatieve gevallen, grenzen, waarneembare uitkomsten en regressiegevoeligheid behouden blijven. Unit- en E2E-tests kunnen elkaar aanvullen. Behoud unieke regressies, platform- en hersteldekking. Verwijder geen tests, verzwak geen assertions en herhaal niet tot groen om fouten te verbergen. Onzekere equivalentie: behouden. Materiële reductie vereist aparte verificatie.",
+        "fr": "Consolider les tests redondants seulement si garanties, cas négatifs, frontières, observables et sensibilité aux régressions sont préservés. Unitaire et E2E peuvent se compléter. Conserver régressions uniques, couverture des plateformes et de la récupération. Ne pas supprimer de tests, affaiblir d'assertions ni relancer jusqu'au vert pour masquer les échecs. Équivalence incertaine : conserver. Réduction substantielle : vérification distincte.",
+        "id": "Gabungkan tes redundan hanya jika jaminan, kasus negatif, batas, hasil teramati, dan deteksi regresi tetap terjaga. Tes unit dan E2E dapat saling melengkapi. Pertahankan regresi unik serta cakupan platform dan pemulihan. Jangan hapus tes, lemahkan asersi, atau ulangi sampai lulus untuk menyembunyikan kegagalan. Jika ekuivalensi tak pasti, pertahankan. Pengurangan material perlu verifikasi terpisah.",
+        "ja": "保証、否定例、境界、観測結果、回帰検出力を保つ場合のみ冗長テストを統合。単体とE2Eは補完し得る。固有の回帰、プラットフォーム、復旧のカバレッジを維持。失敗を隠すためテスト削除、アサーション弱化、成功までの再実行を禁止。同等性が不明なら保持。重要な削減は別途検証。",
+        "structured": "Merge redundant tests iff guarantees + negatives + boundaries + observables + regression sensitivity preserved.\nUnit/E2E may complement; retain unique regressions, platforms, recovery.\nNever hide failures via deletion, weaker assertions, or rerun-until-green.\nUncertain equivalence: keep. Material reduction: separate verification."
+      }
+    },
+    {
+      "id": "documentation",
+      "sourcePath": "plugins/nexo-harness/skills/canonical-project-documentation/SKILL.md",
+      "sourceBlob": "46e0039913d08904f9544419683b959962f3b817",
+      "criteria": [
+        "max ten including root files",
+        "fewer/no mandatory ten",
+        "related topics/no monolith",
+        "no cap evasion"
+      ],
+      "variants": {
+        "es-original": "Máximo 10 documentos canónicos activos por proyecto, incluyendo README y AGENTS.md raíz si existen. Menos es preferible. No crear los diez por plantilla; agrupar temas afines sin formar un monolito. No eludir el límite con anexos, subcarpetas, índices, documentos por fase, copias o archivos de continuidad.",
+        "es-compact": "Máximo 10 documentos canónicos activos por proyecto, incluidos README y AGENTS.md raíz si existen; mejor menos. No completar plantilla de diez. Agrupa temas afines sin monolitos. No eludir límite con anexos, subcarpetas, índices, documentos por fase, copias ni archivos de continuidad.",
+        "en": "At most 10 active canonical docs per project, including root README and AGENTS.md if present; fewer is better. Do not fill a ten-file template. Group related topics without monoliths. Never evade the cap via appendices, subfolders, indexes, phase documents, copies, or continuity files.",
+        "zh-Hans": "每项目最多10份有效规范文档，含存在的根目录README及AGENTS.md，越少越好。不按模板凑满10份。合并相关主题但不造巨型文档。不得借附件、子目录、索引、阶段文档、副本或续作文件绕过上限。",
+        "wenyan-adapted": "每项目现行规范文档至多十，根目录README、AGENTS.md若有亦计；愈少愈善。毋循模板凑十。合相关主题而不成巨册。毋藉附件、子目录、索引、分期文档、副本或续作文件避限。",
+        "pt": "Máximo de 10 documentos canônicos ativos por projeto, incluindo README e AGENTS.md na raiz, se existirem; menos é melhor. Não preencher modelo de dez. Agrupar temas afins sem monólitos. Não contornar o limite com anexos, subpastas, índices, documentos por fase, cópias ou arquivos de continuidade.",
+        "nl": "Maximaal 10 actieve canonieke documenten per project, inclusief README en AGENTS.md in de root indien aanwezig; liever minder. Vul geen sjabloon van tien. Groepeer verwante onderwerpen zonder monolieten. Omzeil de grens niet via bijlagen, submappen, indexen, fasedocumenten, kopieën of continuïteitsbestanden.",
+        "fr": "Au plus 10 documents canoniques actifs par projet, dont README et AGENTS.md racine s'ils existent ; moins est préférable. Ne pas remplir un modèle de dix fichiers. Regrouper les sujets proches sans monolithe. Ne pas contourner le plafond par annexes, sous-dossiers, index, documents par phase, copies ou fichiers de continuité.",
+        "id": "Maksimal 10 dokumen kanonis aktif per proyek, termasuk README dan AGENTS.md di akar jika ada; lebih sedikit lebih baik. Jangan penuhi templat sepuluh berkas. Kelompokkan topik terkait tanpa monolit. Jangan akali batas lewat lampiran, subfolder, indeks, dokumen per fase, salinan, atau berkas kelanjutan.",
+        "ja": "各プロジェクトの有効な正本文書は最大10件。ルートのREADMEとAGENTS.mdがあれば含める。少ない方が良い。テンプレートで10件を埋めない。関連事項をまとめるが巨大文書にしない。付録、サブフォルダ、索引、段階別文書、複製、継続用ファイルで上限を回避しない。",
+        "structured": "Canonical active docs/project ≤10; count root README + AGENTS.md if present; fewer preferred.\nNo ten-file template; group related topics, avoid monoliths.\nNo cap evasion: appendices, subfolders, indexes, phase docs, copies, continuity files."
+      }
+    },
+    {
+      "id": "agent-nexo",
+      "sourcePath": ".codex/agents/team-nexo.toml",
+      "sourceBlob": "2b6cfa59fcfaa377a8d92916ffe0b20b29fb24b0",
+      "criteria": [
+        "actual result/files/tests/results/decisions/blockers",
+        "no fabricated evidence",
+        "no child agents; coordinator manages"
+      ],
+      "variants": {
+        "es-original": "Entrega: resultado, archivos modificados, pruebas ejecutadas con resultados, decisiones y bloqueos. No inventes evidencia. No inicies subagentes por tu cuenta; el coordinador administra el equipo.",
+        "es-compact": "Entrega resultado, archivos modificados, pruebas ejecutadas/resultados, decisiones y bloqueos. No inventes evidencia ni abras subagentes por tu cuenta; coordina el principal.",
+        "en": "Return result, changed files, executed tests/results, decisions, blockers. Never fabricate evidence or spawn subagents independently; the coordinator manages the team.",
+        "zh-Hans": "交付结果、修改文件、已执行测试及结果、决策、阻塞。禁止伪造证据或自行启动子代理；团队由协调者管理。",
+        "wenyan-adapted": "报结果、改文件、实测及果、决策、阻塞。毋伪证，毋自启子代理；团队由协调者掌。",
+        "pt": "Entrega resultado, arquivos alterados, testes executados/resultados, decisões e bloqueios. Não inventes evidências nem inicies subagentes por conta própria; o coordenador gere a equipe.",
+        "nl": "Lever resultaat, gewijzigde bestanden, uitgevoerde tests/resultaten, beslissingen en blokkades. Verzin geen bewijs en start niet zelf subagents; de coördinator beheert het team.",
+        "fr": "Rendre résultat, fichiers modifiés, tests exécutés/résultats, décisions et blocages. Ne pas fabriquer de preuves ni lancer de sous-agents seul ; le coordinateur gère l'équipe.",
+        "id": "Laporkan hasil, berkas diubah, tes terlaksana/hasil, keputusan, hambatan. Jangan buat bukti palsu atau mulai subagen sendiri; koordinator mengelola tim.",
+        "ja": "成果、変更ファイル、実行テストと結果、判断、阻害要因を返す。証拠捏造・独自の子エージェント起動禁止。チーム管理は調整者。",
+        "structured": "Return: result | changed files | executed tests + results | decisions | blockers.\nNo fabricated evidence; no independent subagent spawning; coordinator manages team."
+      }
+    }
+  ]
+}

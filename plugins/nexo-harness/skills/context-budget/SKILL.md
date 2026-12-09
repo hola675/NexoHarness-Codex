@@ -1,26 +1,17 @@
 ---
 name: context-budget
-description: Keep Codex context focused with progressive reads, bounded tool output, and selective delegation while preserving decision-critical information.
+description: "Bound context, reads and large logs without losing facts or evidence; not product performance."
 ---
 
-# Context Budget
+<!-- Version 0.5.0 | 2026-12-09 -->
 
-Use this skill for long repository tasks, broad research, large logs, or work where context volume is becoming a constraint.
+# Context budget and fidelity
 
-## Workflow
+- Start with request, applicable instructions, canonical map and current state as needed. Skip historical redirects, old certificates and Git history unless decisive evidence. Search symbols before reading large trees; expand only for dependencies, contradictions or material guarantees.
+- Bound logs, rows, diffs and tool outputs. Keep original detail accessible; never omit errors, failed assertions, security findings or contradictory evidence.
+- Preserve required IDs, versions, values, paths and decisions. When filtering, state omissions and how to recover evidence. No private data or full transcripts in records.
+- Load skills/references on demand. Avoid repeating specialist reads when evidence suffices; link current CI/test results rather than copying logs; verify critical findings with focused checks.
+- Delegate only when separate context outweighs coordination cost. Use resource-optimization only for waste beyond context volume.
+- Compare fidelity and outcome on the same task. Bytes/estimates are indicators, not billed tokens. No weakened guarantees or unmeasured savings claims. Recover detail if a material condition was lost.
 
-1. Start from the user request, the nearest `AGENTS.md`, and the smallest relevant source files.
-2. Search first, then read narrow ranges around matching symbols or configuration. Expand only when those references require it.
-3. Request bounded output from tools: relevant fields, limited rows, changed lines, or a short summary plus a way to retrieve the raw detail.
-4. Keep raw evidence available when a filtered view could hide an error, a security condition, or a value that changes the decision.
-5. Load a skill or reference only when its task applies. Do not include multiple skills that own the same procedure.
-6. Delegate only independent work. Give each agent a separate question, file boundary, and concise output contract; compare the coordination and synthesis cost against doing the work sequentially.
-7. Summarize discoveries as facts with source paths, and retain unresolved questions explicitly.
-
-## Fidelity rules
-
-- Never omit error lines, failed assertions, relevant diff context, security findings, or contradictory evidence to make output shorter.
-- Preserve exact identifiers, versions, paths, and values that will be used in implementation.
-- When truncating, state what was omitted and how to retrieve the full output.
-- Treat byte counts or estimates as context-volume indicators, not billed token counts.
-- Accept a reduction only when the same task can still be completed with the needed evidence and quality.
+Return actionable facts, paths, uncertainties and results, not a history copy.

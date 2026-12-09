@@ -12,7 +12,7 @@ Use this when a repository has no clear Codex harness inventory or usable `AGENT
 
 - `AGENTS.md` or an explicitly mapped Codex entrypoint.
 - A validation command in README or a focused `docs/validation.md`.
-- `docs/harness-assessment.md` for the first inventory only when no report already exists.
+- A concise assessment return or an existing canonical state/quality document; no assessment file by default.
 - An architecture document only when the repository needs explicit boundaries.
 
 ## Bootstrap steps
@@ -22,8 +22,8 @@ Use this when a repository has no clear Codex harness inventory or usable `AGENT
 3. Choose one canonical Codex entrypoint and classify other instruction files with `entrypoint-policy.md`.
 4. Classify each relevant role as present, partial, absent, or intentionally omitted: entrypoint, work state, delivery evidence, contracts, validation, runtime evidence, and quality.
 5. For absent roles required by the archetype, name the smallest artifact that makes the role discoverable.
-6. Write `docs/harness-assessment.md` only if the repository has no equivalent report. Include the mapping, gaps, and no more than three next slices.
-7. Link the assessment from the canonical entrypoint or README.
+6. Return the mapping, gaps and no more than three next slices; persist only material changes in the existing canonical source. Create a file only for a necessary uncovered role within the ten-document cap and authorized scope.
+7. Update the existing README map only if its canonical sources change.
 
 ## Validation
 

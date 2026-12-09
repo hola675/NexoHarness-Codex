@@ -5,7 +5,7 @@
 - Este producto apunta exclusivamente a OpenAI Codex.
 - Usa el NexoHarness anterior como evidencia y material de evaluación, no como árbol de origen ni dependencia de ejecución.
 - Revisa y migra componentes uno por uno. No copies un catálogo completo ni dupliques una capacidad ya presente en el entorno Codex.
-- Mantén los componentes seleccionados y sus archivos de soporte dentro de este repositorio o dentro del proyecto donde se instale el harness. No dependas de symlinks ni de rutas personales externas.
+- Mantén los componentes seleccionados y sus archivos de soporte dentro de este repositorio como fuente, con instalación global de usuario explícita para CLI y VS Code. No copiar catálogo por proyecto. No dependas de symlinks ni de rutas personales externas.
 - Las credenciales nunca se copian, registran ni incluyen en paquetes. Los MCP remotos o servicios con cuenta se declaran opcionales.
 
 ## Reglas de trabajo
@@ -21,4 +21,15 @@
 
 ## Estado actual
 
-El mapa de capacidades, la especificación y el plan están aprobados. La base del harness incluye marketplace/plugin local, tres skills, tres roles de agente Codex por proyecto, instalador/retiro de roles, catálogo, doctor, evaluación local de contexto/candidatos, empaquetado del plugin y registro local de MCPs observados. La CLI confirmó descubrimiento e instalación desde una fuente local aislada. Falta confirmar en Codex Desktop el descubrimiento e invocación de skills y roles siguiendo `docs/codex-desktop-compatibility.md`. Revisa `CAPABILITY-MAP.md` y `SPEC.md` antes de ampliar contratos o incorporar componentes.
+Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.md); las pruebas vigentes viven en docs/context-evaluations.md. No duplicar versiones, inventario o evidencias en estas instrucciones.
+
+## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
+
+- La extensión Codex de VS Code y Codex CLI en Windows son las superficies objetivo. Desktop queda fuera de alcance. Codex principal es el único coordinador; no crear un orquestador externo.
+- Para tareas con partes independientes y beneficio claro, delega proactivamente mediante los subagentes nativos: team-atlas, team-lumen, team-nexo, team-prisma, team-forja, team-faro, team-veritas, team-bastion, team-agora. Elige solo los pertinentes; usa los perfiles nexo-scout/reviewer/worker como alternativas si corresponde. No obligues a que intervenga todo el equipo.
+- Cada asignación incluye objetivo, archivos o módulo exclusivo, dependencias, criterios de aceptación y retorno. Un escritor por archivo; las tareas que comparten archivos van en secuencia. El principal integra, comprueba los resultados y sigue con el siguiente incremento desbloqueado sin pedir permiso para acciones rutinarias ya autorizadas.
+- Los perfiles nuevos heredan los permisos de la sesión; pueden implementar y probar dentro del alcance. La separación de responsabilidades es operativa, no aislamiento técnico. Cuando un revisor corrija el mismo objeto, el coordinador verifica después o delega una revisión distinta.
+- Respeta los límites de la sesión, secretos, cambios externos y trabajo ajeno. No ampliar permisos por cuenta propia. Si un agente o modelo no está disponible, informar y usar la alternativa nativa o ejecución directa.
+- Para trabajos largos, usar Goal nativo si el usuario lo elige y está disponible. Conservar objetivo, decisiones, evidencia, checkpoint y siguiente paso en estado existente; no duplicar Goal ni guardar conversaciones o secretos. Al reanudar, verificar estado nativo y real; respetar pausa/cancelación y reconciliar escritores y efectos antes de repetir.
+- Mantén máximo diez documentos canónicos activos por proyecto; reutiliza fuentes existentes, actualiza estado vigente y conserva solo historial material. Usa canonical-project-documentation para consolidar sin pérdida. Antes y durante cada incremento, selecciona pruebas focalizadas sobre cambios y dependencias; al integrar, incorpora regresiones únicas a la suite existente, consolida equivalentes con evidencia y ejecuta gates obligatorios. Actualiza un registro de calidad vigente (QUALITY.md o equivalente, incluido en los diez); no crees suites ni certificados por fase. Conserva evidencias requeridas y no retires pruebas sin demostrar equivalencia.
+- Configuración inicial: máximo dos subagentes abiertos más el principal, modelo seleccionado en la IDE; GPT-6 Luna como preferencia del usuario, su disponibilidad en la extensión se debe comprobar. Ver docs/vscode-migration.md.

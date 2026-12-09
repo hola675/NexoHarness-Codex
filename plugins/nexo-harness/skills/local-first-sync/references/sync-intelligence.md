@@ -1,0 +1,18 @@
+# Prisma Data Synchronization Intelligence
+Versión 0.1.0 | 2026-12-09
+
+## Elegir capacidad y autoridad
+Matriz por operación: lectura offline (proyección y frescura); comando offline con autoridad posterior (intención durable, pendiente); entidad de dueño único (réplica derivada y versión); edición concurrente independiente (merge solo si invariantes lo permiten); colaboración con CRDT específico cuando semántica encaja. Dinero, stock limitado, identidades y permisos requieren autoridad y garantías de negocio; reserva/cuota offline solo si aprobada y verificable. Sin autoridad no ofrecer éxito definitivo offline. No añadir réplica si solo se requiere almacenamiento local.
+
+## Identidad, persistencia y progreso
+Separar actor autenticado, tenant, réplica/dispositivo, entidad, operación semántica, mensaje y cursor. Guardar modificación y pendiente en unidad consistente cuando ambos deban sobrevivir reinicio; comprobar commit durable. Reautorizar en autoridad y deduplicar efecto, no solo mensaje. Mantener confirmación y pendiente por identidad; no purgar por ACK de transporte. Aplicar cambios remotos y cursor atómicamente o con replay seguro; nunca adelantar cursor antes de persistir. Preservar múltiples incertidumbres, proyección confirmada e intenciones pendientes como conceptos distintos.
+Reenvío: misma identidad/intención y autorización actual, con deduplicación efectiva vigente o ausencia acreditada del efecto y de ejecutor capaz de producirlo. Cursor, retención vencida, réplica atrasada o ACK perdido no prueban ausencia. Bloquear reenvío ambiguo sin inventar otra identidad. Limitar cola, lotes, bytes, concurrencia y retries con backoff apropiado; ante disco lleno o cola agotada mostrar estado explícito sin perder silenciosamente pendientes.
+
+## Conflictos, borrado y reautorización
+Política por dato/invariante y tipo de operación: versión esperada, dueño único, merge conmutativo válido, resolución humana o rechazo. LWW solo cuando pérdida sea aceptable y orden definido; no para cobros, stock, saldos, permisos o unicidad. Un CRDT convergente no garantiza invariante de negocio. Distinguir causalidad, versiones, secuencias y relojes; no asumir relojes sincronizados. Tombstones y horizonte offline coherentes; compactación solo con política, evitar resurrección por réplica vieja. Reautorizar descargas y aplicación, minimizar datos y bloquear acceso revocado según contrato; no prometer borrado remoto inmediato de equipo desconectado.
+
+## Bootstrap, resync y retorno
+Snapshot o rebootstrap con posición compatible y aplicación consistente; cambios concurrentes durante snapshot deben reconciliarse sin huecos. Si cursor expira, no replay inseguro. Conservar pendientes autorizados y revalidarlos, no reaplicar efecto confirmado ni reintroducir acceso revocado. Si falla rebootstrap, conservar estado anterior permitido y bloquear parte incierta. Coordinar cambios de formato y versiones con integración/migraciones. No declarar sincronización completa mientras existan pendientes no conciliados.
+
+## Evidencia
+Probar pérdida de red antes/después de commit, pérdida de ACK, duplicados, reorder, dos pendientes inciertos, caída antes/después de cursor, reinicio, conflicto de inventario, edición frente a tombstone, revocación, snapshot concurrente, cursor expirado, cola llena y versión incompatible según alcance. Verificar estado de réplicas y efecto de negocio en autoridad, no solo mensajes; distinguir convergencia, integridad y durabilidad. Fake en memoria no acredita persistencia en disco ni red real. Entregar matriz offline, identidad, política, estados, recuperación, configuración no sensible, oráculo y evidencia.

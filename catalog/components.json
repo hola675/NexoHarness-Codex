@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.10.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -18,12 +18,31 @@
       "permissions": [],
       "networkAccess": false,
       "changes": [
-        "Written for this Codex-only repository; no third-party source copied."
+        "Written for this Codex-only repository; no third-party source copied.",
+        "Added native specialized routing and continuity rules for VS Code, 2026-12-09.",
+        "Added conditional selection of six focused workflow skills.",
+        "Added family-based activation and explicit avoidance of whole-catalog loading.",
+        "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection.",
+        "Integrates canonical document limit and focused-test consolidation lifecycle.",
+        "C07.6: Clarified conditional activation of focused-testing and canonical-project-documentation.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Optional native Goal contract, completion and pause boundaries.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
       ],
       "evidence": {
-        "cliMarketplaceDiscovery": "passed",
-        "cliInstall": "passed",
-        "desktopInvocation": "pending"
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     },
     {
@@ -54,15 +73,29 @@
         "Restricted the workflow to Codex repositories and AGENTS.md entrypoints.",
         "Removed references to other agent clients and to skills not included in this plugin.",
         "Included the required references and corrected the missing profile-file path.",
-        "Kept only the local MIT notice; no runtime scripts or external services are included."
+        "Kept only the local MIT notice; no runtime scripts or external services are included.",
+        "Clarified activation boundary and corrected relative MIT license reference.",
+        "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
+        "C09.4b: compact existing English adaptation; retain MIT attribution, upstream identity/version, support references, scope, checks and output mapping."
       ],
       "evidence": {
         "upstreamReview": "passed",
         "cliMarketplaceDiscovery": "passed",
         "cliInstall": "passed",
         "sourceCacheHashes": "passed",
-        "desktopInvocation": "pending"
-      }
+        "desktopInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+      },
+      "adaptationVersion": "0.2.4"
     },
     {
       "id": "context-budget",
@@ -71,7 +104,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -83,13 +116,26 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence."
+        "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence.",
+        "Clarified boundary with resource optimization and retained fidelity safeguards.",
+        "C07.6: Reuse current canonical map and evidence; avoid historical logs unless material.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
       ],
       "evidence": {
         "localValidation": "passed",
         "cliInstall": "passed",
         "sourceCacheHashes": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     },
     {
@@ -162,7 +208,11 @@
         "originalPath": null
       },
       "destination": "tools/package_plugin.py",
-      "dependencies": ["harness-workflow", "repo-harness-assessment", "context-budget"],
+      "dependencies": [
+        "harness-workflow",
+        "repo-harness-assessment",
+        "context-budget"
+      ],
       "permissions": [
         "read plugin files and component catalog",
         "write a ZIP artifact only at the requested output path"
@@ -190,14 +240,22 @@
         "originalPath": null
       },
       "destination": "tools/validate-providers.mjs",
-      "supportFiles": ["catalog/providers.json", "catalog/providers-invalid-included.json"],
+      "supportFiles": [
+        "catalog/providers.json",
+        "catalog/providers-invalid-included.json"
+      ],
       "dependencies": [],
-      "permissions": ["read local provider metadata", "write validation status to standard output"],
+      "permissions": [
+        "read local provider metadata",
+        "write validation status to standard output"
+      ],
       "networkAccess": false,
       "changes": [
         "Validates provider inventory metadata and rejects credential-shaped fields; does not load or connect to providers."
       ],
-      "evidence": { "localValidation": "passed" }
+      "evidence": {
+        "localValidation": "passed"
+      }
     },
     {
       "id": "nexo-scout",
@@ -206,7 +264,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -219,13 +277,20 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for bounded, read-only exploration."
+        "Project-scoped Codex agent for bounded, read-only exploration.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -235,7 +300,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -248,13 +313,20 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for independent read-only review."
+        "Project-scoped Codex agent for independent read-only review.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
       }
     },
     {
@@ -264,7 +336,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -277,13 +349,2115 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Project-scoped Codex agent for one bounded implementation assignment."
+        "Project-scoped Codex agent for one bounded implementation assignment.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "profileStructureValidation": "passed",
         "installPreview": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-atlas",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-atlas.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-lumen",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-lumen.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-nexo",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-nexo.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-prisma",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-prisma.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-forja",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-forja.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-faro",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-faro.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-veritas",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-veritas.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-bastion",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-bastion.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-agora",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.2.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-agora.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending.",
+        "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending"
+      }
+    },
+    {
+      "id": "team-routing",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-routing/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-routing/SKILL.md (version 0.6.0; observed source blob 0b39374a23fb70020323b1aef087d773c90b6dec); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Distingue selección de encargado, contrato y coordinación activa.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "team-task-contract",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.5.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-task-contract/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-task-contract/SKILL.md (version 0.3.0; observed source blob 522815b07c72bbcdc0ad8f0b84a5ff9abe082893); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Handoff compacto, referencias reutilizables y destino canónico.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Bounded child assignment under parent Goal, without second Goal.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "team-coordination",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.5.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-coordination/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-coordination/SKILL.md (version 0.4.1; observed source blob 2b098246720ddcf6b609300c06b1df8faca03b07); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Coordinación de recursos y plan único sin registros paralelos.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "team-context-recovery",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.5.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-context-recovery/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-context-recovery/SKILL.md (version 0.3.1; observed source blob cf7fb82fc7947bada7201af3d57e5b731789bea9); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Recuperación desde estado único y evidencia vigente.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "nativeGoalEvaluation": "NOT_RUN",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "implementation-discipline",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/implementation-discipline/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob dd1978f8fe02049a9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "C07.6: Ciclo focalizado e integración sin acumulación.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "focused-testing",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.5.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/focused-testing/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/focused-testing/SKILL.md (version 0.3.0; observed source blob 9c5ece1bb04d43320fb63efbfcd8e793b52dbd9c); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/focused-testing/references/quality-baseline.md; source blob 6c635852a9735e8da0de4eff2cce6dd84b6786de. Functional equivalence not established.",
+        "Canonical quality lifecycle: focused tests during each increment, integrate unique regressions into existing suites, evidence-based deduplication, current quality record without per-phase certificates.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
+      ]
+    },
+    {
+      "id": "requirements-acceptance",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/requirements-acceptance/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/requirements-acceptance/SKILL.md v0.3.0, blob 907478044c2c6a1fe8e7650e14eec79bc5668580; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Requisitos vigentes y criterios delta sin informes.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "architecture-decisions",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/architecture-decisions/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/architecture-decisions/SKILL.md v0.9.1, blob 9204d4f49c69e0377b493873373aa3019ae777f9; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/architecture-decisions/SKILL.md; primary blob 9204d4f49c69e0377b493873373aa3019ae777f9. Functional equivalence not established.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "discoveryDescription": "optimized",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/architecture-decisions/references/architecture-intelligence.md"
+      ]
+    },
+    {
+      "id": "systematic-debugging",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/systematic-debugging/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/systematic-debugging/SKILL.md v0.3.0, blob 50556b12cb57e83898fee52b3bec526624029046; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Diagnóstico reproducible y regresión en suite existente.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "git-workflow",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/git-workflow/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/git-workflow/SKILL.md v0.2.0, blob 534bea712137299cd82d7a51fa2745f9e23fa920; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Git como historial, sin duplicar registros.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "tool-mcp-discovery",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/tool-mcp-discovery/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/tool-mcp-discovery/SKILL.md v0.3.0, blob 82532250118aededcc31c1e740eb8ae31cb89d0a; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Fronteras de descubrimiento y registros mínimos.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "secure-development",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/secure-development/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/secure-development/SKILL.md v0.3.1, blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/secure-development/SKILL.md; source blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7. Functional equivalence not established.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
+      ]
+    },
+    {
+      "id": "skill-authoring",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/skill-authoring/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/skill-authoring/SKILL.md v0.3.0, blob e07a4c5f90a9045677705ea1249b6f868167fa5f; familia comun.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Optimización de catálogo, activación y evaluación existente.",
+        "C08.1: concise descriptions by activation boundary and measured fidelity; no arbitrary quota.",
+        "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "ux-product-design",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/ux-product-design/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/ux-product-design/SKILL.md v0.4.1, blob a7bc872b2c34e94dbd649a841655439a1538c37f; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/ux-product-design/references/interaction-contract.md; primary blob fbc0391140c4142681eb9d2185042a08564d8e47. Functional equivalence not established.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/ux-product-design/references/interaction-contract.md"
+      ]
+    },
+    {
+      "id": "design-system",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/design-system/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/design-system/SKILL.md v0.7.1, blob 1d99318e8cd1d0cd95df54ff2f4749b104520276; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/design-system/references/crystal-world.md, team/skills/design-system/references/design-intelligence.md, team/skills/design-system/references/color-type-assets.md; primary blob f655e44f530b156314701400f267b17f378da6ec. Functional equivalence not established.",
+        "Additional source blobs: design-intelligence c3c21498dc836282b6f5a5e306f259e6c3aca812; color-type-assets 29c1bc8dcaeb48f4ee0946ca21a016a96608585f.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/design-system/references/crystal-world.md"
+      ]
+    },
+    {
+      "id": "frontend-engineering",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/frontend-engineering/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/frontend-engineering/SKILL.md v0.6.4, blob c612311df4473b4d8e32c0efecfacae8e6b902aa; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/frontend-engineering/references/platform-and-components.md; primary blob 03dc6120f5ca80fb08f581ea0ea34f14048b13db. Functional equivalence not established.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/frontend-engineering/references/platform-and-components.md"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/accessibility/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/accessibility/SKILL.md v0.3.0, blob c7a45b6155383ca91b56623602d06f6a32dd5872; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/accessibility/references/accessible-interaction.md; primary blob 641397957f2961c33b372a0d3d49451c396d76ca. Functional equivalence not established.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/accessibility/references/accessible-interaction.md"
+      ]
+    },
+    {
+      "id": "visual-ui-review",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/visual-ui-review/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/visual-ui-review/SKILL.md v0.5.0, blob b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source paths: team/skills/visual-ui-review/references/visual-evidence.md; primary blob c32ab256dcd9a6f60143749591a5db23cc233f75. Functional equivalence not established.",
+        "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/visual-ui-review/references/visual-evidence.md"
+      ]
+    },
+    {
+      "id": "backend-api",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/backend-api/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/backend-api/SKILL.md v0.9.3, blob 9e5f787991897da295e8176faae3840535b691bb; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/backend-api/references/operation-guarantees.md; source blob 0c106bab0cf4169d891d0b5cf0219c31a8198516. Functional equivalence not established.",
+        "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/backend-api/references/operation-guarantees.md"
+      ]
+    },
+    {
+      "id": "integration-contracts",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/integration-contracts/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/integration-contracts/SKILL.md v0.2.1, blob 606b9275538fb0e6a9a1a8a0d7477b35627b3b55; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/integration-contracts/references/architecture-integration-intelligence.md; source blob fe229fcafa0d47cf03350d16f1210b956fd80bfc. Functional equivalence not established.",
+        "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/integration-contracts/references/architecture-integration-intelligence.md"
+      ]
+    },
+    {
+      "id": "database-modeling",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/database-modeling/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/database-modeling/SKILL.md v0.8.4, blob 790e5a10b2d70e9e769d24e488d781d0f59d7287; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/database-modeling/references/modeling-intelligence.md; source blob 46d046883ebe0c238b91a98aa3a4166757c03e48. Functional equivalence not established.",
+        "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/database-modeling/references/modeling-intelligence.md"
+      ]
+    },
+    {
+      "id": "data-migrations",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/data-migrations/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/data-migrations/SKILL.md v0.3.1, blob 00bb889fcbb0030598fb5e9dab699e6ecfee66d5; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/data-migrations/references/migration-recovery.md; source blob 5908b04a4e42f031cbf116061e07e87eeddc589c. Functional equivalence not established.",
+        "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/data-migrations/references/migration-recovery.md"
+      ]
+    },
+    {
+      "id": "local-first-sync",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/local-first-sync/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/local-first-sync/SKILL.md v0.2.1, blob 9f675c8357e73fc04fc2b3a443003a5427ee2883; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/local-first-sync/references/sync-intelligence.md; source blob c2a4f39806e63e24963b7474d935c222b42d0f05. Functional equivalence not established.",
+        "C09.3b: compact technical English; original procedure, authority, failure/recovery and verification boundaries retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/local-first-sync/references/sync-intelligence.md"
+      ]
+    },
+    {
+      "id": "desktop-tauri",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/desktop-tauri/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/desktop-tauri/SKILL.md v0.3.0, blob d97ced50504b2a2bf4da7ce8166549653a4969b7; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/desktop-tauri/references/native-platforms.md; source blob 1f4a6314221a2d11af5a96eca18d6090e328619f. Functional equivalence not established.",
+        "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/desktop-tauri/references/native-platforms.md"
+      ]
+    },
+    {
+      "id": "windows-powershell",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/windows-powershell/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/windows-powershell/SKILL.md v0.3.1, blob 3f001ec7c44e954f9b1a0c0100a3518cc414bb15; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/windows-powershell/references/windows-automation.md; source blob 4282ab5c933de0ca85e497b18fc6856797ada6e7. Functional equivalence not established.",
+        "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/windows-powershell/references/windows-automation.md"
+      ]
+    },
+    {
+      "id": "linux-infrastructure",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/linux-infrastructure/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/linux-infrastructure/SKILL.md v0.5.1, blob a8bff62bc8faf2b7032b40e6084a5845fdb21f6a; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/linux-infrastructure/references/linux-operations.md; source blob cfa7189ed5c42df951accd82a853bb449247f3c3. Functional equivalence not established.",
+        "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/linux-infrastructure/references/linux-operations.md"
+      ]
+    },
+    {
+      "id": "devops-ci",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/devops-ci/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/devops-ci/SKILL.md v0.5.1, blob 217f600e939a9783e8dc8c7945d89d295502e2cf; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/devops-ci/references/delivery-intelligence.md; source blob 8e7a204364f448119fec84ab29053047ed1a7a34. Functional equivalence not established.",
+        "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/devops-ci/references/delivery-intelligence.md"
+      ]
+    },
+    {
+      "id": "performance-profiling",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/performance-profiling/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/performance-profiling/SKILL.md v0.2.1, blob 1897314c92001bc3e1d9559e391d30870ec5825d; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/performance-profiling/references/performance-intelligence.md; source blob 22cbe1c07f35b9e0b96c99f6f60025de2d5a22e5. Functional equivalence not established.",
+        "C09.3c: compact technical English; platform, authorization, compatibility, supply-chain and measurement guarantees retained; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/performance-profiling/references/performance-intelligence.md"
+      ]
+    },
+    {
+      "id": "test-automation",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/test-automation/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/test-automation/SKILL.md v0.7.1, blob 5cee6fc11b6878e39b04d2e585f71d99018f1c13; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/test-automation/references/test-intelligence.md; source blob dddb0cd9def03258729b6d3e9d51d28d3a4644d6. Functional equivalence not established.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
+      ]
+    },
+    {
+      "id": "code-review",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/code-review/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/code-review/SKILL.md v0.5.1, blob a73f016e2fef918a8ffad011ed03a6a33d917ace; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/code-review/references/review-intelligence.md; source blob 267eee8f36052e71373657e261eefa3c558b23a4. Functional equivalence not established.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
+      ]
+    },
+    {
+      "id": "threat-modeling",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/threat-modeling/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/threat-modeling/SKILL.md v0.11.0, blob 1d21663d25983b93aa5d59b4452d85dfd8035fe5; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/threat-modeling/references/threat-intelligence.md; source blob bbf370f750b89a93dac719c79aeb26f8064c3056. Functional equivalence not established.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
+      ]
+    },
+    {
+      "id": "dependency-audit",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/dependency-audit/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/dependency-audit/SKILL.md v0.2.2, blob c620e21bd0a0777063dfcaa5dd98fdb6c6244ec5; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Added selective original specialist reference from reviewed source sections; source: team/skills/dependency-audit/references/supply-chain-intelligence.md; source blob c51d141b7ab5265690f13685ad714150c8d0c711. Functional equivalence not established.",
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
+      ]
+    },
+    {
+      "id": "technical-documentation",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/technical-documentation/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/technical-documentation/SKILL.md v0.12.4, blob ec5f6364193666c0b7c57b2e0b75d0813d2648fb; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Original selective adaptation of team/skills/technical-documentation/references/research-documentation-intelligence.md; source blob 9ffd0fa35c2c2e94dd173b5f1217249af20f3c78. Functional equivalence not established.",
+        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/technical-documentation/references/research-documentation-intelligence.md"
+      ]
+    },
+    {
+      "id": "editorial-writing",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/editorial-writing/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/editorial-writing/SKILL.md v0.12.1, blob 8f9048e9e7d224264fdf9f1f74f9b8cec6636d55; familia especializada.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "Original selective adaptation of team/skills/editorial-writing/references/editorial-intelligence.md; source blob d58b722e6e540bb9569db3c7fa26dcd06ad7a425. Functional equivalence not established.",
+        "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "deepReferenceAdaptation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentVscodeInvocation": "pending"
+      },
+      "supportFiles": [
+        "plugins/nexo-harness/skills/editorial-writing/references/editorial-intelligence.md"
+      ]
+    },
+    {
+      "id": "critical-reasoning",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/critical-reasoning/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/critical-reasoning/SKILL.md v0.2.1, blob 7210dd96f0fef08b3dd452c3fce833e049e3ad4d; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Frontera entre inferencia y diagnóstico.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "creative-problem-solving",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/creative-problem-solving/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/creative-problem-solving/SKILL.md v0.2.1, blob 720c2c183b9a5ce848430d584a3af13426a00870; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Experimentos acotados e integración.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "systems-thinking",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/systems-thinking/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/systems-thinking/SKILL.md v0.2.1, blob cebb6602f52d8c0ddb622b5b3437423f14ca05d4; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Impacto sistémico sin duplicar arquitectura.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "decision-intelligence",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/decision-intelligence/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/decision-intelligence/SKILL.md v0.2.1, blob 688d38b39fb136337f3e4b921d74bedeb96182c3; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Decisiones materiales sin expedientes.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "knowledge-synthesis",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/knowledge-synthesis/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/knowledge-synthesis/SKILL.md v0.2.1, blob 758c52dfcea3f8f952a0bab8340c6b9546dc1a78; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Síntesis sin informes paralelos.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "resource-optimization",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/resource-optimization/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/resource-optimization/SKILL.md v0.2.1, blob a4ab0d47239e01ba8b966d40fae08f7624a16a51; familia complementaria.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Separa consumo operativo, contexto, calidad y rendimiento.",
+        "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "project-intelligence",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/project-intelligence/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/project-intelligence/SKILL.md v0.2.1, blob 351244616f1937e22305e317d08607ef7b42902d; familia contextual.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Adopción sin inventario duplicado.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "codebase-navigation",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/codebase-navigation/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/codebase-navigation/SKILL.md v0.2.5, blob 530059fd1e4bf51a3992fc46ae48b2206b309f48; familia contextual.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Navegación por delta, sin nuevo índice.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "technology-adaptation",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/technology-adaptation/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/technology-adaptation/SKILL.md v0.2.1, blob 21905c14ad13192705b7e715a2d609167147b17d; familia contextual.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Compatibilidad y PoC integrables.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "environment-intelligence",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/environment-intelligence/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/environment-intelligence/SKILL.md v0.2.1, blob f81c9be7ff4dc75177774ba7e5d54ffcccdd5f76; familia contextual.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Entorno vigente y privacidad.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "business-domain-intelligence",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.3.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/business-domain-intelligence/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/business-domain-intelligence/SKILL.md v0.2.1, blob 6a7e33a0c844a519754d61a1144fd289c9997309; familia contextual.",
+        "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
+        "C07.6: Reglas en fuente única.",
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+      ],
+      "evidence": {
+        "sourceHeaderAndStructureReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "currentPackageVerification": "pending"
+      }
+    },
+    {
+      "id": "canonical-project-documentation",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.4.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/canonical-project-documentation/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original owner-requested policy: maximum ten active canonical project documents, current state, minimal material change history, no monolithic or duplicate files.",
+        "C07.6: Added safe retirement through temporary pointers with historical Git links and removal after checking consumers.",
+        "C08.1: concise discovery description; procedure and supporting references unchanged.",
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+      ],
+      "evidence": {
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending",
+        "functionalEvaluation": "pending",
+        "transversalConsolidation": "prepared",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "discoveryDescription": "optimized",
+        "linguisticMigration": "candidate",
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
       }
     }
   ]
