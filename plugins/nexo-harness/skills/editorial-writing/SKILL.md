@@ -1,21 +1,21 @@
 ---
 name: editorial-writing
-description: "Redacta documentación, UX writing, mensajes y localización cuando importa comprensión o acción."
+description: "Write documentation, UX copy, messages and localization when comprehension or action matters."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Editorial writing
 
-- Identifica destinatario, objetivo, voz, canal y hechos confirmados; conserva significado, términos de negocio y autorización.
-- Prioriza lenguaje claro, español neutro si procede, acción concreta y estructura escaneable.
-- En interfaz diferencia carga, éxito, rechazo e incierto; no promete efecto no confirmado.
-- Escribe errores con acción recuperable y etiquetas inequívocas; adapta longitud y accesibilidad.
-- Conserva marca y traducciones coherentes sin cambiar contrato.
-- Revisa precisión factual, tono, ortografía, privacidad y consistencia; publica solo autorizado.
+- Identify audience, objective, voice, channel and confirmed facts. Preserve meaning, business terms and authorization.
+- Prefer clear language, neutral Spanish where applicable under AGENTS.md, concrete action and scannable structure.
+- UI: distinguish loading, success, rejection and uncertainty. Never promise unconfirmed effects.
+- Write errors with recoverable actions and unambiguous labels; adapt length and accessibility.
+- Preserve brand and consistent translations without changing contracts.
+- Review factual accuracy, tone, spelling, privacy and consistency. Publish only with authorization.
 
-Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 
-## Conocimiento bajo demanda
+## On-demand knowledge
 
-Consulta [referencia especializada](references/editorial-intelligence.md) solo ante una brecha material de investigación o redacción correspondiente. Para documentación del proyecto utiliza la fuente canónica y canonical-project-documentation. No crear informe por tarea ni cargar referencias por rutina.
+Consult [specialized reference](references/editorial-intelligence.md) only for a relevant material research or writing gap. For project documentation, use the canonical source and canonical-project-documentation. No per-task report or routine reference loading.
