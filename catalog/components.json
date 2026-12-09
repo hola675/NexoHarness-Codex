@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -21,12 +21,16 @@
         "Written for this Codex-only repository; no third-party source copied.",
         "Added native specialized routing and continuity rules for VS Code, 2026-12-09.",
         "Added conditional selection of six focused workflow skills.",
-        "Added family-based activation and explicit avoidance of whole-catalog loading."
+        "Added family-based activation and explicit avoidance of whole-catalog loading.",
+        "Consolidated duplicated instructions into one concise Spanish workflow; explicit on-demand selection."
       ],
       "evidence": {
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {
@@ -57,15 +61,20 @@
         "Restricted the workflow to Codex repositories and AGENTS.md entrypoints.",
         "Removed references to other agent clients and to skills not included in this plugin.",
         "Included the required references and corrected the missing profile-file path.",
-        "Kept only the local MIT notice; no runtime scripts or external services are included."
+        "Kept only the local MIT notice; no runtime scripts or external services are included.",
+        "Clarified activation boundary and corrected relative MIT license reference."
       ],
       "evidence": {
         "upstreamReview": "passed",
         "cliMarketplaceDiscovery": "passed",
         "cliInstall": "passed",
         "sourceCacheHashes": "passed",
-        "desktopInvocation": "pending"
-      }
+        "desktopInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
+      },
+      "adaptationVersion": "0.2.1"
     },
     {
       "id": "context-budget",
@@ -74,7 +83,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -86,13 +95,17 @@
       ],
       "networkAccess": false,
       "changes": [
-        "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence."
+        "Written for this project; emphasizes progressive loading and preservation of decision-critical evidence.",
+        "Clarified boundary with resource optimization and retained fidelity safeguards."
       ],
       "evidence": {
         "localValidation": "passed",
         "cliInstall": "passed",
         "sourceCacheHashes": "passed",
-        "desktopInvocation": "pending"
+        "desktopInvocation": "pending",
+        "priorEvidenceAppliesToPreviousRevision": true,
+        "currentCatalogValidation": "pending",
+        "currentVscodeInvocation": "pending"
       }
     },
     {

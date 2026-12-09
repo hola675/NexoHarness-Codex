@@ -3,7 +3,7 @@
 ## Plugin 0.3.0 — 2026-12-09
 - 39 nuevas adaptaciones originales concisas; cobertura del inventario Kilo 45/45, total 48 skills del plugin.
 - Selección por necesidad, matriz de familias y roadmap C07 de evaluación. Sin nuevos MCP ni dependencias.
-- Se preservan las seis adaptaciones C03; no se certifica equivalencia ni invocación IDE. CI nueva pendiente.
+- Se preservan las seis adaptaciones C03. Se compacta el flujo principal, se mejora context-budget y se delimita el evaluador MIT. Matriz de 48 casos con escenario positivo/negativo y aceptación, más comprobación CI de cobertura. Equivalencia e invocación IDE NOT_RUN; CI nueva pendiente.
 
 ## C04 — 2026-12-09
 - Plantillas portátiles AGENTS.md y PROJECT-STATE.md, preparador Python 3.11+ y fixture sintético con pruebas de aceptación.

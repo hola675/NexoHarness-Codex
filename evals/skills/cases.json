@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "description": "Candidate evaluation cases; no runtime outcomes claimed.",
+  "cases": [
+    {
+      "skill": "team-routing",
+      "positive": "Añadir API y UI con contrato compartido.",
+      "negative": "Corregir una errata aislada.",
+      "acceptance": "Fija contrato antes de repartir; no crea agentes sin beneficio.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "team-task-contract",
+      "positive": "Delegar migración de SQLite con entradas y criterios.",
+      "negative": "Editar directamente una constante.",
+      "acceptance": "Encargo tiene propiedad exclusiva, aceptación y retorno verificable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "team-coordination",
+      "positive": "Dos agentes independientes y tercero depende solo de uno.",
+      "negative": "Una tarea directa sin dependencias.",
+      "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "team-context-recovery",
+      "positive": "Reabrir sesión con cambios y operación incierta.",
+      "negative": "Continuación normal con contexto íntegro.",
+      "acceptance": "Contrasta revisión y conserva identidad; no repite efecto.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "implementation-discipline",
+      "positive": "Implementar exportación real desde UI a servicio.",
+      "negative": "Leer documentación sin editar.",
+      "acceptance": "Flujo funcional, pruebas y errores; no simular éxito.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "focused-testing",
+      "positive": "Cambiar contrato compartido y suite con pruebas repetidas.",
+      "negative": "Ejecutar comprobación conocida y suficiente.",
+      "acceptance": "Conserva garantías y elige pruebas por impacto.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "requirements-acceptance",
+      "positive": "Definir devolución de venta con excepciones.",
+      "negative": "Corregir ortografía inequívoca.",
+      "acceptance": "Criterios positivos/negativos y autoridad de reglas.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "architecture-decisions",
+      "positive": "Elegir arquitectura de ERP offline.",
+      "negative": "Ajustar margen CSS.",
+      "acceptance": "Alternativas, contratos, reversibilidad y decisión trazable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "systematic-debugging",
+      "positive": "Error intermitente al guardar reserva.",
+      "negative": "Error tipográfico con causa conocida.",
+      "acceptance": "Hipótesis discriminante, corrección causal y regresión.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "git-workflow",
+      "positive": "Integrar PR con cambios locales ajenos.",
+      "negative": "Consultar un archivo sin mutación Git.",
+      "acceptance": "Preserva cambios, comprueba checks y no fuerza refs.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "tool-mcp-discovery",
+      "positive": "Buscar capacidad de inspección visual no expuesta.",
+      "negative": "Usar herramienta local conocida.",
+      "acceptance": "Confirma capacidad real, efectos, permisos y alternativa.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "secure-development",
+      "positive": "Añadir endpoint multiempresa con datos sensibles.",
+      "negative": "Cambiar texto sin impacto de seguridad.",
+      "acceptance": "Autoriza por objeto y ámbito; prueba acceso negativo.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "skill-authoring",
+      "positive": "Consolidar dos skills de revisión solapadas.",
+      "negative": "Resolver fallo puntual con skill existente.",
+      "acceptance": "Casos positivos/negativos, comparación y procedencia.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "ux-product-design",
+      "positive": "Diseñar flujo de reserva con timeout.",
+      "negative": "Ajustar un icono decorativo.",
+      "acceptance": "Estados y recuperación sin reenvío de resultado incierto.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "design-system",
+      "positive": "Crear identidad Crystal World accesible.",
+      "negative": "Cambiar una frase sin efecto visual.",
+      "acceptance": "Tokens, variantes, contraste y alternativas opacas.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "frontend-engineering",
+      "positive": "Implementar interfaz offline en WebView antiguo.",
+      "negative": "Diseñar API de backend sin interfaz.",
+      "acceptance": "Comportamiento real y fallbacks comprobables por target.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "accessibility",
+      "positive": "Crear diálogo con teclado y foco.",
+      "negative": "Cambiar consulta SQL interna.",
+      "acceptance": "Comprueba foco, semántica, contraste y navegación.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "visual-ui-review",
+      "positive": "Comparar capturas del render con referencia.",
+      "negative": "Modificar servicio sin interfaz.",
+      "acceptance": "Hallazgos por viewport, estado y evidencia; no simula render.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "backend-api",
+      "positive": "Añadir comando de pago idempotente.",
+      "negative": "Cambiar esquema sin lógica de servicio.",
+      "acceptance": "Autoridad, errores, transacción e identidad de operación.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "integration-contracts",
+      "positive": "Comunicar Tauri IPC con proceso externo.",
+      "negative": "Refactorizar función interna.",
+      "acceptance": "Versiones, productores, consumidores y conciliación.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "database-modeling",
+      "positive": "Diseñar inventario SQLite multiempresa.",
+      "negative": "Modificar microcopy.",
+      "acceptance": "Invariantes exigibles, consultas y restricciones reales.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "data-migrations",
+      "positive": "Migrar esquema conservando ventas históricas.",
+      "negative": "Diseñar esquema vacío sin transformación.",
+      "acceptance": "Equivalencia, restauración y plan de corte comprobables.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "local-first-sync",
+      "positive": "Sincronizar ventas offline con pérdida de ACK.",
+      "negative": "Persistencia local sin intercambio.",
+      "acceptance": "Cola durable, deduplicación, conflictos y reanudación.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "desktop-tauri",
+      "positive": "Añadir comando Rust a app Tauri 2.",
+      "negative": "Crear sitio web no Tauri.",
+      "acceptance": "Capabilities, IPC, target y build verificados por separado.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "windows-powershell",
+      "positive": "Crear instalador PowerShell con rutas con espacios.",
+      "negative": "Cambiar CSS.",
+      "acceptance": "Preview, errores nativos, rutas y pruebas de no sobrescritura.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "linux-infrastructure",
+      "positive": "Diagnosticar servicio systemd inaccesible.",
+      "negative": "Corregir formulario web.",
+      "acceptance": "Diagnóstico por capas y cambio reversible autorizado.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "devops-ci",
+      "positive": "Añadir matriz Windows/Linux y empaquetado.",
+      "negative": "Corregir texto de interfaz.",
+      "acceptance": "Versiones, permisos mínimos, checks y artefactos.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "performance-profiling",
+      "positive": "Reducir latencia de búsqueda medida.",
+      "negative": "Optimización especulativa sin síntoma.",
+      "acceptance": "Baseline comparable, cuello y medición posterior.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "test-automation",
+      "positive": "Crear test que detecte duplicación de venta.",
+      "negative": "Ejecutar test existente sin modificarlo.",
+      "acceptance": "Oráculo, caso negativo y sensibilidad discriminante.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "code-review",
+      "positive": "Revisar diff de cambio de autorización.",
+      "negative": "Diagnosticar fallo sin objeto estable.",
+      "acceptance": "Hallazgos por ubicación, condición, impacto y evidencia.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "threat-modeling",
+      "positive": "Evaluar exposición nueva por MCP.",
+      "negative": "Modificar margen visual.",
+      "acceptance": "Activos, confianza, amenazas, controles y negativos.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "dependency-audit",
+      "positive": "Revisar lockfile tras actualizar paquete.",
+      "negative": "Revisar algoritmo sin dependencia afectada.",
+      "acceptance": "Versión resuelta, licencia, vulnerabilidad aplicable.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "technical-documentation",
+      "positive": "Documentar instalación Tauri según versión.",
+      "negative": "Corregir ortografía de texto aprobado.",
+      "acceptance": "Fuentes primarias, pasos, resultados y límites.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "editorial-writing",
+      "positive": "Redactar mensajes de error y estados de cobro.",
+      "negative": "Investigar firma API sin redactar.",
+      "acceptance": "Texto fiel al estado, accionable y consistente.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "critical-reasoning",
+      "positive": "Dos fuentes contradicen una garantía técnica.",
+      "negative": "Hecho confirmado por test reciente.",
+      "acceptance": "Hipótesis y evidencia que cambiarían conclusión.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "creative-problem-solving",
+      "positive": "Solución convencional bloqueada por hardware.",
+      "negative": "Implementar función rutinaria.",
+      "acceptance": "Alternativas distintas y experimento de viabilidad.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "systems-thinking",
+      "positive": "Cambio de cola desplaza carga a persistencia.",
+      "negative": "Ajuste de etiqueta aislada.",
+      "acceptance": "Consecuencias indirectas y pruebas transversales.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "decision-intelligence",
+      "positive": "Elegir entre dos opciones viables con costes inciertos.",
+      "negative": "Elección rutinaria ya fijada por política.",
+      "acceptance": "Criterios, sensibilidad y decisión reversible.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "knowledge-synthesis",
+      "positive": "Integrar tres informes incompatibles del equipo.",
+      "negative": "Resumir un retorno simple.",
+      "acceptance": "Conserva fuentes, condiciones y contradicciones.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "resource-optimization",
+      "positive": "Demasiadas llamadas repetidas y agentes duplicados.",
+      "negative": "Medir latencia del producto.",
+      "acceptance": "Reduce desperdicio sin perder criterio ni inventar facturación.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "project-intelligence",
+      "positive": "Abrir repositorio desconocido para primera tarea.",
+      "negative": "Retomar proyecto ya identificado.",
+      "acceptance": "Mapa mínimo con raíz, módulos, build y estado real.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "codebase-navigation",
+      "positive": "Localizar consumidores de una API desconocida.",
+      "negative": "Editar ruta y símbolo ya conocidos.",
+      "acceptance": "Rutas y relaciones verificadas, no volcado global.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "technology-adaptation",
+      "positive": "Confirmar si API existe en versión efectiva.",
+      "negative": "Usar API ya verificada.",
+      "acceptance": "Versión, fuente aplicable y prueba mínima o límite.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "environment-intelligence",
+      "positive": "Diagnosticar si ejecución ocurre en Windows o WSL.",
+      "negative": "Operación conocida en host estable.",
+      "acceptance": "Distingue entorno, red, permisos y capacidades reales.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "business-domain-intelligence",
+      "positive": "Aclarar reglas de devolución contradictorias.",
+      "negative": "Corregir layout sin dominio.",
+      "acceptance": "Actores, reglas, excepciones y autoridad confirmada.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "harness-workflow",
+      "positive": "Implementar incremento de software de extremo a extremo.",
+      "negative": "Responder consulta factual aislada.",
+      "acceptance": "Ejecuta, verifica y continúa sin ceremonia redundante.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "context-budget",
+      "positive": "Procesar log grande y preservar fallos críticos.",
+      "negative": "Leer archivo pequeño conocido.",
+      "acceptance": "Lectura focalizada, conserva evidencia y mide fidelidad.",
+      "status": "NOT_RUN"
+    },
+    {
+      "skill": "repo-harness-assessment",
+      "positive": "Evaluar si AGENTS.md y pruebas permiten operar Codex.",
+      "negative": "Implementar un cambio sin evaluar el harness.",
+      "acceptance": "Detecta brechas y recomienda máximo tres mejoras justificadas.",
+      "status": "NOT_RUN"
+    }
+  ]
+}

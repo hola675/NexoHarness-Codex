@@ -5,7 +5,7 @@ description: Assess whether a repository gives Codex clear instructions, safe ed
 
 # Repo Harness Assessment
 
-> Adapted from `yfge/agent-harness-skills` version 0.2.0, `repo-harness-assessment`, commit `cbc6910e76cbc349bda44711f220265b62d60181`, under MIT. See `vendor/agent-harness-skills/LICENSE`.
+> Adapted from `yfge/agent-harness-skills` version 0.2.0, `repo-harness-assessment`, commit `cbc6910e76cbc349bda44711f220265b62d60181`, under MIT. See `../../vendor/agent-harness-skills/LICENSE`.
 
 ## Purpose
 
@@ -17,6 +17,10 @@ Assess how well Codex can find a repository's rules, make safe changes, verify t
 - The user asks to create, shorten, reconcile, or diagnose Codex `AGENTS.md` instructions.
 - You need to compare repository instructions, validation commands, runtime evidence, work state, or delivery records.
 - You need to choose the smallest useful next improvement: an entrypoint, validation command, artifact, contract check, or quality gate.
+
+## Selection boundary
+
+Use this only to assess Codex readiness or improve its entrypoint. For ordinary project discovery, code navigation, or implementation, use the relevant existing procedure instead. Reuse an existing state file and validation mechanism; do not generate a second harness by default.
 
 ## Inputs
 

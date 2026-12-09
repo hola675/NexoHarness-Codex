@@ -10,6 +10,8 @@ on:
       - 'evals/vscode-pilot/**'
       - 'tools/**'
       - 'tests/test_vscode_pilot.py'
+      - 'tests/test_skill_inventory.py'
+      - 'evals/skills/**'
       - '.github/workflows/vscode-pilot-checks.yml'
   workflow_dispatch:
 permissions:
@@ -33,5 +35,7 @@ jobs:
         run: node tools/validate-catalog.mjs
       - name: Verify portable preparation and negative fixture baseline
         run: python -B tests/test_vscode_pilot.py -v
+      - name: Verify skill evaluation inventory
+        run: python -B tests/test_skill_inventory.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
