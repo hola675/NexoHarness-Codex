@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -19,11 +19,13 @@
       "networkAccess": false,
       "changes": [
         "Written for this Codex-only repository; no third-party source copied.",
-        "Added native specialized routing and continuity rules for VS Code, 2026-12-09."
+        "Added native specialized routing and continuity rules for VS Code, 2026-12-09.",
+        "Added conditional selection of six focused workflow skills."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
-        "profileStructureValidation": "pending",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
         "vscodeInvocation": "pending"
       }
     },
@@ -566,6 +568,168 @@
         "profileStructureValidation": "pending",
         "installPreview": "pending",
         "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-routing",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-routing/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-routing/SKILL.md (version 0.6.0; observed source blob 0b39374a23fb70020323b1aef087d773c90b6dec); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-task-contract",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-task-contract/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-task-contract/SKILL.md (version 0.3.0; observed source blob 522815b07c72bbcdc0ad8f0b84a5ff9abe082893); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-coordination",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-coordination/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-coordination/SKILL.md (version 0.4.1; observed source blob 2b098246720ddcf6b609300c06b1df8faca03b07); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-context-recovery",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/team-context-recovery/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/team-context-recovery/SKILL.md (version 0.3.1; observed source blob cf7fb82fc7947bada7201af3d57e5b731789bea9); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "implementation-discipline",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/implementation-discipline/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob 9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "focused-testing",
+      "kind": "skill",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": "plugins/nexo-harness/skills/focused-testing/SKILL.md",
+      "dependencies": [],
+      "permissions": [],
+      "networkAccess": false,
+      "changes": [
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/focused-testing/SKILL.md (version 0.3.0; observed source blob 9c5ece1bb04d43320fb63efbfcd8e793b52dbd9c); no copied runtime dependencies.",
+        "Native mechanisms preferred; no Kilo-specific tools required."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "catalogValidation": "pending",
+        "packageVerification": "pending",
         "vscodeInvocation": "pending"
       }
     }

@@ -38,3 +38,7 @@ Use this skill when the user asks to plan or carry out software work and the pro
 - A discovered tool or connector does not grant permission to use it.
 - Do not send messages, publish, connect accounts, change global Codex settings, or promote automated proposals without explicit authorization.
 - Do not allow an observer or generated agent proposal to approve or install its own changes.
+
+## Procedimientos especializados (v0.3.0, 2026-12-09)
+
+Usa bajo demanda: team-routing para reparto complejo; team-task-contract para delegación no trivial; team-coordination para ejecución concurrente/dependiente; team-context-recovery para pérdida de contexto; implementation-discipline para construcción material; focused-testing para garantías y regresiones. No cargar todas por defecto ni repetir el flujo base. Si no están disponibles, aplica AGENTS.md y el mecanismo nativo. Las skills no conceden permisos.
