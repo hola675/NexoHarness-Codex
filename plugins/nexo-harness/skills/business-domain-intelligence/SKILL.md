@@ -1,16 +1,16 @@
 ---
 name: business-domain-intelligence
-description: "Aclara reglas, actores, procesos e invariantes de negocio desconocidos o contradictorios."
+description: "Clarify unknown or contradictory business rules, actors, processes and invariants."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Business domain intelligence
 
-- Delimita actividad, términos, autoridad de negocio y ciclo de operación.
-- Contrasta documentos, ejemplos y comportamiento actual; separa regla confirmada, excepción y supuesto.
-- Modela estados, transiciones, permisos, datos y efectos económicos con unidades y criterios.
-- No inventar precios, impuestos, políticas o condiciones comerciales; consulta autoridad si decisión material.
-- Consolida glosario, reglas, ejemplos válidos/inválidos y pendientes en requisitos/contrato canónico existente; entrega solo el delta a backend, datos y pruebas. No inventes un manual de negocio separado.
+- Bound activity, terms, business authority and operation lifecycle.
+- Compare documents, examples and actual behavior; separate confirmed rule, exception and assumption.
+- Model states, transitions, permissions, data and economic effects with units and criteria.
+- Never invent prices, taxes, policies or commercial terms; consult authority for material decisions.
+- Consolidate glossary, rules, valid/invalid examples and pending work in existing canonical requirements/contract; give backend, data and tests only delta. No separate business manual.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

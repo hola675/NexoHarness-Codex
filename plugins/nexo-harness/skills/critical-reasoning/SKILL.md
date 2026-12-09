@@ -1,16 +1,16 @@
 ---
 name: critical-reasoning
-description: "Contrasta una inferencia material incierta o evidencia contradictoria; no para diagnóstico ordinario."
+description: "Test material uncertain inferences or contradictory evidence; not ordinary debugging."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Critical reasoning
 
-- Formula la afirmación y decisión afectada, separa premisas y supuestos.
-- Busca contraejemplos e hipótesis alternativas; selecciona evidencia que las distinga, no confirmación selectiva.
-- Evalúa procedencia, versión, condiciones y límites de generalización.
-- Si persiste incertidumbre, reduce conclusión o propone verificación acotada; evita falsa precisión.
-- Entrega conclusión, evidencia y qué la cambiaría. Si modifica decisión vigente, actualiza esa fuente; no crear expediente de razonamiento. Si el problema es reproducir un defecto, prioriza systematic-debugging.
+- State claim and affected decision; separate premises and assumptions.
+- Seek counterexamples and alternative hypotheses; choose discriminating evidence, not selective confirmation.
+- Assess provenance, version, conditions and generalization limits.
+- If uncertainty persists, narrow conclusion or propose bounded verification; avoid false precision.
+- Return conclusion, evidence and what would change it. Update existing decision source if changed; no reasoning dossier. For defect reproduction, prefer systematic-debugging.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

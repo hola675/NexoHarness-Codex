@@ -1,16 +1,16 @@
 ---
 name: project-intelligence
-description: "Identifica un proyecto desconocido, estructura, madurez y convenciones; no para continuación ya conocida."
+description: "Identify an unfamiliar project's structure, maturity and conventions; not known continuation."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Project intelligence
 
-- Confirma raíz, repositorio, rama, estado y AGENTS.md pertinentes.
-- Lee mapa y estado canónicos existentes antes de ampliar a manifiestos, módulos y pruebas; no reconstruyas inventarios ya válidos. Distingue intención documental de código y runtime reales.
-- Mapea stack, entrypoints, autoridad de datos, build y riesgos solo necesarios para el objetivo.
-- Conserva trabajo ajeno; no explora otros proyectos.
-- Entrega mapa pequeño con rutas verificadas, incertidumbres y siguiente intervención.
+- Confirm root, repository, branch, state and applicable AGENTS.md.
+- Read existing canonical map/state before manifests, modules and tests; do not rebuild valid inventories. Distinguish documented intent from actual code/runtime.
+- Map only stack, entrypoints, data authority, build and risks needed for objective.
+- Preserve others' work; do not explore unrelated projects.
+- Return small map with verified paths, uncertainties and next intervention.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

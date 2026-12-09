@@ -1,16 +1,16 @@
 ---
 name: systems-thinking
-description: "Analiza efectos indirectos, interacciones y garantías emergentes de cambios transversales."
+description: "Analyze indirect effects, interactions and emergent guarantees of cross-cutting changes."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Systems thinking
 
-- Delimita actores, flujos, recursos, dependencias y horizonte.
-- Traza cómo un cambio desplaza carga, riesgo o autoridad; identifica feedback, saturación, fallos en cascada y conflicto de incentivos.
-- Contrasta escenarios normales y degradados con evidencia de fronteras; no confundir correlación con causa.
-- Localiza intervención de menor impacto que preserve garantías conjuntas.
-- Entrega consecuencias, indicadores y pruebas transversales en los contratos afectados; reutiliza las suites existentes. No duplicar decisión arquitectónica: architecture-decisions elige estructura, esta habilidad descubre efectos sistémicos.
+- Bound actors, flows, resources, dependencies and time horizon.
+- Trace shifted load, risk and authority; identify feedback, saturation, cascading failures and conflicting incentives.
+- Compare normal/degraded scenarios with boundary evidence; correlation is not causation.
+- Find least-impact intervention preserving joint guarantees.
+- Return consequences, indicators and cross-cutting tests in affected contracts; reuse existing suites. architecture-decisions chooses structure; this skill identifies systemic effects.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

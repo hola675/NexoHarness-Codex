@@ -3,100 +3,48 @@ name: repo-harness-assessment
 description: "Assess missing or conflicting Codex repo instructions, edit boundaries and validation; not routine onboarding."
 ---
 
-# Repo Harness Assessment
+<!-- Adaptation version 0.2.4 | 2026-12-09 -->
+
+# Repo harness assessment
 
 > Adapted from `yfge/agent-harness-skills` version 0.2.0, `repo-harness-assessment`, commit `cbc6910e76cbc349bda44711f220265b62d60181`, under MIT. See `../../vendor/agent-harness-skills/LICENSE`.
 
-## Purpose
+## Scope and inputs
 
-Assess how well Codex can find a repository's rules, make safe changes, verify them, and leave reviewable evidence. This skill owns the first assessment and the Codex `AGENTS.md` entrypoint decision. It does not create configuration for other agent clients.
+Assess Codex readiness: rule discovery, safe edits, verification and reviewable evidence. Own first assessment and AGENTS.md entrypoint decision; no configuration for other clients.
 
-## Use when
+Use for readiness/gaps, AGENTS.md creation/shortening/reconciliation/diagnosis, comparison of instructions, validation, runtime evidence, state or delivery records, and choosing the smallest useful improvement. Not ordinary project discovery, navigation or implementation. Reuse state/quality/validation sources; follow canonical-project-documentation (at most ten active docs). Return mapping in current response or assigned existing document, no default assessment report.
 
-- The user asks whether a repository is ready for Codex work or what harness pieces are missing.
-- The user asks to create, shorten, reconcile, or diagnose Codex `AGENTS.md` instructions.
-- You need to compare repository instructions, validation commands, runtime evidence, work state, or delivery records.
-- You need to choose the smallest useful next improvement: an entrypoint, validation command, artifact, contract check, or quality gate.
+Inputs: repository root, user scope (repo/module/docs/runtime/CI/delivery), supplied maturity target, existing instruction files and subtree overrides/mirrors/pointers.
 
-## Selection boundary
+## Assessment
 
-Use this only to assess Codex readiness or improve its entrypoint. For ordinary project discovery, code navigation, or implementation, use the relevant existing procedure instead. Reuse existing state, quality and validation sources. Follow canonical-project-documentation: at most ten active canonical project documents, no assessment report by default. Return the mapping in the current response or update an assigned existing document.
-
-## Inputs
-
-- Repository root.
-- User scope: whole repository, one module, documentation, runtime behavior, CI, or delivery flow.
-- Expected harness shape or maturity target, if the user supplied one.
-- Existing Codex instruction files and whether any are subtree overrides, generated mirrors, or pointers.
-
-## Assessment sequence
-
-1. Read the root `AGENTS.md`, README map and current state. Consult architecture, validation commands, CI and evidence only where relevant to the assessment.
-2. Map the existing files to entrypoint, work state, delivery evidence, contracts, validation, runtime evidence, and quality roles before proposing new files.
-3. Identify the canonical Codex entrypoint. Classify other Codex-facing instruction files as subtree overrides, generated mirrors, symlinks, or short pointers.
-4. Check whether a validation command connects failures to useful evidence such as logs, reports, traces, screenshots, or review records.
-5. If a required role is missing, use `references/build-when-missing.md` to choose the minimum artifact. Do not scaffold optional roles by default.
-6. Recommend no more than three next steps, ordered by value and risk.
+1. Read root AGENTS.md, README map and current state. Consult architecture, validation commands, CI and evidence only as relevant.
+2. Map existing files to entrypoint, work state, delivery evidence, contracts, validation, runtime evidence and quality before proposing artifacts.
+3. Identify canonical Codex entrypoint; classify other instruction files as subtree overrides, generated mirrors, symlinks or short pointers.
+4. Check useful failure evidence: logs, reports, traces, screenshots or review records linked to validation.
+5. Missing required role: consult [build when missing](references/build-when-missing.md) for minimum artifact. No optional scaffolding by default.
+6. Recommend at most three next steps ordered by value and risk.
 
 ## Checks
 
-- **Entrypoint:** Codex can find the first-read documents, edit boundaries, and minimum validation command quickly.
-- **Consistency:** instruction precedence is clear and mirrors cannot silently drift.
-- **Structure:** the repository has a clear source of truth, directory ownership, and a way to detect new drift.
-- **Validation:** there is a useful local check and, when appropriate, a CI gate.
-- **Evidence:** a failure can be connected to logs, traces, reports, or runtime artifacts.
-- **Scope:** recommend a small slice before proposing a broad platform or optional infrastructure.
+- Entrypoint: first-read docs, edit boundaries and minimal validation command quickly discoverable.
+- Consistency: precedence clear; no silent mirror drift.
+- Structure: source of truth, directory ownership and drift detection.
+- Validation: useful local check and CI gate where appropriate.
+- Evidence: failures connect to logs, traces, reports or runtime artifacts.
+- Scope: small slice before broad platform/optional infrastructure.
 
-## Output format
+## Concise return
 
-Use this as a concise return, not a new persistent document unless explicitly needed and within the canonical budget.
+Current mapping: entrypoint; subtree instructions/mirrors; work state; delivery evidence; contracts; validation; runtime evidence; quality.
+Entrypoint decision: canonical file, navigation changes, drift prevention.
+Gaps: up to three. Smallest useful slice: first/then/finally. Defer. Validation needed.
 
-```markdown
-# Codex Repository Harness Assessment
+Do not treat test presence as harness quality proof, read only README while ignoring scripts/CI/artifacts, duplicate independent instruction rules, turn root entrypoint into encyclopedia, copy private URLs/credentials/account names/machine settings, or replace implementable next steps with wish lists.
 
-## Current Mapping
-- entrypoint:
-- subtree instructions / mirrors:
-- work state:
-- delivery evidence:
-- contracts:
-- validation:
-- runtime evidence:
-- quality:
+## On-demand references
 
-## Entrypoint Decision
-- canonical file:
-- navigation changes:
-- drift prevention:
-
-## Gaps
-1.
-2.
-3.
-
-## Smallest Useful Slice
-- first:
-- then:
-- finally:
-
-## Defer
--
-
-## Validation Needed
--
-```
-
-## Common mistakes
-
-- Treating the presence of tests as proof of harness quality.
-- Reading only the README while ignoring scripts, CI, and existing artifacts.
-- Copying the same rules into several independent instruction files.
-- Turning the root entrypoint into an encyclopedia.
-- Copying private URLs, credentials, account names, or machine-specific settings.
-- Producing a wish list instead of a small implementable next step.
-
-## References
-
-- Read `references/entrypoint-policy.md` when deciding which Codex instruction file is canonical or how mirrors should work.
-- Read `references/build-when-missing.md` when a required harness role has no existing artifact.
-- Read `references/harness-profiles.json` for lightweight repository archetypes and their minimum roles.
+- [Entrypoint policy](references/entrypoint-policy.md): canonical instruction file or mirror behavior.
+- [Build when missing](references/build-when-missing.md): required role with no existing artifact.
+- [Harness profiles](references/harness-profiles.json): lightweight repository archetypes and minimal roles.

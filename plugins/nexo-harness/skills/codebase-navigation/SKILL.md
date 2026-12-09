@@ -1,16 +1,16 @@
 ---
 name: codebase-navigation
-description: "Localiza símbolos, consumidores y puntos de intervención desconocidos; no para búsqueda conocida."
+description: "Locate unknown symbols, consumers and intervention points; not known searches."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Codebase navigation
 
-- Ancla búsqueda en comportamiento, ruta, error o contrato; usa glob/grep o búsqueda semántica disponible de forma acotada.
-- Sigue definiciones, llamadas, rutas, configuración, generación e imports dinámicos; no confundir coincidencia textual con flujo ejecutado.
-- Comprueba consumidores y pruebas pertinentes, excluye dependencias/builds salvo necesidad.
-- Entrega rutas/símbolos, relación confirmada y consumidores afectados; usa el resultado para seleccionar pruebas focalizadas. No generar un índice o mapa persistente por búsqueda.
-- Si la relación sigue incierta, indica prueba que la confirma.
+- Anchor search in behavior, path, error or contract; use bounded glob/grep or available semantic search.
+- Follow definitions, calls, routes, config, generation and dynamic imports. Text match is not executed flow.
+- Check relevant consumers/tests; exclude dependencies/builds unless needed.
+- Return paths/symbols, confirmed relationships and affected consumers; select focused tests from findings. No persistent index/map per search.
+- If relationship remains uncertain, identify confirming test.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

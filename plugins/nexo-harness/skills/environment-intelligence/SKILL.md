@@ -1,16 +1,16 @@
 ---
 name: environment-intelligence
-description: "Determina condiciones efectivas de host, permisos, recursos y conectividad cuando son inciertas."
+description: "Determine effective host, permissions, resources and connectivity when uncertain."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Environment intelligence
 
-- Identifica host/target, shell, workspace, usuario, herramientas, recursos y restricciones que afectan la tarea.
-- Consulta capacidades expuestas y diagnóstico mínimo; no leer secretos ni configuración ajena.
-- Distingue DNS, proxy, red, TLS, permisos y límites de sandbox sin alterar controles.
-- Ajusta ruta, comandos y estrategia a evidencia; si no hay acceso real, declara lo no observable.
-- Entrega hechos con alcance y vigencia; no asumir que entorno de CI equivale al usuario. Reutiliza diagnóstico vigente salvo cambio material; conserva datos operativos privados fuera del repo. No crear un inventario de host por turno.
+- Identify host/target, shell, workspace, user, tools, resources and constraints relevant to task.
+- Inspect exposed capabilities and minimal diagnostics; no secrets or unrelated configuration.
+- Distinguish DNS, proxy, network, TLS, permissions and sandbox limits without changing controls.
+- Adapt paths, commands and strategy to evidence; report unobservable facts if actual access is absent.
+- Return scoped, current facts; CI environment does not prove user's environment. Reuse valid diagnostics unless material change; keep private operational data outside repository. No host inventory per turn.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

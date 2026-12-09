@@ -1,16 +1,16 @@
 ---
 name: creative-problem-solving
-description: "Genera mecanismos alternativos cuando enfoques ordinarios están bloqueados o se pide innovación."
+description: "Generate alternative mechanisms when ordinary approaches are blocked or innovation is requested."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Creative problem solving
 
-- Reformula objetivo sin eliminar restricciones; identifica recursos y supuestos que pueden cambiar.
-- Genera alternativas materialmente diferentes (reutilizar, simplificar, invertir dependencia, diferir, aislar, combinar).
-- Filtra inviables por seguridad, coste, compatibilidad y aceptación; compara efectos y reversibilidad.
-- Prueba la incertidumbre dominante con experimento pequeño y descartable autorizado; si resulta útil, incorpora solución y pruebas a estructuras existentes, sin conservar prototipos redundantes.
-- Entrega opción preferida y reserva, no una lista decorativa ni innovación sin necesidad.
+- Reframe objective without dropping constraints; identify resources and changeable assumptions.
+- Generate materially different alternatives: reuse, simplify, invert dependency, defer, isolate or combine.
+- Filter by safety, cost, compatibility and acceptance; compare effects and reversibility.
+- Test dominant uncertainty with a small authorized disposable experiment. If useful, integrate solution/tests into existing structures; no redundant prototypes.
+- Return preferred option and fallback, not decorative alternatives or needless innovation.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.

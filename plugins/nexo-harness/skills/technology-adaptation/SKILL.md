@@ -1,16 +1,16 @@
 ---
 name: technology-adaptation
-description: "Verifica versión, API y compatibilidad tecnológica cuando la implementación depende de ellas."
+description: "Verify version, API and technology compatibility when implementation depends on them."
 ---
 
-<!-- Versión 0.2.0 | 2026-12-09 -->
+<!-- Version 0.3.0 | 2026-12-09 -->
 
-# Procedimiento
+# Technology adaptation
 
-- Identifica versión resuelta, plataforma, target y capacidad real desde manifiesto/lockfile y entorno.
-- Contrasta documentación primaria de esa versión, firmas y ejemplos vigentes; distingue disponibilidad teórica de exposición efectiva.
-- Prueba API mínima o build representativo cuando autorizado, considera fallback y degradación.
-- Adapta al stack existente sin migración por defecto; propone actualización solo por brecha.
-- Registra versión, evidencia y compatibilidad no probada en contrato/estado canónico afectado. Reutiliza PoC o prueba existente; integra en suite solo garantías permanentes. No duplicar informe de compatibilidad.
+- Identify resolved version, platform, target and actual capability from manifest/lockfile and environment.
+- Check primary documentation for that version, signatures and current examples. Distinguish theoretical availability from effective exposure.
+- Run authorized minimal API test or representative build; consider fallback and degradation.
+- Adapt to existing stack; no default migration. Propose upgrade only for a concrete gap.
+- Record version, evidence and untested compatibility in affected canonical contract/state. Reuse existing PoC/test; integrate only lasting guarantees into suite. No duplicate compatibility report.
 
-Respeta AGENTS.md y permisos efectivos. Entrega evidencia y límites; no cargues otras skills por rutina.
+Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.
