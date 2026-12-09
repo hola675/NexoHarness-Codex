@@ -595,7 +595,8 @@
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     },
     {
@@ -622,7 +623,8 @@
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     },
     {
@@ -649,7 +651,8 @@
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     },
     {
@@ -676,7 +679,8 @@
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     },
     {
@@ -696,14 +700,15 @@
       "permissions": [],
       "networkAccess": false,
       "changes": [
-        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob 9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
+        "Original concise Codex adaptation from user-owned Kilo-Global-Harness team/skills/implementation-discipline/SKILL.md (version 0.3.0; observed source blob dd1978f8fe02049a9b81a920d8a987ac298e62b6); no copied runtime dependencies.",
         "Native mechanisms preferred; no Kilo-specific tools required."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     },
     {
@@ -730,7 +735,8 @@
         "officialFormatReviewed": "passed",
         "catalogValidation": "pending",
         "packageVerification": "pending",
-        "vscodeInvocation": "pending"
+        "vscodeInvocation": "pending",
+        "remoteStructureCheck": "passed"
       }
     }
   ]
