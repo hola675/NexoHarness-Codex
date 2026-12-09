@@ -1,6 +1,8 @@
 """Exercise the actual portable preparer and its intentionally incomplete fixture."""
 # Version 0.3.0 | 2026-12-09
 import json
+import importlib.util
+from unittest.mock import patch
 import os
 from pathlib import Path
 import subprocess
@@ -81,10 +83,10 @@ class PortablePilotTests(unittest.TestCase):
             self.assertFalse(target.parent.exists())
 
 class GlobalInstallTests(unittest.TestCase):
-    def invoke(self, home, action):
+    def invoke(self, home, action, *args):
         env = dict(os.environ, HOME=str(home), USERPROFILE=str(home),
                    CODEX_HOME=str(home / ".codex"))
-        return subprocess.run([sys.executable, "-B", str(ROOT / "tools/install-codex-global.py"), action],
+        return subprocess.run([sys.executable, "-B", str(ROOT / "tools/install-codex-global.py"), action, *args],
                               env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
 
     def test_global_preview_install_status_remove(self):
@@ -138,6 +140,63 @@ class GlobalInstallTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(existing.read_bytes(), b"unowned")
             self.assertFalse((home / ".codex").exists())
+
+    def test_update_and_recovery_of_interrupted_delta(self):
+        spec = importlib.util.spec_from_file_location("nexo_global", ROOT / "tools/install-codex-global.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for recovery in ("resume", "rollback"):
+            with self.subTest(recovery=recovery), tempfile.TemporaryDirectory() as temp:
+                home = Path(temp).resolve()
+                self.assertEqual(self.invoke(home, "install").returncode, 0)
+                codex = home / ".codex"
+                manifest = codex / "nexo-harness/installed.json"
+                record = json.loads(manifest.read_text(encoding="utf-8"))
+                # Simulate a previous managed release with a different agent.
+                target = codex / "agents/team-atlas.toml"
+                desired = target.read_bytes()
+                previous = desired + b"\n# previous release\n"
+                target.write_bytes(previous)
+                record["version"] = "0.0.1-fixture"
+                record["files"]["codex/agents/team-atlas.toml"] = module.digest(previous)
+                manifest.write_text(json.dumps(record), encoding="utf-8")
+                prior_manifest = manifest.read_bytes()
+                preview = self.invoke(home, "update-preview")
+                self.assertEqual(preview.returncode, 0, preview.stderr)
+                self.assertEqual(json.loads(preview.stdout)["replaced"], 1)
+                self.assertEqual(target.read_bytes(), previous)
+                self.assertEqual(manifest.read_bytes(), prior_manifest)
+                original = module.transition_file
+                def interrupt(path, before, after, operation):
+                    original(path, before, after, operation)
+                    if path == target:
+                        raise OSError("synthetic interruption after first replacement")
+                with patch.object(module, "roots", return_value=(home, codex)):
+                    with patch.object(module, "transition_file", side_effect=interrupt):
+                        with self.assertRaisesRegex(OSError, "synthetic interruption"):
+                            module.run("update")
+                self.assertEqual(target.read_bytes(), desired)
+                self.assertEqual(manifest.read_bytes(), prior_manifest)
+                self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "INTERRUPTED")
+                self.assertNotEqual(self.invoke(home, recovery).returncode, 0)
+                self.assertNotEqual(self.invoke(home, "update").returncode, 0)
+                # Unknown content must not be overwritten even during recovery.
+                target.write_bytes(b"unexpected user edit")
+                self.assertNotEqual(self.invoke(home, recovery, "--confirm-quiescent").returncode, 0)
+                self.assertEqual(target.read_bytes(), b"unexpected user edit")
+                target.write_bytes(desired)
+                result = self.invoke(home, recovery, "--confirm-quiescent")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(target.read_bytes(), desired if recovery == "resume" else previous)
+                self.assertFalse((codex / "nexo-harness/operation.lock").exists())
+                self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "MANAGED")
+                if recovery == "rollback":
+                    self.assertEqual(manifest.read_bytes(), prior_manifest)
+                    update = self.invoke(home, "update")
+                    self.assertEqual(update.returncode, 0, update.stderr)
+                    self.assertEqual(json.loads(update.stdout)["status"], "UPDATED")
+                self.assertEqual(json.loads(self.invoke(home, "update").stdout)["status"], "UNCHANGED")
+                self.assertEqual(json.loads(self.invoke(home, "remove").stdout)["status"], "REMOVED")
 
 if __name__ == "__main__":
     unittest.main()

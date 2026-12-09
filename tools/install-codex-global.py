@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Install NexoHarness once for the current user, using Codex native discovery."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ import re
 import stat
 import sys
 import tomllib
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = "plugins/nexo-harness/skills/"
@@ -156,88 +158,259 @@ def write_new(path, data):
     if regular(path) != data:
         raise ValueError(f"copy verification failed: {path}")
 
-def run(action):
+def current(path):
+    checked(path)
+    return regular(path) if path.exists() else None
+
+def encoded(data):
+    return None if data is None else base64.b64encode(data).decode("ascii")
+
+def decoded(value):
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("invalid journal snapshot")
+    return base64.b64decode(value, validate=True)
+
+def hash_or_none(data):
+    return None if data is None else digest(data)
+
+def record_files(data, home, codex):
+    if data is None:
+        return {}
+    record = json.loads(data)
+    if (record.get("schema") != 1 or not isinstance(record.get("version"), str)
+            or not isinstance(record.get("files"), dict) or not record["files"]):
+        raise ValueError("invalid installation manifest")
+    for key, expected in record["files"].items():
+        destination(key, home, codex)
+        if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
+            raise ValueError("invalid recorded digest")
+    return record["files"]
+
+def require_clean_skill_dirs(files, owned, home, codex):
+    for key in files:
+        if not key.endswith("/SKILL.md"):
+            continue
+        directory = destination(key, home, codex).parent
+        if directory.exists():
+            for parent, dirs, names in os.walk(directory, followlinks=False):
+                for name in dirs + names:
+                    checked(Path(parent) / name)
+                for name in names:
+                    item = Path(parent) / name
+                    relative = "home/" + item.relative_to(home).as_posix()
+                    if relative not in owned:
+                        raise ValueError(f"unowned skill content requires reconciliation: {relative}")
+
+def make_record(files):
+    return (json.dumps({
+        "schema": 1,
+        "version": json.loads(source("plugins/nexo-harness/plugin.json"))["version"],
+        "files": {key: digest(data) for key, data in sorted(files.items())},
+    }, indent=2) + "\n").encode()
+
+def stage_path(path, operation):
+    return checked(path.parent / f".{path.name}.nexo-{operation}.tmp")
+
+def transition_file(path, before, after, operation):
+    actual = current(path)
+    if actual not in (before, after):
+        raise ValueError(f"unexpected file content; preserved: {path}")
+    stage = stage_path(path, operation)
+    # A complete staged snapshot from this transaction can be reused. A
+    # truncated or modified stage is not guessed to be safe.
+    staged = current(stage)
+    if staged is not None and staged not in (before, after):
+        raise ValueError(f"unexpected staging content; preserved: {stage}")
+    if actual != after:
+        if after is None:
+            if current(path) != before:
+                raise ValueError(f"file changed during transaction: {path}")
+            path.unlink()
+        else:
+            if staged is not None and staged != after:
+                stage.unlink()
+                staged = None
+            if staged is None:
+                write_new(stage, after)
+            if current(path) != before:
+                raise ValueError(f"file changed during transaction: {path}")
+            if before is None:
+                # A hard link publishes a fully written file without replacing
+                # an unowned destination. Requires a local filesystem with
+                # hard-link support (e.g. NTFS); fail closed otherwise.
+                os.link(stage, path)
+                stage.unlink()
+            else:
+                os.replace(stage, path)
+            if current(path) != after:
+                raise ValueError(f"transaction verification failed: {path}")
+    if stage.exists():
+        if current(stage) not in (before, after):
+            raise ValueError(f"unexpected staging content; preserved: {stage}")
+        stage.unlink()
+
+def journal_for(action, home, codex, before_manifest, after_manifest, delta):
+    return {
+        "schema": 1, "id": uuid.uuid4().hex, "action": action,
+        "home": str(home), "codex": str(codex),
+        "before": encoded(before_manifest), "after": encoded(after_manifest),
+        "delta": {key: [encoded(before), encoded(after)]
+                  for key, (before, after) in sorted(delta.items())},
+    }
+
+def inspect_journal(journal, home, codex):
+    if (journal.get("schema") != 1 or journal.get("home") != str(home)
+            or journal.get("codex") != str(codex)
+            or journal.get("action") not in ("install", "update", "remove")
+            or not isinstance(journal.get("id"), str)
+            or not re.fullmatch(r"[a-f0-9]{32}", journal["id"])
+            or not isinstance(journal.get("delta"), dict)):
+        raise ValueError("invalid or foreign operation journal")
+    before, after = decoded(journal["before"]), decoded(journal["after"])
+    previous, desired = record_files(before, home, codex), record_files(after, home, codex)
+    if ((journal["action"] == "install" and (before is not None or after is None))
+            or (journal["action"] == "remove" and (before is None or after is not None))
+            or (journal["action"] == "update" and (before is None or after is None))):
+        raise ValueError("invalid manifest transition")
+    expected = {key for key in previous.keys() | desired.keys()
+                if previous.get(key) != desired.get(key)}
+    if set(journal["delta"]) != expected:
+        raise ValueError("journal delta does not match manifest transition")
+    delta = {}
+    for key, snapshots in journal["delta"].items():
+        if not isinstance(snapshots, list) or len(snapshots) != 2:
+            raise ValueError("invalid journal delta")
+        pair = tuple(decoded(item) for item in snapshots)
+        if (hash_or_none(pair[0]), hash_or_none(pair[1])) != (previous.get(key), desired.get(key)):
+            raise ValueError(f"journal digest mismatch: {key}")
+        delta[key] = pair
+    return before, after, delta, previous, desired
+
+def apply_journal(journal, home, codex, manifest, lock, rollback=False):
+    before, after, delta, previous, desired = inspect_journal(journal, home, codex)
+    operation = journal["id"]
+    # Validate all observed states and staging files before any further mutation.
+    for key in previous.keys() | desired.keys():
+        path = destination(key, home, codex)
+        if key in delta:
+            pair = delta[key]
+            if current(path) not in pair:
+                raise ValueError(f"unexpected file content; preserved: {key}")
+            staged = current(stage_path(path, operation))
+            if staged is not None and staged not in pair:
+                raise ValueError(f"unexpected staging content; preserved: {key}")
+        elif hash_or_none(current(path)) != previous[key]:
+            raise ValueError(f"unchanged managed file has drift: {key}")
+    if current(manifest) not in (before, after):
+        raise ValueError("installation manifest changed; preserved")
+    staged_manifest = current(stage_path(manifest, operation))
+    if staged_manifest is not None and staged_manifest not in (before, after):
+        raise ValueError("unexpected staged manifest; preserved")
+    for key, pair in sorted(delta.items()):
+        transition_file(destination(key, home, codex), *(
+            (pair[1], pair[0]) if rollback else pair), operation)
+    transition_file(manifest, *((after, before) if rollback else (before, after)), operation)
+    # Check the final generation before removing the single pending journal.
+    final = previous if rollback else desired
+    for key in previous.keys() | desired.keys():
+        if hash_or_none(current(destination(key, home, codex))) != final.get(key):
+            raise ValueError(f"final verification failed: {key}")
+    if current(manifest) != (before if rollback else after):
+        raise ValueError("final manifest verification failed")
+    lock.unlink()
+
+def run(action, confirm_quiescent=False):
     home, codex = roots()
     state = checked(codex / "nexo-harness")
     manifest = checked(state / "installed.json")
     lock = checked(state / "operation.lock")
-    if lock.exists() and action != "status":
-        raise ValueError("previous/concurrent operation unresolved; inspect operation.lock and files before retrying")
-    if action in ("preview", "install"):
-        if manifest.exists():
-            raise ValueError("managed installation exists; use status before removal or upgrade")
+    if lock.exists():
+        if action == "status":
+            try:
+                journal = json.loads(regular(lock))
+                inspect_journal(journal, home, codex)
+                return {"status": "INTERRUPTED", "operation": journal["action"],
+                        "deltaFiles": len(journal["delta"]), "recovery": "resume or rollback",
+                        "runtime": "NOT_RUN"}
+            except (ValueError, KeyError, TypeError):
+                return {"status": "INTERRUPTED", "recovery": "manual inspection required",
+                        "runtime": "NOT_RUN"}
+        if action not in ("resume", "rollback") or not confirm_quiescent:
+            raise ValueError("pending operation; close all Codex/installer processes, inspect status, then explicitly confirm quiescence for recovery")
+        journal = json.loads(regular(lock))
+        apply_journal(journal, home, codex, manifest, lock, rollback=action == "rollback")
+        return {"status": "ROLLED_BACK" if action == "rollback" else "RESUMED",
+                "operation": journal["action"], "runtime": "NOT_RUN"}
+    if action in ("resume", "rollback"):
+        raise ValueError("no pending operation to recover")
+
+    before_manifest = current(manifest)
+    owned = record_files(before_manifest, home, codex)
+    actual = {key: current(destination(key, home, codex)) for key in owned}
+    changed = [key for key, data in actual.items() if data is not None and digest(data) != owned[key]]
+    missing = [key for key, data in actual.items() if data is None]
+    if action == "status":
+        if before_manifest is None:
+            return {"status": "NOT_MANAGED", "runtime": "NOT_RUN"}
+        return {"status": "DRIFT" if changed or missing else "MANAGED",
+                "version": json.loads(before_manifest)["version"],
+                "unchanged": len(owned) - len(changed) - len(missing),
+                "modified": changed, "missing": missing, "runtime": "NOT_RUN"}
+    if action in ("preview", "install") and before_manifest is not None:
+        raise ValueError("managed installation exists; use update-preview or update")
+    if action in ("update-preview", "update", "remove") and before_manifest is None:
+        raise ValueError("no managed manifest; refusing update/removal")
+    if changed or missing:
+        raise ValueError("managed file drift preserved; reconcile first: " + ", ".join(changed + missing))
+
+    preserved = []
+    counts = {}
+    if action == "remove":
+        files = {}
+        after_manifest = None
+    else:
         files, counts, preserved = plan(home, codex)
-        conflicts = [key for key in files if destination(key, home, codex).exists()]
+        # Existing settings and instructions are never replaced during update.
+        # Keep ownership only for unchanged files originally created by us.
+        for key in ("codex/config.toml", "codex/AGENTS.md"):
+            if key in owned:
+                files[key] = actual[key]
+        conflicts = [key for key in files if key not in owned and destination(key, home, codex).exists()]
         if conflicts:
             raise ValueError("existing unowned files; no adoption or overwrite: " + ", ".join(conflicts))
-        # Empty directories left by a previous removal are harmless. Never mix
-        # managed files with preexisting skill content or linked directories.
-        for key in files:
-            if key.endswith("/SKILL.md"):
-                directory = destination(key, home, codex).parent
-                if directory.exists():
-                    for current, dirs, names in os.walk(directory, followlinks=False):
-                        for child in dirs + names:
-                            checked(Path(current) / child)
-                        if names:
-                            raise ValueError(f"existing skill directory requires reconciliation: {key}")
-        record = {"schema": 1, "version": json.loads(source("plugins/nexo-harness/plugin.json"))["version"],
-                  "files": {key: digest(data) for key, data in sorted(files.items())}}
-        result = {"status": "PREVIEW" if action == "preview" else "INSTALLED",
-                  **counts, "files": len(files), "preserved": preserved,
-                  "paths": sorted(files), "runtime": "NOT_RUN",
-                  "warning": "Check other installed plugins and project skills for duplicate names; existing config/AGENTS are not modified."}
-        if action == "preview":
-            return result
-        write_new(lock, b"install in progress; inspect files and installed.json after interruption\n")
-        # Fail closed: on interruption retain lock and partial files. No uncertain ownership is assumed.
-        for key, data in sorted(files.items()):
-            write_new(destination(key, home, codex), data)
-        write_new(manifest, (json.dumps(record, indent=2) + "\n").encode())
-        lock.unlink()
-        return result
-    if not manifest.exists():
-        if action == "status":
-            return {"status": "INTERRUPTED" if lock.exists() else "NOT_MANAGED", "runtime": "NOT_RUN"}
-        raise ValueError("no managed manifest; refusing removal")
-    record = json.loads(regular(manifest))
-    if record.get("schema") != 1 or not isinstance(record.get("files"), dict) or not record["files"]:
-        raise ValueError("invalid installation manifest")
-    changed, missing, unchanged = [], [], []
-    for key, expected in record["files"].items():
-        if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
-            raise ValueError("invalid recorded digest")
-        path = destination(key, home, codex)
-        if not path.exists():
-            missing.append(key)
-        elif digest(regular(path)) != expected:
-            changed.append(key)
-        else:
-            unchanged.append(key)
-    result = {"status": "INTERRUPTED" if lock.exists() else "DRIFT" if changed or missing else "MANAGED",
-              "version": record["version"], "unchanged": len(unchanged),
-              "modified": changed, "missing": missing, "runtime": "NOT_RUN"}
-    if action == "status":
-        return result
-    if changed:
-        raise ValueError("modified managed files preserved; reconcile before removal: " + ", ".join(changed))
-    write_new(lock, b"remove in progress; inspect manifest after interruption\n")
-    for key in unchanged:
-        path = destination(key, home, codex)
-        if digest(regular(path)) != record["files"][key]:
-            raise ValueError(f"file changed during removal: {key}")
-        path.unlink()
-    manifest.unlink()
-    lock.unlink()
-    # Do not recursively delete directories or unrelated files.
-    return {**result, "status": "REMOVED", "removed": len(unchanged)}
+        require_clean_skill_dirs(files, owned, home, codex)
+        after_manifest = make_record(files)
+    delta = {key: (actual.get(key), files.get(key))
+             for key in owned.keys() | files.keys()
+             if actual.get(key) != files.get(key)}
+    result = {**counts, "files": len(files), "preserved": preserved,
+              "paths": sorted(files), "runtime": "NOT_RUN",
+              "added": sum(old is None for old, new in delta.values()),
+              "replaced": sum(old is not None and new is not None for old, new in delta.values()),
+              "removed": sum(new is None for old, new in delta.values()),
+              "warning": "Check other installed plugins and project skills for duplicate names; existing config/AGENTS are not modified."}
+    if action in ("preview", "update-preview"):
+        return {**result, "status": "PREVIEW" if action == "preview" else "UPDATE_PREVIEW"}
+    if before_manifest == after_manifest and not delta:
+        return {**result, "status": "UNCHANGED"}
+    journal = journal_for(action, home, codex, before_manifest, after_manifest, delta)
+    # The lock is also the only pending journal. Written and synced before
+    # changes. Recovery requires the operator to confirm no live writer.
+    write_new(lock, (json.dumps(journal, indent=2) + "\n").encode())
+    apply_journal(journal, home, codex, manifest, lock)
+    return {**result, "status": {"install": "INSTALLED", "update": "UPDATED", "remove": "REMOVED"}[action]}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("preview", "install", "status", "remove"))
+    parser.add_argument("action", choices=("preview", "install", "status", "remove",
+                                           "update-preview", "update", "resume", "rollback"))
+    parser.add_argument("--confirm-quiescent", action="store_true",
+                        help="confirm no Codex or installer process can still write; required for recovery")
     args = parser.parse_args()
     try:
-        print(json.dumps(run(args.action), indent=2))
+        print(json.dumps(run(args.action, args.confirm_quiescent), indent=2))
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"Global installation: {error}", file=sys.stderr)
         return 1
