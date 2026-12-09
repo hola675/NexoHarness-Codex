@@ -921,7 +921,8 @@
         "Added selective original specialist reference from reviewed source sections; source: team/skills/focused-testing/references/quality-baseline.md; source blob 6c635852a9735e8da0de4eff2cce6dd84b6786de. Functional equivalence not established.",
         "Canonical quality lifecycle: focused tests during each increment, integrate unique regressions into existing suites, evidence-based deduplication, current quality record without per-phase certificates.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.3.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -936,7 +937,11 @@
         "discoveryDescription": "optimized",
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/focused-testing/references/quality-baseline.md"
@@ -1154,7 +1159,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/secure-development/SKILL.md v0.3.1, blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7; familia comun.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/secure-development/SKILL.md; source blob 55422187f5e54e60ff71bf609ac0d98c49d54ba7. Functional equivalence not established.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1167,7 +1173,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/secure-development/references/secure-implementation.md"
@@ -1891,7 +1901,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/test-automation/SKILL.md v0.7.1, blob 5cee6fc11b6878e39b04d2e585f71d99018f1c13; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/test-automation/references/test-intelligence.md; source blob dddb0cd9def03258729b6d3e9d51d28d3a4644d6. Functional equivalence not established.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1904,7 +1915,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/test-automation/references/test-intelligence.md"
@@ -1930,7 +1945,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/code-review/SKILL.md v0.5.1, blob a73f016e2fef918a8ffad011ed03a6a33d917ace; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/code-review/references/review-intelligence.md; source blob 267eee8f36052e71373657e261eefa3c558b23a4. Functional equivalence not established.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1943,7 +1959,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/code-review/references/review-intelligence.md"
@@ -1969,7 +1989,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/threat-modeling/SKILL.md v0.11.0, blob 1d21663d25983b93aa5d59b4452d85dfd8035fe5; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/threat-modeling/references/threat-intelligence.md; source blob bbf370f750b89a93dac719c79aeb26f8064c3056. Functional equivalence not established.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1982,7 +2003,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/threat-modeling/references/threat-intelligence.md"
@@ -2008,7 +2033,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/dependency-audit/SKILL.md v0.2.2, blob c620e21bd0a0777063dfcaa5dd98fdb6c6244ec5; familia especializada.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "Added selective original specialist reference from reviewed source sections; source: team/skills/dependency-audit/references/supply-chain-intelligence.md; source blob c51d141b7ab5265690f13685ad714150c8d0c711. Functional equivalence not established.",
-        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5."
+        "C09.3d: compact technical English; preserve quality/security guarantees, acceptance, authorization, independent review and references. Reference translation deferred to C09.5.",
+        "C09.5d: reference 0.2.0 adapted to STE; preserve test sensitivity, independent review, defensive scope, authority, provenance and recovery."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2021,7 +2047,11 @@
         "currentPackageVerification": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentVscodeInvocation": "pending"
+        "currentVscodeInvocation": "pending",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
+        ]
       },
       "supportFiles": [
         "plugins/nexo-harness/skills/dependency-audit/references/supply-chain-intelligence.md"
