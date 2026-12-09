@@ -17,11 +17,14 @@ on:
       - 'tests/test_skill_inventory.py'
       - 'evals/skills/**'
       - '.github/workflows/vscode-pilot-checks.yml'
+  push:
+    branches: ['research/c09-language-benchmark']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   portable-checks:
+    if: github.ref != 'refs/heads/research/c09-language-benchmark'
     strategy:
       fail-fast: false
       matrix:
@@ -56,3 +59,19 @@ jobs:
           path: ${{ runner.temp }}/nexo-global/*
           if-no-files-found: error
           retention-days: 30
+  linguistic-checks:
+    if: github.ref == 'refs/heads/research/c09-language-benchmark'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source anchors and measure locally without tokenizer
+        run: python tools/evaluate-language.py
+      - name: Prepare public tokenizer and vocabulary (no prompt data)
+        run: |
+          python -m pip install --only-binary=:all: tiktoken==0.12.0
+          python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
+      - name: Count tokens locally with cached vocabulary
+        run: python tools/evaluate-language.py --tokens
