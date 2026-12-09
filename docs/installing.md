@@ -12,9 +12,27 @@ python .\tools\install-codex-global.py status
 - AGENTS.md y config.toml globales: crea solo si faltan. Si existen, preserva íntegramente; integrar manualmente la política de templates/vscode/AGENTS.md en instrucciones globales y el ajuste [agents].max_concurrent_threads_per_session = 2 en la tabla existente, sin duplicar encabezados ni cambiar permisos/modelo. El instalador no modifica credenciales, reglas, hooks, MCP, caché o sesiones.
 - Manifiesto de propiedad: CODEX_HOME/nexo-harness/installed.json; SHA-256 de archivos creados, no secretos. Rechaza colisiones, enlaces/reparse points y archivos ajenos, incluso idénticos. No adopta instalaciones previas. Preview no escribe. Status comprueba bytes, no descubrimiento real.
 - Detectar duplicados en selectores de ambos clientes; desactivar o retirar instalaciones antiguas del mismo catálogo solo tras revisar propiedad. No instalar además el plugin ni copias locales. No escanea ni cambia otros proyectos o plugins.
-- Retirada: `python .\tools\install-codex-global.py remove`. Solo elimina archivos registrados e idénticos, conserva configuración previa y archivos editados (bloquea retiro si hay drift). Para reinstalar, verificar status y preview tras retirar. Actualización transaccional y reconciliación guiada de interrupciones siguen pendientes; si hay operation.lock, inspeccionar sin borrar a ciegas. No ejecutar dos operaciones a la vez.
+- Retirada: `python .\\tools\\install-codex-global.py remove`. Solo afecta archivos propios con huellas verificadas. Si existen archivos administrados editados o ausentes, se bloquea la operación completa para conciliación; no los sustituye ni elimina. Conserva configuración preexistente.
 - Abrir sesiones nuevas en IDE y CLI; comprobar mismo usuario y CODEX_HOME, skills/perfiles y configuración efectiva. [Piloto](vscode-pilot.md) usa exclusivamente la instalación global, sin duplicar capacidades.
 Los antiguos scripts install/remove-codex-agents.ps1 son herramientas históricas por proyecto, no la vía de instalación soportada. La fixture local permanece solo para regresión automatizada.
+
+## Actualización y recuperación global
+Con Codex CLI, VS Code y otros instaladores cerrados, revisar la nueva fuente antes de actualizar:
+```powershell
+python .\tools\install-codex-global.py status
+python .\tools\install-codex-global.py update-preview
+python .\tools\install-codex-global.py update
+python .\tools\install-codex-global.py status
+```
+El plan informa archivos añadidos, sustituidos y retirados. Solo cambia el delta; si no hay diferencia, devuelve UNCHANGED. No modifica preferencias, modelo, permisos, AGENTS.md ni config.toml existentes. Los archivos administrados con cambios del usuario o ausentes bloquean la actualización hasta conciliación. No hay opción force.
+
+El único registro temporal operation.lock contiene snapshots del delta administrado y los manifiestos anterior/posterior. Se verifica antes de escribir, se publican archivos completos mediante staging en el mismo directorio y se verifica la generación final antes de eliminar el registro. Si se interrumpe una operación, consultar status y, solo tras comprobar que ningún proceso anterior sigue ejecutándose, elegir:
+```powershell
+python .\tools\install-codex-global.py resume --confirm-quiescent
+# O bien, en vez de resume:
+python .\tools\install-codex-global.py rollback --confirm-quiescent
+```
+Resume termina el cambio pendiente; rollback restituye el estado anterior de esa operación pendiente. No es historial de versiones ni revierte una actualización ya cerrada. Si el journal es incompleto, antiguo, o hay bytes inesperados en un destino/staging, preservar todo y conciliar manualmente. No borrar el lock para forzar una repetición. No se garantiza atomicidad de todo el conjunto, exclusión de escritores ajenos ni supervivencia de metadatos ante cualquier corte eléctrico. Requiere filesystem local compatible con hard links (NTFS habitual); no FAT/exFAT. Un solo escritor, mismo HOME/CODEX_HOME en todas las operaciones. No almacena configuración ajena, secretos ni historiales de sesión.
 
 ## Plugin y paquete
 Marketplace repo-local .agents/plugins/marketplace.json apunta a plugins/nexo-harness. El marketplace queda como formato alternativo de distribución, no instalarlo junto con el catálogo global. La copia de caché no es fuente editable. CLI histórica verificada con CODEX_HOME aislado; Desktop fuera del alcance actual. No afirmar compatibilidad IDE por esa prueba.
@@ -51,4 +69,4 @@ Comparar selector de modelo y capacidades efectivas en IDE y CLI; no recopilar t
 - CLI: /subagents, /review, /compact, codex resume, codex review --uncommitted, codex exec --json o --output-schema según ayuda instalada. --strict-config cuando soportado. Exec usa consumo real y requiere autenticación autorizada; no añadir a gates obligatorios por defecto. No automatizar login.
 - Git: usar worktrees desde CLI/editor cuando el aislamiento esté justificado. Un worktree no protege servicios/DB compartidos. Desktop y cloud no son dependencias ni targets certificados.
 
-C06: instalación global nativa por usuario con origen único filesystem; verificación por manifiesto y contenido. Actualización transaccional y reconciliación pendientes; detectar colisiones y preservar configuración. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).
+C06: instalación global nativa por usuario con origen único filesystem; verificación por manifiesto y contenido. Actualización incremental y recuperación del journal implementadas; conciliación manual de datos desconocidos y runtime todavía requieren verificación. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).
