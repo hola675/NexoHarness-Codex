@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -18,12 +18,13 @@
       "permissions": [],
       "networkAccess": false,
       "changes": [
-        "Written for this Codex-only repository; no third-party source copied."
+        "Written for this Codex-only repository; no third-party source copied.",
+        "Added native specialized routing and continuity rules for VS Code, 2026-12-09."
       ],
       "evidence": {
-        "cliMarketplaceDiscovery": "passed",
-        "cliInstall": "passed",
-        "desktopInvocation": "pending"
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "vscodeInvocation": "pending"
       }
     },
     {
@@ -162,7 +163,11 @@
         "originalPath": null
       },
       "destination": "tools/package_plugin.py",
-      "dependencies": ["harness-workflow", "repo-harness-assessment", "context-budget"],
+      "dependencies": [
+        "harness-workflow",
+        "repo-harness-assessment",
+        "context-budget"
+      ],
       "permissions": [
         "read plugin files and component catalog",
         "write a ZIP artifact only at the requested output path"
@@ -190,14 +195,22 @@
         "originalPath": null
       },
       "destination": "tools/validate-providers.mjs",
-      "supportFiles": ["catalog/providers.json", "catalog/providers-invalid-included.json"],
+      "supportFiles": [
+        "catalog/providers.json",
+        "catalog/providers-invalid-included.json"
+      ],
       "dependencies": [],
-      "permissions": ["read local provider metadata", "write validation status to standard output"],
+      "permissions": [
+        "read local provider metadata",
+        "write validation status to standard output"
+      ],
       "networkAccess": false,
       "changes": [
         "Validates provider inventory metadata and rejects credential-shaped fields; does not load or connect to providers."
       ],
-      "evidence": { "localValidation": "passed" }
+      "evidence": {
+        "localValidation": "passed"
+      }
     },
     {
       "id": "nexo-scout",
@@ -284,6 +297,276 @@
         "profileStructureValidation": "passed",
         "installPreview": "passed",
         "desktopInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-atlas",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-atlas.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-lumen",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-lumen.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-nexo",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-nexo.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-prisma",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-prisma.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-forja",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-forja.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-faro",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-faro.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-veritas",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-veritas.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-bastion",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-bastion.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
+      }
+    },
+    {
+      "id": "team-agora",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-agora.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
+        "VS Code discovery and invocation pending."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "passed",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending"
       }
     }
   ]

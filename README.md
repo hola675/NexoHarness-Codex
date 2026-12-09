@@ -46,3 +46,7 @@ El sistema podrá recoger señales locales, generar propuestas y ejecutar evalua
 ## Licencia
 
 La licencia del contenido propio del repositorio está pendiente de decisión. Hasta que se añada una licencia raíz, no se concede permiso general para reutilizarlo. Los componentes de terceros conservan sus licencias y avisos individuales; la skill adaptada de Agent Harness Skills se distribuye bajo MIT y lleva su aviso dentro del plugin.
+
+## Migración a Codex IDE en VS Code — 2026-12-09
+
+La prioridad nueva es un equipo coordinado de implementación en VS Code sobre Windows. Se conserva la base CLI/desktop y se incorpora un equipo de nueve perfiles especializados nativos; ver [migración y roadmap](docs/vscode-migration.md) y [workforce](docs/workforce.md). Los perfiles están preparados en la rama de trabajo, no certificados en la IDE. La instalación y la validación real de GPT-6 Luna, delegación, escritura y pruebas permanecen pendientes.

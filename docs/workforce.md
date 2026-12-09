@@ -29,3 +29,21 @@ The exact `MultiAgent Workforce` and `TAC Ops Server` sources have not yet been 
 
 - [Codex subagents and custom agents](https://developers.openai.com/codex/agent-configuration/subagents)
 - [Local plugin marketplaces](https://developers.openai.com/plugins/build/plugins)
+
+## Equipo especializado para VS Code — v0.1.0 (2026-12-09)
+
+Codex principal coordina los nueve perfiles de ingeniería; los perfiles genéricos anteriores siguen disponibles como fallback, no como una segunda capa obligatoria.
+
+| Perfil | Especialidad |
+|---|---|
+| team-atlas | Arquitectura y requisitos técnicos; define contratos, dependencias y decisiones implementables. |
+| team-lumen | Frontend, experiencia de usuario, sistema visual y accesibilidad; implementa interfaces. |
+| team-nexo | Backend, dominio, APIs e integraciones; implementa lógica de negocio. |
+| team-prisma | Datos, SQLite, persistencia, migraciones y sincronización; implementa cambios de datos. |
+| team-forja | Plataforma, herramientas, compilación, Windows, CI/CD y distribución; implementa infraestructura. |
+| team-faro | Investigación técnica y documentación de APIs; resuelve incertidumbres concretas. |
+| team-veritas | Calidad, pruebas y revisión de comportamiento; implementa pruebas y correcciones asignadas. |
+| team-bastion | Seguridad, dependencias, secretos y riesgos técnicos; implementa mitigaciones asignadas. |
+| team-agora | Documentación técnica, UX writing y comunicación de cambios; implementa contenido. |
+
+Los nueve perfiles pueden leer, implementar, probar y corregir tareas asignadas bajo los permisos efectivos de la sesión. No establecen sandboxes independientes. El coordinador asigna escritor único por archivo, evita delegar tareas dependientes a la vez, integra, verifica y continúa. Mantener el límite existente de dos subagentes abiertos; el principal no cuenta en ese límite. Preferir Luna en la selección de modelo de la IDE si está disponible; no fijar modelos por perfil hasta verificar la superficie. El instalador basado en catálogo incluye los perfiles nuevos; su ejecución real y su descubrimiento en VS Code todavía no se han probado.

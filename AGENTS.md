@@ -22,3 +22,13 @@
 ## Estado actual
 
 El mapa de capacidades, la especificación y el plan están aprobados. La base del harness incluye marketplace/plugin local, tres skills, tres roles de agente Codex por proyecto, instalador/retiro de roles, catálogo, doctor, evaluación local de contexto/candidatos, empaquetado del plugin y registro local de MCPs observados. La CLI confirmó descubrimiento e instalación desde una fuente local aislada. Falta confirmar en Codex Desktop el descubrimiento e invocación de skills y roles siguiendo `docs/codex-desktop-compatibility.md`. Revisa `CAPABILITY-MAP.md` y `SPEC.md` antes de ampliar contratos o incorporar componentes.
+
+## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
+
+- La extensión Codex de VS Code en Windows es la nueva superficie prioritaria. Codex principal es el único coordinador; no crear un orquestador externo.
+- Para tareas con partes independientes y beneficio claro, delega proactivamente mediante los subagentes nativos: team-atlas, team-lumen, team-nexo, team-prisma, team-forja, team-faro, team-veritas, team-bastion, team-agora. Elige solo los pertinentes; usa los perfiles nexo-scout/reviewer/worker como alternativas si corresponde. No obligues a que intervenga todo el equipo.
+- Cada asignación incluye objetivo, archivos o módulo exclusivo, dependencias, criterios de aceptación y retorno. Un escritor por archivo; las tareas que comparten archivos van en secuencia. El principal integra, comprueba los resultados y sigue con el siguiente incremento desbloqueado sin pedir permiso para acciones rutinarias ya autorizadas.
+- Los perfiles nuevos heredan los permisos de la sesión; pueden implementar y probar dentro del alcance. La separación de responsabilidades es operativa, no aislamiento técnico. Cuando un revisor corrija el mismo objeto, el coordinador verifica después o delega una revisión distinta.
+- Respeta los límites de la sesión, secretos, cambios externos y trabajo ajeno. No ampliar permisos por cuenta propia. Si un agente o modelo no está disponible, informar y usar la alternativa nativa o ejecución directa.
+- Para trabajos largos, persistir en el proyecto el objetivo, decisiones, estado verificable, archivos, pruebas, pendientes y siguiente paso; no guardar conversaciones completas ni secretos. Al reanudar, verificar el estado real antes de continuar. No duplicar registros existentes.
+- Configuración inicial: máximo dos subagentes abiertos más el principal, modelo seleccionado en la IDE; GPT-6 Luna como preferencia del usuario, su disponibilidad en la extensión se debe comprobar. Ver docs/vscode-migration.md.
