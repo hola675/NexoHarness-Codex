@@ -134,8 +134,7 @@ def plan(home, codex):
         raise ValueError("empty skill or agent catalog")
     preserved = []
     for key, data in (
-        ("codex/AGENTS.md", source("templates/vscode/AGENTS.md").replace(
-            b"(en el piloto: docs/PROJECT-STATE.md)", b"(el registro canonico de cada proyecto)")),
+        ("codex/AGENTS.md", source("templates/vscode/AGENTS.md")),
         ("codex/config.toml", source(".codex/config.toml")),
     ):
         target = destination(key, home, codex)
@@ -372,11 +371,15 @@ def run(action, confirm_quiescent=False):
         after_manifest = None
     else:
         files, counts, preserved = plan(home, codex)
-        # Existing settings and instructions are never replaced during update.
-        # Keep ownership only for unchanged files originally created by us.
-        for key in ("codex/config.toml", "codex/AGENTS.md"):
-            if key in owned:
-                files[key] = actual[key]
+        # User-owned instructions and configuration are preserved by plan().
+        # Update our own unchanged AGENTS.md so policy improvements reach
+        # managed installations. The preflight above rejects all drift.
+        # Existing config.toml is preserved even if originally created by us.
+        if "codex/config.toml" in owned:
+            files["codex/config.toml"] = actual["codex/config.toml"]
+        if "codex/AGENTS.md" in owned:
+            files["codex/AGENTS.md"] = source("templates/vscode/AGENTS.md")
+            preserved.remove("codex/AGENTS.md")
         conflicts = [key for key in files if key not in owned and destination(key, home, codex).exists()]
         if conflicts:
             raise ValueError("existing unowned files; no adoption or overwrite: " + ", ".join(conflicts))
@@ -390,7 +393,7 @@ def run(action, confirm_quiescent=False):
               "added": sum(old is None for old, new in delta.values()),
               "replaced": sum(old is not None and new is not None for old, new in delta.values()),
               "removed": sum(new is None for old, new in delta.values()),
-              "warning": "Check other installed plugins and project skills for duplicate names; existing config/AGENTS are not modified."}
+              "warning": "Check other installed plugins and project skills for duplicate names; existing config and unowned AGENTS are not modified; managed AGENTS updates only after integrity check."}
     if action in ("preview", "update-preview"):
         return {**result, "status": "PREVIEW" if action == "preview" else "UPDATE_PREVIEW"}
     if before_manifest == after_manifest and not delta:

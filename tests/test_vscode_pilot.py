@@ -254,5 +254,53 @@ class GlobalInstallTests(unittest.TestCase):
             self.assertFalse((codex / "nexo-harness/operation.lock").exists())
             self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "MANAGED")
 
+    def test_update_refreshes_only_managed_unchanged_instructions(self):
+        spec = importlib.util.spec_from_file_location("nexo_global", ROOT / "tools/install-codex-global.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for managed in (True, False):
+            with self.subTest(managed=managed), tempfile.TemporaryDirectory() as temp:
+                home = Path(temp).resolve()
+                codex = home / ".codex"
+                codex.mkdir()
+                instructions = codex / "AGENTS.md"
+                previous = b"# prior instructions\n"
+                if not managed:
+                    instructions.write_bytes(previous)
+                installed = self.invoke(home, "install")
+                self.assertEqual(installed.returncode, 0, installed.stderr)
+                manifest = codex / "nexo-harness/installed.json"
+                record = json.loads(manifest.read_text(encoding="utf-8"))
+                config = codex / "config.toml"
+                prior_config = b"# older managed settings\n"
+                config.write_bytes(prior_config)
+                record["files"]["codex/config.toml"] = module.digest(prior_config)
+                record["version"] = "0.0.1-fixture"
+                if managed:
+                    instructions.write_bytes(previous)
+                    record["files"]["codex/AGENTS.md"] = module.digest(previous)
+                else:
+                    self.assertNotIn("codex/AGENTS.md", record["files"])
+                manifest.write_text(json.dumps(record), encoding="utf-8")
+                prior = manifest.read_bytes()
+                preview = self.invoke(home, "update-preview")
+                self.assertEqual(preview.returncode, 0, preview.stderr)
+                result = json.loads(preview.stdout)
+                self.assertEqual(result["replaced"], int(managed))
+                self.assertEqual(instructions.read_bytes(), previous)
+                self.assertEqual(manifest.read_bytes(), prior)
+                if managed:
+                    instructions.write_bytes(b"# user edited managed instructions\n")
+                    self.assertNotEqual(self.invoke(home, "update").returncode, 0)
+                    self.assertEqual(instructions.read_bytes(), b"# user edited managed instructions\n")
+                    instructions.write_bytes(previous)
+                updated = self.invoke(home, "update")
+                self.assertEqual(updated.returncode, 0, updated.stderr)
+                desired = (ROOT / "templates/vscode/AGENTS.md").read_bytes()
+                self.assertEqual(instructions.read_bytes(), desired if managed else previous)
+                self.assertEqual(config.read_bytes(), prior_config)
+                self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "MANAGED")
+                self.assertEqual(json.loads(self.invoke(home, "update").stdout)["status"], "UNCHANGED")
+
 if __name__ == "__main__":
     unittest.main()
