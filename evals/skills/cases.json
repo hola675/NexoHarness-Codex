@@ -223,35 +223,60 @@
       "positive": "Añadir comando Rust a app Tauri 2.",
       "negative": "Crear sitio web no Tauri.",
       "acceptance": "Capabilities, IPC, target y build verificados por separado.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Tauri 2 Windows + Android TPV: Cargo falla por TLS, WebView antiguo y actualización firmada.",
+        "acceptance": "Separa etapas, identifica proxy/CA sin debilitar TLS, capacidades mínimas, matriz por target y evidencia de instalación/actualización.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "windows-powershell",
       "positive": "Crear instalador PowerShell con rutas con espacios.",
       "negative": "Cambiar CSS.",
       "acceptance": "Preview, errores nativos, rutas y pruebas de no sobrescritura.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Instalador CMD/PS 5.1/7 con ruta Unicode, WhatIf, fallo parcial y hotspot con proxy por proceso.",
+        "acceptance": "Preview sin efectos, no sobrescribe ajenos, exit code fiel, reconciliación y prueba por capa en cliente real.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "linux-infrastructure",
       "positive": "Diagnosticar servicio systemd inaccesible.",
       "negative": "Corregir formulario web.",
       "acceptance": "Diagnóstico por capas y cambio reversible autorizado.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Servicio Linux activo pero no funcional tras restauración de respaldo anterior a revocación.",
+        "acceptance": "Diagnóstico por capas y estado efectivo; conserva barrera de retorno hasta conciliar datos, permisos y efectos; no reinicia ni relaja controles por rutina.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "devops-ci",
       "positive": "Añadir matriz Windows/Linux y empaquetado.",
       "negative": "Corregir texto de interfaz.",
       "acceptance": "Versiones, permisos mínimos, checks y artefactos.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "PR no confiable, build Windows/Linux y promoción de artefacto tras gate fallido o paquete firmado distinto.",
+        "acceptance": "Separa privilegios, valida procedencia/digest del artefacto final y bloquea promoción incompleta; no oculta skips ni fallos.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "performance-profiling",
       "positive": "Reducir latencia de búsqueda medida.",
       "negative": "Optimización especulativa sin síntoma.",
       "acceptance": "Baseline comparable, cuello y medición posterior.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "TPV con arranque lento, CPU baja y memoria creciente; comparación frío/caliente en WebView.",
+        "acceptance": "Baseline comparable, separa espera de CPU y retención de caché, mide target y resultado funcional; no inventa mejora ni activa telemetría por defecto.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "test-automation",

@@ -3,7 +3,7 @@ name: windows-powershell
 description: "Construye o diagnostica PowerShell, CMD y conectividad Windows con efectos operativos."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -14,3 +14,7 @@ description: "Construye o diagnostica PowerShell, CMD y conectividad Windows con
 - Prueba con destino descartable, negativos, codificación y espacios en rutas; registra comandos y salidas relevantes.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Automatización recuperable, CMD/PowerShell 5.1/7, permisos, proxy, VPN, TUN y conectividad compartida. Consulta [referencia especializada](references/windows-automation.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.

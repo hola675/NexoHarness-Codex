@@ -1,5 +1,9 @@
 # Historial de migración VS Code
 
+## Plugin 0.6.0 — C07.3, 2026-12-09
+- Forja: cinco skills reforzadas, cinco referencias de carga selectiva y cinco escenarios especializados.
+- Compatibilidad nativa por target, automatización recuperable, confianza CI, distribución y medición real; sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. Equivalencia exhaustiva no establecida.
+
 ## Plugin 0.5.0 — C07.2, 2026-12-09
 - Nexo y Prisma: cinco skills reforzadas, cinco referencias de carga selectiva y cinco escenarios especializados.
 - Conserva autoridad, idempotencia, aislamiento, recuperación y sincronización; sin dependencias nuevas. CI anterior PASS; nueva revisión y runtime pendientes. Equivalencia exhaustiva no establecida.

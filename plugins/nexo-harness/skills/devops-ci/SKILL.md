@@ -3,7 +3,7 @@ name: devops-ci
 description: "Diseña o corrige CI/CD, compilación, artefactos y distribución reproducible."
 ---
 
-<!-- Versión 0.1.0 | 2026-12-09 -->
+<!-- Versión 0.2.0 | 2026-12-09 -->
 
 # Procedimiento
 
@@ -16,3 +16,7 @@ description: "Diseña o corrige CI/CD, compilación, artefactos y distribución 
 - No falsear status ni saltar protección.
 
 Aplica AGENTS.md, alcance y permisos efectivos. Usa solo las herramientas necesarias. No cargues otras skills por rutina; si existe una brecha distinta, selecciona el procedimiento pertinente. Entrega evidencia y límites sin inventar ejecución.
+
+## Conocimiento bajo demanda
+
+Compilación, dependencias, CI/CD, cadena de suministro, distribución y transición de releases. Consulta [referencia especializada](references/delivery-intelligence.md) únicamente cuando corresponda; usa las secciones necesarias. No cargar todas las referencias ni exigirla para ajustes rutinarios. Si falta evidencia, marca el criterio no verificado.

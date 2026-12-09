@@ -64,3 +64,7 @@ CI del commit 9762aa53e47ddddc7bb1ce3764d12f5dc05e536e: success. Plugin candidat
 ## C07.2 — especialización Nexo y Prisma
 
 CI del commit 8a9c1faae5c92f616d6b1c67fd0c14cb3ad22ff5: success. Plugin candidato 0.5.0: cinco skills reforzadas, cinco referencias internas y cinco escenarios especializados adicionales. Inventario: 48 skills; 11 reforzadas acumuladas. Próxima especialización: Forja (Tauri, Windows, Linux, CI/CD y rendimiento); después Veritas/Bastión y Faro/Ágora. Validación runtime, instalación completa y equivalencia funcional pendientes. No transferir CI previa.
+
+## C07.3 — especialización Forja
+
+CI del commit 60e6325b2fbc5121c08a425d14a2ee67f9ae7b30: success. Plugin candidato 0.6.0: cinco skills reforzadas, cinco referencias internas y cinco escenarios especializados adicionales. Inventario: 48 skills; 16 reforzadas acumuladas. Próxima especialización: Veritas y Bastión (pruebas, revisión y seguridad); después Faro y Ágora. Validación runtime, instalación completa y equivalencia funcional pendientes. No transferir CI previa.
