@@ -77,7 +77,8 @@
         "Clarified activation boundary and corrected relative MIT license reference.",
         "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
-        "C09.4b: compact existing English adaptation; retain MIT attribution, upstream identity/version, support references, scope, checks and output mapping."
+        "C09.4b: compact existing English adaptation; retain MIT attribution, upstream identity/version, support references, scope, checks and output mapping.",
+        "C09.5f: compact two existing English support procedures; preserve upstream MIT identity, license and structured harness-profiles.json unchanged against frozen baseline. Measure all three reviewed support files; no schema or role changes."
       ],
       "evidence": {
         "upstreamReview": "passed",
@@ -93,9 +94,18 @@
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "referenceLinguisticMigration": "candidate",
+        "referenceLinguisticPaths": [
+          "plugins/nexo-harness/skills/repo-harness-assessment/references/build-when-missing.md",
+          "plugins/nexo-harness/skills/repo-harness-assessment/references/entrypoint-policy.md",
+          "plugins/nexo-harness/skills/repo-harness-assessment/references/harness-profiles.json"
+        ],
+        "referenceUnchangedPaths": [
+          "plugins/nexo-harness/skills/repo-harness-assessment/references/harness-profiles.json"
+        ]
       },
-      "adaptationVersion": "0.2.4"
+      "adaptationVersion": "0.2.5"
     },
     {
       "id": "context-budget",

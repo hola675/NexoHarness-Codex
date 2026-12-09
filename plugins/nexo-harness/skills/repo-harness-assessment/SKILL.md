@@ -3,7 +3,7 @@ name: repo-harness-assessment
 description: "Assess missing or conflicting Codex repo instructions, edit boundaries and validation; not routine onboarding."
 ---
 
-<!-- Adaptation version 0.2.4 | 2026-12-09 -->
+<!-- Adaptation version 0.2.5 | 2026-12-09 -->
 
 # Repo harness assessment
 
