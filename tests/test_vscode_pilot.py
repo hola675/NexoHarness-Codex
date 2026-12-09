@@ -1,6 +1,7 @@
 """Exercise the actual portable preparer and its intentionally incomplete fixture."""
 # Version 0.3.0 | 2026-12-09
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -66,6 +67,62 @@ class PortablePilotTests(unittest.TestCase):
             result = self.run_prepare(target)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(target.parent.exists())
+
+class GlobalInstallTests(unittest.TestCase):
+    def invoke(self, home, action):
+        env = dict(os.environ, HOME=str(home), USERPROFILE=str(home),
+                   CODEX_HOME=str(home / ".codex"))
+        return subprocess.run([sys.executable, "-B", str(ROOT / "tools/install-codex-global.py"), action],
+                              env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
+
+    def test_global_preview_install_status_remove(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            codex = home / ".codex"
+            codex.mkdir()
+            config = codex / "config.toml"
+            config.write_text("# existing settings\n", encoding="utf-8")
+            instructions = codex / "AGENTS.md"
+            instructions.write_text("# existing instructions\n", encoding="utf-8")
+            result = self.invoke(home, "preview")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            preview = json.loads(result.stdout)
+            self.assertEqual((preview["skills"], preview["agents"]), (49, 12))
+            self.assertEqual(set(preview["preserved"]), {"codex/AGENTS.md", "codex/config.toml"})
+            self.assertFalse((home / ".agents").exists())
+            result = self.invoke(home, "install")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"], "INSTALLED")
+            self.assertEqual(len(list((home / ".agents/skills").glob("*/SKILL.md"))), 49)
+            self.assertEqual(len(list((codex / "agents").glob("*.toml"))), 12)
+            self.assertTrue((home / ".agents/vendor/agent-harness-skills/LICENSE").is_file())
+            self.assertTrue((home / ".agents/skills/design-system/references/crystal-world.md").is_file())
+            self.assertEqual(config.read_text(encoding="utf-8"), "# existing settings\n")
+            self.assertEqual(instructions.read_text(encoding="utf-8"), "# existing instructions\n")
+            self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "MANAGED")
+            self.assertNotEqual(self.invoke(home, "install").returncode, 0)
+            edited = codex / "agents/team-atlas.toml"
+            original = edited.read_bytes()
+            edited.write_bytes(original + b"\n# user modification\n")
+            self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "DRIFT")
+            self.assertNotEqual(self.invoke(home, "remove").returncode, 0)
+            self.assertTrue(edited.is_file())
+            edited.write_bytes(original)
+            self.assertEqual(json.loads(self.invoke(home, "remove").stdout)["status"], "REMOVED")
+            self.assertEqual(config.read_text(encoding="utf-8"), "# existing settings\n")
+            self.assertEqual(instructions.read_text(encoding="utf-8"), "# existing instructions\n")
+            self.assertEqual(json.loads(self.invoke(home, "status").stdout)["status"], "NOT_MANAGED")
+
+    def test_global_collision_refuses_before_write(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            existing = home / ".agents/skills/design-system/SKILL.md"
+            existing.parent.mkdir(parents=True)
+            existing.write_bytes(b"unowned")
+            result = self.invoke(home, "install")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(existing.read_bytes(), b"unowned")
+            self.assertFalse((home / ".codex").exists())
 
 if __name__ == "__main__":
     unittest.main()
