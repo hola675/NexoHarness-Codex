@@ -1,5 +1,7 @@
 # Piloto C05 — Codex local en Windows
-Versión 0.6.0 | 2026-12-09
+Versión 0.7.0 | 2026-12-10
+
+Alcance operativo actualizado: únicamente extensión VS Code en Windows. CLI independiente opcional y no requerido. Protocolo histórico de comparación entre clientes conservado como referencia; el piloto ejecutado y sus desviaciones se registran exclusivamente en calidad. No repetir C05 ni sus pruebas por cambio documental.
 
 ## Preparación
 Instalar y verificar NexoHarness una vez a nivel usuario según [instalación](installing.md). Para el piloto, usar Python 3.11+ y carpeta padre existente fuera del repositorio. La fixture no copia capacidades globales ni modifica el perfil. Desde el checkout de la rama:
