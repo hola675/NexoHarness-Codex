@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "Archive SHA-256 PASS; executable expansion exceeded 256 MiB cap; revised acquisition pending. Graph and MCP runtime untested.",
+        "Pinned archive and extracted executable acquisition/verification PASS; configure failed, synthetic diagnosis pending; graph and native MCP discovery not tested.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,20 +1466,22 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "archive-integrity-pass-expanded-binary-cap-failed-correction-pending",
+      "status": "archive-and-executable-verified-configuration-failed-diagnostic-pending",
       "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.",
       "ci": {
-        "run": 48644197488,
-        "job": 149501656929,
-        "result": "failure",
-        "step": "Acquire pinned Windows artifact",
-        "archiveIntegrity": "PASS",
-        "cause": "One executable member exceeded original 256 MiB bound; exact expanded size not logged; new bounded 768 MiB cap and disk preflight, no digest change."
+        "run": 48644949118,
+        "job": 149504368127,
+        "acquisition": "PASS",
+        "verification": "PASS",
+        "configuration": "FAIL",
+        "limitation": "Config returned nonzero with generic output; precise cause unverified. Exact extracted binary size and digest observed in CI from pinned archive and now pinned. Synthetic diagnostic only."
       },
       "migration": {
         "status": "user-authorized-clean-replacement-pending-local-inventory-and-candidate-acceptance",
         "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install."
-      }
+      },
+      "binaryBytes": 352054272,
+      "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd"
     }
   },
   "observabilityReview": {
@@ -1562,12 +1564,12 @@
       "path": "tools/observability-collector.py",
       "version": "0.1.0",
       "tests": "tests/test_observability_collector.py",
-      "status": "first-fixtures-pass-repeat-windows-lock-contention-correction-pending",
+      "status": "bounded-lock-retry-fixtures-pass-windows-linux-native-hook-pending",
       "limitations": "Token field names are candidate mapping, actual IDE schema not verified; report only aggregates, no automatic prompt/profile changes. Scope defaults disabled; explicit registered roots only. Retention on successful insert; max_page_count caps main DB not temporary journal. Windows ACL and hook trust/install/disable integration remain pending.",
       "ci": {
-        "run": 48643947041,
-        "windowsJob": 149500761678,
-        "linuxJob": 149500761158,
+        "run": 48644949118,
+        "windowsJob": 149504368945,
+        "linuxJob": 149504368302,
         "testsPerPlatform": 7,
         "result": "success"
       },
