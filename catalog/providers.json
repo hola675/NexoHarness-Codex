@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "Windows acquisition/configuration and disabled MCP proposal PASS (48648766493). Actual graph smoke and local VS Code discovery pending.",
+        "MCP initialize/tools/list, two indexes and project list PASS; search returns expected grouped row, test parser fixed, remaining smoke pending; local IDE discovery untested.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,7 +1466,7 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "windows-acquisition-configuration-pass-mcp-graph-smoke-prepared",
+      "status": "mcp-handshake-two-indexes-pass-grouped-response-verifier-fix-pending",
       "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
       "ci": {
         "run": 48648766493,
@@ -1501,8 +1501,20 @@
       "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
       "smoke": {
         "path": "tests/test_codebase_memory_mcp.py",
-        "status": "CI_PENDING",
-        "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested."
+        "status": "FIRST_CI_FAIL_VERIFIER_SCHEMA",
+        "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested.",
+        "ci": {
+          "run": 48649408228,
+          "job": 149520378704,
+          "initialize": "PASS",
+          "toolsList": "PASS",
+          "indexAlpha": "PASS",
+          "indexBeta": "PASS",
+          "listProjects": "PASS",
+          "searchEntry": "Observed one matching Function row, logic.py lines 4-5, out degree 1; verifier incorrectly required flat results array",
+          "remaining": "NOT_RUN",
+          "cause": "Grouped JSON cols/groups/rows not parsed by fixture, not evidence of missing symbol"
+        }
       }
     }
   },

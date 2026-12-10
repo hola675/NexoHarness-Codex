@@ -96,17 +96,40 @@ class MCP:
             self.log.close()
         require(rc==0,f"MCP frontend exit {rc}")
 
-def strings(value):
-    if isinstance(value,dict):
-        for v in value.values():yield from strings(v)
-    elif isinstance(value,list):
-        for v in value:yield from strings(v)
-    elif isinstance(value,str):yield value
+def grouped_rows(graph):
+    # v0.13.0 JSON is a prefix-factored table, not a flat results list.
+    require(isinstance(graph,dict),"expected grouped response object")
+    cols=graph.get("cols")
+    groups=graph.get("groups")
+    require(isinstance(cols,list) and "name" in cols and len(set(cols))==len(cols)
+            and isinstance(groups,list),"unexpected grouped schema: "+str(graph)[:1200])
+    for group in groups:
+        prefix=group.get("qn_prefix")
+        require(isinstance(prefix,str) and isinstance(group.get("rows"),list),"invalid group")
+        for row in group["rows"]:
+            require(isinstance(row,list) and len(row)==len(cols),"invalid row width")
+            item=dict(zip(cols,row))
+            require(isinstance(item["name"],str),"invalid name")
+            item["qn"]=(prefix+"." if prefix else "")+item["name"]
+            item["file"]=group.get("file")
+            yield item
 
 def symbol(graph,name):
-    # Require a symbol qualified name in result rows, not echo of query filters.
-    rows=graph.get("results",graph.get("matches",graph.get("nodes",[])))
-    return any(v==name or v.endswith("."+name) for v in strings(rows))
+    rows=list(grouped_rows(graph))
+    require(graph.get("returned")==len(rows),"response row count mismatch")
+    require(graph.get("has_more") is False and graph.get("truncated") is False,
+            "cannot certify absence with incomplete search")
+    return any(row["name"]==name and row["label"]=="Function" for row in rows)
+
+def parser_fixture():
+    observed={"cols":["name","label","lines","in","out"],
+              "groups":[{"qn_prefix":"nexo-alpha.logic","file":"logic.py",
+                         "rows":[["nexo_entry","Function","4-5",0,1]]}],
+              "returned":1,"has_more":False,"truncated":False}
+    require(symbol(observed,"nexo_entry"),"observed grouped response regression")
+    require(not symbol(observed,"nexo_leaf"),"false-positive symbol")
+    require(list(grouped_rows(observed))[0]["qn"]=="nexo-alpha.logic.nexo_entry","qualified name reconstruction")
+    print("GROUPED_RESPONSE_FIXTURE_PASS",flush=True)
 
 def main():
     ap=argparse.ArgumentParser()
@@ -114,6 +137,7 @@ def main():
     ap.add_argument("--scope",type=Path,required=True)
     a=ap.parse_args()
     require(os.environ.get("GITHUB_ACTIONS")=="true","CI-only fixture")
+    parser_fixture()
     root=addon.safe(a.root)
     scope=addon.safe(a.scope)
     require(scope.is_dir() and not any(scope.iterdir()),"exclusive empty fixture scope required")
@@ -150,7 +174,8 @@ def main():
         require(not symbol(search("nexo-alpha","nexo_excluded_probe"),"nexo_excluded_probe"),"ignored file indexed")
         trace=client.tool("trace_path",{"project":"nexo-alpha","function_name":"nexo_entry",
                                       "direction":"outbound","depth":1,"limit":10,"format":"json"})
-        require(any(x.endswith(".nexo_leaf") or x=="nexo_leaf" for x in strings(trace)),"expected callee missing: "+str(trace)[:2000])
+        require(any(x["qn"]=="nexo-alpha.logic.nexo_leaf" and x["hop"]==1
+                    for x in grouped_rows(trace["callees"])),"expected direct callee missing: "+str(trace)[:2000])
         status=client.tool("index_status",{"project":"nexo-alpha","format":"json"})
         require(status.get("nodes",0)>0 and status.get("edges",0)>0,"empty index")
         require(status.get("watch",{}).get("watched") is False,"watcher unexpectedly active or unknown")
@@ -160,8 +185,8 @@ def main():
         outside.mkdir()
         rejected=client.request("tools/call",{"name":"index_repository","arguments":{
                     "repo_path":str(outside),"name":"nexo-outside","mode":"fast","persistence":False}})
-        require(rejected.get("isError") or rejected.get("structuredContent",{}).get("status")=="error",
-                "outside scope index not rejected")
+        require(rejected.get("isError") is True and "outside the allowed root" in json.dumps(rejected),
+                "outside scope rejection not established: "+str(rejected)[:1200])
         (p/"logic.py").write_text("def nexo_leaf(value):\n    return value+1\n\ndef nexo_changed(value):\n    return nexo_leaf(value)\n",encoding="utf-8")
         git(p,"add","logic.py")
         git(p,"commit","--quiet","-m","synthetic update")
