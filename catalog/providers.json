@@ -3,17 +3,23 @@
   "policy": {
     "credentialsStored": false,
     "unknownCapabilitiesBundled": false,
-    "environmentEvidenceScope": "current Codex work session only; does not prove availability in Codex Desktop"
+    "environmentEvidenceScope": "Scoped session observations, not authentication, permissions, invocation or universal availability. Current snapshot: user-reported VS Code 2026-12-10; historical observations preserved separately."
   },
   "providers": [
     {
       "id": "codebase-memory",
       "namespace": "mcp__codebase_memory_mcp",
       "category": "mcp",
-      "availability": "observed-in-current-session",
+      "availability": "observed-in-prior-session",
       "integrationOwner": "host-managed",
-      "capabilities": ["repository code graph", "symbol search", "dependency tracing"],
-      "permissions": ["repository source and metadata access; exact indexed scope is project-dependent"],
+      "capabilities": [
+        "repository code graph",
+        "symbol search",
+        "dependency tracing"
+      ],
+      "permissions": [
+        "repository source and metadata access; exact indexed scope is project-dependent"
+      ],
       "networkAccess": "unknown",
       "source": {
         "repository": "unknown",
@@ -23,16 +29,23 @@
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+      ]
     },
     {
       "id": "playwright",
       "namespace": "mcp__playwright",
       "category": "mcp",
-      "availability": "observed-in-current-session",
+      "availability": "observed-in-prior-session",
       "integrationOwner": "host-managed",
-      "capabilities": ["browser automation and inspection"],
-      "permissions": ["browser interaction and network requests to user-selected pages"],
+      "capabilities": [
+        "browser automation and inspection"
+      ],
+      "permissions": [
+        "browser interaction and network requests to user-selected pages"
+      ],
       "networkAccess": true,
       "source": {
         "repository": "unknown",
@@ -42,16 +55,24 @@
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+      ]
     },
     {
       "id": "rea",
       "namespace": "mcp__rea",
       "category": "mcp",
-      "availability": "observed-in-current-session",
+      "availability": "observed-in-prior-session",
       "integrationOwner": "host-managed",
-      "capabilities": ["local artifact inspection", "reverse engineering"],
-      "permissions": ["artifact reads; some exposed tools can execute commands or alter analysis state"],
+      "capabilities": [
+        "local artifact inspection",
+        "reverse engineering"
+      ],
+      "permissions": [
+        "artifact reads; some exposed tools can execute commands or alter analysis state"
+      ],
       "networkAccess": "unknown",
       "source": {
         "repository": "unknown",
@@ -61,7 +82,10 @@
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+      ]
     },
     {
       "id": "openai-developer-docs",
@@ -69,8 +93,12 @@
       "category": "mcp",
       "availability": "official-public-service-documented",
       "integrationOwner": "optional-remote-provider",
-      "capabilities": ["read-only search and retrieval of OpenAI developer documentation"],
-      "permissions": ["send documentation search queries to the public OpenAI docs MCP endpoint"],
+      "capabilities": [
+        "read-only search and retrieval of OpenAI developer documentation"
+      ],
+      "permissions": [
+        "send documentation search queries to the public OpenAI docs MCP endpoint"
+      ],
       "networkAccess": true,
       "source": {
         "repository": "https://developers.openai.com/resources/docs-mcp",
@@ -86,8 +114,1015 @@
       "reviewStatus": "pending",
       "decisionBlockers": [
         "official docs describe anonymous read-only access but do not state a service pricing commitment",
-        "Codex Desktop discovery and invocation have not been verified in this project"
+        "VS Code discovery and invocation not verified"
+      ]
+    },
+    {
+      "id": "automations",
+      "namespace": "mcp__codex_apps__automations_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar o actualizar automatizaciones; update tiene efectos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 2,
+      "observedToolSuffixes": [
+        "peek",
+        "update"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "canva",
+      "namespace": "mcp__codex_apps__canva_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Lectura, búsqueda y edición/creación de diseños; algunas operaciones modifican contenido remoto."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 36,
+      "observedToolSuffixes": [
+        "autofill_design",
+        "copy_design",
+        "create_brand_template_draft",
+        "create_design",
+        "create_design_from_brand_template",
+        "create_folder",
+        "create_upload_url",
+        "create_video",
+        "edit_design",
+        "fetch",
+        "generate_image",
+        "get_assets",
+        "get_brand_template_dataset",
+        "get_create_design_async_job",
+        "get_design_dataset",
+        "get_design_pages",
+        "get_generate_image_job",
+        "get_video_generation_status",
+        "get_video_production_guide",
+        "image_to_design",
+        "import_design_from_url",
+        "list_brand_kits",
+        "list_comments",
+        "list_folder_items",
+        "merge_designs",
+        "move_item_to_folder",
+        "publish_brand_template",
+        "read_design",
+        "remove_background",
+        "resize_design",
+        "resolve_shortlink",
+        "search",
+        "search_brand_templates",
+        "search_designs",
+        "search_folders",
+        "upload_asset_from_url"
+      ],
+      "evaluationPriority": "conditional-design",
+      "potentialSpecialists": [
+        "team-lumen",
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "chatgpt-space",
+      "namespace": "mcp__codex_apps__chatgpt_space_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar, leer, editar y compartir Pages/Spaces; también permite borrar páginas o espacios."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 39,
+      "observedToolSuffixes": [
+        "attach_automation_to_page",
+        "create_page",
+        "create_page_visualization",
+        "create_space",
+        "create_template",
+        "duplicate_page",
+        "edit_page",
+        "edit_page_metadata",
+        "find_pages",
+        "get_artifact_execution_status",
+        "get_page_sharing",
+        "get_presentation_import_status",
+        "get_sharing_availability",
+        "get_space",
+        "get_space_sharing",
+        "inspect_page_reference",
+        "list_page_automations",
+        "list_page_comments",
+        "list_pages",
+        "list_spaces",
+        "manage_page_comment",
+        "move_page",
+        "patch_page",
+        "progress_update",
+        "read_page",
+        "read_page_changes",
+        "read_page_reference",
+        "read_page_transcript",
+        "reply_page_comment",
+        "search_page_file_references",
+        "search_sharing_recipients",
+        "search_templates",
+        "trash_page",
+        "trash_space",
+        "update_page_sharing",
+        "update_space_sharing",
+        "upload_artifact_images",
+        "use_native_template",
+        "write_page_reference"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "codex-document-control",
+      "namespace": "mcp__codex_apps__codex_document_control_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Descubrimiento de sesiones y ejecución de comandos sobre documentos conectados; execute puede escribir."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 3,
+      "observedToolSuffixes": [
+        "execute_document_command",
+        "get_document_tool_schemas",
+        "list_document_sessions"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "exa",
+      "namespace": "mcp__codex_apps__exa_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda y recuperación web; agent_run ejecuta una investigación remota."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 4,
+      "observedToolSuffixes": [
+        "agent_run",
+        "agent_run_status",
+        "web_fetch_exa",
+        "web_search_exa"
+      ],
+      "evaluationPriority": "conditional-research",
+      "potentialSpecialists": [
+        "team-faro",
+        "team-atlas"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "figma",
+      "namespace": "mcp__codex_apps__figma_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Diseño, lectura y edición en Figma/FigJam, Code Connect y workflows Weave; muchas operaciones tienen efectos remotos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 56,
+      "observedToolSuffixes": [
+        "add_code_connect_map",
+        "create_branch",
+        "create_custom_skill",
+        "create_generative_plugin",
+        "create_new_file",
+        "create_session",
+        "create_shader",
+        "download_assets",
+        "edit_custom_skill",
+        "export_video",
+        "generate_diagram",
+        "generate_figma_design",
+        "generate_image",
+        "generate_vector_illustration",
+        "get_code_connect_map",
+        "get_code_connect_suggestions",
+        "get_comments",
+        "get_context_for_code_connect",
+        "get_design_context",
+        "get_figjam",
+        "get_generative_plugin",
+        "get_interaction_context",
+        "get_libraries",
+        "get_metadata",
+        "get_motion_context",
+        "get_profile_for_chatgpt",
+        "get_screenshot",
+        "get_shader",
+        "get_variable_defs",
+        "list_file_shaders",
+        "list_generative_plugins",
+        "list_shaders",
+        "open_figma_mcp_app_in_thread",
+        "search_design_system",
+        "send_code_connect_mappings",
+        "send_code_to_figma",
+        "send_feedback",
+        "update_generative_plugin",
+        "update_shader",
+        "upload_assets",
+        "use_figma",
+        "weave_build_workflow",
+        "weave_cancel_tool_run",
+        "weave_find_model",
+        "weave_get_model_run_output",
+        "weave_get_node_catalog",
+        "weave_get_tool_inputs",
+        "weave_get_tool_run_output",
+        "weave_get_workflow",
+        "weave_list_tools",
+        "weave_request_report",
+        "weave_run_model",
+        "weave_run_tool",
+        "weave_search_workspace",
+        "weave_upload_asset",
+        "weave_whoami"
+      ],
+      "evaluationPriority": "conditional-design",
+      "potentialSpecialists": [
+        "team-lumen"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "github",
+      "namespace": "mcp__codex_apps__github_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Lectura y escritura de repositorios, issues, PR, revisiones y workflows; incluye merge, commits y cambios remotos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 89,
+      "observedToolSuffixes": [
+        "add_comment_to_issue",
+        "add_issue_assignees",
+        "add_issue_labels",
+        "add_reaction_to_issue_comment",
+        "add_reaction_to_pr",
+        "add_reaction_to_pr_review_comment",
+        "add_review_to_pr",
+        "compare_commits",
+        "convert_pull_request_to_draft",
+        "create_blob",
+        "create_branch",
+        "create_commit",
+        "create_file",
+        "create_issue",
+        "create_pull_request",
+        "create_tree",
+        "delete_file",
+        "dismiss_pull_request_review",
+        "download_user_content",
+        "download_workflow_artifact",
+        "enable_auto_merge",
+        "fetch",
+        "fetch_blob",
+        "fetch_commit",
+        "fetch_commit_workflow_runs",
+        "fetch_file",
+        "fetch_issue",
+        "fetch_issue_comments",
+        "fetch_pr",
+        "fetch_pr_comments",
+        "fetch_pr_file_patch",
+        "fetch_pr_patch",
+        "fetch_workflow_job_logs",
+        "fetch_workflow_job_steps",
+        "fetch_workflow_run_artifacts",
+        "fetch_workflow_run_jobs",
+        "get_commit_combined_status",
+        "get_issue_comment_reactions",
+        "get_pr_diff",
+        "get_pr_info",
+        "get_pr_reactions",
+        "get_pr_review_comment_reactions",
+        "get_profile",
+        "get_repo",
+        "get_repo_collaborator_permission",
+        "get_user_login",
+        "get_users_recent_prs_in_repo",
+        "label_pr",
+        "list_installations",
+        "list_installed_accounts",
+        "list_pr_changed_filenames",
+        "list_pull_request_review_threads",
+        "list_pull_request_reviews",
+        "list_recent_issues",
+        "list_repositories",
+        "list_repositories_by_affiliation",
+        "list_repositories_by_installation",
+        "list_user_org_memberships",
+        "list_user_orgs",
+        "lock_issue_conversation",
+        "mark_pull_request_ready_for_review",
+        "merge_pull_request",
+        "remove_issue_assignees",
+        "remove_issue_label",
+        "remove_pull_request_reviewers",
+        "remove_reaction_from_issue_comment",
+        "remove_reaction_from_pr",
+        "remove_reaction_from_pr_review_comment",
+        "reply_to_review_comment",
+        "request_pull_request_reviewers",
+        "rerun_failed_workflow_run_jobs",
+        "rerun_workflow_job",
+        "resolve_review_thread",
+        "search",
+        "search_branches",
+        "search_commits",
+        "search_installed_repositories_streaming",
+        "search_installed_repositories_v2",
+        "search_issues",
+        "search_prs",
+        "search_repositories",
+        "unlock_issue_conversation",
+        "unresolve_review_thread",
+        "update_file",
+        "update_issue",
+        "update_issue_comment",
+        "update_pull_request",
+        "update_ref",
+        "update_review_comment"
+      ],
+      "evaluationPriority": "engineering-primary",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-veritas",
+        "team-atlas",
+        "team-nexo"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "gmail",
+      "namespace": "mcp__codex_apps__gmail_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda, lectura, organización y envío de correo; send y delete producen efectos externos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 23,
+      "observedToolSuffixes": [
+        "apply_labels_to_emails",
+        "archive_emails",
+        "batch_modify_email",
+        "batch_read_email",
+        "batch_read_email_threads",
+        "bulk_label_matching_emails",
+        "create_draft",
+        "create_label",
+        "delete_emails",
+        "forward_emails",
+        "get_profile",
+        "list_drafts",
+        "list_labels",
+        "list_sending_addresses",
+        "read_attachment",
+        "read_email",
+        "read_email_thread",
+        "search_email_ids",
+        "search_emails",
+        "send_draft",
+        "send_email",
+        "set_label_color",
+        "update_draft"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-calendar",
+      "namespace": "mcp__codex_apps__google_calendar_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar y cambiar eventos y calendarios."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 15,
+      "observedToolSuffixes": [
+        "batch_read_event",
+        "create_event",
+        "delete_event",
+        "fetch",
+        "get_availability",
+        "get_colors",
+        "get_profile",
+        "list_calendars",
+        "list_event_labels",
+        "read_event",
+        "respond_event",
+        "search",
+        "search_events",
+        "set_event_label_silently",
+        "update_event"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-contacts",
+      "namespace": "mcp__codex_apps__google_contacts_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar y leer contactos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 3,
+      "observedToolSuffixes": [
+        "get_profile",
+        "read_contact",
+        "search_contacts"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-drive",
+      "namespace": "mcp__codex_apps__google_drive_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar y leer archivos/documentos, hojas y presentaciones; también crear, editar, compartir y borrar."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 49,
+      "observedToolSuffixes": [
+        "batch_update_document",
+        "batch_update_presentation",
+        "batch_update_spreadsheet",
+        "bulk_update_file_comments",
+        "copy_file",
+        "copy_sheet_to_spreadsheet",
+        "create_file",
+        "create_folder",
+        "create_presentation_from_template",
+        "delete_file",
+        "duplicate_sheet_in_new_spreadsheet",
+        "export_file",
+        "fetch",
+        "fetch_file_revision",
+        "find_document_text_range",
+        "get_document",
+        "get_document_comments",
+        "get_document_paragraph_range",
+        "get_document_tables",
+        "get_document_text",
+        "get_file_comments",
+        "get_file_metadata",
+        "get_presentation",
+        "get_presentation_comments",
+        "get_presentation_outline",
+        "get_presentation_tables",
+        "get_presentation_text",
+        "get_profile",
+        "get_slide",
+        "get_slide_thumbnail",
+        "get_spreadsheet_cells",
+        "get_spreadsheet_comments",
+        "get_spreadsheet_metadata",
+        "get_spreadsheet_range",
+        "import_document",
+        "import_presentation",
+        "import_spreadsheet",
+        "list_drives",
+        "list_file_revisions",
+        "list_folder",
+        "list_folder_page",
+        "recent_documents",
+        "remove_public_link_access",
+        "search",
+        "search_spreadsheet_rows",
+        "share_file",
+        "trash_file",
+        "update_file",
+        "upload_file"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora",
+        "team-prisma",
+        "team-faro"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "hotline",
+      "namespace": "mcp__codex_apps__hotline_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consulta de líneas de ayuda locales."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 1,
+      "observedToolSuffixes": [
+        "get_local_hotline"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "pets",
+      "namespace": "mcp__codex_apps__pets_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Crear, leer, validar y gestionar mascotas animadas; algunas acciones cambian o comparten contenido."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 11,
+      "observedToolSuffixes": [
+        "adopt",
+        "create_pet",
+        "delete_pet",
+        "get_pet_download_link",
+        "list_pets",
+        "prepare_pet_upload",
+        "select_pet",
+        "share_pet",
+        "unshare_pet",
+        "update_pet",
+        "validate_pet_spritesheet"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "plugin-management",
+      "namespace": "mcp__codex_apps__plugin_management_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Descubrir conectores y administrar permisos/desinstalación; estos cambios tienen efectos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 6,
+      "observedToolSuffixes": [
+        "get_app_permissions",
+        "get_plugin_dependencies",
+        "search_plugins",
+        "suggest_plugins",
+        "uninstall_app",
+        "update_app_permissions"
+      ],
+      "evaluationPriority": "discovery-only",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-bastion"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "safety-settings",
+      "namespace": "mcp__codex_apps__safety_settings_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Leer y cambiar controles parentales y contacto de confianza."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 5,
+      "observedToolSuffixes": [
+        "get_family_info",
+        "get_parental_controls",
+        "get_trusted_contact",
+        "prepare_parental_control_update",
+        "update_parental_control"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "sites",
+      "namespace": "mcp__codex_apps__sites_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar, publicar y administrar sitios y despliegues; incluye dominio, credenciales y variables de entorno."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 26,
+      "observedToolSuffixes": [
+        "add_custom_domain",
+        "change_site_slug",
+        "create_schedule",
+        "create_site",
+        "create_source_repository_write_credential",
+        "deploy_private_site_version",
+        "deploy_site_version",
+        "generate_siwc_bypass_token",
+        "get_deployment_status",
+        "get_environment_variables",
+        "get_site",
+        "get_site_version",
+        "get_site_worker_logs",
+        "list_custom_domains",
+        "list_site_versions",
+        "list_sites",
+        "read_database_overview",
+        "read_database_table_rows",
+        "refresh_custom_domain_status",
+        "remix_site",
+        "remove_custom_domain",
+        "save_site_version",
+        "save_version_and_deploy_private",
+        "update_environment_variables",
+        "update_site_access",
+        "update_site_metadata"
+      ],
+      "evaluationPriority": "conditional-deployment",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-lumen"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "tinyfish",
+      "namespace": "mcp__codex_apps__tinyfish_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda y automatización web, datasets, monitorización y deep research; esta última figura descrita como lenta y facturada por ejecución."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown; deep research described as billed per execution"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 34,
+      "observedToolSuffixes": [
+        "cancel_dataset_run",
+        "cancel_deep_research",
+        "cancel_monitor",
+        "cancel_profile_setup_session",
+        "cancel_run",
+        "create_dataset",
+        "create_monitor",
+        "create_profile",
+        "delete_dataset",
+        "fetch_content",
+        "get_dataset",
+        "get_dataset_rows",
+        "get_deep_research",
+        "get_monitor",
+        "get_run",
+        "get_wallet",
+        "list_datasets",
+        "list_deep_research",
+        "list_monitors",
+        "list_profiles",
+        "list_runs",
+        "pause_monitor",
+        "plan_dataset",
+        "populate_dataset",
+        "resume_monitor",
+        "run_deep_research",
+        "run_monitor",
+        "run_web_automation",
+        "save_profile_setup_session",
+        "search",
+        "set_wallet_auto_reload",
+        "start_profile_setup_session",
+        "update_monitor",
+        "wait_for_run"
+      ],
+      "evaluationPriority": "conditional-cost-review",
+      "potentialSpecialists": [
+        "team-faro",
+        "team-veritas"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
       ]
     }
-  ]
+  ],
+  "observedInventory": {
+    "date": "2026-12-10",
+    "surface": "VS Code extension; user-supplied C10.1 inventory",
+    "catalogNames": 415,
+    "mcpNames": 402,
+    "auxiliaryNames": [
+      "apply_patch",
+      "clock__curr_time",
+      "create_goal",
+      "exec_command",
+      "get_goal",
+      "image_gen__imagegen",
+      "list_mcp_resource_templates",
+      "list_mcp_resources",
+      "read_mcp_resource",
+      "update_goal",
+      "view_image",
+      "web__run",
+      "write_stdin"
+    ],
+    "directNamespaces": {
+      "functions": [
+        "exec",
+        "wait",
+        "request_user_input",
+        "request_user_input_async"
+      ],
+      "collaboration": [
+        "followup_task",
+        "interrupt_agent",
+        "list_agents",
+        "send_message",
+        "spawn_agent",
+        "wait_agent"
+      ],
+      "clock": [
+        "sleep",
+        "curr_time"
+      ],
+      "image_gen": [
+        "imagegen"
+      ],
+      "web": [
+        "run"
+      ]
+    },
+    "limitations": "Direct namespaces are enumerated separately and may overlap catalog names; do not sum. No connector invoked; authentication, account permissions, quotas, pricing and plugin enablement unverified. Reported filesystem unrestricted and approval never; do not treat as authorization."
+  }
 }
