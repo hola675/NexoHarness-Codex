@@ -17,6 +17,7 @@ VERSION="0.13.0"
 URL="https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.13.0/codebase-memory-mcp-windows-amd64.zip"
 DIGEST="8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e"
 SIZE=50189003
+MAX_EXE_BYTES=768*1024*1024  # bounded expansion of the exact hash-pinned archive
 ROOT=Path(os.environ.get("CODEX_HOME",str(Path.home()/".codex")))/"nexo-harness/addons/codebase-memory"
 TOOLS=["index_repository","index_status","check_index_coverage","list_projects","search_graph","search_code","get_code_snippet","get_file_outline","get_architecture","trace_path","query_graph"]
 CONFIG={"auto_index":"false","auto_watch":"false","watcher_enabled":"false","ui_enabled":"false","index_max_files":"20000","index_max_source_mb":"256","index_max_rss_mb":"1024","index_max_duration_seconds":"180"}
@@ -54,7 +55,11 @@ def acquire(root):
     print("ARCHIVE_INTEGRITY_PASS",file=sys.stderr)
     with zipfile.ZipFile(archive) as z:
         candidates=[x for x in z.infolist() if not x.is_dir() and x.filename.replace("\\","/").split("/")[-1]=="codebase-memory-mcp.exe"]
-        if len(candidates)!=1 or candidates[0].file_size>256*1024*1024:raise ValueError(f"unexpected executable layout: {len(candidates)} matching members")
+        if len(candidates)!=1:raise ValueError(f"unexpected executable layout: {len(candidates)} matching members")
+        size=candidates[0].file_size
+        print(f"PINNED_EXECUTABLE_BYTES={size}",file=sys.stderr)
+        if not 0<size<=MAX_EXE_BYTES:raise ValueError(f"unexpected executable layout: {size} expanded bytes exceed bound")
+        if shutil.disk_usage(root).free < size+128*1024*1024:raise ValueError("insufficient disk space for verified binary and cache")
         # No extractall; ignore installers, UI assets and executable siblings.
         exe=root/"codebase-memory-mcp.exe"
         with z.open(candidates[0]) as source,exe.open("xb") as target:shutil.copyfileobj(source,target)
@@ -63,8 +68,8 @@ def acquire(root):
             if member.file_size>1024*1024:raise ValueError("license notice unexpectedly large")
             with z.open(member) as source,(root/name).open("xb") as target:shutil.copyfileobj(source,target)
     (root/"cache").mkdir()
-    put(root/"installed.json",{"version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"runtime":"NOT_RUN"})
-    return {"status":"ACQUIRED","version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe)}
+    put(root/"installed.json",{"version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"binary_bytes":size,"runtime":"NOT_RUN"})
+    return {"status":"ACQUIRED","version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"binary_bytes":size}
 
 def verified(root):
     m=json.loads(safe(root/"installed.json").read_text(encoding="utf-8"))
@@ -82,19 +87,25 @@ def approved_scope(s):
 def environment(root,scope):
     return {"CBM_CACHE_DIR":str(safe(root/"cache")),"CBM_ALLOWED_ROOT":scope,"CBM_WORKERS":"2","CBM_DIAGNOSTICS":"false"}
 
-def run(root,scope,*args):
-    exe=verified(root)
+def run(root,scope,exe,*args):
     env={k:v for k,v in os.environ.items() if not k.upper().startswith("CBM_")}
     env.update(environment(root,scope))
-    out=subprocess.run([str(exe),*args],env=env,cwd=scope,stdin=subprocess.DEVNULL,
-                       capture_output=True,timeout=210,encoding="utf-8",errors="replace")
+    # Regular files avoid inherited pipe handles from a detached coordinator.
+    import tempfile
+    with tempfile.TemporaryFile(dir=root) as stdout, tempfile.TemporaryFile(dir=root) as stderr:
+        out=subprocess.run([str(exe),*args],env=env,cwd=scope,stdin=subprocess.DEVNULL,
+                           stdout=stdout,stderr=stderr,timeout=210)
+        stdout.seek(0)
+        result=stdout.read(16001).decode("utf-8",errors="replace")
     if out.returncode:raise ValueError("CBM command failed: "+args[0]+" (inspect local diagnostics)")
-    return out.stdout[:16000]
+    if len(result)>16000:raise ValueError("CBM command failed: output exceeds bounded result")
+    return result
 
 def configure(root,scope):
-    for k,v in CONFIG.items():run(root,scope,"config","set",k,v)
+    exe=verified(root)
+    for k,v in CONFIG.items():run(root,scope,exe,"config","set",k,v)
     for k,v in CONFIG.items():
-        out=run(root,scope,"config","get",k)
+        out=run(root,scope,exe,"config","get",k)
         # Output format may vary; require value as token, not substring.
         import re
         if not re.search(r"(?<![a-zA-Z0-9])"+re.escape(v)+r"(?![a-zA-Z0-9])",out,re.I):
@@ -127,7 +138,7 @@ def main():
     except ValueError as e:
         # Only our fixed diagnostic strings and public archive size/digest values.
         msg=str(e)
-        prefixes=("archive ","unexpected executable layout","license notice","only Windows","reparse point","scope must","managed artifact","CBM command failed:","setting not confirmed:")
+        prefixes=("archive ","unexpected executable layout","license notice","only Windows","reparse point","scope must","managed artifact","CBM command failed:","setting not confirmed:","insufficient disk space")
         print("BLOCKED: "+(msg if msg.startswith(prefixes) else "invalid configuration or data"),file=sys.stderr)
         raise SystemExit(1)
     except (OSError,KeyError,zipfile.BadZipFile,subprocess.SubprocessError) as e:

@@ -177,17 +177,32 @@ def insert(root, event, now=None):
     row = normalize(event, cfg, salt, now)
     if row is None:
         return "SKIPPED"
-    db = connect(root)
-    try:
-        with db:
+    # Retry only lock acquisition before any mutation. A commit with uncertain
+    # outcome is never replayed. Telemetry remains best-effort, not lossless.
+    for attempt in range(3):
+        db = None
+        try:
+            db = connect(root)
             db.execute("BEGIN IMMEDIATE")
-            db.execute("DELETE FROM attempts WHERE received < ?", (row[0] - RETENTION_SECONDS,))
-            # Never deduplicate identical usage: different attempts can be identical.
-            db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", row)
-            db.execute("DELETE FROM attempts WHERE id <= (SELECT id FROM attempts ORDER BY id DESC LIMIT 1 OFFSET ?)", (MAX_ROWS,))
-        return "RECORDED"
-    finally:
-        db.close()
+        except sqlite3.OperationalError as exc:
+            if db is not None:
+                db.close()
+            code = getattr(exc, "sqlite_errorcode", 0) & 255
+            if code not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise
+            if attempt == 2:
+                return "DROPPED_BUSY"
+            time.sleep(0.025 * (attempt + 1))
+            continue
+        try:
+            with db:
+                db.execute("DELETE FROM attempts WHERE received < ?", (row[0] - RETENTION_SECONDS,))
+                # Never deduplicate identical usage: different attempts can be identical.
+                db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", row)
+                db.execute("DELETE FROM attempts WHERE id <= (SELECT id FROM attempts ORDER BY id DESC LIMIT 1 OFFSET ?)", (MAX_ROWS,))
+            return "RECORDED"
+        finally:
+            db.close()
 
 def report(root, days=7):
     if not 1 <= days <= 30:
