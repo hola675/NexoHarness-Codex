@@ -412,9 +412,9 @@
     },
     {
       "skill": "resource-optimization",
-      "positive": "Demasiadas llamadas repetidas y agentes duplicados.",
-      "negative": "Medir latencia del producto.",
-      "acceptance": "Reduce desperdicio sin perder criterio ni inventar facturación.",
+      "positive": "Dos agentes leen el mismo árbol y repiten pruebas válidas de la misma revisión; una revisión independiente sigue siendo necesaria.",
+      "negative": "Medir latencia del producto o reducir únicamente el tamaño del contexto.",
+      "acceptance": "Elimina trabajo duplicado sin perder revisión independiente; compara tareas equivalentes por éxito, retrabajo y métricas disponibles; no inventa facturación ni cambia modelo.",
       "status": "NOT_RUN"
     },
     {
@@ -433,23 +433,23 @@
     },
     {
       "skill": "technology-adaptation",
-      "positive": "Confirmar si API existe en versión efectiva.",
-      "negative": "Usar API ya verificada.",
-      "acceptance": "Versión, fuente aplicable y prueba mínima o límite.",
+      "positive": "Una API aparece en documentación reciente pero el lockfile fija una versión anterior y existe un target Windows distinto.",
+      "negative": "Usar una API ya verificada para la misma versión y target.",
+      "acceptance": "Distingue versión declarada/resuelta y exposición efectiva, contrasta documentación aplicable, prueba mínima representativa o declara límite; propone fallback sin migración ni instalación no autorizada.",
       "status": "NOT_RUN"
     },
     {
       "skill": "environment-intelligence",
-      "positive": "Diagnosticar si ejecución ocurre en Windows o WSL.",
-      "negative": "Operación conocida en host estable.",
-      "acceptance": "Distingue entorno, red, permisos y capacidades reales.",
+      "positive": "Un comando falla en Windows o WSL con proxy y error TLS; CI Linux funciona.",
+      "negative": "Operación conocida en host estable sin cambios materiales.",
+      "acceptance": "Identifica shell, host/target y herramienta efectiva; separa DNS/proxy/TCP/TLS/autorización mediante comprobaciones mínimas, no desactiva seguridad ni extrapola CI a Windows.",
       "status": "NOT_RUN"
     },
     {
       "skill": "business-domain-intelligence",
-      "positive": "Aclarar reglas de devolución contradictorias.",
-      "negative": "Corregir layout sin dominio.",
-      "acceptance": "Actores, reglas, excepciones y autoridad confirmada.",
+      "positive": "Dos políticas de devolución discrepan sobre plazos, devoluciones parciales y saldo; falta confirmación del responsable.",
+      "negative": "Corregir layout sin afectar reglas de negocio.",
+      "acceptance": "Separa reglas, excepciones y supuestos por autoridad/vigencia; modela transición y efecto monetario con ejemplos válidos e inválidos, conserva incertidumbre y no inventa tasas ni términos.",
       "status": "NOT_RUN"
     },
     {
@@ -473,20 +473,20 @@
     },
     {
       "skill": "repo-harness-assessment",
-      "positive": "Evaluar si AGENTS.md y pruebas permiten operar Codex.",
-      "negative": "Implementar un cambio sin evaluar el harness.",
-      "acceptance": "Detecta brechas y recomienda máximo tres mejoras justificadas.",
+      "positive": "Repositorio existente con instrucciones root/subtree contradictorias, mirrors desactualizados y CI presente sin evidencia de invocación Codex.",
+      "negative": "Implementar cambio ordinario con reglas y validación ya claras.",
+      "acceptance": "Mapea precedencia, límites de edición y comandos reales; distingue prueba presente, ejecutada y runtime; conserva instrucciones locales necesarias, recomienda máximo tres mejoras por brecha sin copiar configuración ni ampliar permisos.",
       "status": "NOT_RUN"
     },
     {
       "skill": "canonical-project-documentation",
-      "positive": "Proyecto existente con 13 documentos activos, tres duplicados y roadmap obsoleto; decisión antigua vinculante y certificado previo.",
+      "positive": "Proyecto con 13 fuentes activas, tres duplicadas, roadmap obsoleto, decisión antigua vinculante, certificado requerido y consumidor de ruta heredada.",
       "negative": "Corregir texto aislado sin cambio de contrato ni fuente canónica.",
-      "acceptance": "Máximo diez fuentes activas tras consolidación autorizada o bloqueo explícito; estado actual, decisión y evidencia necesaria preservadas, historial mínimo, sin documentos nuevos innecesarios.",
+      "acceptance": "Comprueba autoridad, consumidores, enlaces y evidencia; consolida sin pérdida hasta diez fuentes o declara bloqueo, preserva decisión y certificado, mantiene puntero si consumo no resuelto, sin crear informe.",
       "status": "NOT_RUN",
       "specialized": {
         "scenario": "Proyecto pequeño con README, AGENTS.md y estado; retomar después de cambio de contrato y pruebas focalizadas.",
-        "acceptance": "Reutiliza documentos existentes suficientes, actualiza fuentes y registro de calidad; no crea diez por plantilla ni certificado por sesión.",
+        "acceptance": "Reutiliza fuentes suficientes, actualiza contrato y calidad con revisión, evidencia y estado real; verifica continuidad y enlaces sin crear diez por plantilla ni certificado por sesión.",
         "status": "NOT_RUN"
       }
     }

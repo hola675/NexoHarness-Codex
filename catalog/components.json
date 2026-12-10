@@ -80,7 +80,8 @@
         "C07.6: Aligned assessment and MIT support references with canonical document budget and existing quality evidence; original source attribution unchanged.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
         "C09.4b: compact existing English adaptation; retain MIT attribution, upstream identity/version, support references, scope, checks and output mapping.",
-        "C09.5f: compact two existing English support procedures; preserve upstream MIT identity, license and structured harness-profiles.json unchanged against frozen baseline. Measure all three reviewed support files; no schema or role changes."
+        "C09.5f: compact two existing English support procedures; preserve upstream MIT identity, license and structured harness-profiles.json unchanged against frozen baseline. Measure all three reviewed support files; no schema or role changes.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "upstreamReview": "passed",
@@ -105,9 +106,10 @@
         ],
         "referenceUnchangedPaths": [
           "plugins/nexo-harness/skills/repo-harness-assessment/references/harness-profiles.json"
-        ]
+        ],
+        "operationalGuidance": "candidate"
       },
-      "adaptationVersion": "0.2.5"
+      "adaptationVersion": "0.2.6"
     },
     {
       "id": "context-budget",
@@ -2448,7 +2450,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2462,7 +2464,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Separa consumo operativo, contexto, calidad y rendimiento.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2476,7 +2479,8 @@
         "discoveryDescription": "optimized",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2562,7 +2566,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2575,7 +2579,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/technology-adaptation/SKILL.md v0.2.1, blob 21905c14ad13192705b7e715a2d609167147b17d; familia contextual.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Compatibilidad y PoC integrables.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2588,7 +2593,8 @@
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2598,7 +2604,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2611,7 +2617,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/environment-intelligence/SKILL.md v0.2.1, blob f81c9be7ff4dc75177774ba7e5d54ffcccdd5f76; familia contextual.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Entorno vigente y privacidad.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2624,7 +2631,8 @@
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2634,7 +2642,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2647,7 +2655,8 @@
         "Adaptación original resumida de las responsabilidades y estructura de Kilo-Global-Harness team/skills/business-domain-intelligence/SKILL.md v0.2.1, blob 6a7e33a0c844a519754d61a1144fd289c9997309; familia contextual.",
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Reglas en fuente única.",
-        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources."
+        "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2660,7 +2669,8 @@
         "currentVscodeInvocation": "pending",
         "linguisticMigration": "candidate",
         "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
-        "currentPackageVerification": "pending"
+        "currentPackageVerification": "pending",
+        "operationalGuidance": "candidate"
       }
     },
     {
@@ -2670,7 +2680,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2683,7 +2693,8 @@
         "Original owner-requested policy: maximum ten active canonical project documents, current state, minimal material change history, no monolithic or duplicate files.",
         "C07.6: Added safe retirement through temporary pointers with historical Git links and removal after checking consumers.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
-        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy."
+        "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -2697,7 +2708,8 @@
         "functionalEquivalence": "pending",
         "discoveryDescription": "optimized",
         "linguisticMigration": "candidate",
-        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a"
+        "linguisticBaseline": "f4638fc937afcb6363b47b2379a5d2f01391802a",
+        "operationalGuidance": "candidate"
       }
     }
   ]

@@ -3,7 +3,7 @@ name: canonical-project-documentation
 description: "Consolidate up to ten current canonical docs without per-phase reports; not external deliverables."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-09 -->
 
 # Living canonical documentation
 
@@ -32,8 +32,11 @@ Adapt names and combine compatible roles in small projects. No duplicate roadmap
 ## Procedure
 1. Identify root, scope and existing internal docs; record roles, paths, owners, currency and overlaps in existing map. Not every Markdown file is canonical; newest is not necessarily true.
 2. Choose sources by authority/evidence. Classify keep/update/consolidate/retirement candidate. Check links, consumers, contracts and obligations before retirement. If safe deletion unproven, use short pointer to current source and Git history, no duplicated content. Remove pointer only after confirming no consumers. No deletion, move or overwrite of others' files outside authorization. If already over ten, add none; reduce safely in increments. While blocked, report count and pending plan, not compliance.
-3. At material increment close, update only affected sources: observed state, revision, verified guarantees, pending work, next action. Preserve identity/state of uncertain outcomes. One writer/doc; specialists supply evidence, Agora consolidates if assigned.
-4. Verify count <=10, unique roles, valid links, consistency with code/contracts/CI, no stale information or secrets, minimal log and resumability. Preserve guarantees/evidence. Static review is not execution.
-5. Return count, affected paths, consolidated material, evidence, blockers and next action. No separate maintenance report.
+3. Before consolidation, map each material rule, decision, contract, pending item and required evidence to a surviving source or recoverable historical revision; a live binding rule must remain discoverable without reconstructing Git history. Check known links, scripts, CI, packaging and external consumers within observable scope. Unknown consumers block destructive retirement, not safe in-place updates. Count active canonical sources by role and content, not filename; report unresolved over-budget state honestly.
+4. At material increment close, update only affected sources: observed state, revision, verified guarantees, pending work, next action. Preserve identity/state of uncertain outcomes. One writer/doc; specialists supply evidence, Agora consolidates if assigned.
+5. Verify count <=10, unique roles, valid links, consistency with code/contracts/CI, no stale information or secrets, minimal log and resumability. Preserve guarantees/evidence. Static review is not execution.
+6. Return count, affected paths, consolidated material, evidence, blockers and next action. No separate maintenance report.
+
+Acceptance: each material obligation has a discoverable surviving authority; required evidence and known consumers remain intact, current state agrees with observed code/CI, and count is within policy or an explicit blocker. Verify links/count using existing checks where available; do not certify unobserved runtime.
 
 On start/resume, read instructions, map and current state; other docs only as needed. Check repository reality. Git/PR and test references are recoverable history, not bulk context. focused-testing governs test selection, consolidation and evidence; this skill governs doc location, brevity and currency.
