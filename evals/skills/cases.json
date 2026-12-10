@@ -47,9 +47,9 @@
     },
     {
       "skill": "implementation-discipline",
-      "positive": "Implementar exportación real desde UI a servicio.",
+      "positive": "Implementar exportación real desde interfaz a servicio, selección multiempresa, destino autorizado y fallo de escritura; existe botón simulado y cambios ajenos.",
       "negative": "Leer documentación sin editar.",
-      "acceptance": "Flujo funcional, pruebas y errores; no simular éxito.",
+      "acceptance": "Conecta acción con autoridad, selección/serialización y resultado real, prueba acceso permitido/denegado y fallo sin éxito ficticio; conserva cambios ajenos, integra regresión y verifica consumidores. No declara completado por stub, mock o botón.",
       "status": "NOT_RUN"
     },
     {
@@ -66,9 +66,9 @@
     },
     {
       "skill": "requirements-acceptance",
-      "positive": "Definir devolución de venta con excepciones.",
+      "positive": "Definir devolución de venta parcial y total con descuento, cantidad disponible, permiso de operador y regla comercial de devolución aún desconocida.",
       "negative": "Corregir ortografía inequívoca.",
-      "acceptance": "Criterios positivos/negativos y autoridad de reglas.",
+      "acceptance": "Separa hechos y política pendiente, especifica unidades, precondiciones, efectos en autoridad, casos permitidos/denegados y límites, no inventa descuento o permiso. Entrega delta y oráculos; bloquea solo decisión dependiente y no confunde recepción con devolución confirmada.",
       "status": "NOT_RUN"
     },
     {
@@ -85,23 +85,23 @@
     },
     {
       "skill": "systematic-debugging",
-      "positive": "Error intermitente al guardar reserva.",
+      "positive": "Guardado intermitente de reserva tras timeout, posible commit previo, dos escritores y error que desaparece al repetir.",
       "negative": "Error tipográfico con causa conocida.",
-      "acceptance": "Hipótesis discriminante, corrección causal y regresión.",
+      "acceptance": "Conserva primera evidencia, traza frontera fallida, compara hipótesis con comprobación discriminante y concurrencia controlada; concilia identidad antes de repetir, corrige causa y prueba regresión sin ocultar error. Si falta reproducción, declara hipótesis y límite.",
       "status": "NOT_RUN"
     },
     {
       "skill": "git-workflow",
-      "positive": "Integrar PR con cambios locales ajenos.",
+      "positive": "Integrar PR con cambios locales ajenos, rama remota adelantada y respuesta perdida al publicar; se solicita retirar rama integrada.",
       "negative": "Consultar un archivo sin mutación Git.",
-      "acceptance": "Preserva cambios, comprueba checks y no fuerza refs.",
+      "acceptance": "Inspecciona raíz/HEAD/diff/refs y propiedad, selecciona delta sin tocar cambios ajenos; comprueba nueva base, gates y autorización, consulta ref/PR tras respuesta perdida. No fuerza refs, ni elimina rama hasta verificar integración y autorización.",
       "status": "NOT_RUN"
     },
     {
       "skill": "tool-mcp-discovery",
-      "positive": "Buscar capacidad de inspección visual no expuesta.",
+      "positive": "Se necesita inspección visual pero no aparece renderer nativo; hay CLI local conocida y MCP anunciado, uno requiere enviar imagen privada y otro no confirma efecto.",
       "negative": "Usar herramienta local conocida.",
-      "acceptance": "Confirma capacidad real, efectos, permisos y alternativa.",
+      "acceptance": "Identifica brecha y herramientas realmente expuestas, compara esquema, permisos, destino, coste y compatibilidad; usa alternativa autorizada suficiente o declara bloqueo. No inventa invocación ni instala MCP por nombre; distingue anuncio, acceso y efecto y verifica retorno.",
       "status": "NOT_RUN"
     },
     {
