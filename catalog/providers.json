@@ -1204,8 +1204,7 @@
         ]
       },
       "decisionBlockers": [
-        "Windows CI 48616695891: open timed out at 60s; close did not establish release of profile, WinError 32 and runner orphan cleanup. File capture and session cache isolation correction pending verification",
-        "No local installation attempted according to user report; smoke/discovery pending",
+        "User-local installation, smoke and discovery verification pending",
         "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
         "Measured benefit versus CDP still pending"
       ],
@@ -1217,8 +1216,27 @@
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "acquisition-pass-third-smoke-failed-process-io-reconciliation-fix-pending",
-        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup"
+        "status": "windows-ci-smoke-pass-user-local-acceptance-pending",
+        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup",
+        "ciValidation": {
+          "date": "2026-12-10",
+          "sourceCommit": "cbe9d83d855d0c552e17e0ced2e0d22376a66ef7",
+          "addonRun": 48620656914,
+          "coreRun": 48620657066,
+          "job": 149417686807,
+          "controlsPassed": 8,
+          "managedFiles": 196,
+          "checks": [
+            "viewport",
+            "keyboard",
+            "two-tabs",
+            "reload",
+            "close"
+          ],
+          "runtime": "SMOKE_PASS",
+          "discovery": false,
+          "limitations": "Hosted Windows fixture only; discovery enable/disable, local Windows/VS Code, comparative efficiency and production stability not verified. Combined correction passed; exact cause of earlier timeout not isolated."
+        }
       }
     }
   ],
@@ -1308,7 +1326,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "acquisition-pass-browser-process-reconciliation-fix-pending",
+    "status": "windows-ci-smoke-pass-local-acceptance-pending",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
