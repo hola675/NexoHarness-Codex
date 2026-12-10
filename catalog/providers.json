@@ -465,9 +465,9 @@
         "Lectura y escritura de repositorios, issues, PR, revisiones y workflows; incluye merge, commits y cambios remotos."
       ],
       "permissions": [
-        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+        "Read access to hola675/NexoHarness-Codex observed in user-reported VS Code C10.2b; effective account grants and write permissions unverified. External effects require mission authorization."
       ],
-      "networkAccess": "unknown",
+      "networkAccess": true,
       "source": {
         "repository": "unknown",
         "version": "unknown",
@@ -577,8 +577,26 @@
         "team-nexo"
       ],
       "decisionBlockers": [
-        "exposure only; account, permissions, service availability, quotas and cost unverified"
-      ]
+        "write operations, full account grants, quotas and cost unverified; no bundled installation justified"
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied execution report",
+        "status": "read-functional-pass-with-limits",
+        "repository": "hola675/NexoHarness-Codex",
+        "ref": "b9d97624dfcac0a02a855223e8ae27ebc0d40738",
+        "workflowRunId": 48593336304,
+        "invokedToolSuffixes": [
+          "fetch_file",
+          "fetch",
+          "fetch_commit",
+          "fetch_workflow_run_jobs",
+          "fetch_workflow_job_logs",
+          "get_commit_combined_status"
+        ],
+        "limitations": "Combined status return not detailed; branch endpoint containing slash failed, commit list fallback succeeded. No writes or installations; cost and full permissions unknown.",
+        "independentCorroboration": "GitHub Actions run 68 completed successfully; all three jobs success, independently checked in ChatGPT maintenance session."
+      }
     },
     {
       "id": "gmail",
