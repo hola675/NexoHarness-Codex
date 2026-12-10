@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "MCP graph and frontend close PASS; native daemon not running exit 1 was misinterpreted. Specific predicate corrected, final CI and local IDE acceptance pending.",
+        "Full Windows MCP smoke CI PASS (48652624586); local candidate preparation, legacy replacement and native IDE discovery pending.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,7 +1466,7 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "mcp-graph-and-frontend-pass-daemon-status-contract-corrected-final-ci-pending",
+      "status": "windows-ci-complete-pass-local-migration-pending",
       "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
       "ci": {
         "run": 48648766493,
@@ -1478,7 +1478,7 @@
         "limitations": "Combined profile-path/native-cache/explicit runtime change passed; cause not isolated. Graph, native VS Code discovery and daemon lifetime not yet accepted."
       },
       "migration": {
-        "status": "legacy-inventory-complete-stage-candidate-permitted-retirement-conditional-on-final-ci-and-local-acceptance",
+        "status": "ci-pass-local-preparation-and-acceptance-pending",
         "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install.",
         "inventory": {
           "date": "2026-12-10",
@@ -1501,7 +1501,7 @@
       "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
       "smoke": {
         "path": "tests/test_codebase_memory_mcp.py",
-        "status": "GRAPH_PASS_FRONTEND_CLOSE_PASS_FINAL_STATUS_VERIFIER_FAIL",
+        "status": "PASS_WINDOWS_CI",
         "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested.",
         "ci": {
           "run": 48651765742,
@@ -1529,6 +1529,19 @@
             "refresh": 1.834
           },
           "limitations": "No semantic or production benchmark. Daemon state reported by native command, no independent process sweep."
+        },
+        "finalCi": {
+          "run": 48652624586,
+          "job": 149531811153,
+          "markers": [
+            "DAEMON_STATUS_FIXTURE_PASS",
+            "MCP_GRAPH_PASS",
+            "MCP_FRONTEND_CLOSE_PASS",
+            "DAEMON_SHUTDOWN_PASS",
+            "SMOKE_PASS"
+          ],
+          "result": "success",
+          "limitations": "Direct MCP stdio fixture, not native IDE or production; local acceptance and legacy removal pending."
         }
       }
     }
@@ -1629,11 +1642,171 @@
         "cause": "BEGIN IMMEDIATE SQLITE_BUSY under concurrent fixture; bounded pre-mutation retry and explicit best-effort drop accounting in test, no replay after uncertain commit."
       },
       "latestCi": {
-        "run": 48648766493,
-        "windowsJob": 149518107569,
-        "linuxJob": 149518108203,
+        "run": 48652624586,
+        "windowsJob": 149531810360,
+        "linuxJob": 149531811081,
         "result": "success"
       }
     }
+  },
+  "contextToolCandidateReview": {
+    "date": "2026-12-10",
+    "status": "documentary-triage-no-install",
+    "criteria": [
+      "Global user install or shared remote service; official VS Code Codex compatibility must be measured",
+      "Unique capability beyond existing native tools, Playwright, CBM and metrics collector",
+      "Local-first where private data involved; no secrets or private code sent to public services",
+      "Bounded output, dependency/resource cost and reproducibility; no automatic hooks, trust edits or updates"
+    ],
+    "candidates": [
+      {
+        "id": "task-observer",
+        "kind": "skill",
+        "priority": "very-high-adapt",
+        "source": "https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0",
+        "version": "3.14.0",
+        "commit": "407f62489d7553c67e7579c4f16ecd20f05371c2",
+        "license": "CC-BY-4.0",
+        "role": "Qualitative learning from evidence and corrections, staged skill proposals",
+        "limit": "600-line core plus long references and Bash scripts; per-third-todo disk checkpoint and session-start scans; release notes disclose six untested and three partial changes; no verified native Codex execution",
+        "decision": "Adapt selected methodology in NexoHarness with attribution, not wholesale install; global private observation store, coordinator-only writes, concise evidence, bounded review and staged changes, no raw history/backfill or automatic CORE updates"
+      },
+      {
+        "id": "context7",
+        "kind": "remote-mcp-or-cli",
+        "priority": "high",
+        "source": "https://github.com/upstash/context7",
+        "role": "Version-specific public library docs",
+        "limit": "Remote queries and usage limits; verify library/version, avoid private code",
+        "decision": "First new remote docs candidate, compare to native search; two core tools only"
+      },
+      {
+        "id": "context-mode",
+        "kind": "local-mcp-plugin",
+        "priority": "high-conditional",
+        "source": "https://github.com/mksglu/context-mode",
+        "role": "Bound tool output with explicit execution/search and local FTS5",
+        "limit": "Codex adapter limitations on output replacement; upstream setup modifies hooks/trust/skills; tool output persistence sensitive; claimed byte savings not measured here",
+        "decision": "Evaluate explicit MCP retrieval without auto hooks/routing/auto-trust; no install yet"
+      },
+      {
+        "id": "qmd",
+        "kind": "local-cli-or-mcp",
+        "priority": "high-conditional",
+        "source": "https://github.com/tobi/qmd",
+        "role": "Local Markdown knowledge retrieval BM25/vector/reranking",
+        "limit": "Node/native/model resources and Windows compatibility need check; overlaps CBM doc retrieval",
+        "decision": "Prefer lexical baseline, scope curated global documentation only if retrieval gap"
+      },
+      {
+        "id": "serena",
+        "kind": "local-mcp",
+        "priority": "conditional",
+        "source": "https://github.com/oraios/serena",
+        "role": "Language-server symbol/reference/type-aware navigation and edits",
+        "limit": "Language server dependencies, writes, startup/resource cost; overlaps CBM",
+        "decision": "Evaluate only read-only semantic gap CBM cannot resolve; no editing tools initially"
+      },
+      {
+        "id": "openai-developer-docs",
+        "kind": "remote-mcp",
+        "priority": "high",
+        "source": "https://developers.openai.com/learn/docs-mcp",
+        "role": "Official OpenAI/Codex docs",
+        "limit": "Public query only; existing catalog entry",
+        "decision": "Evaluate alongside Context7 using official service, not duplicate plugin"
+      },
+      {
+        "id": "microsoft-learn",
+        "kind": "remote-mcp-or-cli",
+        "priority": "high",
+        "source": "https://learn.microsoft.com/en-us/training/support/mcp-developer-reference",
+        "role": "Microsoft official docs, code samples",
+        "limit": "Remote only public queries, overlap with web",
+        "decision": "Optional documentation routing for Windows/.NET"
+      },
+      {
+        "id": "mcp-inspector",
+        "kind": "dev-cli",
+        "priority": "high-for-quality",
+        "source": "https://github.com/modelcontextprotocol/inspector",
+        "role": "Protocol debugging and test",
+        "limit": "Dev/test only, local endpoint controls and pinned version",
+        "decision": "Forja/Veritas use on demand, not agent-global runtime server"
+      },
+      {
+        "id": "mcp-conformance",
+        "kind": "dev-cli",
+        "priority": "conditional",
+        "source": "https://github.com/modelcontextprotocol/conformance",
+        "role": "Protocol conformance fixtures",
+        "limit": "Not application/security acceptance",
+        "decision": "Use only when own MCP/protocol validation needs it"
+      },
+      {
+        "id": "chrome-devtools",
+        "kind": "local-mcp-or-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "role": "CDP performance/debug",
+        "limit": "Telemetry opt-outs and browser access scope, overlap with Playwright",
+        "decision": "Performance gap only; no routine parallel browser server"
+      },
+      {
+        "id": "observer-proxy",
+        "kind": "local-proxy",
+        "priority": "conditional",
+        "source": "https://github.com/valtors/observer",
+        "role": "MCP call traces and timing",
+        "limit": "Stores raw inputs/outputs, replay tool may repeat side effects; token estimate not model usage; proxy adds a hop",
+        "decision": "Do not adopt by default, use sanitized own collector"
+      },
+      {
+        "id": "deepwiki",
+        "kind": "remote-mcp",
+        "priority": "medium",
+        "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+        "role": "Public repo wiki/questions",
+        "limit": "Generated docs may lag; validate code/commit; public only",
+        "decision": "Conditional research tool"
+      },
+      {
+        "id": "grep-app",
+        "kind": "remote-mcp",
+        "priority": "medium",
+        "source": "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp",
+        "role": "Public source pattern search",
+        "limit": "Remote, snippet licenses and provenance; overlaps GitHub/Exa",
+        "decision": "Conditional when exact public examples missing"
+      },
+      {
+        "id": "exa",
+        "kind": "host-managed",
+        "priority": "retain",
+        "source": "https://github.com/exa-labs/exa-mcp-server",
+        "role": "External web and code research",
+        "limit": "Already present in inventory; exact local tool availability must be checked",
+        "decision": "No second registration; use selectively"
+      },
+      {
+        "id": "ccusage",
+        "kind": "dev-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ccusage/ccusage",
+        "role": "Local usage reports from Codex logs",
+        "limit": "Reads session logs, coverage of installed VS Code unverified; estimated cost not billing",
+        "decision": "Do not scan history by default; compare only explicit synthetic fixture if needed"
+      },
+      {
+        "id": "ast-grep",
+        "kind": "local-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ast-grep/ast-grep",
+        "role": "AST pattern search",
+        "limit": "Existing baseline sufficient for prior fixture",
+        "decision": "Defer to representative pattern gap"
+      }
+    ],
+    "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance."
   }
 }
