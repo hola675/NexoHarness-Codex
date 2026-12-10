@@ -1150,7 +1150,7 @@
       "accountRequirement": "unknown",
       "distribution": "not-included",
       "reviewStatus": "pending",
-      "evaluationPriority": "candidate-local-browser",
+      "evaluationPriority": "optional-local-browser-accepted",
       "potentialSpecialists": [
         "team-lumen",
         "team-veritas",
@@ -1204,19 +1204,18 @@
         ]
       },
       "decisionBlockers": [
-        "Fresh VS Code session skill discovery and functional routing pending; disable not exercised",
-        "Alpha dependency risk accepted for controlled optional use, not certified production stability",
-        "Measured benefit versus CDP still pending"
+        "Disable not exercised; production stability and comparative benefit versus CDP remain unverified",
+        "Alpha dependencies accepted for controlled optional use only; no mandatory distribution"
       ],
       "userApproval": {
         "date": "2026-12-10",
-        "scope": "User approved optional local installation, configuration and controlled use. Technical acceptance pending."
+        "scope": "User approved optional local installation, configuration and controlled use; CI and local acceptance recorded, no mandatory bundling."
       },
       "integrationPlan": {
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "windows-local-smoke-pass-discovery-enabled-runtime-discovery-pending",
+        "status": "accepted-optional-local-use-discovery-and-routing-pass",
         "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup",
         "ciValidation": {
           "date": "2026-12-10",
@@ -1257,7 +1256,22 @@
           "discovery": true,
           "discoverySkill": "nexo-playwright-local",
           "transferIncident": "Initially empty destination file detected before execution, retained separately as evidence; corrected transfer hash verified before and after. Temporary transfer file removed according to report.",
-          "limitations": "Enable succeeded and status reports discovery true; effective discovery and invocation in a fresh Codex session not yet observed. Disable, production stability and comparative efficiency not tested."
+          "limitations": "Enable and fresh-session discovery/routing passed according to user reports. Disable, production stability and comparative efficiency not tested.",
+          "runtimeDiscovery": {
+            "date": "2026-12-10",
+            "source": "User-supplied C11.1e report",
+            "skill": "nexo-playwright-local",
+            "catalogVisible": true,
+            "commands": [
+              "open",
+              "snapshot --depth=3",
+              "close"
+            ],
+            "target": "Synthetic HTML on IPv4 loopback",
+            "result": "PASS",
+            "cleanup": "Temporary server stopped and its directory removed, exact browser session closed; reported by user",
+            "limitations": "No independent local filesystem/process inspection; not a token benchmark or production certification."
+          }
         }
       }
     }
@@ -1348,7 +1362,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "windows-ci-and-local-smoke-pass-global-discovery-enabled",
+    "status": "optional-local-use-accepted-ci-and-user-local-evidence",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
@@ -1358,5 +1372,47 @@
     ],
     "decision": "Use existing Chrome/CDP or project test runner when sufficient. Candidate source v0.1.25 pinned and reviewed; admit only after local inventory, verified acquisition/lock, isolated Windows session smoke and measured benefit. MCP only by demonstrated residual gap.",
     "limitations": "No new browser session, package download or installation. Root npm distribution integrity and runtime still unknown. No measured token/time benefit."
+  },
+  "codeIntelligenceReview": {
+    "date": "2026-12-10",
+    "status": "documentary-triage-no-install",
+    "baseline": [
+      "rg and Git for tracked paths and exact textual matches",
+      "VS Code language providers for definitions/references/symbols when available",
+      "Python ast standard library for bounded Python syntax inspection without importing target code"
+    ],
+    "candidates": [
+      {
+        "name": "ast-grep",
+        "repository": "https://github.com/ast-grep/ast-grep",
+        "license": "MIT (repository API metadata)",
+        "role": "Stateless structural pattern matching via CLI; not full semantic call resolution",
+        "decision": "First external candidate only if baseline fails on structural pattern task"
+      },
+      {
+        "name": "Codebase Memory MCP",
+        "repository": "https://github.com/DeusData/codebase-memory-mcp",
+        "license": "MIT (repository API metadata)",
+        "role": "Persistent local graph and dependency traversal according to upstream; exact historical provider identity unverified",
+        "decision": "Evaluate only if repeated cross-module navigation warrants indexing, privacy and resource costs"
+      },
+      {
+        "name": "Universal Ctags",
+        "repository": "https://github.com/universal-ctags/ctags",
+        "license": "GPL-2.0 (repository API metadata)",
+        "role": "Symbol index; JSON Lines requires compatible build",
+        "decision": "Secondary; no need to bundle or duplicate editor symbols"
+      }
+    ],
+    "sources": [
+      "https://code.visualstudio.com/api/language-extensions/programmatic-language-features",
+      "https://learn.chatgpt.com/docs/codex/ide",
+      "https://docs.python.org/3/library/ast.html",
+      "https://ast-grep.github.io/reference/cli/run",
+      "https://docs.ctags.io/en/stable/man/ctags-json-output.5.html",
+      "https://github.com/DeusData/codebase-memory-mcp"
+    ],
+    "limitations": "No proof Codex extension can invoke VS Code language-provider commands directly; IDE capabilities distinct from exposed agent tools. Repository metadata and docs only, not version pin, security/license review, benchmarks or Windows runtime. Historical codebase-memory namespace not identified as this exact binary. No additional install.",
+    "next": "One bounded read-only baseline task with existing tools on an authorized repository; record exact paths/line anchors, evidence coverage, ambiguous references, output size and steps; no mandatory index or full scan."
   }
 }
