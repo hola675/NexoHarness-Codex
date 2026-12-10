@@ -1141,6 +1141,17 @@
         "run"
       ]
     },
-    "limitations": "Direct namespaces are enumerated separately and may overlap catalog names; do not sum. No connector invoked; authentication, account permissions, quotas, pricing and plugin enablement unverified. Reported filesystem unrestricted and approval never; do not treat as authorization."
+    "limitations": "Direct namespaces are enumerated separately and may overlap catalog names; do not sum. No connector invoked; authentication, account permissions, quotas, pricing and plugin enablement unverified. Reported filesystem unrestricted and approval never; do not treat as authorization.",
+    "nativeValidation": {
+      "web": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2c execution report",
+        "status": "research-functional-pass-with-limits",
+        "tool": "web__run",
+        "sourceUrl": "https://docs.python.org/3.15/library/sqlite3.html#transaction-control-via-the-autocommit-attribute",
+        "limitations": "Search extract reportedly 3.15.2; opened page reportedly 3.15.3; exact patch not independently verified. Maintenance web retrieval returned older 3.15.0b1 crawl, corroborates transaction semantics only. Local static review; no new runtime tests.",
+        "additionalProvidersNeeded": false
+      }
+    }
   }
 }
