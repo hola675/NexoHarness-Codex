@@ -1454,12 +1454,15 @@
   },
   "observabilityReview": {
     "date": "2026-12-10",
-    "status": "documentary-review-local-discovery-pending",
+    "status": "local-inventory-complete-global-collector-design-pending-implementation",
     "sources": [
       "https://learn.chatgpt.com/docs/config-file/config-advanced#observability-and-telemetry",
       "https://learn.chatgpt.com/docs/config-file/config-reference",
       "https://learn.chatgpt.com/docs/hooks",
-      "https://learn.chatgpt.com/docs/ide/settings"
+      "https://learn.chatgpt.com/docs/ide/settings",
+      "https://developers.openai.com/codex/app-server/",
+      "https://developers.openai.com/codex/hooks/",
+      "https://developers.openai.com/codex/config-advanced/"
     ],
     "nativeCapabilities": [
       {
@@ -1484,6 +1487,46 @@
       }
     ],
     "policy": "Prefer direct UI/native numeric evidence, then explicitly selected synthetic session metadata, then minimal opt-in hook only for a demonstrated measurement gap. Never ingest full history, auth, prompts, tool output, response text or secrets; no remote collector, config changes, hooks or additional services in discovery. Numeric counters must be attributed to their actual scope; cached/reasoning subsets not added again, cumulative totals not summed, unavailable values null, not billing.",
-    "next": "C10.4d.2 read-only IDE inventory of native usage/status and event metadata in a single explicitly selected synthetic session only if identifiable; inspect config presence/boolean states without printing secrets/endpoints. Determine actual availability of token fields and attribution; no new tests or installation."
+    "next": "C10.4d.3 design and offline fixture prototype, no global hooks or installation until reviewed and tested. Native hook trust required; global user hooks may run even in untrusted projects, so explicit scope/opt-in and local deny/exclude controls required.",
+    "localValidation": {
+      "date": "2026-12-10",
+      "source": "User-supplied C10.4d.2 report, not independently inspected",
+      "coreVersion": "0.12.0",
+      "method": "Bounded read-only inspection of manifest, CLI version, configuration key presence, hook file presence and local log database schema only; no rows/history read",
+      "goal": "get_goal returned null according to report; no active goal",
+      "hooks": "No hooks section or checked user/system/project hook files; managed requirements not inspected",
+      "otel": "No otel or analytics sections observed; effective analytics/export policies not verified",
+      "appServer": "Documented client protocol, not exposed directly to inspected agent",
+      "tokens": "No numeric usage values acquired; per-request token_usage schema/coverage unverified in installed IDE",
+      "modelAndEffort": "Effective model/effort not verified",
+      "compaction": "Not measured",
+      "limitations": "No IDE UI observation, no hook execution, no telemetry activation, no new tests; managed policy and actual event availability unverified."
+    },
+    "globalDesign": {
+      "scope": "One optional user-global addon for official VS Code Codex extension; not per-project and not required by CORE",
+      "root": "CODEX_HOME/nexo-harness/addons/observability",
+      "proposedFiles": [
+        "collector.py",
+        "metrics.sqlite3",
+        "settings.json",
+        "installed.json"
+      ],
+      "configuration": "User hook layer CODEX_HOME/hooks.json only after explicit authorization, preflight and native trust review; preserve existing definitions and managed requirements, no project hooks or modifications to model/Auto Approve. If another hook source conflicts or native review unavailable, stop; no bypass.",
+      "initialEvents": [
+        "PostModelRequest"
+      ],
+      "laterEvents": [
+        "PostCompact",
+        "SubagentStart",
+        "SubagentStop",
+        "SessionStart",
+        "SessionEnd",
+        "PostToolUse"
+      ],
+      "dataPolicy": "Allowlisted numeric counters and bounded status/model identifiers only, pseudonymized session/turn/agent/project identifiers with local salt; use normalized cwd as workspace grouping only if provided, do not infer exact repository or specialist from cwd/agent_type. Never persist prompts, responses, error text, arguments, output, transcript path or raw event. No historical ingestion. Explicit opt-in, local-only, exclusion control for sensitive workspaces, no network or remote service.",
+      "storagePolicy": "One SQLite database per CODEX_HOME, short transactions, bounded busy timeout, concurrency tests, nullable fields, no persistent daemon, proposed default retention 30 days plus size cap (parameters subject to review); separate addon ownership and reversible disable, no auto-delete foreign files.",
+      "measurementPolicy": "Record scope and schema; unknown token fields omitted/null, reject invalid values, cached/reasoning treated as subsets only when documented. Do not invent attempt ID, pair requests by model+turn, infer billing, or sum cumulative totals. Duplicate protection only when stable event identifier exists; identical usage can be legitimate. Latency measured for collector, not model request unless source provides duration.",
+      "acceptance": "Offline fixtures first: schema, unknown fields, privacy, concurrency, locked DB, error handling, bounded overhead, retention, install/disable and preservation of foreign config; verify native hook trust and actual payload in isolated synthetic local session before global enable. Global usage cross two distinct synthetic workspaces, no real repositories; no dependency on standalone Codex CLI. Fail-open for telemetry failures without changing model context; verify actual behavior."
+    }
   }
 }
