@@ -50,6 +50,39 @@ class AddonTests(unittest.TestCase):
             self.assertTrue(c["browser"]["launchOptions"]["chromiumSandbox"])
             self.assertEqual(c["network"]["allowedOrigins"], ["http://127.0.0.1:8080"])
 
+    def test_close_without_ack_preserves_profile(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d)
+            profile = directory / "profile"
+            profile.mkdir()
+            (profile / "keep").write_text("untouched")
+            with self.assertRaises(ValueError):
+                addon.close_profile(directory, "test", "Browser 'nexo-test' is not open.")
+            self.assertTrue((profile / "keep").is_file())
+            self.assertFalse((directory / "closed").exists())
+            addon.close_profile(directory, "test", "Browser 'nexo-test' closed")
+            self.assertFalse(profile.exists())
+            self.assertTrue((directory / "closed").exists())
+
+    def test_command_output_uses_files_and_keeps_timeout_evidence(self):
+        from unittest.mock import patch
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d)
+            def fake_run(*args, **kwargs):
+                self.assertNotIn("capture_output", kwargs)
+                kwargs["stdout"].write(b"synthetic-output")
+                kwargs["stderr"].write(b"synthetic-error")
+                raise subprocess.TimeoutExpired("synthetic", 60)
+            with patch.object(addon.subprocess, "run", side_effect=fake_run):
+                with self.assertRaisesRegex(ValueError, "timed out"):
+                    addon.command_result(["node"], directory, {}, "open")
+            self.assertEqual(len(list(directory.glob("command-*"))), 2)
+
+    def test_marker_requires_result_not_echo(self):
+        self.assertFalse(addon.observed_marker("### Ran code\nreturn 'NEXO_OK'", "NEXO_OK"))
+        self.assertTrue(addon.observed_marker('### Result\n"NEXO_OK"', "NEXO_OK"))
+
     def test_existing_destination_rejected(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as d:

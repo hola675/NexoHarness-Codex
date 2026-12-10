@@ -13,6 +13,7 @@ import stat
 import subprocess
 import sys
 import threading
+import time
 import uuid
 from urllib.parse import urlsplit
 
@@ -102,7 +103,7 @@ def browser_path():
 
 def clean_env():
     return {k: v for k, v in os.environ.items()
-            if not k.upper().startswith(("PLAYWRIGHT_MCP_", "PLAYWRIGHT_CLI_"))
+            if not k.upper().startswith(("PLAYWRIGHT_", "PWTEST_"))
             and k.upper() not in ("NODE_OPTIONS", "NODE_PATH")}
 
 
@@ -272,6 +273,76 @@ def check_args(args):
         raise ValueError("eval accepts one page expression, not Node run-code")
 
 
+def bounded_text(path, limit=16000, tail=False):
+    with path.open("rb") as f:
+        if tail:
+            f.seek(max(0, path.stat().st_size - limit))
+        data = f.read(limit + 1)
+    truncated = len(data) > limit or (tail and path.stat().st_size > limit)
+    return data[:limit].decode("utf-8", errors="replace") + ("\n[output truncated]" if truncated else "")
+
+
+def command_result(cmd, directory, env, action, synthetic_diagnostic=False):
+    # A persistent child must not keep Python's communicate() pipe reader alive.
+    # Regular files also retain bounded diagnostics on timeout.
+    stem = "command-" + uuid.uuid4().hex[:12]
+    stdout = directory / (stem + ".out")
+    stderr = directory / (stem + ".err")
+    try:
+        with stdout.open("xb") as out, stderr.open("xb") as err:
+            result = subprocess.run(cmd, cwd=directory, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=out, stderr=err, timeout=60)
+    except subprocess.TimeoutExpired as exc:
+        detail = f"{action} timed out after 60 seconds; session state uncertain"
+        if synthetic_diagnostic:
+            detail += "\n" + bounded_text(stdout, 2000, tail=True) + "\n" + bounded_text(stderr, 2000, tail=True)
+            # Only inspect the synthetic session's dedicated daemon cache.
+            cache = Path(env["LOCALAPPDATA"]) / "ms-playwright" / "daemon"
+            for p in list(cache.rglob("*.err"))[:3]:
+                if p.is_file():
+                    detail += "\nDaemon diagnostic:\n" + bounded_text(safe(p), 2000, tail=True)
+        raise ValueError(detail) from exc
+    out = bounded_text(stdout)
+    err = bounded_text(stderr, 3500, tail=True)
+    if result.returncode or "### Error" in out:
+        detail = f"{action} failed (exit {result.returncode}); session state may be uncertain"
+        if synthetic_diagnostic:
+            detail += "\nSynthetic fixture diagnostic:\n" + (err + "\n" + out)[-3500:]
+        raise ValueError(detail)
+    # Successful command outputs are returned once, not retained as redundant logs.
+    for p in (stdout, stderr):
+        try:
+            p.unlink()
+        except PermissionError:
+            pass  # An inherited handle may still be open. Do not force deletion.
+    return out
+
+
+def close_profile(directory, name, output):
+    # "Not open" is not confirmation: the daemon could have failed before registering.
+    if not re.search(r"(?im)^\s*Browser ['\"]nexo-" + re.escape(name) + r"['\"] closed[.!]?\s*$", output):
+        raise ValueError("close not positively acknowledged; retain owned profile for reconciliation")
+    ack = directory / "close-ack.json"
+    if not ack.exists():
+        put(ack, {"session": name, "acknowledged": True})
+    profile = safe(directory / "profile")
+    # Windows may release files shortly after a successful close. No retry of browser effects.
+    for attempt in range(6):
+        try:
+            if profile.exists():
+                for path in profile.rglob("*"):
+                    safe(path)
+                shutil.rmtree(profile)
+            break
+        except PermissionError:
+            if attempt == 5:
+                raise ValueError("close acknowledged but owned profile remains locked; retain for reconciliation")
+            time.sleep(0.5)
+    if profile.exists():
+        raise ValueError("owned profile was not removed after close")
+    (directory / "closed").touch(exist_ok=False)
+
+
 def invoke(root, name, args, synthetic_diagnostic=False):
     if not SESSION.fullmatch(name):
         raise ValueError("invalid session name")
@@ -293,13 +364,19 @@ def invoke(root, name, args, synthetic_diagnostic=False):
         if args[0] in ("goto", "tab-new") and len(args) == 2:
             if origin(args[1]) != read(state)["origin"]:
                 raise ValueError("navigation must stay on the original loopback origin")
-    home = safe(root / "runtime-home")
+    home = safe(directory / "runtime-home")
     home.mkdir(exist_ok=True)
+    local = safe(home / "AppData" / "Local")
+    roaming = safe(home / "AppData" / "Roaming")
+    for p in (local, roaming):
+        p.mkdir(parents=True, exist_ok=True)
     tmp = safe(directory / "tmp")
     tmp.mkdir(exist_ok=True)
     env = clean_env()
     env.update({"NO_UPDATE_NOTIFIER": "1", "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
                 "HOME": str(home), "USERPROFILE": str(home),
+                "LOCALAPPDATA": str(local), "APPDATA": str(roaming),
+                "XDG_CACHE_HOME": str(local),
                 "TEMP": str(tmp), "TMP": str(tmp), "TMPDIR": str(tmp),
                 "PLAYWRIGHT_BROWSERS_PATH": str(root / "browser-cache")})
     # Explicit config and isolated cwd; the allowed-origins setting is NOT an OS security boundary.
@@ -308,24 +385,9 @@ def invoke(root, name, args, synthetic_diagnostic=False):
     if args[0] == "open":
         cmd.append("--config=" + str(directory / "config.json"))
     cmd.extend(args)
-    result = subprocess.run(cmd, cwd=directory, env=env, capture_output=True,
-                            text=True, encoding="utf-8", errors="replace", timeout=60)
-    out = result.stdout
-    if result.returncode or "### Error" in out:
-        detail = f"{args[0]} failed (exit {result.returncode}); session state may be uncertain; reconcile with close"
-        if synthetic_diagnostic:
-            detail += "\nSynthetic fixture diagnostic:\n" + (result.stderr + "\n" + out)[-3500:]
-        raise ValueError(detail)
+    out = command_result(cmd, directory, env, args[0], synthetic_diagnostic)
     if args[0] == "close":
-        (directory / "closed").touch(exist_ok=False)
-        profile = safe(directory / "profile")
-        if profile.exists():
-            # Never follow reparse points or remove personal/shared profiles.
-            for path in profile.rglob("*"):
-                safe(path)
-            shutil.rmtree(profile)
-        if profile.exists():
-            raise ValueError("owned profile was not removed after close")
+        close_profile(directory, name, out)
     return out
 
 
@@ -340,6 +402,11 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 
     def log_message(self, *_):
         pass
+
+
+def observed_marker(output, marker):
+    # Require a result line, not merely the marker echoed in generated code.
+    return any(line.strip() in (marker, json.dumps(marker)) for line in output.splitlines())
 
 
 def smoke(root):
@@ -357,20 +424,20 @@ def smoke(root):
         step(["open", url])
         step(["resize", "390", "800"])
         out = step(["eval", "() => { if (innerWidth !== 390 || document.documentElement.scrollWidth !== 390) throw Error('viewport'); return 'NEXO_VIEWPORT_OK'; }"])
-        if "NEXO_VIEWPORT_OK" not in out:
+        if not observed_marker(out, "NEXO_VIEWPORT_OK"):
             raise ValueError("viewport assertion not observable")
         step(["press", "Tab"])
         out = step(["eval", "() => { if (document.activeElement.id !== 'b') throw Error('focus'); return 'NEXO_FOCUS_OK'; }"])
-        if "NEXO_FOCUS_OK" not in out:
+        if not observed_marker(out, "NEXO_FOCUS_OK"):
             raise ValueError("keyboard focus assertion not observable")
         step(["press", "Enter"])
         step(["tab-new", url])
         out = step(["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('storage'); return 'NEXO_TAB_OK'; }"])
-        if "NEXO_TAB_OK" not in out:
+        if not observed_marker(out, "NEXO_TAB_OK"):
             raise ValueError("multi-tab continuity assertion not observable")
         step(["reload"])
         out = step(["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('reload'); return 'NEXO_RELOAD_OK'; }"])
-        if "NEXO_RELOAD_OK" not in out:
+        if not observed_marker(out, "NEXO_RELOAD_OK"):
             raise ValueError("reload assertion not observable")
     except Exception as exc:
         primary_error = exc

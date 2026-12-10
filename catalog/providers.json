@@ -1204,8 +1204,8 @@
         ]
       },
       "decisionBlockers": [
-        "Windows CI acquisition PASS; Chrome rejected remote debugging with auto temporary profile and close rejected --config in run 48616320867; targeted corrections pending CI",
-        "User-local smoke and discovery still pending",
+        "Windows CI 48616695891: open timed out at 60s; close did not establish release of profile, WinError 32 and runner orphan cleanup. File capture and session cache isolation correction pending verification",
+        "No local installation attempted according to user report; smoke/discovery pending",
         "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
         "Measured benefit versus CDP still pending"
       ],
@@ -1217,8 +1217,8 @@
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "acquisition-pass-browser-fix-2-pending",
-        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox."
+        "status": "acquisition-pass-third-smoke-failed-process-io-reconciliation-fix-pending",
+        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup"
       }
     }
   ],
@@ -1308,7 +1308,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "acquisition-pass-browser-profile-and-command-fix-pending",
+    "status": "acquisition-pass-browser-process-reconciliation-fix-pending",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
