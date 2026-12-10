@@ -1478,7 +1478,7 @@
         "limitations": "Combined profile-path/native-cache/explicit runtime change passed; cause not isolated. Graph, native VS Code discovery and daemon lifetime not yet accepted."
       },
       "migration": {
-        "status": "ci-pass-local-preparation-and-acceptance-pending",
+        "status": "local-acquire-status-configure-fragment-pass-reported-enable-and-retirement-pending",
         "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install.",
         "inventory": {
           "date": "2026-12-10",
@@ -1495,6 +1495,19 @@
           "cache": "no positively attributed cache found",
           "activeProcess": "none observed",
           "decision": "Remove only verified legacy executable/installer and exact PATH entry after candidate acceptance. Preserve ambiguous artifacts and other clients; no legacy binary execution until origin established."
+        },
+        "localPreparation": {
+          "date": "2026-12-10",
+          "source": "User report, not independently inspected",
+          "adapterBlob": "dd15414642ec696e8cc89e8509c45c572ecfaac1",
+          "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
+          "acquire": "PASS",
+          "status": "PASS",
+          "configure": "PASS",
+          "fragment": "PASS disabled",
+          "scope": "Dedicated synthetic acceptance directory under NexoHarness tools location",
+          "legacy": "intact",
+          "configAndPath": "unchanged"
         }
       },
       "binaryBytes": 352054272,
@@ -1651,7 +1664,7 @@
   },
   "contextToolCandidateReview": {
     "date": "2026-12-10",
-    "status": "documentary-triage-no-install",
+    "status": "selected-wave-implementation-started",
     "criteria": [
       "Global user install or shared remote service; official VS Code Codex compatibility must be measured",
       "Unique capability beyond existing native tools, Playwright, CBM and metrics collector",
@@ -1807,6 +1820,42 @@
         "decision": "Defer to representative pattern gap"
       }
     ],
-    "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance."
+    "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance.",
+    "installationWave": {
+      "selected": [
+        "codebase-memory",
+        "context7",
+        "openai-developer-docs",
+        "microsoft-learn",
+        "learning-ledger",
+        "observability"
+      ],
+      "remoteProposal": "config/optional-docs-mcp.toml",
+      "learning": {
+        "version": "0.1.0",
+        "path": "tools/learning-ledger.py",
+        "status": "implemented-offline-ci-pending",
+        "attribution": "Inspired by Task Observer, Eoghan Henn and contributors, CC BY 4.0, https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0; independent Python implementation, no upstream scripts copied",
+        "limit": "Explicit curated notes only, no hooks/transcripts, transitions and exact duplicate detection, no automatic edit or approval attestation; privacy screening heuristic only"
+      },
+      "contextMode": {
+        "version": "2.2.12",
+        "source": "https://github.com/mksglu/context-mode/tree/v2.2.12",
+        "status": "reviewed-not-installed",
+        "decision": "Host code execution, raw result storage and setup changes to hooks/trust require separate controlled acquisition; no automatic setup, no Gateway"
+      },
+      "otherPins": {
+        "qmd": "2.9.0",
+        "serena": "2.1.0",
+        "inspector": "2.18.0"
+      },
+      "remoteSources": [
+        "https://context7.com/docs/clients/codex",
+        "https://context7.com/docs/installation",
+        "https://developers.openai.com/learn/docs-mcp",
+        "https://learn.microsoft.com/training/support/mcp"
+      ],
+      "decision": "Register public remote endpoints globally without local package or duplicate registration; use actual discovery and public smoke; no private queries. User requested expedited grouped install/adaptation. Native hook review remains mandatory. QMD/Serena/Inspector only on distinct gap."
+    }
   }
 }
