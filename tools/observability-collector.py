@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""NexoHarness optional global metrics collector; no network or hook installation."""
+import argparse
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import sqlite3
+import stat
+import sys
+import time
+
+VERSION = "0.1.0"
+ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
+MAX_EVENT = 262144
+MAX_ROWS = 50000
+RETENTION_SECONDS = 30 * 86400
+MAX_PAGES = 8192  # 32 MiB at 4096-byte pages, main DB only
+FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens")
+ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora"}
+SCHEMA = """
+CREATE TABLE attempts (
+    id INTEGER PRIMARY KEY,
+    received INTEGER NOT NULL,
+    workspace TEXT NOT NULL,
+    session TEXT NOT NULL,
+    turn TEXT,
+    agent TEXT,
+    role TEXT,
+    model TEXT,
+    status TEXT NOT NULL,
+    input_tokens INTEGER,
+    cached_input_tokens INTEGER,
+    output_tokens INTEGER,
+    reasoning_output_tokens INTEGER,
+    total_tokens INTEGER,
+    usage_state TEXT NOT NULL
+);
+CREATE INDEX attempts_time ON attempts(received, id);
+PRAGMA user_version=1;
+"""
+
+def safe(p):
+    p = Path(os.path.abspath(p))
+    for part in (p, *p.parents):
+        try:
+            st = part.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & 0x400:
+            raise ValueError("link/reparse point not allowed")
+    return p
+
+def dump_new(path, data):
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+def read_settings(root):
+    cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
+    if cfg.get("version") != VERSION or type(cfg.get("enabled")) is not bool:
+        raise ValueError("settings schema mismatch")
+    if not isinstance(cfg.get("allowed_roots"), list) or not isinstance(cfg.get("excluded_roots"), list):
+        raise ValueError("scope schema mismatch")
+    return cfg
+
+def canonical(p):
+    if not isinstance(p, str) or not p or len(p) > 4096 or not Path(p).is_absolute():
+        raise ValueError("invalid workspace")
+    return os.path.normcase(str(Path(p).resolve(strict=True)))
+
+def within(path, root):
+    try:
+        return os.path.commonpath((path, root)) == root
+    except ValueError:
+        return False
+
+def scope(cfg, cwd):
+    p = canonical(cwd)
+    allowed = [canonical(x) for x in cfg["allowed_roots"]]
+    excluded = [canonical(x) for x in cfg["excluded_roots"]]
+    if any(within(p, x) for x in excluded):
+        return None
+    roots = [x for x in allowed if within(p, x)]
+    # Group by explicitly registered workspace root, longest match.
+    return max(roots, key=len) if roots else None
+
+def pseudonym(salt, domain, value):
+    if not isinstance(value, str) or not value or len(value) > 4096:
+        return None
+    return hmac.new(salt, (domain + "\0" + value).encode(), hashlib.sha256).hexdigest()[:32]
+
+def count(value):
+    return value if type(value) is int and 0 <= value <= 2**53 - 1 else None
+
+def normalize(event, cfg, salt, now=None):
+    if not cfg["enabled"] or not isinstance(event, dict) or event.get("hook_event_name") != "PostModelRequest":
+        return None
+    workspace = scope(cfg, event.get("cwd"))
+    session = pseudonym(salt, "session", event.get("session_id"))
+    if not workspace or not session:
+        return None
+    status = event.get("status")
+    if status not in ("completed", "failed", "cancelled"):
+        return None
+    role = event.get("agent_type")
+    role = role.lower().removeprefix("team-") if isinstance(role, str) else None
+    role = role if role in ROLES else None
+    # Keep only known model-like slugs, never arbitrary identifiers or text.
+    model = event.get("model")
+    model = model if isinstance(model, str) and re.fullmatch(r"(?:openai/)?(?:gpt-[a-z0-9.-]{1,50}|o[1-9][a-z0-9.-]{0,30})", model) else None
+    usage = event.get("token_usage")
+    values = [count(usage.get(k)) for k in FIELDS] if isinstance(usage, dict) else [None]*5
+    state = "missing" if usage is None else "unrecognized"
+    if isinstance(usage, dict):
+        if any(k in usage and count(usage[k]) is None for k in FIELDS):
+            values = [None]*5
+            state = "invalid"
+        elif (values[0] is not None and values[1] is not None and values[1] > values[0]) or (values[2] is not None and values[3] is not None and values[3] > values[2]):
+            values = [None]*5
+            state = "invalid"
+        elif any(v is not None for v in values):
+            state = "recognized-fields"
+    return (int(time.time() if now is None else now), pseudonym(salt, "workspace", workspace), session,
+            pseudonym(salt, "turn", event.get("turn_id")), pseudonym(salt, "agent", event.get("agent_id")),
+            role, model, status, *values, state)
+
+def connect(root, read_only=False):
+    path = safe(root / "metrics.sqlite3")
+    if not path.is_file():
+        raise ValueError("database missing; never create during hook execution")
+    uri = path.as_uri() + ("?mode=ro" if read_only else "?mode=rw")
+    db = sqlite3.connect(uri, uri=True, timeout=0.15)
+    db.execute("PRAGMA busy_timeout=150")
+    if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+        db.close()
+        raise ValueError("database schema mismatch")
+    if not read_only:
+        db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+    return db
+
+def init(root, allowed, excluded):
+    root = safe(root)
+    # No implicit capture of all workspaces or drives.
+    if not allowed:
+        raise ValueError("at least one explicitly authorized workspace root is required")
+    roots = [canonical(x) for x in allowed]
+    deny = [canonical(x) for x in excluded]
+    if any(Path(x).parent == Path(x) or Path(x) == Path.home().resolve() for x in roots):
+        raise ValueError("whole drive or home directory is too broad")
+    root.parent.mkdir(parents=True, exist_ok=True)
+    root.mkdir(mode=0o700, exist_ok=False)
+    dump_new(root / "settings.json", {"version": VERSION, "enabled": False, "allowed_roots": roots, "excluded_roots": deny})
+    with (root / "salt.bin").open("xb") as f:
+        f.write(secrets.token_bytes(32))
+    # Created only inside the new, exclusive destination.
+    db = sqlite3.connect(root / "metrics.sqlite3")
+    try:
+        db.execute("PRAGMA page_size=4096")
+        db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+        db.executescript(SCHEMA)
+        db.commit()
+    finally:
+        db.close()
+    dump_new(root / "installed.json", {"version": VERSION, "kind": "offline-prototype", "native_hook_installed": False})
+    return {"status": "INITIALIZED_DISABLED", "version": VERSION}
+
+def insert(root, event, now=None):
+    cfg = read_settings(root)
+    if not cfg["enabled"]:
+        return "DISABLED"
+    salt = safe(root / "salt.bin").read_bytes()
+    if len(salt) != 32:
+        raise ValueError("invalid salt")
+    row = normalize(event, cfg, salt, now)
+    if row is None:
+        return "SKIPPED"
+    db = connect(root)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("DELETE FROM attempts WHERE received < ?", (row[0] - RETENTION_SECONDS,))
+            # Never deduplicate identical usage: different attempts can be identical.
+            db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", row)
+            db.execute("DELETE FROM attempts WHERE id <= (SELECT id FROM attempts ORDER BY id DESC LIMIT 1 OFFSET ?)", (MAX_ROWS,))
+        return "RECORDED"
+    finally:
+        db.close()
+
+def report(root, days=7):
+    if not 1 <= days <= 30:
+        raise ValueError("days must be 1..30")
+    db = connect(root, True)
+    try:
+        since = int(time.time()) - days*86400
+        # Aggregate only; omit raw identifiers except pseudonymous workspace/agent.
+        totals = db.execute("SELECT COUNT(*), SUM(status='failed'), SUM(status='cancelled'), SUM(usage_state='recognized-fields') FROM attempts WHERE received>=?", (since,)).fetchone()
+        def usage(where="", params=()):
+            output = {}
+            for field in FIELDS:
+                n, total = db.execute(f"SELECT COUNT({field}),SUM({field}) FROM attempts WHERE received>=? "+where, (since,*params)).fetchone()
+                output[field] = {"reported_attempts": n, "reported_sum": total}
+            return output
+        groups = db.execute("SELECT workspace,role,COUNT(*) FROM attempts WHERE received>=? GROUP BY workspace,role ORDER BY COUNT(*) DESC LIMIT 30", (since,)).fetchall()
+        return {"status":"REPORT", "days":days, "observed_attempts":totals[0], "failed":totals[1] or 0,
+                "cancelled":totals[2] or 0, "recognized_usage_attempts":totals[3] or 0, "usage":usage(),
+                "workspace_role_groups":[{"workspace":w,"role":r,"attempts":n,"usage":usage("AND workspace=? AND role IS ?",(w,r))} for w,r,n in groups],
+                "limitations":"Observed attempts only; no deduplication or retry inference; missing usage not zero; no billing or automatic learning. Group list limited to 30."}
+    finally:
+        db.close()
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--root", type=Path, default=ROOT)
+    sub=ap.add_subparsers(dest="action", required=True)
+    p=sub.add_parser("init")
+    p.add_argument("--allow-root", action="append", required=True)
+    p.add_argument("--exclude-root", action="append", default=[])
+    sub.add_parser("collect")
+    p=sub.add_parser("report")
+    p.add_argument("--days", type=int, default=7)
+    a=ap.parse_args()
+    if a.action == "collect":
+        # Fail open; no output to model, even on invalid data or locked DB.
+        try:
+            raw=sys.stdin.buffer.read(MAX_EVENT+1)
+            if len(raw)<=MAX_EVENT:
+                insert(safe(a.root), json.loads(raw))
+        except (OSError, ValueError, TypeError, KeyError, sqlite3.Error, RecursionError, OverflowError):
+            pass
+        return
+    try:
+        result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else report(a.root,a.days)
+        print(json.dumps(result,indent=2))
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
+        print("BLOCKED: invalid scope, destination or metrics database",file=sys.stderr)
+        raise SystemExit(1)
+
+if __name__=="__main__":
+    main()

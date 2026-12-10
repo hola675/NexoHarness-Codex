@@ -24,7 +24,8 @@ FILES = {
     "tools/doctor.mjs", "tools/validate-catalog.mjs",
     "tools/validate-providers.mjs", "tools/check-candidate.mjs",
     "tools/evaluate-context.mjs", "tools/summarize-codex-events.py",
-    "tools/package_plugin.py", "tools/playwright-addon.py", "tests/test_vscode_pilot.py",
+    "tools/package_plugin.py", "tools/playwright-addon.py",
+    "tools/observability-collector.py", "tools/codebase-memory-addon.py", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
 }
 PREFIXES = (".codex/agents/", "plugins/nexo-harness/", "catalog/", "docs/",
