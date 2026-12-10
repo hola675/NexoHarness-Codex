@@ -48,13 +48,20 @@ def acquire(root):
             total+=len(chunk)
             if total>SIZE:raise ValueError("archive exceeds pinned size")
             f.write(chunk)
-    if total!=SIZE or digest(archive)!=DIGEST:raise ValueError("archive integrity mismatch")
+    if total!=SIZE:raise ValueError(f"archive size mismatch: received {total}, expected {SIZE}")
+    observed=digest(archive)
+    if observed!=DIGEST:raise ValueError(f"archive digest mismatch: received {observed}, expected {DIGEST}")
+    print("ARCHIVE_INTEGRITY_PASS",file=sys.stderr)
     with zipfile.ZipFile(archive) as z:
         candidates=[x for x in z.infolist() if not x.is_dir() and x.filename.replace("\\","/").split("/")[-1]=="codebase-memory-mcp.exe"]
-        if len(candidates)!=1 or candidates[0].file_size>256*1024*1024:raise ValueError("unexpected executable layout")
+        if len(candidates)!=1 or candidates[0].file_size>256*1024*1024:raise ValueError(f"unexpected executable layout: {len(candidates)} matching members")
         # No extractall; ignore installers, UI assets and executable siblings.
         exe=root/"codebase-memory-mcp.exe"
         with z.open(candidates[0]) as source,exe.open("xb") as target:shutil.copyfileobj(source,target)
+        for name in ("LICENSE","THIRD_PARTY_NOTICES.md"):
+            member=z.getinfo(name)
+            if member.file_size>1024*1024:raise ValueError("license notice unexpectedly large")
+            with z.open(member) as source,(root/name).open("xb") as target:shutil.copyfileobj(source,target)
     (root/"cache").mkdir()
     put(root/"installed.json",{"version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"runtime":"NOT_RUN"})
     return {"status":"ACQUIRED","version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe)}
@@ -117,7 +124,13 @@ def main():
             scope=approved_scope(a.scope)
             out=configure(root,scope) if a.action=="configure" else fragment(root,scope)
         print(json.dumps(out,indent=2))
-    except (OSError,ValueError,KeyError,zipfile.BadZipFile,subprocess.SubprocessError) as e:
+    except ValueError as e:
+        # Only our fixed diagnostic strings and public archive size/digest values.
+        msg=str(e)
+        prefixes=("archive ","unexpected executable layout","license notice","only Windows","reparse point","scope must","managed artifact","CBM command failed:","setting not confirmed:")
+        print("BLOCKED: "+(msg if msg.startswith(prefixes) else "invalid configuration or data"),file=sys.stderr)
+        raise SystemExit(1)
+    except (OSError,KeyError,zipfile.BadZipFile,subprocess.SubprocessError) as e:
         print("BLOCKED: "+type(e).__name__,file=sys.stderr);raise SystemExit(1)
 
 if __name__=="__main__":main()

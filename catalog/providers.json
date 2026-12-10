@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "Windows acquisition/configuration CI pending; graph correctness and native MCP discovery not yet tested",
+        "First Windows acquisition CI failed before config; diagnostic revision pending. Graph and native MCP discovery untested.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,8 +1466,15 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "Acquisition/configuration candidate, no install in user environment; Windows CI pending; graph and MCP runtime acceptance pending",
-      "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation."
+      "status": "first-windows-acquisition-failed-generic-valueerror-diagnostic-improved",
+      "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.",
+      "ci": {
+        "run": 48643947041,
+        "job": 149500761701,
+        "result": "failure",
+        "step": "Acquire pinned Windows artifact",
+        "limitation": "ValueError only; cause not identified; do not change pinned digest or size"
+      }
     }
   },
   "observabilityReview": {
@@ -1550,8 +1557,15 @@
       "path": "tools/observability-collector.py",
       "version": "0.1.0",
       "tests": "tests/test_observability_collector.py",
-      "status": "CI pending; no native hook configured",
-      "limitations": "Token field names are candidate mapping, actual IDE schema not verified; report only aggregates, no automatic prompt/profile changes. Scope defaults disabled; explicit registered roots only. Retention on successful insert; max_page_count caps main DB not temporary journal. Windows ACL and hook trust/install/disable integration remain pending."
+      "status": "offline-fixtures-pass-windows-and-linux-native-hook-pending",
+      "limitations": "Token field names are candidate mapping, actual IDE schema not verified; report only aggregates, no automatic prompt/profile changes. Scope defaults disabled; explicit registered roots only. Retention on successful insert; max_page_count caps main DB not temporary journal. Windows ACL and hook trust/install/disable integration remain pending.",
+      "ci": {
+        "run": 48643947041,
+        "windowsJob": 149500761678,
+        "linuxJob": 149500761158,
+        "testsPerPlatform": 7,
+        "result": "success"
+      }
     }
   }
 }
