@@ -1375,7 +1375,7 @@
   },
   "codeIntelligenceReview": {
     "date": "2026-12-10",
-    "status": "documentary-triage-no-install",
+    "status": "baseline-pass-bounded-no-external-admission",
     "baseline": [
       "rg and Git for tracked paths and exact textual matches",
       "VS Code language providers for definitions/references/symbols when available",
@@ -1413,6 +1413,77 @@
       "https://github.com/DeusData/codebase-memory-mcp"
     ],
     "limitations": "No proof Codex extension can invoke VS Code language-provider commands directly; IDE capabilities distinct from exposed agent tools. Repository metadata and docs only, not version pin, security/license review, benchmarks or Windows runtime. Historical codebase-memory namespace not identified as this exact binary. No additional install.",
-    "next": "One bounded read-only baseline task with existing tools on an authorized repository; record exact paths/line anchors, evidence coverage, ambiguous references, output size and steps; no mandatory index or full scan."
+    "next": "Close bounded evaluation; revisit only on real cross-module or repeated structural search gap. Proceed to C10.4d native observability.",
+    "baselineValidation": {
+      "date": "2026-12-10",
+      "source": "User-supplied local C10.4c.2 report, not independently inspected",
+      "coreVersion": "0.12.0",
+      "versions": {
+        "rg": "15.2.0",
+        "git": "2.56.0",
+        "python": "3.15.2",
+        "codexExtension": "26.1204.51411",
+        "pythonExtension": "2026.14.0",
+        "pylance": "2026.4.1"
+      },
+      "pythonFiles": 8,
+      "reportedBatchSecondsApprox": 7,
+      "toolOutputTruncated": true,
+      "measuredTokens": null,
+      "workflow": "Mini ERP POST /api/orders -> InventoryStore.create_order -> process_order -> subtotal_cents / remaining_stock -> update stock / insert order / commit or rollback",
+      "anchors": [
+        "local_app.py:205",
+        "storage.py:244",
+        "storage.py:269",
+        "orders.py:9",
+        "price.py:3",
+        "stock.py:3",
+        "storage.py:282",
+        "storage.py:315",
+        "storage.py:40",
+        "storage.py:68",
+        "test_orders.py:7",
+        "test_application.py:90",
+        "test_application.py:203",
+        "test_application.py:229",
+        "test_application.py:248"
+      ],
+      "limitations": "Report describes static relationships and inferred impact; no target execution or type/dynamic resolution verified. Installed editor extensions do not prove accessible LSP. No Tree-sitter, ast-grep, Ctags or code-memory MCP observed in focused inventory. Approximate batch time not end-to-end; no token measurement.",
+      "decision": "Existing rg/Git/Python AST sufficient for bounded Mini ERP task. Defer all external structural tools until representative larger task demonstrates gap; no persistent index."
+    }
+  },
+  "observabilityReview": {
+    "date": "2026-12-10",
+    "status": "documentary-review-local-discovery-pending",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-advanced#observability-and-telemetry",
+      "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "https://learn.chatgpt.com/docs/hooks",
+      "https://learn.chatgpt.com/docs/ide/settings"
+    ],
+    "nativeCapabilities": [
+      {
+        "name": "Goal totals and interactive status",
+        "state": "prior user reports contain aggregate totals; metric semantics and IDE availability need verification"
+      },
+      {
+        "name": "PostModelRequest hook",
+        "state": "official docs describe attempt status, nullable token_usage and agent_id/agent_type when available; installed IDE compatibility unverified; candidate for minimal local aggregation only after review"
+      },
+      {
+        "name": "PreModelRequest hook",
+        "state": "documented per attempt; possible correlation/timing complement, not required if post hook sufficient"
+      },
+      {
+        "name": "OpenTelemetry",
+        "state": "documented API/stream/tool events and counters; opt-in log/trace export; metrics default statsig follows analytics.enabled. No exporter activated by Harness."
+      },
+      {
+        "name": "Existing tools/summarize-codex-events.py",
+        "state": "reviewed source consumes explicit Codex exec --json stream, not a verified IDE session parser; no standalone CLI requirement"
+      }
+    ],
+    "policy": "Prefer direct UI/native numeric evidence, then explicitly selected synthetic session metadata, then minimal opt-in hook only for a demonstrated measurement gap. Never ingest full history, auth, prompts, tool output, response text or secrets; no remote collector, config changes, hooks or additional services in discovery. Numeric counters must be attributed to their actual scope; cached/reasoning subsets not added again, cumulative totals not summed, unavailable values null, not billing.",
+    "next": "C10.4d.2 read-only IDE inventory of native usage/status and event metadata in a single explicitly selected synthetic session only if identifiable; inspect config presence/boolean states without printing secrets/endpoints. Determine actual availability of token fields and attribution; no new tests or installation."
   }
 }
