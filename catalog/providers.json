@@ -57,7 +57,9 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+        "MCP not observed in C10.1 VS Code inventory; historical observation only",
+        "compare existing local browser, Playwright CLI and test runner before introducing persistent MCP",
+        "version, dependency integrity, runtime and cost remain unverified"
       ]
     },
     {
@@ -1181,14 +1183,41 @@
       "visual": {
         "date": "2026-12-10",
         "surface": "VS Code extension; user-supplied C10.2d report",
-        "status": "metadata-reviewed-functional-not-run",
+        "status": "native-image-output-verified-figma-canva-functional-not-run",
         "tools": [
           "image_gen__imagegen",
           "image_gen.imagegen"
         ],
-        "limitations": "No image generation or editing invoked; no cost or quota verified in local session. C05.5 local Chrome/CDP evidence reused, not a new browser run.",
-        "localUiEvidence": "C05.5 desktop and emulated 390 px, no horizontal overflow reported; manual keyboard and assistive technology not tested."
+        "limitations": "C10.2d originally reviewed metadata only; subsequent user-supplied PNG inspected and native origin reported. Figma/Canva not invoked. No cost or quota verified in local session. C05.5 local Chrome/CDP evidence reused.",
+        "localUiEvidence": "C05.5 desktop and emulated 390 px, no horizontal overflow reported; manual keyboard and assistive technology not tested.",
+        "imageGeneration": {
+          "date": "2026-12-10",
+          "status": "output-verified-user-reported-native-origin",
+          "surface": "VS Code extension; user attributes supplied PNG to requested native generation test",
+          "format": "PNG",
+          "width": 1536,
+          "height": 1024,
+          "channels": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 254,
+          "fullyTransparentPixels": 913289,
+          "sha256": "6c0d867f6eb6d3732dcc2697c6736dfc8b68a6961c74e54c5b7e7964fc7ee0dd",
+          "limitations": "Uploaded copy inspected locally in ChatGPT; exact tool invocation/model, original file before upload, quota, cost and timing not independently verified. Image not committed."
+        }
       }
     }
+  },
+  "browserCapabilityReview": {
+    "date": "2026-12-10",
+    "status": "documentary-comparison-no-install",
+    "preferredCandidate": "Playwright CLI (not admitted)",
+    "sources": [
+      "https://github.com/microsoft/playwright-cli",
+      "https://github.com/microsoft/playwright-mcp",
+      "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "https://github.com/openai/skills/blob/main/skills/.curated/playwright/SKILL.md"
+    ],
+    "decision": "Prefer existing local browser or project test runner when sufficient. Consider Playwright CLI first for interactive browser checks, MCP only if persistent structured tool interaction is required. No package added; version pin, dependency integrity, offline requirements, cost and Windows runtime pending.",
+    "limitations": "No new browser session or package install; vendor descriptions of token efficiency are not local measurements. Integrated app browser documentation does not establish exposure in VS Code."
   }
 }
