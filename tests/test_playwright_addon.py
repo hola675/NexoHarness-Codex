@@ -40,6 +40,16 @@ class AddonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             addon.validate_lock(lock, dist)
 
+    def test_config_uses_owned_profile_and_sandbox(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d) / "session"
+            with patch.object(addon, "browser_path", return_value="chrome"):
+                c = addon.config(Path(d), directory, "http://127.0.0.1:8080/")
+            self.assertEqual(c["browser"]["userDataDir"], str(directory / "profile"))
+            self.assertTrue(c["browser"]["launchOptions"]["chromiumSandbox"])
+            self.assertEqual(c["network"]["allowedOrigins"], ["http://127.0.0.1:8080"])
+
     def test_existing_destination_rejected(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as d:

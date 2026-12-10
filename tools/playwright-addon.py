@@ -244,7 +244,8 @@ def origin(url):
 
 
 def config(root, directory, url):
-    return {"browser": {"browserName": "chromium", "isolated": True,
+    return {"browser": {"browserName": "chromium", "isolated": False,
+                        "userDataDir": str(directory / "profile"),
                         "launchOptions": {"executablePath": browser_path(), "headless": True,
                                           "chromiumSandbox": True},
                         "contextOptions": {"viewport": {"width": 1280, "height": 720},
@@ -294,13 +295,19 @@ def invoke(root, name, args, synthetic_diagnostic=False):
                 raise ValueError("navigation must stay on the original loopback origin")
     home = safe(root / "runtime-home")
     home.mkdir(exist_ok=True)
+    tmp = safe(directory / "tmp")
+    tmp.mkdir(exist_ok=True)
     env = clean_env()
     env.update({"NO_UPDATE_NOTIFIER": "1", "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
                 "HOME": str(home), "USERPROFILE": str(home),
+                "TEMP": str(tmp), "TMP": str(tmp), "TMPDIR": str(tmp),
                 "PLAYWRIGHT_BROWSERS_PATH": str(root / "browser-cache")})
     # Explicit config and isolated cwd; the allowed-origins setting is NOT an OS security boundary.
     cmd = [node, str(root / "node_modules/@playwright/cli/playwright-cli.js"),
-           "--session=nexo-" + name, "--config=" + str(directory / "config.json"), *args]
+           "--session=nexo-" + name]
+    if args[0] == "open":
+        cmd.append("--config=" + str(directory / "config.json"))
+    cmd.extend(args)
     result = subprocess.run(cmd, cwd=directory, env=env, capture_output=True,
                             text=True, encoding="utf-8", errors="replace", timeout=60)
     out = result.stdout
@@ -311,6 +318,14 @@ def invoke(root, name, args, synthetic_diagnostic=False):
         raise ValueError(detail)
     if args[0] == "close":
         (directory / "closed").touch(exist_ok=False)
+        profile = safe(directory / "profile")
+        if profile.exists():
+            # Never follow reparse points or remove personal/shared profiles.
+            for path in profile.rglob("*"):
+                safe(path)
+            shutil.rmtree(profile)
+        if profile.exists():
+            raise ValueError("owned profile was not removed after close")
     return out
 
 
@@ -389,7 +404,7 @@ def enable(root):
     content = ("---\nname: " + SKILL_NAME + "\ndescription: \"Use the optional managed Playwright CLI adapter for local browser UI checks.\"\n---\n\n"
                "# NexoHarness local browser adapter\n"
                "Use only for an authorized local UI check; prefer existing project tests for regression. "
-               "Choose one unique session per task. No attach, persistent profiles, external navigation, auto-install or global cleanup. "
+               "Choose one unique session per task. Temporary disk profile is owned by the session; no reuse, attach, external navigation, auto-install or global cleanup. "
                "The origin allowlist is a guardrail, not a network sandbox. Keep outputs focused; no screenshots or traces containing private data. "
                "Close the same session and verify evidence. Do not treat snapshots as complete accessibility certification.\n\n"
                "Launcher (PowerShell):\n\n"

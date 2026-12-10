@@ -1204,7 +1204,7 @@
         ]
       },
       "decisionBlockers": [
-        "Windows CI acquisition PASS, browser smoke FAIL with generic diagnostic; fix and revalidate before local activation",
+        "Windows CI acquisition PASS; Chrome rejected remote debugging with auto temporary profile and close rejected --config in run 48616320867; targeted corrections pending CI",
         "User-local smoke and discovery still pending",
         "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
         "Measured benefit versus CDP still pending"
@@ -1217,8 +1217,8 @@
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "acquisition-pass-browser-smoke-failed-diagnostic-improved",
-        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts, no browser or skill auto-download, existing Chrome/Edge, named isolated loopback sessions, no attach or global cleanup. Origin allowlist not a security sandbox."
+        "status": "acquisition-pass-browser-fix-2-pending",
+        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox."
       }
     }
   ],
@@ -1308,7 +1308,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "acquisition-pass-runtime-smoke-failed",
+    "status": "acquisition-pass-browser-profile-and-command-fix-pending",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
