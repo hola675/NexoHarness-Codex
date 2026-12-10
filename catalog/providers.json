@@ -213,12 +213,19 @@
       ],
       "evaluationPriority": "conditional-design",
       "potentialSpecialists": [
-        "team-lumen",
-        "team-agora"
+        "team-agora",
+        "team-lumen"
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
-      ]
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "metadata-reviewed-functional-not-run",
+        "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
+        "costObservation": "Unknown from exposed metadata."
+      }
     },
     {
       "id": "chatgpt-space",
@@ -449,11 +456,20 @@
       ],
       "evaluationPriority": "conditional-design",
       "potentialSpecialists": [
-        "team-lumen"
+        "team-lumen",
+        "team-atlas",
+        "team-veritas"
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
-      ]
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "metadata-reviewed-functional-not-run",
+        "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
+        "costObservation": "AI generation described as consuming plan credits; amount and entitlement unverified."
+      }
     },
     {
       "id": "github",
@@ -574,7 +590,10 @@
         "team-forja",
         "team-veritas",
         "team-atlas",
-        "team-nexo"
+        "team-nexo",
+        "team-bastion",
+        "team-faro",
+        "team-agora"
       ],
       "decisionBlockers": [
         "write operations, full account grants, quotas and cost unverified; no bundled installation justified"
@@ -1092,7 +1111,14 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
-      ]
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; metadata report",
+        "status": "metadata-reviewed-functional-not-run",
+        "costObservation": "Web automation described as metered against wallet; deep research billed per execution; exact tariff and account unknown.",
+        "limitations": "Not a local browser; no invocation performed."
+      }
     }
   ],
   "observedInventory": {
@@ -1151,6 +1177,17 @@
         "sourceUrl": "https://docs.python.org/3.15/library/sqlite3.html#transaction-control-via-the-autocommit-attribute",
         "limitations": "Search extract reportedly 3.15.2; opened page reportedly 3.15.3; exact patch not independently verified. Maintenance web retrieval returned older 3.15.0b1 crawl, corroborates transaction semantics only. Local static review; no new runtime tests.",
         "additionalProvidersNeeded": false
+      },
+      "visual": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "metadata-reviewed-functional-not-run",
+        "tools": [
+          "image_gen__imagegen",
+          "image_gen.imagegen"
+        ],
+        "limitations": "No image generation or editing invoked; no cost or quota verified in local session. C05.5 local Chrome/CDP evidence reused, not a new browser run.",
+        "localUiEvidence": "C05.5 desktop and emulated 390 px, no horizontal overflow reported; manual keyboard and assistive technology not tested."
       }
     }
   }
