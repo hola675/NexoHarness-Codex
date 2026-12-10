@@ -1174,13 +1174,13 @@
             "license": "Apache-2.0"
           }
         ],
-        "provenance": "Source package.json and package-lock.json at pinned commit; expected hashes only, not downloaded or checked against registry tarball bytes. Root distribution integrity unknown; package lock is upstream source, not a local consumer lock.",
+        "provenance": "Pinned upstream source package.json/package-lock.json plus Windows CI acquisition, npm ci and source/blob verification; local managed installation and integrity reported by user. Root registry-derived SHA-512 pinned separately; no independent publisher signature claim.",
         "rootIntegrity": "sha512-v1qjq3/ssK2lf9z/+Cu0gHGXm2uDgAQwq5fWPCBM1SxkJqcB0FOyvbbsTrpPn4j4WJey8bLTYT4tEB8o4FbwBw==",
         "rootIntegrityEvidence": "Windows Actions run 48615992135, job 149400904062: npm registry metadata, npm ci and pinned source comparison succeeded, 196 managed files. This is registry-derived, not independent publisher signature."
       },
       "validation": {
         "date": "2026-12-10",
-        "status": "source-reviewed-runtime-not-run",
+        "status": "source-reviewed-ci-and-user-local-smoke-pass",
         "filesInspected": [
           "package.json",
           "package-lock.json",
@@ -1189,8 +1189,8 @@
           "playwright-cli.js",
           "skillCheck.js"
         ],
-        "installerExecuted": false,
-        "windowsTested": false,
+        "installerExecuted": true,
+        "windowsTested": true,
         "findings": [
           "Release tag v0.1.25 is not marked prerelease, but both production dependencies are alpha builds.",
           "Entry point checks npm registry on selected workflow-start commands when cache stale; NO_UPDATE_NOTIFIER or CI bypasses this code path, not all browser networking.",
@@ -1204,8 +1204,8 @@
         ]
       },
       "decisionBlockers": [
-        "User-local installation, smoke and discovery verification pending",
-        "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
+        "Fresh VS Code session skill discovery and functional routing pending; disable not exercised",
+        "Alpha dependency risk accepted for controlled optional use, not certified production stability",
         "Measured benefit versus CDP still pending"
       ],
       "userApproval": {
@@ -1216,7 +1216,7 @@
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "windows-ci-smoke-pass-user-local-acceptance-pending",
+        "status": "windows-local-smoke-pass-discovery-enabled-runtime-discovery-pending",
         "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup",
         "ciValidation": {
           "date": "2026-12-10",
@@ -1236,6 +1236,28 @@
           "runtime": "SMOKE_PASS",
           "discovery": false,
           "limitations": "Hosted Windows fixture only; discovery enable/disable, local Windows/VS Code, comparative efficiency and production stability not verified. Combined correction passed; exact cause of earlier timeout not isolated."
+        },
+        "localValidation": {
+          "date": "2026-12-10",
+          "source": "User-supplied C11.1 execution report from local VS Code environment; not independently inspected",
+          "sourceCommit": "cbe9d83d855d0c552e17e0ced2e0d22376a66ef7",
+          "adapterGitBlob": "732f005858c6285b5e86ccc7b09c13dcb75af4a9",
+          "version": "0.1.25",
+          "node": "v26.12.1",
+          "browser": "Existing Chrome; no browser download",
+          "managedFiles": 196,
+          "checks": [
+            "viewport",
+            "keyboard focus",
+            "two tabs",
+            "reload persistence",
+            "close"
+          ],
+          "runtime": "SMOKE_PASS",
+          "discovery": true,
+          "discoverySkill": "nexo-playwright-local",
+          "transferIncident": "Initially empty destination file detected before execution, retained separately as evidence; corrected transfer hash verified before and after. Temporary transfer file removed according to report.",
+          "limitations": "Enable succeeded and status reports discovery true; effective discovery and invocation in a fresh Codex session not yet observed. Disable, production stability and comparative efficiency not tested."
         }
       }
     }
@@ -1326,7 +1348,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "windows-ci-smoke-pass-local-acceptance-pending",
+    "status": "windows-ci-and-local-smoke-pass-global-discovery-enabled",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
