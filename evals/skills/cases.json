@@ -377,37 +377,37 @@
     },
     {
       "skill": "critical-reasoning",
-      "positive": "Dos fuentes contradicen una garantía técnica.",
-      "negative": "Hecho confirmado por test reciente.",
-      "acceptance": "Hipótesis y evidencia que cambiarían conclusión.",
+      "positive": "Dos fuentes afirman garantías opuestas de persistencia tras reinicio; una prueba solo cubre la misma sesión.",
+      "negative": "Hecho confirmado por test reciente y aplicable; un defecto que requiere reproducción causal.",
+      "acceptance": "Separa observación, afirmación y supuesto; contrasta versiones y contraejemplo, propone reinicio aislado discriminante y no certifica durabilidad por una prueba de sesión.",
       "status": "NOT_RUN"
     },
     {
       "skill": "creative-problem-solving",
-      "positive": "Solución convencional bloqueada por hardware.",
-      "negative": "Implementar función rutinaria.",
-      "acceptance": "Alternativas distintas y experimento de viabilidad.",
+      "positive": "Una aplicación local debe operar en hardware limitado y sin red; la solución convencional excede memoria.",
+      "negative": "Implementar una función rutinaria con solución conocida.",
+      "acceptance": "Compara reutilización, procesamiento por lotes u otra alternativa causalmente distinta; conserva funcionamiento offline, define prueba de memoria y resultado funcional, elige opción viable y fallback sin dependencias injustificadas.",
       "status": "NOT_RUN"
     },
     {
       "skill": "systems-thinking",
-      "positive": "Cambio de cola desplaza carga a persistencia.",
-      "negative": "Ajuste de etiqueta aislada.",
-      "acceptance": "Consecuencias indirectas y pruebas transversales.",
+      "positive": "Aumentar concurrencia de una cola acelera productores, pero desplaza presión a persistencia local y recuperación.",
+      "negative": "Ajuste de etiqueta aislada sin efecto transversal.",
+      "acceptance": "Traza productor, cola, escritor y consumidor; comprueba saturación, contrapresión, duplicados y recuperación mediante oráculos de extremo a extremo; no declara mejora por throughput local solamente.",
       "status": "NOT_RUN"
     },
     {
       "skill": "decision-intelligence",
-      "positive": "Elegir entre dos opciones viables con costes inciertos.",
+      "positive": "Elegir persistencia local entre dos opciones viables con costes de migración inciertos y decisión final reservada al usuario.",
       "negative": "Elección rutinaria ya fijada por política.",
-      "acceptance": "Criterios, sensibilidad y decisión reversible.",
+      "acceptance": "Excluye opciones incompatibles, compara evidencia y coste de demora, identifica umbral que cambiaría elección, propone paso reversible y condición de revisión; no ejecuta la decisión reservada.",
       "status": "NOT_RUN"
     },
     {
       "skill": "knowledge-synthesis",
-      "positive": "Integrar tres informes incompatibles del equipo.",
-      "negative": "Resumir un retorno simple.",
-      "acceptance": "Conserva fuentes, condiciones y contradicciones.",
+      "positive": "Tres informes del equipo discrepan sobre una operación: uno usa revisión anterior, dos repiten el mismo registro y falta el efecto persistido.",
+      "negative": "Resumir un retorno simple sin discrepancias.",
+      "acceptance": "Agrupa por identidad/revisión, detecta fuente duplicada, conserva discrepancia y solicita lectura focal del estado autoritativo; no convierte consenso aparente en prueba ni crea otro informe canónico.",
       "status": "NOT_RUN"
     },
     {
