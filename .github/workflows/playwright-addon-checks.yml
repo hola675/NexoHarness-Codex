@@ -1,0 +1,35 @@
+name: Playwright optional addon checks
+on:
+  push:
+    branches: ['research/c09-language-benchmark']
+    paths:
+      - 'tools/playwright-addon.py'
+      - 'tests/test_playwright_addon.py'
+      - '.github/workflows/playwright-addon-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-addon:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Test controls
+        run: python -B tests/test_playwright_addon.py -v
+      - name: Preview isolated addon
+        run: python -B tools/playwright-addon.py --root "${{ runner.temp }}/nexo-playwright" preview
+      - name: Acquire pinned dependencies without lifecycle scripts
+        run: python -B tools/playwright-addon.py --root "${{ runner.temp }}/nexo-playwright" install
+      - name: Verify installed files
+        run: python -B tools/playwright-addon.py --root "${{ runner.temp }}/nexo-playwright" status
+      - name: Real isolated local browser smoke
+        run: python -B tools/playwright-addon.py --root "${{ runner.temp }}/nexo-playwright" smoke
+      - name: Verify final status
+        run: python -B tools/playwright-addon.py --root "${{ runner.temp }}/nexo-playwright" status

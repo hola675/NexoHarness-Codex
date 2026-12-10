@@ -1202,11 +1202,22 @@
         ]
       },
       "decisionBlockers": [
-        "Local inventory and Windows execution not verified",
-        "Root npm dist.integrity and actual tarball/consumer lock integrity not verified",
-        "Alpha dependency risk, license notices of installed payloads, download footprint and network behavior require review",
-        "No measured advantage against existing Chrome/CDP; no automatic installation or skill duplication"
-      ]
+        "User approval recorded; technical admission pending Windows CI and user-local smoke",
+        "Root npm dist.integrity checked against registry and consumer lock at acquisition; bytes and pinned entrypoint source still pending actual acquisition",
+        "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
+        "Measured benefit versus CDP still pending"
+      ],
+      "userApproval": {
+        "date": "2026-12-10",
+        "scope": "User approved optional local installation, configuration and controlled use. Technical acceptance pending."
+      },
+      "integrationPlan": {
+        "adapter": "tools/playwright-addon.py",
+        "workflow": ".github/workflows/playwright-addon-checks.yml",
+        "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
+        "status": "implemented-pending-ci-and-local-runtime",
+        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts, no browser or skill auto-download, existing Chrome/Edge, named isolated loopback sessions, no attach or global cleanup. Origin allowlist not a security sandbox."
+      }
     }
   ],
   "observedInventory": {
@@ -1295,7 +1306,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "pinned-source-reviewed-local-preflight-pending",
+    "status": "optional-adapter-implemented-pending-ci-and-local-runtime",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",

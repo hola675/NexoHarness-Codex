@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+"""Optional, user-global Playwright CLI adapter. No changes to the CORE."""
+import argparse
+import base64
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import threading
+import uuid
+from urllib.parse import urlsplit
+
+VERSION = "0.1.25"
+ALPHA = "1.66.0-alpha-2026-11-18"
+REGISTRY = "https://registry.npmjs.org"
+DEPS = {
+    "playwright": "sha512-otQ+PFujQwUSpcLjoZ1zocwpEEF/5WhsBKaOuZeRhJ3ifjyRJJskKeosaw55WYdJzwlmfugK7OMX/tey1ExhWQ==",
+    "playwright-core": "sha512-VQ60tKPjqhf/3tHJGKuQ8Qn6e28Ziorhpmh4DGBZThgQp5geZeyKmuoJF2o/OwQBs5K7LNkhxNbOclBoAicqPg==",
+}
+BLOBS = {"playwright-cli.js": "28fa1f8bcf8b39b8e5e4bbd48783998b6f894d30",
+         "skillCheck.js": "df986df9ac94852398800516f178888d050a3abf",
+         "LICENSE": "cefe596afef12e19a8e5e923f1a04c7da3188760"}
+SESSION = re.compile(r"[a-z0-9][a-z0-9-]{0,47}\Z")
+COMMANDS = {"open", "goto", "close", "snapshot", "find", "click", "fill", "press",
+            "resize", "tab-new", "tab-list", "tab-select", "tab-close", "screenshot",
+            "reload", "eval", "console", "requests", "check", "uncheck", "select"}
+SKILL_NAME = "nexo-playwright-local"
+DEFAULT_ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness" / "addons" / "playwright-cli"
+
+
+def safe(path):
+    path = Path(os.path.abspath(path))
+    for part in (path, *path.parents):
+        try:
+            st = part.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & 0x400:
+            raise ValueError(f"link/reparse point not allowed: {part.name}")
+    return path
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def put(path, data):
+    with path.open("x", encoding="utf-8", newline="\n") as out:
+        json.dump(data, out, indent=2)
+        out.write("\n")
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def blob(path):
+    data = path.read_bytes()
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def node_info():
+    node = shutil.which("node")
+    if not node:
+        raise ValueError("Node.js is not available")
+    node = Path(node).resolve()
+    env = clean_env()
+    v = subprocess.check_output([str(node), "--version"], env=env, text=True, timeout=15).strip()
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", v) or int(v[1:].split(".")[0]) < 20:
+        raise ValueError("Node.js >=20 is required")
+    npm = shutil.which("npm")
+    choices = [node.parent / "node_modules/npm/bin/npm-cli.js"]
+    if npm:
+        n = Path(npm)
+        choices += [n.parent / "node_modules/npm/bin/npm-cli.js", n.resolve()]
+    npm_cli = next((p for p in choices if p.is_file() and p.suffix == ".js"), None)
+    if not npm_cli:
+        raise ValueError("Cannot locate npm-cli.js; no shell or installer fallback")
+    return str(node), str(npm_cli), v
+
+
+def browser_path():
+    for env in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+        if os.environ.get(env):
+            for rel in ("Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe"):
+                p = Path(os.environ[env]) / rel
+                if p.is_file():
+                    return str(p)
+    for name in ("google-chrome", "chromium", "microsoft-edge"):
+        p = shutil.which(name)
+        if p:
+            return p
+    raise ValueError("Existing Chrome/Edge/Chromium not found; no browser auto-download")
+
+
+def clean_env():
+    return {k: v for k, v in os.environ.items()
+            if not k.upper().startswith(("PLAYWRIGHT_MCP_", "PLAYWRIGHT_CLI_"))
+            and k.upper() not in ("NODE_OPTIONS", "NODE_PATH")}
+
+
+def npm_env(root):
+    e = clean_env()
+    e.update({"NO_UPDATE_NOTIFIER": "1", "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+              "npm_config_cache": str(root / "npm-cache"), "npm_config_audit": "false",
+              "npm_config_fund": "false", "npm_config_update_notifier": "false"})
+    return e
+
+
+def npm_call(root, args, timeout=180):
+    node, npm, _ = node_info()
+    result = subprocess.run([node, npm, *args, "--registry=" + REGISTRY,
+                             "--strict-ssl=true", "--ignore-scripts", "--no-audit", "--no-fund"],
+                            cwd=root, env=npm_env(root), capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", timeout=timeout)
+    if result.returncode:
+        # Do not echo registry credentials or full npm logs.
+        raise ValueError(f"npm {args[0]} failed ({result.returncode}); inspect isolated npm cache logs locally")
+    return result.stdout
+
+
+def valid_sri(value):
+    if not isinstance(value, str) or not value.startswith("sha512-"):
+        return False
+    try:
+        return len(base64.b64decode(value[7:], validate=True)) == 64
+    except ValueError:
+        return False
+
+
+def validate_lock(lock, dist):
+    entries = lock.get("packages", {})
+    expected = {"", "node_modules/@playwright/cli", *("node_modules/" + x for x in DEPS)}
+    if lock.get("lockfileVersion") != 3 or set(entries) != expected:
+        raise ValueError("unexpected consumer lock tree")
+    if entries[""].get("dependencies") != {"@playwright/cli": VERSION}:
+        raise ValueError("root dependency drift")
+    cli = entries["node_modules/@playwright/cli"]
+    root_url = REGISTRY + "/@playwright/cli/-/cli-" + VERSION + ".tgz"
+    if (cli.get("version") != VERSION or cli.get("resolved") != root_url
+            or dist.get("tarball") != root_url or not valid_sri(dist.get("integrity"))
+            or cli.get("integrity") != dist["integrity"]
+            or cli.get("dependencies") != dict.fromkeys(DEPS, ALPHA)):
+        raise ValueError("CLI registry metadata, dependency or lock mismatch")
+    for name, integrity in DEPS.items():
+        p = entries["node_modules/" + name]
+        if (p.get("version") != ALPHA or p.get("integrity") != integrity
+                or p.get("resolved") != f"{REGISTRY}/{name}/-/{name}-{ALPHA}.tgz"):
+            raise ValueError(f"pinned dependency mismatch: {name}")
+        expected_deps = {"playwright-core": ALPHA} if name == "playwright" else {}
+        if p.get("dependencies", {}) != expected_deps:
+            raise ValueError(f"unexpected dependency tree: {name}")
+
+
+def verify_source(root):
+    pkg = root / "node_modules/@playwright/cli"
+    for name, digest in BLOBS.items():
+        if blob(safe(pkg / name)) != digest:
+            raise ValueError(f"upstream source mismatch: {name}")
+    manifest = read(pkg / "package.json")
+    if (manifest.get("name") != "@playwright/cli" or manifest.get("version") != VERSION
+            or manifest.get("license") != "Apache-2.0"
+            or manifest.get("dependencies") != dict.fromkeys(DEPS, ALPHA)
+            or manifest.get("bin") != {"playwright-cli": "playwright-cli.js"}
+            or any(k in manifest.get("scripts", {}) for k in ("preinstall", "install", "postinstall", "prepare"))):
+        raise ValueError("CLI manifest differs from reviewed source")
+    for name in DEPS:
+        pkg = root / "node_modules" / name
+        d = read(safe(pkg / "package.json"))
+        if d.get("name") != name or d.get("version") != ALPHA:
+            raise ValueError(f"installed dependency version mismatch: {name}")
+
+
+def inventory(root):
+    result = {}
+    for p in sorted((root / "node_modules").rglob("*")):
+        safe(p)
+        if p.is_file():
+            result[p.relative_to(root).as_posix()] = sha(p)
+    for name in ("package.json", "package-lock.json", "nexo-playwright.py"):
+        result[name] = sha(safe(root / name))
+    return result
+
+
+def verify(root, full=False):
+    m = read(safe(root / "installed.json"))
+    if m.get("version") != VERSION:
+        raise ValueError("unexpected installation version")
+    validate_lock(read(root / "package-lock.json"), m["registry"])
+    verify_source(root)
+    if full and inventory(root) != m.get("files"):
+        raise ValueError("managed package drift; stop and reconcile")
+    for name in ("package.json", "package-lock.json", "nexo-playwright.py"):
+        if sha(root / name) != m["files"][name]:
+            raise ValueError("managed metadata or launcher drift")
+    return m
+
+
+def install(root):
+    node, _, version = node_info()
+    browser_path()
+    safe(root.parent)
+    root.parent.mkdir(parents=True, exist_ok=True)
+    root.mkdir(exist_ok=False)  # exclusive; never overwrite or adopt
+    put(root / "install-pending.json", {"version": VERSION, "state": "acquiring"})
+    put(root / "package.json", {"name": "nexo-playwright-addon", "version": "1.0.0",
+                                "private": True, "dependencies": {"@playwright/cli": VERSION}})
+    dist = json.loads(npm_call(root, ["view", "@playwright/cli@" + VERSION, "dist", "--json"]))
+    if not isinstance(dist, dict) or not valid_sri(dist.get("integrity")):
+        raise ValueError("registry did not return valid SHA-512 metadata")
+    npm_call(root, ["install", "--package-lock-only", "--omit=dev", "--bin-links=false"])
+    lock = read(root / "package-lock.json")
+    validate_lock(lock, dist)
+    lock_sha = sha(root / "package-lock.json")
+    npm_call(root, ["ci", "--omit=dev", "--bin-links=false"])
+    if sha(root / "package-lock.json") != lock_sha:
+        raise ValueError("npm ci changed reviewed lock")
+    verify_source(root)
+    shutil.copyfile(Path(__file__).resolve(), root / "nexo-playwright.py")
+    m = {"version": VERSION, "node": version, "registry": {"integrity": dist["integrity"],
+         "tarball": dist["tarball"]}, "files": inventory(root)}
+    put(root / "installed.json", m)
+    (root / "install-pending.json").unlink()
+    return {"status": "INSTALLED", "version": VERSION, "files": len(m["files"]),
+            "registryIntegrity": dist["integrity"], "runtime": "NOT_RUN",
+            "launcher": str(root / "nexo-playwright.py")}
+
+
+def origin(url):
+    p = urlsplit(url)
+    if (p.scheme not in ("http", "https") or p.hostname not in ("127.0.0.1", "localhost", "::1")
+            or p.username or p.password or not p.port or p.fragment):
+        raise ValueError("only explicit loopback HTTP(S) URL with port is allowed")
+    host = "[::1]" if p.hostname == "::1" else p.hostname
+    return f"{p.scheme}://{host}:{p.port}"
+
+
+def config(root, directory, url):
+    return {"browser": {"browserName": "chromium", "isolated": True,
+                        "launchOptions": {"executablePath": browser_path(), "headless": True,
+                                          "chromiumSandbox": True},
+                        "contextOptions": {"viewport": {"width": 1280, "height": 720},
+                                           "serviceWorkers": "block", "acceptDownloads": False,
+                                           "permissions": [], "ignoreHTTPSErrors": False}},
+            "network": {"allowedOrigins": [origin(url)]}, "outputDir": str(directory / "output"),
+            "outputMode": "stdout", "allowUnrestrictedFileAccess": False, "codegen": "none",
+            "console": {"level": "warning"}, "timeouts": {"action": 5000, "navigation": 15000}}
+
+
+def check_args(args):
+    if not args or args[0] not in COMMANDS:
+        raise ValueError("command is not in the controlled adapter allowlist")
+    for a in args[1:]:
+        if a.startswith("-") and not (args[0] == "snapshot" and re.fullmatch(r"--depth=[1-5]", a)):
+            raise ValueError("option not allowed; config/session/profile overrides disabled")
+    if args[0] in ("open", "goto") and len(args) != 2:
+        raise ValueError("open/goto require one loopback URL")
+    if args[0] == "tab-new" and len(args) > 2:
+        raise ValueError("tab-new accepts at most one loopback URL")
+    if args[0] in ("close", "screenshot", "tab-list", "reload", "console", "requests") and len(args) != 1:
+        raise ValueError("unexpected arguments")
+    if args[0] == "eval" and len(args) != 2:
+        raise ValueError("eval accepts one page expression, not Node run-code")
+
+
+def invoke(root, name, args):
+    if not SESSION.fullmatch(name):
+        raise ValueError("invalid session name")
+    check_args(args)
+    verify(root, full=args[0] == "open")
+    node, _, _ = node_info()
+    directory = safe(root / "sessions" / name)
+    state = directory / "session.json"
+    if args[0] == "open":
+        u = origin(args[1])
+        directory.parent.mkdir(exist_ok=True)
+        directory.mkdir(exist_ok=False)
+        (directory / "output").mkdir()
+        put(directory / "config.json", config(root, directory, args[1]))
+        put(state, {"origin": u})
+    else:
+        if not state.is_file() or (directory / "closed").exists():
+            raise ValueError("session is not open or is already closed")
+        if args[0] in ("goto", "tab-new") and len(args) == 2:
+            if origin(args[1]) != read(state)["origin"]:
+                raise ValueError("navigation must stay on the original loopback origin")
+    home = safe(root / "runtime-home")
+    home.mkdir(exist_ok=True)
+    env = clean_env()
+    env.update({"NO_UPDATE_NOTIFIER": "1", "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+                "HOME": str(home), "USERPROFILE": str(home),
+                "PLAYWRIGHT_BROWSERS_PATH": str(root / "browser-cache")})
+    # Explicit config and isolated cwd; the allowed-origins setting is NOT an OS security boundary.
+    cmd = [node, str(root / "node_modules/@playwright/cli/playwright-cli.js"),
+           "--session=nexo-" + name, "--config=" + str(directory / "config.json"), *args]
+    result = subprocess.run(cmd, cwd=directory, env=env, capture_output=True,
+                            text=True, encoding="utf-8", errors="replace", timeout=60)
+    out = result.stdout
+    if result.returncode or "### Error" in out:
+        raise ValueError("Playwright command failed; session state may be uncertain; reconcile with close")
+    if args[0] == "close":
+        (directory / "closed").touch(exist_ok=False)
+    return out
+
+
+class Fixture(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        data = b'<!doctype html><meta charset=utf-8><title>Nexo fixture</title><button id="b" onclick="localStorage.setItem(\'nexo\',\'ok\')">Apply</button>'
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *_):
+        pass
+
+
+def smoke(root):
+    verify(root, full=True)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fixture)
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    name = "smoke-" + uuid.uuid4().hex[:12]
+    url = f"http://127.0.0.1:{server.server_port}/"
+    try:
+        invoke(root, name, ["open", url])
+        invoke(root, name, ["resize", "390", "800"])
+        out = invoke(root, name, ["eval", "() => { if (innerWidth !== 390 || document.documentElement.scrollWidth !== 390) throw Error('viewport'); return 'NEXO_VIEWPORT_OK'; }"])
+        if "NEXO_VIEWPORT_OK" not in out:
+            raise ValueError("viewport assertion not observable")
+        invoke(root, name, ["press", "Tab"])
+        out = invoke(root, name, ["eval", "() => { if (document.activeElement.id !== 'b') throw Error('focus'); return 'NEXO_FOCUS_OK'; }"])
+        if "NEXO_FOCUS_OK" not in out:
+            raise ValueError("keyboard focus assertion not observable")
+        invoke(root, name, ["press", "Enter"])
+        invoke(root, name, ["tab-new", url])
+        out = invoke(root, name, ["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('storage'); return 'NEXO_TAB_OK'; }"])
+        if "NEXO_TAB_OK" not in out:
+            raise ValueError("multi-tab continuity assertion not observable")
+        invoke(root, name, ["reload"])
+        out = invoke(root, name, ["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('reload'); return 'NEXO_RELOAD_OK'; }"])
+        if "NEXO_RELOAD_OK" not in out:
+            raise ValueError("reload assertion not observable")
+    finally:
+        try:
+            if (root / "sessions" / name / "session.json").exists():
+                invoke(root, name, ["close"])
+        finally:
+            server.shutdown()
+            server.server_close()
+            t.join(timeout=5)
+    marker = root / "smoke-pass.json"
+    if not marker.exists():
+        put(marker, {"version": VERSION, "session": name, "checks": ["viewport", "keyboard", "two-tabs", "reload", "close"]})
+    return {"status": "SMOKE_PASS", "session": name, "checks": ["viewport", "keyboard", "two-tabs", "reload", "close"]}
+
+
+def enable(root):
+    verify(root, full=True)
+    if root != safe(DEFAULT_ROOT) or not (root / "smoke-pass.json").is_file():
+        raise ValueError("global discovery requires the default root and a successful local smoke")
+    if read(root / "smoke-pass.json").get("version") != VERSION:
+        raise ValueError("smoke version mismatch")
+    skill = safe(Path.home() / ".agents/skills" / SKILL_NAME)
+    launcher = (root / "nexo-playwright.py").as_posix()
+    content = ("---\nname: " + SKILL_NAME + "\ndescription: \"Use the optional managed Playwright CLI adapter for local browser UI checks.\"\n---\n\n"
+               "# NexoHarness local browser adapter\n"
+               "Use only for an authorized local UI check; prefer existing project tests for regression. "
+               "Choose one unique session per task. No attach, persistent profiles, external navigation, auto-install or global cleanup. "
+               "The origin allowlist is a guardrail, not a network sandbox. Keep outputs focused; no screenshots or traces containing private data. "
+               "Close the same session and verify evidence. Do not treat snapshots as complete accessibility certification.\n\n"
+               "Launcher (PowerShell):\n\n"
+               + 'python "' + launcher + '" run --session unique-task open http://127.0.0.1:PORT/\n'
+               + 'python "' + launcher + '" run --session unique-task snapshot --depth=3\n'
+               + 'python "' + launcher + '" run --session unique-task close\n\n'
+               "Replace PORT and session name with the authorized values. Other allowed commands: goto, resize, click, fill, press, "
+               "tab-new, tab-list, tab-select, tab-close, reload, screenshot, eval (page only). "
+               "Use the same session; do not retry an uncertain effect without reconciliation. Existing NexoHarness skills remain authoritative.\n")
+    receipt = root / "discovery.json"
+    if receipt.exists():
+        if skill.is_dir() and {x.name for x in skill.iterdir()} == {"SKILL.md"} and sha(skill / "SKILL.md") == read(receipt)["sha256"]:
+            return {"status": "DISCOVERY_ENABLED", "skill": SKILL_NAME}
+        raise ValueError("discovery receipt or skill drift")
+    skill.parent.mkdir(parents=True, exist_ok=True)
+    skill.mkdir(exist_ok=False)
+    with (skill / "SKILL.md").open("x", encoding="utf-8", newline="\n") as f:
+        f.write(content)
+    put(receipt, {"skill": SKILL_NAME, "sha256": sha(skill / "SKILL.md")})
+    return {"status": "DISCOVERY_ENABLED", "skill": SKILL_NAME}
+
+
+def disable(root):
+    receipt = root / "discovery.json"
+    skill = safe(Path.home() / ".agents/skills" / SKILL_NAME)
+    if root != safe(DEFAULT_ROOT) or not receipt.is_file():
+        raise ValueError("no managed global discovery receipt")
+    if not skill.is_dir() or {x.name for x in skill.iterdir()} != {"SKILL.md"} or sha(skill / "SKILL.md") != read(receipt)["sha256"]:
+        raise ValueError("discovery drift; no deletion")
+    (skill / "SKILL.md").unlink()
+    skill.rmdir()
+    receipt.unlink()
+    return {"status": "DISCOVERY_DISABLED"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for action in ("preview", "install", "status", "smoke", "enable", "disable"):
+        sub.add_parser(action)
+    run = sub.add_parser("run")
+    run.add_argument("--session", required=True)
+    run.add_argument("command", nargs=argparse.REMAINDER)
+    a = parser.parse_args()
+    root = safe(a.root)
+    if a.action == "preview":
+        _, _, v = node_info()
+        result = {"status": "PREVIEW", "node": v, "browser": Path(browser_path()).name,
+                  "targetExists": root.exists(), "target": str(root), "version": VERSION,
+                  "existingPlaywrightCli": bool(shutil.which("playwright-cli")),
+                  "network": "none during preview"}
+    elif a.action == "install":
+        result = install(root)
+    elif a.action == "status":
+        m = verify(root, full=True)
+        result = {"status": "MANAGED", "version": VERSION, "files": len(m["files"]),
+                  "runtime": "SMOKE_PASS" if (root / "smoke-pass.json").exists() else "NOT_RUN",
+                  "discovery": (root / "discovery.json").exists()}
+    elif a.action == "smoke":
+        result = smoke(root)
+    elif a.action == "enable":
+        result = enable(root)
+    elif a.action == "disable":
+        result = disable(root)
+    else:
+        out = invoke(root, a.session, a.command)
+        print(out[:16000], end="")
+        if len(out) > 16000:
+            print("\n[output truncated; use a focused snapshot]")
+        return
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        print(f"BLOCKED: {exc}", file=sys.stderr)
+        sys.exit(1)

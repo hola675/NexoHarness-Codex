@@ -101,3 +101,24 @@ python .\tools\summarize-codex-events.py "D:\ruta\ejecucion.jsonl"
 También admite stdin binario UTF-8. En Windows, no usar redirección que convierta la salida a UTF-16. Si se captura la salida nativa, mantenerla fuera de Git y de carpetas sincronizadas; puede contener información privada. No guardar un flujo solo para usar la utilidad si basta la observación interactiva. El resumen no reproduce texto, rutas, IDs ni comandos del flujo; solo contadores y uso reportado. Conservar evidencia mínima en el registro existente si es material. Verificar por separado el exit code de Codex y la aceptación del trabajo. No iniciar ejecuciones con modelo únicamente para generar métricas sin autorización de presupuesto. [CLI JSONL](https://learn.chatgpt.com/docs/non-interactive-mode), [hooks](https://learn.chatgpt.com/docs/hooks), [OTel](https://learn.chatgpt.com/docs/config-file/config-advanced).
 
 C06: instalación global nativa por usuario con origen único filesystem; verificación por manifiesto y contenido. Actualización incremental y recuperación del journal implementadas; conciliación manual de datos desconocidos y runtime todavía requieren verificación. Evaluar perfiles genéricos redundantes frente a agentes nativos antes de reducir. Mantener nueve especialistas. No autoactivar hooks, memorias, OTel, MCP ni flags experimentales; revisar y probar por necesidad. Fuentes: [IDE](https://learn.chatgpt.com/docs/ide/settings), [CLI](https://learn.chatgpt.com/docs/cli/reference), [modo no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [permisos](https://learn.chatgpt.com/docs/agent-approvals-security).
+
+
+## Complemento opcional Playwright CLI 0.1.25 (C11.1)
+Aprobado por el usuario para evaluación e instalación local controlada, no incluido en CORE. Node >=20, Python 3.11+ y Chrome/Edge existente. Usar el script de una revisión validada (no @latest). Desde la distribución nueva o checkout revisado:
+```powershell
+python -B .\tools\playwright-addon.py preview
+python -B .\tools\playwright-addon.py install
+python -B .\tools\playwright-addon.py status
+python -B .\tools\playwright-addon.py smoke
+python -B .\tools\playwright-addon.py enable
+```
+Destino: CODEX_HOME/nexo-harness/addons/playwright-cli (por defecto HOME/.codex). install requiere destino inexistente, adquiere únicamente las dependencias fijadas de npm con TLS y sin lifecycle scripts, no descarga navegador ni cambia PATH/config global. Si falla, no sobrescribir: inspeccionar el destino pendiente y logs npm propios, resolver causa y mover el directorio fallido fuera del destino únicamente si no quedan procesos escritores. No desactivar TLS. El manifiesto de huellas es distinto del CORE. status verifica archivos; smoke ejecuta fixture loopback con viewport/teclado/dos pestañas/recarga/cierre, no certifica accesibilidad completa. enable requiere smoke PASS y raíz predeterminada; crea una skill adaptadora separada en HOME/.agents/skills/nexo-playwright-local, sin instalar skill upstream. Se descubre en chat nuevo de VS Code. disable retira solo dicha skill si su huella coincide; no borra paquetes, sesiones, perfiles ni cachés. No usar npm global ni Codex CLI independiente. Los 49 skills/12 perfiles existentes se conservan; con descubrimiento opcional puede aparecer un skill adicional.
+Uso desde cualquier proyecto (ajustar CODEX_HOME si personalizado):
+```powershell
+$pw = "$env:USERPROFILE\.codex\nexo-harness\addons\playwright-cli\nexo-playwright.py"
+python -B $pw run --session ui-check-01 open http://127.0.0.1:8000/
+python -B $pw run --session ui-check-01 resize 390 800
+python -B $pw run --session ui-check-01 snapshot --depth=3
+python -B $pw run --session ui-check-01 close
+```
+Servidor de aplicación debe estar iniciado y autorizado; usar puerto real. Una sesión por escritor/tarea, no reutilizar nombre cerrado. Solo loopback y mismo origen para navegación explícita. Config aislada, no attach, perfiles persistentes, file://, run-code, comandos de instalación o limpieza global; eval limitado al contexto de página. Restricciones de origen no son sandbox de red (incluidos redirects); no usar sitio no confiable ni datos privados. No añadir hooks ni MCP. Artifacts propios en sessions/<nombre>/output; conservar solo evidencia necesaria. Si error o timeout, conciliar el estado y cerrar sesión exacta; no reenviar acción de efecto incierto. Limitación: Windows local y consumo siguen pendientes hasta evidencia; no afirmar instalación por CI ni ahorro por diseño.
