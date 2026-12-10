@@ -21,7 +21,7 @@ EXE_BYTES=352054272
 EXE_DIGEST="cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd"
 ROOT=Path(os.environ.get("CODEX_HOME",str(Path.home()/".codex")))/"nexo-harness/addons/codebase-memory"
 TOOLS=["index_repository","index_status","check_index_coverage","list_projects","search_graph","search_code","get_code_snippet","get_file_outline","get_architecture","trace_path","query_graph"]
-CONFIG={"auto_index":"false","auto_watch":"false","watcher_enabled":"false","ui_enabled":"false","index_max_files":"20000","index_max_source_mb":"256","index_max_rss_mb":"1024","index_max_duration_seconds":"180"}
+CONFIG={"auto_index":"false","auto_watch":"false","watcher_enabled":"false","ui_enabled":"false","install_hooks":"false","index_max_files":"20000","index_max_source_mb":"256","index_max_rss_mb":"1024","index_max_duration_seconds":"180"}
 
 def safe(p):
     p=Path(os.path.abspath(p))
@@ -69,7 +69,8 @@ def acquire(root):
             if member.file_size>1024*1024:raise ValueError("license notice unexpectedly large")
             with z.open(member) as source,(root/name).open("xb") as target:shutil.copyfileobj(source,target)
     if exe.stat().st_size!=EXE_BYTES or digest(exe)!=EXE_DIGEST:raise ValueError("managed artifact executable digest mismatch")
-    (root/"cache").mkdir()
+    # Native cache validation/creation owns its permissions; do not pre-create it.
+    (root/"runtime").mkdir()
     put(root/"installed.json",{"version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"binary_bytes":size,"runtime":"NOT_RUN"})
     return {"status":"ACQUIRED","version":VERSION,"archive_sha256":DIGEST,"binary_sha256":digest(exe),"binary_bytes":size}
 
@@ -87,7 +88,7 @@ def approved_scope(s):
     return str(p)
 
 def environment(root,scope):
-    return {"CBM_CACHE_DIR":str(safe(root/"cache")),"CBM_ALLOWED_ROOT":scope,"CBM_WORKERS":"2","CBM_DIAGNOSTICS":"false"}
+    return {"CBM_CACHE_DIR":str(safe(root/"cache")),"CBM_RUNTIME_DIR":str(safe(root/"runtime")),"CBM_ALLOWED_ROOT":scope,"CBM_WORKERS":"2","CBM_DIAGNOSTICS":"false"}
 
 def run(root,scope,exe,*args,diagnostic=False):
     env={k:v for k,v in os.environ.items() if not k.upper().startswith("CBM_")}
@@ -109,6 +110,7 @@ def run(root,scope,exe,*args,diagnostic=False):
 
 def configure(root,scope,diagnostic=False):
     exe=verified(root)
+    if not (root/"runtime").is_dir():raise ValueError("managed artifact runtime directory missing")
     for k,v in CONFIG.items():
         run(root,scope,exe,"config","set",k,v,diagnostic=diagnostic)
     for k,v in CONFIG.items():

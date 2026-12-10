@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "Pinned archive and extracted executable acquisition/verification PASS; configure failed, synthetic diagnosis pending; graph and native MCP discovery not tested.",
+        "ZIP/EXE verified; configure failed during runtime settings initialization (run 48645220253). Profile-path/native-cache correction pending; graph and MCP runtime untested.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,19 +1466,36 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "archive-and-executable-verified-configuration-failed-diagnostic-pending",
-      "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.",
+      "status": "acquisition-pass-runtime-settings-failed-profile-path-correction-pending",
+      "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
       "ci": {
-        "run": 48644949118,
-        "job": 149504368127,
+        "run": 48645220253,
+        "job": 149505338004,
         "acquisition": "PASS",
         "verification": "PASS",
         "configuration": "FAIL",
-        "limitation": "Config returned nonzero with generic output; precise cause unverified. Exact extracted binary size and digest observed in CI from pinned archive and now pinned. Synthetic diagnostic only."
+        "error": "could not load saved runtime settings; config set auto_index (exit 1)",
+        "diagnosis": "Pinned source src/main.c and src/cli/runtime_settings.c confirm runtime settings initialization checks cache ancestry before opening existing _config.db. Fresh cache on runner D: was empty by construction. ACL/ownership/canonical path is a hypothesis, not established cause. Retry with owned profile path and native cache creation; no permissions bypass."
       },
       "migration": {
         "status": "user-authorized-clean-replacement-pending-local-inventory-and-candidate-acceptance",
-        "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install."
+        "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install.",
+        "inventory": {
+          "date": "2026-12-10",
+          "source": "User-supplied C11.2 inventory; not independently inspected",
+          "legacyExecutable": "%LOCALAPPDATA%/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+          "legacyApproxMiB": 318,
+          "installer": "install.ps1",
+          "onPath": true,
+          "versionAndOrigin": "unknown",
+          "npmPip": "not observed in focused inventory",
+          "globalCodexMcp": "not observed",
+          "localRegistrations": "not confirmed",
+          "hooksAgentsSkills": "no attributed components found in checked locations",
+          "cache": "no positively attributed cache found",
+          "activeProcess": "none observed",
+          "decision": "Remove only verified legacy executable/installer and exact PATH entry after candidate acceptance. Preserve ambiguous artifacts and other clients; no legacy binary execution until origin established."
+        }
       },
       "binaryBytes": 352054272,
       "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd"
@@ -1578,6 +1595,12 @@
         "windowsJob": 149501657341,
         "result": "failure",
         "cause": "BEGIN IMMEDIATE SQLITE_BUSY under concurrent fixture; bounded pre-mutation retry and explicit best-effort drop accounting in test, no replay after uncertain commit."
+      },
+      "latestCi": {
+        "run": 48645220253,
+        "windowsJob": 149505338853,
+        "linuxJob": 149505338680,
+        "result": "success"
       }
     }
   }

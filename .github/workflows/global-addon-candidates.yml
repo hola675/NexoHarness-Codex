@@ -32,15 +32,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Acquire pinned Windows artifact
-        run: python -B tools/codebase-memory-addon.py --root "${{ runner.temp }}/cbm-addon" acquire
-      - name: Verify archive and executable
-        run: python -B tools/codebase-memory-addon.py --root "${{ runner.temp }}/cbm-addon" status
-      - name: Configure isolated candidate
+      - name: Acquire pinned Windows artifact in user profile
         shell: pwsh
         run: |
-          $fixture = Join-Path $env:RUNNER_TEMP 'cbm-fixture'
+          $addon = Join-Path $env:USERPROFILE ('nexo-cbm-ci-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $fixture = Join-Path $env:RUNNER_TEMP ('cbm-fixture-' + $env:GITHUB_RUN_ID)
           New-Item -ItemType Directory -Path $fixture -ErrorAction Stop | Out-Null
-          python -B tools/codebase-memory-addon.py --root "${{ runner.temp }}/cbm-addon" --synthetic-ci-diagnostic configure --scope $fixture
+          "CBM_CI_ROOT=$addon" >> $env:GITHUB_ENV
+          "CBM_CI_FIXTURE=$fixture" >> $env:GITHUB_ENV
+          python -B tools/codebase-memory-addon.py --root $addon acquire
+      - name: Verify archive and executable
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT status
+      - name: Configure isolated candidate
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT --synthetic-ci-diagnostic configure --scope $env:CBM_CI_FIXTURE
       - name: Verify disabled global MCP proposal
-        run: python -B tools/codebase-memory-addon.py --root "${{ runner.temp }}/cbm-addon" fragment --scope "${{ runner.temp }}/cbm-fixture"
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT fragment --scope $env:CBM_CI_FIXTURE
