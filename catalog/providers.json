@@ -1818,6 +1818,16 @@
         "role": "AST pattern search",
         "limit": "Existing baseline sufficient for prior fixture",
         "decision": "Defer to representative pattern gap"
+      },
+      {
+        "id": "headroom",
+        "kind": "local-cli-or-mcp",
+        "priority": "high-conditional",
+        "source": "https://github.com/headroomlabs-ai/headroom/tree/v0.46.0",
+        "version": "0.46.0",
+        "role": "Explicit compression and retrieval of long structured tool outputs",
+        "limit": "Compression may omit facts until original is retrieved; local cache privacy, resource requirements and Codex compatibility unverified. Do not route model traffic or credentials through proxy.",
+        "decision": "Compare against native bounded output and Context Mode on identical synthetic fixtures before selecting a single optional tool; no install."
       }
     ],
     "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance.",
@@ -1834,9 +1844,15 @@
       "learning": {
         "version": "0.1.0",
         "path": "tools/learning-ledger.py",
-        "status": "implemented-offline-ci-pending",
+        "status": "offline-ci-pass-local-acceptance-pending",
         "attribution": "Inspired by Task Observer, Eoghan Henn and contributors, CC BY 4.0, https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0; independent Python implementation, no upstream scripts copied",
-        "limit": "Explicit curated notes only, no hooks/transcripts, transitions and exact duplicate detection, no automatic edit or approval attestation; privacy screening heuristic only"
+        "limit": "Explicit curated notes only, no hooks/transcripts, transitions and exact duplicate detection, no automatic edit or approval attestation; privacy screening heuristic only",
+        "ci": {
+          "run": 48656264256,
+          "windowsJob": 149544781090,
+          "linuxJob": 149544780453,
+          "result": "success"
+        }
       },
       "contextMode": {
         "version": "2.2.12",
@@ -1855,7 +1871,11 @@
         "https://developers.openai.com/learn/docs-mcp",
         "https://learn.microsoft.com/training/support/mcp"
       ],
-      "decision": "Register public remote endpoints globally without local package or duplicate registration; use actual discovery and public smoke; no private queries. User requested expedited grouped install/adaptation. Native hook review remains mandatory. QMD/Serena/Inspector only on distinct gap."
+      "decision": "Register public remote endpoints globally without local package or duplicate registration; use actual discovery and public smoke; no private queries. User requested expedited grouped install/adaptation. Native hook review remains mandatory. QMD/Serena/Inspector only on distinct gap.",
+      "coreCi": {
+        "run": 48656264078,
+        "result": "success"
+      }
     }
   }
 }
