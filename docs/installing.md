@@ -13,6 +13,10 @@ El lanzador también acepta update-preview, update, resume, rollback y remove; r
 
 Desde el repositorio fuente, `python tools/package-global.py --output <directorio nuevo> --smoke` construye la distribución desde HEAD comprometido, verifica todos los bytes y prueba el paquete extraído con la suite existente. La CI publica ZIP y checksum únicamente después de sus comprobaciones. Es candidato de instalación, no release estable: C05 real sigue pendiente.
 
+## Candidato experimental 0.12.0 — cierre del núcleo
+
+Artefacto separado `NexoHarness-Global-Experimental-Windows` de la rama `research/c09-language-benchmark`, disponible únicamente si su CI termina correctamente. Extraer `NexoHarness-Global-0.12.0-Windows.zip` y checksum, verificar SHA-256 y `PACKAGE.json` (versión, commit e inventario). Núcleo instalado: plantilla global AGENTS.md, 12 perfiles, 49 skills con 27 referencias y licencia MIT, configuración mínima de concurrencia si falta; utilidades de instalación/diagnóstico incluidas en la distribución pero no como capacidades nuevas de Codex. Sin MCP, hooks, plugins externos ni complementos instalados. No instalar ambas versiones simultáneamente; para una instalación gestionada 0.11.0, usar status/update-preview/update solo tras revisar el delta y cerrar escritores. Conservar paquete anterior para volver mediante actualización explícita desde su fuente; rollback solo recupera operación pendiente. No promover como estable: C05 real y comparación de eficacia pendientes. Mismos comandos y salvaguardas que la base.
+
 ## Instalación global de usuario (VS Code + CLI)
 Ruta elegida por el usuario: una instalación para todos sus proyectos; no necesita privilegios de administrador. Cerrar sesiones activas de Codex y verificar que no haya otro escritor durante instalación o retirada. Python 3.11+; ejecutar desde el checkout revisado.
 ```powershell
