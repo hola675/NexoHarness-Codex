@@ -1174,7 +1174,9 @@
             "license": "Apache-2.0"
           }
         ],
-        "provenance": "Source package.json and package-lock.json at pinned commit; expected hashes only, not downloaded or checked against registry tarball bytes. Root distribution integrity unknown; package lock is upstream source, not a local consumer lock."
+        "provenance": "Source package.json and package-lock.json at pinned commit; expected hashes only, not downloaded or checked against registry tarball bytes. Root distribution integrity unknown; package lock is upstream source, not a local consumer lock.",
+        "rootIntegrity": "sha512-v1qjq3/ssK2lf9z/+Cu0gHGXm2uDgAQwq5fWPCBM1SxkJqcB0FOyvbbsTrpPn4j4WJey8bLTYT4tEB8o4FbwBw==",
+        "rootIntegrityEvidence": "Windows Actions run 48615992135, job 149400904062: npm registry metadata, npm ci and pinned source comparison succeeded, 196 managed files. This is registry-derived, not independent publisher signature."
       },
       "validation": {
         "date": "2026-12-10",
@@ -1202,8 +1204,8 @@
         ]
       },
       "decisionBlockers": [
-        "User approval recorded; technical admission pending Windows CI and user-local smoke",
-        "Root npm dist.integrity checked against registry and consumer lock at acquisition; bytes and pinned entrypoint source still pending actual acquisition",
+        "Windows CI acquisition PASS, browser smoke FAIL with generic diagnostic; fix and revalidate before local activation",
+        "User-local smoke and discovery still pending",
         "Alpha dependency risk accepted for controlled candidate evaluation, not certified production stability",
         "Measured benefit versus CDP still pending"
       ],
@@ -1215,7 +1217,7 @@
         "adapter": "tools/playwright-addon.py",
         "workflow": ".github/workflows/playwright-addon-checks.yml",
         "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
-        "status": "implemented-pending-ci-and-local-runtime",
+        "status": "acquisition-pass-browser-smoke-failed-diagnostic-improved",
         "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts, no browser or skill auto-download, existing Chrome/Edge, named isolated loopback sessions, no attach or global cleanup. Origin allowlist not a security sandbox."
       }
     }
@@ -1306,7 +1308,7 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "optional-adapter-implemented-pending-ci-and-local-runtime",
+    "status": "acquisition-pass-runtime-smoke-failed",
     "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",

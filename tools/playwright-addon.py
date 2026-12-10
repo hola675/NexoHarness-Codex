@@ -17,6 +17,7 @@ import uuid
 from urllib.parse import urlsplit
 
 VERSION = "0.1.25"
+ROOT_INTEGRITY = "sha512-v1qjq3/ssK2lf9z/+Cu0gHGXm2uDgAQwq5fWPCBM1SxkJqcB0FOyvbbsTrpPn4j4WJey8bLTYT4tEB8o4FbwBw=="
 ALPHA = "1.66.0-alpha-2026-11-18"
 REGISTRY = "https://registry.npmjs.org"
 DEPS = {
@@ -116,7 +117,7 @@ def npm_env(root):
 def npm_call(root, args, timeout=180):
     node, npm, _ = node_info()
     result = subprocess.run([node, npm, *args, "--registry=" + REGISTRY,
-                             "--strict-ssl=true", "--ignore-scripts", "--no-audit", "--no-fund"],
+                             "--strict-ssl=true", "--global=false", "--ignore-scripts", "--no-audit", "--no-fund"],
                             cwd=root, env=npm_env(root), capture_output=True, text=True,
                             encoding="utf-8", errors="replace", timeout=timeout)
     if result.returncode:
@@ -144,7 +145,8 @@ def validate_lock(lock, dist):
     cli = entries["node_modules/@playwright/cli"]
     root_url = REGISTRY + "/@playwright/cli/-/cli-" + VERSION + ".tgz"
     if (cli.get("version") != VERSION or cli.get("resolved") != root_url
-            or dist.get("tarball") != root_url or not valid_sri(dist.get("integrity"))
+            or dist.get("tarball") != root_url or dist.get("integrity") != ROOT_INTEGRITY
+            or not valid_sri(dist.get("integrity"))
             or cli.get("integrity") != dist["integrity"]
             or cli.get("dependencies") != dict.fromkeys(DEPS, ALPHA)):
         raise ValueError("CLI registry metadata, dependency or lock mismatch")
@@ -212,7 +214,7 @@ def install(root):
     put(root / "package.json", {"name": "nexo-playwright-addon", "version": "1.0.0",
                                 "private": True, "dependencies": {"@playwright/cli": VERSION}})
     dist = json.loads(npm_call(root, ["view", "@playwright/cli@" + VERSION, "dist", "--json"]))
-    if not isinstance(dist, dict) or not valid_sri(dist.get("integrity")):
+    if not isinstance(dist, dict) or dist.get("integrity") != ROOT_INTEGRITY:
         raise ValueError("registry did not return valid SHA-512 metadata")
     npm_call(root, ["install", "--package-lock-only", "--omit=dev", "--bin-links=false"])
     lock = read(root / "package-lock.json")
@@ -269,7 +271,7 @@ def check_args(args):
         raise ValueError("eval accepts one page expression, not Node run-code")
 
 
-def invoke(root, name, args):
+def invoke(root, name, args, synthetic_diagnostic=False):
     if not SESSION.fullmatch(name):
         raise ValueError("invalid session name")
     check_args(args)
@@ -303,7 +305,10 @@ def invoke(root, name, args):
                             text=True, encoding="utf-8", errors="replace", timeout=60)
     out = result.stdout
     if result.returncode or "### Error" in out:
-        raise ValueError("Playwright command failed; session state may be uncertain; reconcile with close")
+        detail = f"{args[0]} failed (exit {result.returncode}); session state may be uncertain; reconcile with close"
+        if synthetic_diagnostic:
+            detail += "\nSynthetic fixture diagnostic:\n" + (result.stderr + "\n" + out)[-3500:]
+        raise ValueError(detail)
     if args[0] == "close":
         (directory / "closed").touch(exist_ok=False)
     return out
@@ -329,29 +334,40 @@ def smoke(root):
     t.start()
     name = "smoke-" + uuid.uuid4().hex[:12]
     url = f"http://127.0.0.1:{server.server_port}/"
+    def step(args):
+        print("SMOKE STEP: " + args[0], file=sys.stderr, flush=True)
+        return invoke(root, name, args, synthetic_diagnostic=True)
+    primary_error = None
     try:
-        invoke(root, name, ["open", url])
-        invoke(root, name, ["resize", "390", "800"])
-        out = invoke(root, name, ["eval", "() => { if (innerWidth !== 390 || document.documentElement.scrollWidth !== 390) throw Error('viewport'); return 'NEXO_VIEWPORT_OK'; }"])
+        step(["open", url])
+        step(["resize", "390", "800"])
+        out = step(["eval", "() => { if (innerWidth !== 390 || document.documentElement.scrollWidth !== 390) throw Error('viewport'); return 'NEXO_VIEWPORT_OK'; }"])
         if "NEXO_VIEWPORT_OK" not in out:
             raise ValueError("viewport assertion not observable")
-        invoke(root, name, ["press", "Tab"])
-        out = invoke(root, name, ["eval", "() => { if (document.activeElement.id !== 'b') throw Error('focus'); return 'NEXO_FOCUS_OK'; }"])
+        step(["press", "Tab"])
+        out = step(["eval", "() => { if (document.activeElement.id !== 'b') throw Error('focus'); return 'NEXO_FOCUS_OK'; }"])
         if "NEXO_FOCUS_OK" not in out:
             raise ValueError("keyboard focus assertion not observable")
-        invoke(root, name, ["press", "Enter"])
-        invoke(root, name, ["tab-new", url])
-        out = invoke(root, name, ["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('storage'); return 'NEXO_TAB_OK'; }"])
+        step(["press", "Enter"])
+        step(["tab-new", url])
+        out = step(["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('storage'); return 'NEXO_TAB_OK'; }"])
         if "NEXO_TAB_OK" not in out:
             raise ValueError("multi-tab continuity assertion not observable")
-        invoke(root, name, ["reload"])
-        out = invoke(root, name, ["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('reload'); return 'NEXO_RELOAD_OK'; }"])
+        step(["reload"])
+        out = step(["eval", "() => { if (localStorage.getItem('nexo') !== 'ok') throw Error('reload'); return 'NEXO_RELOAD_OK'; }"])
         if "NEXO_RELOAD_OK" not in out:
             raise ValueError("reload assertion not observable")
+    except Exception as exc:
+        primary_error = exc
+        raise
     finally:
         try:
             if (root / "sessions" / name / "session.json").exists():
-                invoke(root, name, ["close"])
+                step(["close"])
+        except Exception as cleanup_error:
+            if primary_error is None:
+                raise
+            print(f"Cleanup also failed: {cleanup_error}", file=sys.stderr)
         finally:
             server.shutdown()
             server.server_close()

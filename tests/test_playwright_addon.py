@@ -25,7 +25,7 @@ class AddonTests(unittest.TestCase):
 
     def test_lock_rejects_drift(self):
         import base64
-        sri = "sha512-" + base64.b64encode(b"a" * 64).decode()
+        sri = addon.ROOT_INTEGRITY
         dist = {"tarball": addon.REGISTRY + "/@playwright/cli/-/cli-" + addon.VERSION + ".tgz", "integrity": sri}
         entries = {"": {"dependencies": {"@playwright/cli": addon.VERSION}},
                    "node_modules/@playwright/cli": {"version": addon.VERSION, "resolved": dist["tarball"],
@@ -36,7 +36,7 @@ class AddonTests(unittest.TestCase):
         entries["node_modules/playwright"]["dependencies"] = {"playwright-core": addon.ALPHA}
         lock = {"lockfileVersion": 3, "packages": entries}
         addon.validate_lock(lock, dist)
-        entries["node_modules/playwright"]["integrity"] = sri
+        entries["node_modules/playwright"]["integrity"] = "sha512-" + base64.b64encode(b"a" * 64).decode()
         with self.assertRaises(ValueError):
             addon.validate_lock(lock, dist)
 
