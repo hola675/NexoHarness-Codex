@@ -1121,6 +1121,92 @@
         "costObservation": "Web automation described as metered against wallet; deep research billed per execution; exact tariff and account unknown.",
         "limitations": "Not a local browser; no invocation performed."
       }
+    },
+    {
+      "id": "playwright-cli",
+      "namespace": "playwright-cli",
+      "category": "cli",
+      "availability": "official-release-source-reviewed",
+      "integrationOwner": "optional-local-tool",
+      "capabilities": [
+        "Interactive local browser automation via named sessions and concise snapshots",
+        "Viewport, tabs, screenshots, interaction and network inspection; not a substitute for project regression suite or manual accessibility testing"
+      ],
+      "permissions": [
+        "Launch dedicated browser process and write isolated session/artifact files",
+        "Browser navigation may access network or perform application actions; limit to authorized target",
+        "Do not attach to personal profiles or use global cleanup"
+      ],
+      "networkAccess": true,
+      "source": {
+        "repository": "https://github.com/microsoft/playwright-cli",
+        "version": "0.1.25",
+        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
+        "releaseDate": "2026-11-18",
+        "license": "Apache-2.0",
+        "licenseUrlOrFile": "https://github.com/microsoft/playwright-cli/blob/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42/LICENSE",
+        "pricing": "Open-source package; additional service, browser download, bandwidth and model usage costs not measured"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "evaluationPriority": "candidate-local-browser",
+      "potentialSpecialists": [
+        "team-lumen",
+        "team-veritas",
+        "team-forja",
+        "team-bastion"
+      ],
+      "dependencyReview": {
+        "node": ">=20",
+        "lockfileVersion": 3,
+        "production": [
+          {
+            "name": "playwright",
+            "version": "1.66.0-alpha-2026-11-18",
+            "integrity": "sha512-otQ+PFujQwUSpcLjoZ1zocwpEEF/5WhsBKaOuZeRhJ3ifjyRJJskKeosaw55WYdJzwlmfugK7OMX/tey1ExhWQ==",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.66.0-alpha-2026-11-18",
+            "integrity": "sha512-VQ60tKPjqhf/3tHJGKuQ8Qn6e28Ziorhpmh4DGBZThgQp5geZeyKmuoJF2o/OwQBs5K7LNkhxNbOclBoAicqPg==",
+            "license": "Apache-2.0"
+          }
+        ],
+        "provenance": "Source package.json and package-lock.json at pinned commit; expected hashes only, not downloaded or checked against registry tarball bytes. Root distribution integrity unknown; package lock is upstream source, not a local consumer lock."
+      },
+      "validation": {
+        "date": "2026-12-10",
+        "status": "source-reviewed-runtime-not-run",
+        "filesInspected": [
+          "package.json",
+          "package-lock.json",
+          "LICENSE",
+          "README.md",
+          "playwright-cli.js",
+          "skillCheck.js"
+        ],
+        "installerExecuted": false,
+        "windowsTested": false,
+        "findings": [
+          "Release tag v0.1.25 is not marked prerelease, but both production dependencies are alpha builds.",
+          "Entry point checks npm registry on selected workflow-start commands when cache stale; NO_UPDATE_NOTIFIER or CI bypasses this code path, not all browser networking.",
+          "Skill check may recommend installing/updating project-local skills; do not invoke install --skills automatically.",
+          "Named session lifecycle on Windows needs verification across separate invocations; historical issue #364 concerns v0.1.7, not proof of failure in v0.1.25."
+        ],
+        "sources": [
+          "https://github.com/microsoft/playwright-cli/releases/tag/v0.1.25",
+          "https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
+          "https://github.com/microsoft/playwright-cli/issues/364"
+        ]
+      },
+      "decisionBlockers": [
+        "Local inventory and Windows execution not verified",
+        "Root npm dist.integrity and actual tarball/consumer lock integrity not verified",
+        "Alpha dependency risk, license notices of installed payloads, download footprint and network behavior require review",
+        "No measured advantage against existing Chrome/CDP; no automatic installation or skill duplication"
+      ]
     }
   ],
   "observedInventory": {
@@ -1209,15 +1295,15 @@
   },
   "browserCapabilityReview": {
     "date": "2026-12-10",
-    "status": "documentary-comparison-no-install",
-    "preferredCandidate": "Playwright CLI (not admitted)",
+    "status": "pinned-source-reviewed-local-preflight-pending",
+    "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
     "sources": [
       "https://github.com/microsoft/playwright-cli",
       "https://github.com/microsoft/playwright-mcp",
       "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "https://github.com/openai/skills/blob/main/skills/.curated/playwright/SKILL.md"
     ],
-    "decision": "Prefer existing local browser or project test runner when sufficient. Consider Playwright CLI first for interactive browser checks, MCP only if persistent structured tool interaction is required. No package added; version pin, dependency integrity, offline requirements, cost and Windows runtime pending.",
-    "limitations": "No new browser session or package install; vendor descriptions of token efficiency are not local measurements. Integrated app browser documentation does not establish exposure in VS Code."
+    "decision": "Use existing Chrome/CDP or project test runner when sufficient. Candidate source v0.1.25 pinned and reviewed; admit only after local inventory, verified acquisition/lock, isolated Windows session smoke and measured benefit. MCP only by demonstrated residual gap.",
+    "limitations": "No new browser session, package download or installation. Root npm distribution integrity and runtime still unknown. No measured token/time benefit."
   }
 }
