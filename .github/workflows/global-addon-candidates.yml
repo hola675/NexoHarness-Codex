@@ -6,6 +6,7 @@ on:
       - 'tools/observability-collector.py'
       - 'tests/test_observability_collector.py'
       - 'tools/codebase-memory-addon.py'
+      - 'tests/test_codebase_memory_mcp.py'
       - '.github/workflows/global-addon-candidates.yml'
   workflow_dispatch:
 permissions:
@@ -50,3 +51,6 @@ jobs:
       - name: Verify disabled global MCP proposal
         shell: pwsh
         run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT fragment --scope $env:CBM_CI_FIXTURE
+      - name: Real isolated MCP graph smoke
+        shell: pwsh
+        run: python -B tests/test_codebase_memory_mcp.py --root $env:CBM_CI_ROOT --scope $env:CBM_CI_FIXTURE

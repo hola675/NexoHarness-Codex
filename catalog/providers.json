@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "ZIP/EXE verified; configure failed during runtime settings initialization (run 48645220253). Profile-path/native-cache correction pending; graph and MCP runtime untested.",
+        "Windows acquisition/configuration and disabled MCP proposal PASS (48648766493). Actual graph smoke and local VS Code discovery pending.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,16 +1466,16 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "acquisition-pass-runtime-settings-failed-profile-path-correction-pending",
+      "status": "windows-acquisition-configuration-pass-mcp-graph-smoke-prepared",
       "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
       "ci": {
-        "run": 48645220253,
-        "job": 149505338004,
+        "run": 48648766493,
+        "job": 149518108238,
         "acquisition": "PASS",
         "verification": "PASS",
-        "configuration": "FAIL",
-        "error": "could not load saved runtime settings; config set auto_index (exit 1)",
-        "diagnosis": "Pinned source src/main.c and src/cli/runtime_settings.c confirm runtime settings initialization checks cache ancestry before opening existing _config.db. Fresh cache on runner D: was empty by construction. ACL/ownership/canonical path is a hypothesis, not established cause. Retry with owned profile path and native cache creation; no permissions bypass."
+        "configuration": "PASS",
+        "disabledMcpProposal": "PASS",
+        "limitations": "Combined profile-path/native-cache/explicit runtime change passed; cause not isolated. Graph, native VS Code discovery and daemon lifetime not yet accepted."
       },
       "migration": {
         "status": "user-authorized-clean-replacement-pending-local-inventory-and-candidate-acceptance",
@@ -1498,7 +1498,12 @@
         }
       },
       "binaryBytes": 352054272,
-      "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd"
+      "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
+      "smoke": {
+        "path": "tests/test_codebase_memory_mcp.py",
+        "status": "CI_PENDING",
+        "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested."
+      }
     }
   },
   "observabilityReview": {
@@ -1597,9 +1602,9 @@
         "cause": "BEGIN IMMEDIATE SQLITE_BUSY under concurrent fixture; bounded pre-mutation retry and explicit best-effort drop accounting in test, no replay after uncertain commit."
       },
       "latestCi": {
-        "run": 48645220253,
-        "windowsJob": 149505338853,
-        "linuxJob": 149505338680,
+        "run": 48648766493,
+        "windowsJob": 149518107569,
+        "linuxJob": 149518108203,
         "result": "success"
       }
     }
