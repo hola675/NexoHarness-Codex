@@ -90,6 +90,12 @@ def approved_scope(s):
 def environment(root,scope):
     return {"CBM_CACHE_DIR":str(safe(root/"cache")),"CBM_RUNTIME_DIR":str(safe(root/"runtime")),"CBM_ALLOWED_ROOT":scope,"CBM_WORKERS":"2","CBM_DIAGNOSTICS":"false"}
 
+def daemon_stopped(returncode,stdout):
+    # v0.13.0 main.c returns EXIT_FAILURE for an absent daemon; an
+    # unresponsive endpoint has a distinct message and must not pass.
+    lines=[line.strip() for line in stdout.splitlines() if line.strip()]
+    return returncode==1 and bool(lines) and lines[0]=="daemon: not running" and all(line.startswith("hint: ") for line in lines[1:])
+
 def run(root,scope,exe,*args,diagnostic=False):
     env={k:v for k,v in os.environ.items() if not k.upper().startswith("CBM_")}
     env.update(environment(root,scope))
@@ -104,8 +110,11 @@ def run(root,scope,exe,*args,diagnostic=False):
             stderr.seek(0)
             print("SYNTHETIC CI diagnostic: "+stderr.read(4000).decode("utf-8",errors="replace"),file=sys.stderr)
             print("SYNTHETIC CI stdout: "+result[:2000],file=sys.stderr)
-    if out.returncode:raise ValueError("CBM command failed: "+" ".join(args[:3])+" (exit "+str(out.returncode)+")")
     if len(result)>16000:raise ValueError("CBM command failed: output exceeds bounded result")
+    if args==("daemon","status"):
+        if daemon_stopped(out.returncode,result):return result
+        raise ValueError("CBM command failed: daemon status did not confirm shutdown (exit "+str(out.returncode)+")")
+    if out.returncode:raise ValueError("CBM command failed: "+" ".join(args[:3])+" (exit "+str(out.returncode)+")")
     return result
 
 def configure(root,scope,diagnostic=False):

@@ -31,7 +31,7 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "MCP initialize/tools/list, two indexes and project list PASS; search returns expected grouped row, test parser fixed, remaining smoke pending; local IDE discovery untested.",
+        "MCP graph and frontend close PASS; native daemon not running exit 1 was misinterpreted. Specific predicate corrected, final CI and local IDE acceptance pending.",
         "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
         "No automated indexing or source artifacts; user requested global indexer, not global scan"
       ],
@@ -1466,7 +1466,7 @@
       "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
       "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
       "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
-      "status": "mcp-handshake-two-indexes-pass-grouped-response-verifier-fix-pending",
+      "status": "mcp-graph-and-frontend-pass-daemon-status-contract-corrected-final-ci-pending",
       "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
       "ci": {
         "run": 48648766493,
@@ -1478,7 +1478,7 @@
         "limitations": "Combined profile-path/native-cache/explicit runtime change passed; cause not isolated. Graph, native VS Code discovery and daemon lifetime not yet accepted."
       },
       "migration": {
-        "status": "user-authorized-clean-replacement-pending-local-inventory-and-candidate-acceptance",
+        "status": "legacy-inventory-complete-stage-candidate-permitted-retirement-conditional-on-final-ci-and-local-acceptance",
         "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install.",
         "inventory": {
           "date": "2026-12-10",
@@ -1501,19 +1501,34 @@
       "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
       "smoke": {
         "path": "tests/test_codebase_memory_mcp.py",
-        "status": "FIRST_CI_FAIL_VERIFIER_SCHEMA",
+        "status": "GRAPH_PASS_FRONTEND_CLOSE_PASS_FINAL_STATUS_VERIFIER_FAIL",
         "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested.",
         "ci": {
-          "run": 48649408228,
-          "job": 149520378704,
+          "run": 48651765742,
+          "job": 149528798627,
           "initialize": "PASS",
           "toolsList": "PASS",
-          "indexAlpha": "PASS",
-          "indexBeta": "PASS",
-          "listProjects": "PASS",
-          "searchEntry": "Observed one matching Function row, logic.py lines 4-5, out degree 1; verifier incorrectly required flat results array",
-          "remaining": "NOT_RUN",
-          "cause": "Grouped JSON cols/groups/rows not parsed by fixture, not evidence of missing symbol"
+          "twoIndexes": "PASS",
+          "projectList": "PASS",
+          "symbolSearch": "PASS",
+          "projectSeparation": "PASS",
+          "ignoredFile": "PASS",
+          "directCall": "PASS",
+          "watchDisabled": "PASS",
+          "outsideRootReject": "PASS",
+          "refresh": "PASS",
+          "noRepositoryArtifact": "PASS",
+          "frontendClose": "PASS",
+          "daemonStatus": "exit 1; stdout daemon: not running; upstream returns EXIT_FAILURE for this state",
+          "overall": "FAIL due to generic exit-code handling; corrected specific predicate",
+          "timingsSeconds": {
+            "indexAlpha": 1.696,
+            "indexBeta": 1.792,
+            "search": 0.023,
+            "trace": 0.015,
+            "refresh": 1.834
+          },
+          "limitations": "No semantic or production benchmark. Daemon state reported by native command, no independent process sweep."
         }
       }
     }

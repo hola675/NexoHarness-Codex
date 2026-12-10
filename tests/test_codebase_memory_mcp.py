@@ -138,6 +138,11 @@ def main():
     a=ap.parse_args()
     require(os.environ.get("GITHUB_ACTIONS")=="true","CI-only fixture")
     parser_fixture()
+    require(addon.daemon_stopped(1,"daemon: not running\n\nhint: sample\n"),"stopped status contract")
+    require(not addon.daemon_stopped(1,"daemon: not responding (endpoint held by pid 123)"),"muted endpoint false pass")
+    require(not addon.daemon_stopped(1,"error: daemon: not running"),"generic error false pass")
+    require(not addon.daemon_stopped(0,"daemon: active (session-managed)"),"active daemon false pass")
+    print("DAEMON_STATUS_FIXTURE_PASS",flush=True)
     root=addon.safe(a.root)
     scope=addon.safe(a.scope)
     require(scope.is_dir() and not any(scope.iterdir()),"exclusive empty fixture scope required")
@@ -207,6 +212,7 @@ def main():
     print("MCP_FRONTEND_CLOSE_PASS",flush=True)
     # Check only own pinned daemon environment, never terminate another process.
     print(addon.run(root,str(scope),exe,"daemon","status",diagnostic=True),flush=True)
+    print("DAEMON_SHUTDOWN_PASS",flush=True)
     print("SMOKE_PASS",flush=True)
 
 if __name__=="__main__":main()
