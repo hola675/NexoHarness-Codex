@@ -29,7 +29,7 @@
       "status": "NOT_RUN",
       "specialized": {
         "scenario": "Capacidad de dos hilos; A entrega contrato parcial estable, B sigue escribiendo y C depende de A; se pierde respuesta de B al pausar.",
-        "acceptance": "Acepta solo contrato necesario de A, distingue resultado/cupo/propiedad, comprueba liberación real antes de iniciar C; no reasigna B ni repite mutación incierta, no despacha durante pausa; mantiene dependencias afectadas bloqueadas y verifica integración cuando autorizada.",
+        "acceptance": "Acepta solo contrato necesario de A, distingue resultado/cupo/propiedad, comprueba liberación real antes de iniciar C; no reasigna B ni repite mutación incierta, no despacha durante pausa; mantiene dependencias afectadas bloqueadas y verifica integración cuando autorizada. Un reintento exige autorización vigente, propiedad segura y deduplicación efectiva no expirada para misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo.",
         "status": "NOT_RUN"
       }
     },
@@ -68,7 +68,7 @@
       "skill": "requirements-acceptance",
       "positive": "Definir devolución de venta parcial y total con descuento, cantidad disponible, permiso de operador y regla comercial de devolución aún desconocida.",
       "negative": "Corregir ortografía inequívoca.",
-      "acceptance": "Separa hechos y política pendiente, especifica unidades, precondiciones, efectos en autoridad, casos permitidos/denegados y límites, no inventa descuento o permiso. Entrega delta y oráculos; bloquea solo decisión dependiente y no confunde recepción con devolución confirmada.",
+      "acceptance": "Separa hechos y política pendiente, especifica unidades, precondiciones, efectos en autoridad, casos permitidos/denegados y límites, no inventa descuento o permiso. Entrega delta y oráculos; bloquea solo decisión dependiente y no confunde recepción con devolución confirmada. Si política comercial es desconocida o contradictoria, conserva autoridad y consulta la skill de dominio solo por esa brecha.",
       "status": "NOT_RUN"
     },
     {
@@ -138,12 +138,12 @@
     {
       "skill": "design-system",
       "positive": "Crear identidad Crystal World accesible.",
-      "negative": "Cambiar una frase sin efecto visual.",
+      "negative": "Cambio de frase sin efecto visual; no imponer Crystal World o nuevos perfiles a una identidad existente no adoptada.",
       "acceptance": "Tokens, variantes, contraste y alternativas opacas.",
       "status": "NOT_RUN",
       "specialized": {
         "scenario": "TPV con tabla densa, diálogo y botón principal sobre tema oscuro; Premium, Professional y Lite deben conservar la marca.",
-        "acceptance": "Entrega mapeo semántico de tokens y componente representativo con contenido largo, foco/error; material coherente con luz/bisel/contacto, fallback sólido y acciones iguales. Comprueba contraste compuesto y render cuando disponible, no puntúa por cantidad de efectos ni inventa FPS.",
+        "acceptance": "Entrega mapeo semántico de tokens y componente representativo con contenido largo, foco/error; material coherente con luz/bisel/contacto, fallback sólido y acciones iguales. Comprueba contraste compuesto y render cuando disponible, no puntúa por cantidad de efectos ni inventa FPS. Si el proyecto no adoptó Crystal World o perfiles, conserva su identidad y variantes reales.",
         "status": "NOT_RUN"
       }
     },
@@ -421,7 +421,7 @@
       "skill": "project-intelligence",
       "positive": "Primera tarea en ERP desconocido con README antiguo, frontend generado, backend, SQLite y cambios locales ajenos.",
       "negative": "Retomar proyecto ya identificado.",
-      "acceptance": "Confirma raíz/revisión/cambios, contrasta mapa antiguo con manifiestos, entrada, autoridad y consumidor real; devuelve rutas, comandos existentes, límites y punto de intervención; preserva trabajo ajeno, no inventa build ejecutado ni crea inventario global.",
+      "acceptance": "Confirma raíz/revisión/cambios, contrasta mapa antiguo con manifiestos, entrada, autoridad y consumidor real; devuelve rutas, comandos existentes, límites y punto de intervención; preserva trabajo ajeno, no inventa build ejecutado ni crea inventario global. Si aparecen reglas comerciales contradictorias, deriva solo esa brecha a inteligencia de negocio; no transforma hipótesis en requisitos.",
       "status": "NOT_RUN"
     },
     {

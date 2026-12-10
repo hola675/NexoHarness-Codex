@@ -42,7 +42,9 @@ class MigratedSkillContractTests(unittest.TestCase):
                 self.assertIn("name: " + row["id"], header)
                 self.assertRegex(header, r"(?m)^description: .+")
                 if row["source"]["type"] == "first-party":
-                    self.assertIn("Version " + row["source"]["version"], body)
+                    self.assertIn("Version " + row["source"]["version"] + " |", body)
+                elif row.get("adaptationVersion"):
+                    self.assertIn("Adaptation version " + row["adaptationVersion"] + " |", body)
                 for relative in row.get("supportFiles", []):
                     target = ROOT / relative
                     self.assertTrue(target.is_file())
@@ -235,7 +237,9 @@ class AgentProfileContractTests(unittest.TestCase):
                 self.assertTrue(profile["description"].strip())
                 self.assertTrue(profile["developer_instructions"].strip())
                 self.assertEqual(row["evidence"]["linguisticMigration"], "candidate")
-                self.assertEqual(row["source"]["version"], "0.3.0")
+                self.assertRegex(row["source"]["version"], r"^\d+\.\d+\.\d+$")
+                self.assertIn("# Version " + row["source"]["version"] + " |",
+                              (ROOT / row["destination"]).read_text(encoding="utf-8").splitlines()[0])
                 instructions = profile["developer_instructions"]
                 self.assertIn("Mission:", instructions)
                 self.assertIn("Procedure:", instructions)

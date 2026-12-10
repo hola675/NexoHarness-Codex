@@ -394,7 +394,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -409,7 +409,8 @@
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
         "VS Code discovery and invocation pending.",
         "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction.",
-        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority."
+        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority.",
+        "C09.7: Route uncertain business rules to domain skill on demand."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -433,7 +434,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -448,7 +449,8 @@
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
         "VS Code discovery and invocation pending.",
         "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction.",
-        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority."
+        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority.",
+        "C09.7: Preserve project identity; Crystal World and profiles conditional."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -829,7 +831,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.6.0",
+        "version": "0.6.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -845,7 +847,8 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
-        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
+        "C09.7: Align abbreviated uncertain retry with full identity, expiry and writer gate."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -1006,7 +1009,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.5.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1021,7 +1024,8 @@
         "C07.6: Requisitos vigentes y criterios delta sin informes.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
         "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
-        "C09.6b.7: actionable procedure, discriminating decisions and observable acceptance; preserve existing authority and scope."
+        "C09.6b.7: actionable procedure, discriminating decisions and observable acceptance; preserve existing authority and scope.",
+        "C09.7: Clarify business policy ownership and conditional routing."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -1339,7 +1343,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1355,7 +1359,8 @@
         "Additional source blobs: design-intelligence c3c21498dc836282b6f5a5e306f259e6c3aca812; color-type-assets 29c1bc8dcaeb48f4ee0946ca21a016a96608585f.",
         "C09.3a: compact technical English; original procedure, activation boundary, on-demand reference and verification constraints retained. References themselves deferred to C09.5.",
         "C09.5a: reference translated to compact technical English; preserve original section scope, examples, named criteria and guarantees.",
-        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority."
+        "C09.6b.1: actionable workflow, decision/implementation branches and observable acceptance; strengthen existing specialized scenario without adding skill or authority.",
+        "C09.7: Apply Crystal World and profile variants only if adopted."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2490,7 +2495,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2504,7 +2509,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Adopción sin inventario duplicado.",
         "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
-        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
+        "C09.7: Distinguish domain discovery from requirements acceptance."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",

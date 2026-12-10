@@ -3,7 +3,7 @@ name: project-intelligence
 description: "Identify an unfamiliar project's structure, maturity and conventions; not known continuation."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.4.1 | 2026-12-09 -->
 
 # Project intelligence
 
@@ -19,7 +19,7 @@ Respect AGENTS.md and effective permissions. Report evidence and limits; no rout
 
 1. Identify actual root, repository/worktree, branch/revision, local changes and applicable instructions. If no Git, use observed workspace identity without inventing revision. Read canonical map/state/quality only if present; check freshness against actual artifacts. No changes during inventory unless separately assigned.
 2. Trace the requested task to relevant stack, manifests/lockfiles, executable entrypoints, module boundaries, data/effect owners, consumers, build/test commands and target environment. Distinguish declared design from actual code, resolved config and observed execution. Use bounded directory/search/read tools; exclude generated/vendor trees unless decisive.
-3. Identify existing conventions, reusable components, known regressions, material risks and missing capability. Do not infer framework or database authority from directory names. Verify actual import/registration/config paths for one relevant flow. Unknown business rule goes to requirements-acceptance; unknown symbol to codebase-navigation; environment gap to environment-intelligence, only if needed.
+3. Identify existing conventions, reusable components, known regressions, material risks and missing capability. Do not infer framework or database authority from directory names. Verify actual import/registration/config paths for one relevant flow. Unknown/contradictory business policy goes to business-domain-intelligence; convert confirmed intent/rules into acceptance with requirements-acceptance when needed. Unknown symbol goes to codebase-navigation; environment gap to environment-intelligence. Do not load all routes.
 4. Produce small task-specific map: verified paths and roles, current state/revision, relevant dependencies/authority, existing commands and next intervention. Distinguish observed from unrun build/runtime. Reuse this evidence on continuation; do not re-inventory entire project or create persistent maps by default.
 
 Acceptance: implementer can locate the correct boundary, existing conventions, test entrypoint and remaining uncertainty without guessing or touching unrelated files.
