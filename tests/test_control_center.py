@@ -45,6 +45,17 @@ class ControlCenterTests(unittest.TestCase):
         payload = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(payload), malicious)
 
+    def test_crystal_navigation_and_bounded_explorer_contract(self):
+        template = (ROOT / "tools/control-center.html").read_text(encoding="utf-8")
+        for view in ("summary","agents","skills","context","learning","metrics","topology","health","sources"):
+            self.assertIn('data-view="'+view+'"', template)
+        self.assertIn("pageSize=12", template)
+        self.assertIn("visible.slice(page*pageSize,(page+1)*pageSize)", template)
+        self.assertIn("sessionStorage", template)
+        self.assertIn("prefers-reduced-motion", template)
+        self.assertIn("connect-src 'none'", template)
+        self.assertIn('role:"button",tabindex:"0"', template)
+
     def test_metrics_unavailable_and_bounded_health(self):
         self.assertEqual(m.metrics_snapshot(None)["status"],"NOT_REQUESTED")
         with tempfile.TemporaryDirectory() as d:
@@ -162,6 +173,8 @@ class LivePanelTests(unittest.TestCase):
                     if origin: headers["Origin"]=origin
                     conn.request(method,path,body="close=yes" if method=="POST" else None,headers=headers)
                     response=conn.getresponse()
+                    self.assertEqual(response.getheader("Referrer-Policy"),"same-origin")
+                    self.assertEqual(response.getheader("X-Frame-Options"),"DENY")
                     return response.status,response.read().decode("utf-8")
                 finally:
                     conn.close()
@@ -176,7 +189,11 @@ class LivePanelTests(unittest.TestCase):
             self.assertEqual(status,200)
             self.assertIn("document.hidden",body)
             self.assertIn("15000",body)
+            self.assertIn("conserva la vista y filtros",body)
+            self.assertIn('data-view="topology"',body)
             self.assertEqual(request("POST",server.panel_path,"http://example.invalid")[0],403)
+            self.assertEqual(request("POST",server.panel_path,"null")[0],403)
+            self.assertEqual(request("POST",server.panel_path)[0],403)
             self.assertFalse(server.closed)
             self.assertEqual(request("POST",server.panel_path,"http://"+server.host)[0],200)
             self.assertTrue(server.closed)
