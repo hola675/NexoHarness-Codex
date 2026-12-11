@@ -67,11 +67,38 @@ class McpTests(unittest.TestCase):
                 p=subprocess.run(["icacls",str(target),"/grant","*S-1-1-0:(RX)"],
                                  capture_output=True,timeout=15)
                 self.assertEqual(p.returncode,0,p.stderr)
-                ps=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+                # Independent Windows oracle: serialize the DACL from the file
+                # security descriptor, without loading the PowerShell Security module.
+                import ctypes
+                from ctypes import wintypes as w
+                adv = ctypes.WinDLL("advapi32", use_last_error=True)
+                kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+                get = adv.GetFileSecurityW
+                get.argtypes = [w.LPCWSTR, w.DWORD, ctypes.c_void_p, w.DWORD,
+                                ctypes.POINTER(w.DWORD)]
+                get.restype = w.BOOL
+                convert = adv.ConvertSecurityDescriptorToStringSecurityDescriptorW
+                convert.argtypes = [ctypes.c_void_p, w.DWORD, w.DWORD,
+                                    ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(w.DWORD)]
+                convert.restype = w.BOOL
+                free = kernel.LocalFree
+                free.argtypes = [ctypes.c_void_p]
+                free.restype = ctypes.c_void_p
                 def acl():
-                    return subprocess.check_output([str(ps),"-NoProfile","-NonInteractive","-Command",
-                        "(Get-Acl -LiteralPath $env:NEXO_TEST_ACL).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)"],
-                        env=dict(os.environ,NEXO_TEST_ACL=str(target)),timeout=15).strip()
+                    size = w.DWORD()
+                    get(str(target), 4, None, 0, ctypes.byref(size))
+                    if not 0 < size.value <= 65536:
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    sd = ctypes.create_string_buffer(size.value)
+                    if not get(str(target), 4, sd, size, ctypes.byref(size)):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    result = ctypes.c_void_p()
+                    if not convert(sd, 1, 4, ctypes.byref(result), None):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    try:
+                        return ctypes.wstring_at(result)
+                    finally:
+                        free(result)
             else:
                 target.chmod(0o640)
                 def acl():
