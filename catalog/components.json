@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.11.0",
+        "version": "0.12.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -28,7 +28,8 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Optional native Goal contract, completion and pause boundaries.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
-        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
+        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -1172,7 +1173,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1186,7 +1187,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Git como historial, sin duplicar registros.",
         "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
-        "C09.6b.7: actionable procedure, discriminating decisions and observable acceptance; preserve existing authority and scope."
+        "C09.6b.7: actionable procedure, discriminating decisions and observable acceptance; preserve existing authority and scope.",
+        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",

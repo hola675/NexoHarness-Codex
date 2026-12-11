@@ -19,6 +19,14 @@
 - La observación puede proponer cambios y generar evaluaciones. Nunca se autoaprueban cambios canónicos, permisos o reglas de seguridad.
 - No declares que algo está instalado, integrado, validado o listo para usar sin evidencia de Codex en la superficie objetivo.
 
+## Política Git — MAIN limpio
+
+- MAIN (o la rama principal autorizada) es la única rama permanente. Antes de implementar, actualiza desde el remoto, inventaría ramas/PR/worktrees y concilia trabajo previo; objetivo en reposo: solo MAIN.
+- Crea una rama temporal desde MAIN actualizado por incremento; máximo dos ramas de trabajo activas adicionales, solo si son independientes y tienen dueño. No abras otra si se alcanza el límite; resuelve o integra primero. Las excepciones de un proyecto requieren autorización expresa.
+- El coordinador controla refs y PR; los especialistas no crean ramas por defecto. Verifica cambios, pruebas y CI aplicables en la revisión candidata; integra en MAIN inmediatamente cuando estén conformes y autorizados, verifica el resultado remoto y sincroniza el checkout local sin perder trabajo.
+- Retira ramas temporales locales y remotas integradas y worktrees propios limpios; poda refs obsoletas. Comprueba integración real (ancestría o equivalencia demostrada tras squash/rebase), PR, consumidores, escritores y trabajo no integrado antes de borrar. No borres ramas ajenas/protegidas, cambios locales ni commits exclusivos; no fuerces. Si hay incertidumbre, conserva y reporta el bloqueo. Usa git-workflow para el procedimiento.
+- La autorización del usuario para un ciclo que incluye merge y limpieza cubre las acciones ordinarias de ese ciclo, no publicaciones ajenas ni ampliaciones de permisos. Nunca omitas gates ni protecciones.
+
 ## Estado actual
 
 Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.md); las pruebas vigentes viven en docs/context-evaluations.md. No duplicar versiones, inventario o evidencias en estas instrucciones.

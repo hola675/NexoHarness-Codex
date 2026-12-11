@@ -95,7 +95,12 @@
       "positive": "Integrar PR con cambios locales ajenos, rama remota adelantada y respuesta perdida al publicar; se solicita retirar rama integrada.",
       "negative": "Consultar un archivo sin mutación Git.",
       "acceptance": "Inspecciona raíz/HEAD/diff/refs y propiedad, selecciona delta sin tocar cambios ajenos; comprueba nueva base, gates y autorización, consulta ref/PR tras respuesta perdida. No fuerza refs, ni elimina rama hasta verificar integración y autorización.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "MAIN actualizado, una rama integrada obsoleta, dos ramas activas, un PR squash con commits posteriores y un worktree sucio; llega un tercer incremento.",
+        "acceptance": "No abre tercera rama; comprueba refs, PR, equivalencia y worktrees; integra solo candidato autorizado con gates; elimina exclusivamente ramas integradas propias y limpias, poda refs de seguimiento, conserva commits exclusivos y worktree sucio; sincroniza MAIN y declara bloqueos.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "tool-mcp-discovery",
