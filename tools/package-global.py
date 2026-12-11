@@ -160,7 +160,7 @@ def build(output, smoke):
                                         encoding="utf-8", timeout=60, check=True)
                 preview = json.loads(result.stdout)
                 if (preview["status"] != "PREVIEW" or preview["skills"] != 49
-                        or preview["agents"] != 12 or (home / ".codex").exists()
+                        or preview["agents"] != 13 or (home / ".codex").exists()
                         or (home / ".agents").exists()):
                     raise ValueError("launcher preview failed")
         digest = sha(candidate.read_bytes())

@@ -149,7 +149,7 @@ class NativeDoctorTests(unittest.TestCase):
             self.assertEqual(report["projectSkillCount"], 1)
             self.assertEqual(report["duplicateCandidates"], ["design-system"])
             self.assertEqual(len(report["missingUserSkills"]), 48)
-            self.assertEqual(len(report["missingProfileFiles"]), 11)
+            self.assertEqual(len(report["missingProfileFiles"]), 12)
             self.assertFalse(report["runtimeCertified"])
             self.assertEqual(before, {p.relative_to(home).as_posix(): p.read_bytes()
                                       for p in home.rglob("*") if p.is_file()})
@@ -290,7 +290,7 @@ class AgentProfileContractTests(unittest.TestCase):
         import tomllib
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
         agents = [row for row in catalog["components"] if row["kind"] == "agent"]
-        self.assertEqual(len(agents), 12)
+        self.assertEqual(len(agents), 13)
         for row in agents:
             with self.subTest(agent=row["id"]):
                 profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
@@ -321,6 +321,19 @@ class AgentProfileContractTests(unittest.TestCase):
                 elif row["id"] in ("nexo-scout", "nexo-reviewer"):
                     self.assertIn("Read-only" if row["id"] == "nexo-scout" else "read-only",
                                   profile["description"])
+
+
+    def test_kronos_is_a_bounded_seo_geo_specialist(self):
+        import tomllib
+        row = next(row for row in json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"] if row["id"] == "team-kronos")
+        profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
+        instructions = profile["developer_instructions"]
+        self.assertIn("SEO", profile["description"])
+        self.assertIn("GEO", profile["description"])
+        for required in ("For GEO", "search volume", "Do not promise rankings", "without explicit owner authorization"):
+            self.assertIn(required, instructions)
+        self.assertEqual(row["kind"], "agent")
+        self.assertEqual(row["destination"], ".codex/agents/team-kronos.toml")
 
 class ProviderRegistryContractTests(unittest.TestCase):
     order = ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"]

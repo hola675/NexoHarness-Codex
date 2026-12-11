@@ -741,6 +741,42 @@
       }
     },
     {
+      "id": "team-kronos",
+      "kind": "agent",
+      "status": "included",
+      "source": {
+        "type": "first-party",
+        "repository": "hola675/NexoHarness-Codex",
+        "version": "0.1.0",
+        "commit": null,
+        "license": "PENDING: repository license selection",
+        "originalPath": null
+      },
+      "destination": ".codex/agents/team-kronos.toml",
+      "dependencies": [],
+      "permissions": [
+        "Inherited session permissions; assigned file ownership by coordination instruction"
+      ],
+      "networkAccess": false,
+      "changes": [
+        "First-party Codex specialist for technical SEO, content strategy and GEO; no third-party source or runtime dependency.",
+        "Uses existing skills and tools conditionally; forbids fabricated metrics, spam tactics and unapproved publishing or indexing changes."
+      ],
+      "evidence": {
+        "officialFormatReviewed": "pending",
+        "profileStructureValidation": "pending",
+        "installPreview": "pending",
+        "desktopInvocation": "pending",
+        "vscodeInvocation": "pending",
+        "currentCatalogValidation": "pending",
+        "currentPackageVerification": "pending",
+        "currentVscodeInvocation": "pending",
+        "functionalEquivalence": "pending",
+        "linguisticMigration": "candidate",
+        "operationalGuidance": "candidate"
+      }
+    },
+    {
       "id": "team-routing",
       "kind": "skill",
       "status": "included",
