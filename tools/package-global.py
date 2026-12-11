@@ -110,7 +110,7 @@ def build(output, smoke):
         if row["source"].get("licenseFile") and row["source"]["licenseFile"] not in files:
             raise ValueError("missing component license")
     counts = {kind: sum(row["kind"] == kind for row in catalog) for kind in ("skill", "agent")}
-    if counts != {"skill": 49, "agent": 12}:
+    if counts != {"skill": 49, "agent": 13}:
         raise ValueError("base candidate inventory changed; reconcile before packaging")
     manifest = {"schema": 1, "version": version, "channel": "installation-candidate",
                 "sourceCommit": commit, "counts": counts, "runtimeCertified": False,
