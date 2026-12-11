@@ -314,7 +314,8 @@ def main():
             template = read_source(safe(args.source), "tools/control-center.html", {})
             output = render_html(graph, template)
         else:
-            output = json.dumps(graph, ensure_ascii=False, indent=2)
+            # ASCII JSON is lossless and independent of Windows console code page.
+            output = json.dumps(graph, ensure_ascii=True, indent=2)
         if args.output is None:
             print(output)
         else:
