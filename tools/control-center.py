@@ -13,7 +13,7 @@ import stat
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 MAX_FILE = 4 * 1024 * 1024
 MAX_NODES = 500
 MAX_EDGES = 1500

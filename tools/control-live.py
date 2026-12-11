@@ -8,7 +8,7 @@ import secrets
 import sqlite3
 import time
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 IDLE_SECONDS = 120
 MAX_SECONDS = 3600
 MAX_RESPONSE = 2 * 1024 * 1024
@@ -21,7 +21,7 @@ def render_live(graph, template, auto=False):
     page = center.render_html(graph, template)
     controls = ('<section class="panel" style="margin-bottom:14px"><h2>Sesión local temporal</h2>'
                 '<p>Instantánea de solo lectura. No representa agentes activos.</p>'
-                '<p>Actualización automática cada 15 segundos con pestaña visible; reinicia filtros.</p>'
+                '<p>Refresco automático cada 15 segundos con pestaña visible; conserva la vista y filtros cuando el almacenamiento de sesión está disponible.</p>'
                 '<p><a style="color:#71d5fa" href="?auto=0">Actualización manual</a> · '
                 '<a style="color:#71d5fa" href="?auto=1">Activar refresco automático</a></p>'
                 '<form method="post" action="?auto=0"><button type="submit" name="close" value="yes">Cerrar sesión local</button></form>'
@@ -29,7 +29,9 @@ def render_live(graph, template, auto=False):
     if page.count('<div id="stats" class="stats"></div>') != 1 or page.count("form-action 'none'") != 1:
         raise ValueError("unexpected dashboard template")
     page = page.replace("form-action 'none'", "form-action 'self'")
-    page = page.replace('<div id="stats" class="stats"></div>', controls + '<div id="stats" class="stats"></div>')
+    page = page.replace('<div id="stats" class="stats"></div>', '<div id="stats" class="stats"></div>')
+    # Keep session controls available on every section, outside the summary.
+    page = page.replace('<div id="summary-view">', controls + '<div id="summary-view">')
     if auto:
         page = page.replace("</body>", """<script>
 "use strict";
@@ -66,7 +68,8 @@ class LiveHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type","text/html; charset=utf-8")
         self.send_header("Content-Length",str(len(body)))
         self.send_header("Cache-Control","no-store")
-        self.send_header("Referrer-Policy","no-referrer")
+        # Same-origin form POST must retain Origin. No referrer is sent to external origins.
+        self.send_header("Referrer-Policy","same-origin")
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("X-Frame-Options","DENY")
         self.send_header("Content-Security-Policy","default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
