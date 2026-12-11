@@ -52,12 +52,29 @@ def read_file(root, name):
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
     def identity(s):
         return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+    def cross_identity(s):
+        # CPython Windows path stat may expose birth time as ctime while
+        # handle fstat exposes metadata change time (CPython issue #157671).
+        # Retain ctime comparisons within each API and use shared file identity
+        # and modification data across APIs.
+        if os.name == "nt":
+            return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns,
+                    getattr(s, "st_birthtime_ns", None))
+        return identity(s)
     with os.fdopen(os.open(p, flags), "rb") as stream:
-        if identity(os.fstat(stream.fileno())) != identity(before):
+        opened = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(opened.st_mode) or opened.st_nlink != 1
+                or getattr(opened, "st_file_attributes", 0) & 0x400
+                or cross_identity(opened) != cross_identity(before)):
             raise ValueError("artifact changed; retry after writer closes")
         raw = stream.read(MAX_FILE + 1)
         after = os.fstat(stream.fileno())
-    if len(raw) > MAX_FILE or len(raw) != before.st_size or identity(after) != identity(before) or identity(safe_stat(p)) != identity(before):
+        path_after = safe_stat(p)
+    if (len(raw) > MAX_FILE or len(raw) != before.st_size
+            or after.st_nlink != 1 or path_after.st_nlink != 1
+            or identity(after) != identity(opened)
+            or identity(path_after) != identity(before)
+            or cross_identity(after) != cross_identity(path_after)):
         raise ValueError("artifact changed; retry after writer closes")
     if b"\x00" in raw:
         raise ValueError("binary input is not supported")

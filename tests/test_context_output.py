@@ -58,6 +58,12 @@ class ContextOutputTests(unittest.TestCase):
             start, column = v["next"]["start"], v["next"]["column"]
         self.assertEqual("".join(pieces), text)
 
+    def test_existing_file_rewritten_before_read(self):
+        self.file.write_text("initial\n", encoding="utf-8")
+        self.file.write_text("updated after creation\n", encoding="utf-8")
+        v = self.view(mode="range")
+        self.assertEqual(v["rows"][0]["text"], "updated after creation")
+
     def test_changed_hash_refused(self):
         old = self.view()["sha256"]
         self.file.write_text("changed", encoding="utf-8")
