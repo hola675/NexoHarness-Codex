@@ -94,6 +94,45 @@ class ContextOutputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             M.inspect_output(self.root, {"file": "alias.log"})
 
+    def test_json_exact_pointer_and_number(self):
+        p = self.root / "result.json"
+        p.write_text('{"a/b":{"~key":[12345678901234567890.123456789, true, null]},"other":2}', encoding="utf-8")
+        q = {"file": "result.json", "mode": "json"}
+        root = M.inspect_output(self.root, {**q, "limit": 1})
+        self.assertEqual(root["rows"][0]["pointer"], "/a~1b")
+        self.assertTrue(root["partial"])
+        v = M.inspect_output(self.root, {**q, "pointer": "/a~1b/~0key/0", "sha256": root["sha256"]})
+        self.assertEqual(v["rows"][0]["value"], "12345678901234567890.123456789")
+        self.assertEqual(v["rows"][0]["kind"], "number")
+        for ptr in ("/a~1b/~0key/01", "/a~2b", "/missing"):
+            with self.assertRaises(ValueError):
+                M.inspect_output(self.root, {**q, "pointer": ptr})
+        p.write_text('{"a":1,"a":2}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            M.inspect_output(self.root, q)
+
+    def test_json_bounded_and_paginated(self):
+        p = self.root / "result.json"
+        p.write_text(json.dumps([{"text": "x" * 2000}, 42, False]), encoding="utf-8")
+        q = {"file": "result.json", "mode": "json", "limit": 1, "budget": 1024}
+        v = M.inspect_output(self.root, q)
+        self.assertEqual(v["next"]["start"], 2)
+        self.assertEqual(v["rows"][0]["kind"], "object")
+        v = M.inspect_output(self.root, {**q, "start": 2, "sha256": v["sha256"]})
+        self.assertEqual(v["rows"][0]["value"], "42")
+        self.assertLessEqual(len(M.encoded(v)), 1024)
+
+    def test_diff_navigation_and_exact_recovery(self):
+        p = self.root / "changes.diff"
+        p.write_text("diff --git a/a b/b\nrename from a\nrename to b\n@@ -1 +1 @@\n-old\n+new\ndiff --git a/c b/c\nGIT binary patch\nliteral 3\n", encoding="utf-8")
+        q = {"file": "changes.diff", "mode": "diff"}
+        v = M.inspect_output(self.root, {**q, "limit": 4})
+        self.assertEqual([r["line"] for r in v["rows"]], [1, 2, 3, 4])
+        tail = M.inspect_output(self.root, {**q, "start": v["next"]["start"], "sha256": v["sha256"]})
+        self.assertEqual([r["line"] for r in tail["rows"]], [7, 8])
+        exact = M.inspect_output(self.root, {**q, "mode": "range", "start": 5, "limit": 2, "sha256": v["sha256"]})
+        self.assertEqual([r["text"] for r in exact["rows"]], ["-old", "+new"])
+
     def test_cli(self):
         p = subprocess.run([sys.executable, "-B", str(SCRIPT), "--root", str(self.root), "view", "build.log"],
                            capture_output=True, timeout=10)

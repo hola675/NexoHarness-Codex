@@ -122,7 +122,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -140,7 +140,8 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
         "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
-        "Optional local bounded output views and native-first selection; recover exact evidence, preserve status, compare bytes separately from token/usage metrics."
+        "Optional local bounded output views and native-first selection; recover exact evidence, preserve status, compare bytes separately from token/usage metrics.",
+        "V1-A: JSON Pointer and recoverable patch header views, exact numeric lexemes, native fallback."
       ],
       "evidence": {
         "localValidation": "passed",

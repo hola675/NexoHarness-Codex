@@ -3,7 +3,7 @@ name: context-budget
 description: "Bound context, reads and large logs without losing facts or evidence; not product performance."
 ---
 
-<!-- Version 0.7.0 | 2026-12-09 -->
+<!-- Version 0.8.0 | 2026-12-09 -->
 
 # Context budget and fidelity
 
@@ -29,3 +29,5 @@ Acceptance: decision can be made from preserved facts with traceable sources, ma
 ## Local output views (optional)
 
 For verbose, authorized non-sensitive command results, first use native concise flags or selective output. If a complete UTF-8 log already exists in a dedicated approved artifact directory, use the optional first-party context-output CLI or its single inspect_output MCP tool when actually available. Do not pass the entire log through the model to compress it. The tool reads only named flat artifacts, does not execute commands, and returns a bounded preview, literal match or exact range with SHA-256 and omitted-line metadata. Preview error markers are heuristic; recover all material diagnostics and context with the pinned hash and range/column cursor, or use original native evidence. A preview is never proof of command success; preserve exit status separately and do not rerun a mutation for output. No credentials, private histories or sensitive raw logs in the artifact directory. No auto capture, proxy, hook, index or forced filtering. Use direct/native fallback if optional tool absent. Compare output bytes, quality and available model usage separately; no quota claim from byte reduction.
+
+Structured output: use JSON Pointer for exact selected values and bounded child descriptors (number lexemes preserved); use diff mode only for header navigation, never as a complete patch review. Recover material values/lines from original with SHA-256, use native Git to verify actual changes. No additional MCP tool schema, no arbitrary execution. Choose a narrow query before reading raw content.
