@@ -1,6 +1,10 @@
 # Instalación, distribución y operación
 
-## V1-E — 1.0.0-rc.2 (candidato)
+## V1-E — 1.0.0-rc.3 (candidato de compatibilidad MCP)
+
+Actualizar solo desde CI aprobada de MAIN. RC2 instalada e íntegra; ambos MCP habilitados, cuatro backups SHA-256/ACL PASS, ambas bases intactas. Codex descubre ambas herramientas, pero las llamadas nativas resultaron rechazadas. JSON-RPC directo Windows/Python 3.15.2: ambas llamadas básicas PASS; con `_meta`, Context PASS y Learning FAIL. RC3 acepta metadatos válidos MCP 2025-11-25 y añade códigos de rechazo fijos, sin datos privados. La causa de Context en Codex sigue sin confirmar. No repetir registro, activación, migración o instalación desde cero; conservar ACL y no habilitar drafts ni captura. Validar nuevamente la ejecución nativa tras actualizar.
+
+## V1-E — 1.0.0-rc.2 (referencia)
 
 Actualizar únicamente desde CI aprobada de MAIN. No repetir la migración Learning v4. Los nuevos respaldos MCP/hooks y temporales se guardan en `nexo-harness/recovery/configuration`; se verifica ACL de directorio y archivo antes de escribir bytes. Windows usa ReplaceFileW sin ignorar errores de combinación de DACL; POSIX conserva modo del destino. Los journals anteriores siguen siendo reconocidos. Si la ACL no se puede verificar, detenerse; no ampliar permisos globales. Los respaldos SQLite también verifican ACL de destino. Con Python Windows anterior a 3.13, preparar directorios privados explícitamente si la creación no genera ACL restrictiva; no relajar el control. No mover ni borrar respaldos anteriores. El CMD admite consultas directas `mcp status`, `hooks status`, `capture capture-status`, `recovery status` y `doctor --check-databases`; cambios avanzados mediante gestor Python. Instalar código no activa MCP/hooks ni certifica ejecución nativa.
 
