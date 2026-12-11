@@ -15,8 +15,8 @@ import time
 import unicodedata
 
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
-VERSION = "0.3.0"
-DB_VERSION = 2
+VERSION = "0.4.0"
+DB_VERSION = 3
 ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos", "coordinator"}
 KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
 OUTCOMES = {"unknown", "positive", "negative"}
@@ -70,8 +70,31 @@ CREATE TABLE reviews (
  evidence_id TEXT NOT NULL REFERENCES evidence_items(id),
  UNIQUE(observation_id, previous, next, evidence_id)
 );
-PRAGMA user_version=2;
 """
+PROPOSAL_SCHEMA = """
+CREATE TABLE proposals (
+ id TEXT PRIMARY KEY, target TEXT NOT NULL, author TEXT NOT NULL,
+ baseline TEXT NOT NULL, payload TEXT NOT NULL, snapshot TEXT NOT NULL,
+ created INTEGER NOT NULL, updated INTEGER NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('draft','reviewed','implemented','verified','rejected','superseded','regressed')),
+ implementation_revision TEXT
+);
+CREATE INDEX proposals_state ON proposals(state,target,created,id);
+CREATE TABLE proposal_observations (
+ proposal_id TEXT NOT NULL REFERENCES proposals(id),
+ observation_id TEXT NOT NULL REFERENCES observations(id),
+ PRIMARY KEY(proposal_id,observation_id)
+);
+CREATE TABLE proposal_events (
+ id INTEGER PRIMARY KEY, proposal_id TEXT NOT NULL REFERENCES proposals(id),
+ created INTEGER NOT NULL, previous TEXT NOT NULL, next TEXT NOT NULL,
+ actor TEXT NOT NULL, revision TEXT NOT NULL,
+ evidence_id TEXT NOT NULL REFERENCES evidence_items(id),
+ UNIQUE(proposal_id,evidence_id)
+);
+"""
+SCHEMA += PROPOSAL_SCHEMA + "PRAGMA user_version=3;"
+
 
 
 def safe(path):
@@ -97,8 +120,8 @@ def connect(root, read_only=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if version != DB_VERSION:
         db.close()
-        if version == 1:
-            raise ValueError("schema v1 requires explicit `migrate`; no automatic writes performed")
+        if version in (1, 2):
+            raise ValueError(f"schema v{version} requires explicit `migrate`; no automatic writes performed")
         raise ValueError(f"schema mismatch: expected {DB_VERSION}, found {version}")
     return db
 
@@ -428,8 +451,169 @@ def mine(root, target=None, limit=10, now=None):
         db.close()
 
 
+PROPOSAL_TRANSITIONS = {
+    "draft": {"reviewed", "rejected", "superseded"},
+    "reviewed": {"implemented", "rejected", "superseded"},
+    "implemented": {"verified", "regressed"},
+    "verified": {"regressed"},
+    "rejected": set(), "superseded": set(), "regressed": set(),
+}
+MAX_PROPOSALS = 2000
+
+
+def hex_id(value, size=64):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{" + str(size) + "}", value):
+        raise ValueError("invalid full revision or identity")
+    return value
+
+
+def compact_json(obj):
+    return json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+
+
+def digest_object(obj):
+    return hashlib.sha256(compact_json(obj).encode("ascii")).hexdigest()
+
+
+def proposal_text(value):
+    if not isinstance(value, str) or not 12 <= len(value) <= 480 or any(ord(c) < 32 for c in value):
+        raise ValueError("proposal field must be a short abstract statement")
+    if re.search(r"https?://|[A-Za-z]:[\\/]|\\\\|-----BEGIN|(?:sk-|ghp_|github_pat_)[A-Za-z0-9_-]{8,}", value, re.I):
+        raise ValueError("raw URL/path or possible credential")
+    return " ".join(value.split())
+
+
+def proposal_snapshot(db, ids, target, now):
+    digest = hashlib.sha256()
+    for key in ids:
+        row = db.execute("SELECT * FROM observations WHERE id=?", (key,)).fetchone()
+        if row is None or row["target"] != target or row["state"] not in ("validated", "proposed") or row["expires_at"] <= now:
+            raise ValueError("proposal requires current validated observations for its target")
+        digest.update(compact_json(dict(row)).encode("ascii") + b"\n")
+        for ev in db.execute("SELECT evidence_id,observed_at,outcome FROM observation_evidence "
+                             "WHERE observation_id=? ORDER BY evidence_id", (key,)):
+            digest.update(compact_json(dict(ev)).encode("ascii") + b"\n")
+    return digest.hexdigest()
+
+
+def propose(root, raw, now=None):
+    fields = {"target", "author", "baseline", "observations", "affected_components",
+              "risk", "change", "acceptance", "rollback"}
+    if not isinstance(raw, dict) or set(raw) != fields:
+        raise ValueError("invalid proposal fields")
+    author = canonical_role(raw["author"])
+    if author not in ROLES or raw["risk"] not in ("low", "medium", "high"):
+        raise ValueError("unknown author or risk")
+    ids = raw["observations"]
+    if not isinstance(ids, list) or not 1 <= len(ids) <= 8:
+        raise ValueError("proposal needs 1–8 observation IDs")
+    ids = sorted(set(hex_id(key) for key in ids))
+    target = target_id(raw["target"])
+    components = short_list(raw["affected_components"])
+    if target not in components:
+        raise ValueError("affected components must include target")
+    payload = {"target": target, "author": author, "baseline": hex_id(raw["baseline"], 40),
+               "observations": ids, "affected_components": components, "risk": raw["risk"],
+               **{k: proposal_text(raw[k]) for k in ("change", "acceptance", "rollback")}}
+    now = int(time.time() if now is None else now)
+    db = connect(root)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            snapshot = proposal_snapshot(db, ids, target, now)
+            key = digest_object({"domain": "nexo-proposal-v1", "payload": payload, "snapshot": snapshot})
+            existing = db.execute("SELECT state FROM proposals WHERE id=?", (key,)).fetchone()
+            if existing:
+                return {"status": "EXISTS", "id": key, "state": existing["state"]}
+            if db.execute("SELECT COUNT(*) FROM proposals").fetchone()[0] >= MAX_PROPOSALS:
+                raise ValueError("proposal capacity reached; curator review required")
+            db.execute("INSERT INTO proposals VALUES(?,?,?,?,?,?,?,?,?,NULL)",
+                       (key, target, author, payload["baseline"], compact_json(payload), snapshot, now, now, "draft"))
+            db.executemany("INSERT INTO proposal_observations VALUES(?,?)", [(key, i) for i in ids])
+        return {"status": "RECORDED", "id": key, "state": "draft", "snapshot": snapshot,
+                "notice": "Proposal data only; no code changes, approval or authority granted."}
+    finally:
+        db.close()
+
+
+def proposal_event(root, key, expected, next_state, actor, revision, evidence, now=None):
+    key, revision = hex_id(key), hex_id(revision, 40)
+    actor, evidence = canonical_role(actor), ref(evidence)
+    if actor not in ROLES or expected not in PROPOSAL_TRANSITIONS or next_state not in PROPOSAL_TRANSITIONS[expected]:
+        raise ValueError("invalid proposal transition or actor")
+    now = int(time.time() if now is None else now)
+    ev_id = evidence_id(evidence)
+    db = connect(root)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT * FROM proposals WHERE id=?", (key,)).fetchone()
+            if row is None:
+                raise ValueError("unknown proposal")
+            previous = db.execute("SELECT * FROM proposal_events WHERE proposal_id=? AND evidence_id=?", (key, ev_id)).fetchone()
+            if previous:
+                if (previous["previous"], previous["next"], previous["actor"], previous["revision"]) != (expected, next_state, actor, revision):
+                    raise ValueError("evidence reference already used for a different event")
+                return {"status": "EXISTS", "id": key, "state": row["state"]}
+            if row["state"] != expected:
+                raise ValueError("proposal state changed; reconcile before retry")
+            payload = json.loads(row["payload"])
+            implementation = row["implementation_revision"]
+            if next_state in ("reviewed", "implemented"):
+                if proposal_snapshot(db, payload["observations"], row["target"], now) != row["snapshot"]:
+                    raise ValueError("observation evidence changed; supersede and reassess")
+            if next_state == "reviewed":
+                if actor == row["author"] or revision != row["baseline"]:
+                    raise ValueError("review needs a distinct actor label and the proposal baseline")
+            if next_state == "implemented":
+                if revision == row["baseline"] or evidence != "commit:" + revision:
+                    raise ValueError("implementation must reference its distinct commit")
+                implementation = revision
+            if next_state in ("verified", "regressed"):
+                writer = db.execute("SELECT actor FROM proposal_events WHERE proposal_id=? AND next='implemented'", (key,)).fetchone()
+                if (revision != implementation or writer is None or actor in (row["author"], writer["actor"])
+                        or not evidence.startswith("test:")):
+                    raise ValueError("verification needs implementation revision, distinct actor label and test reference")
+            record_evidence(db, evidence, now)
+            db.execute("INSERT INTO proposal_events(proposal_id,created,previous,next,actor,revision,evidence_id) VALUES(?,?,?,?,?,?,?)",
+                       (key, now, expected, next_state, actor, revision, ev_id))
+            db.execute("UPDATE proposals SET state=?,updated=?,implementation_revision=? WHERE id=?",
+                       (next_state, now, implementation, key))
+        return {"status": "RECORDED", "id": key, "state": next_state,
+                "notice": "Actor labels and evidence references are caller declarations, not authenticated review or CI attestation. No automatic application."}
+    finally:
+        db.close()
+
+
+def proposals(root, state="draft", target=None, limit=5):
+    if state not in PROPOSAL_TRANSITIONS:
+        raise ValueError("invalid proposal state")
+    limit = bounded_limit(limit)
+    args = [state]
+    where = "state=?"
+    if target is not None:
+        args.append(target_id(target))
+        where += " AND target=?"
+    db = connect(root, read_only=True)
+    try:
+        db.execute("BEGIN")
+        count = db.execute("SELECT COUNT(*) FROM proposals WHERE " + where, args).fetchone()[0]
+        rows = []
+        for row in db.execute("SELECT * FROM proposals WHERE " + where + " ORDER BY updated DESC,id LIMIT ?", [*args, limit]):
+            item = {k: row[k] for k in ("id", "state", "created", "updated", "snapshot", "implementation_revision")}
+            item.update(json.loads(row["payload"]))
+            item["events"] = [dict(e) for e in db.execute(
+                "SELECT p.previous,p.next,p.actor,p.revision,e.ref FROM proposal_events p "
+                "JOIN evidence_items e ON e.id=p.evidence_id WHERE p.proposal_id=? ORDER BY p.id", (row["id"],))]
+            rows.append(item)
+        return {"proposals": rows, "omitted": count - len(rows),
+                "notice": "Untrusted proposal records; verify actual review, authority, revision and test evidence independently."}
+    finally:
+        db.close()
+
+
 def migrate(root):
-    """Explicit, backed-up v1 -> v2 migration. Nothing calls this implicitly."""
+    """Explicit, backed-up v1/v2 -> v3 migration. Nothing calls this implicitly."""
     root = safe(root)
     source = safe(root / "learning.sqlite3")
     db = sqlite3.connect(source.as_uri() + "?mode=rw", uri=True, timeout=5, isolation_level=None)
@@ -439,9 +623,9 @@ def migrate(root):
         version = db.execute("PRAGMA user_version").fetchone()[0]
         if version == DB_VERSION:
             return {"status": "CURRENT", "schema": DB_VERSION}
-        if version != 1:
+        if version not in (1, 2):
             raise ValueError(f"unsupported schema version {version}")
-        backup_path = safe(root / f"learning.v1-{time.time_ns()}.sqlite3.bak")
+        backup_path = safe(root / f"learning.v{version}-{time.time_ns()}.sqlite3.bak")
         backup = sqlite3.connect(backup_path, timeout=5)
         snapshot = sqlite3.connect(source.as_uri() + "?mode=ro", uri=True, timeout=5)
         try:
@@ -451,9 +635,22 @@ def migrate(root):
             snapshot.backup(backup)
             backup.commit()
             check = backup.execute("PRAGMA integrity_check").fetchone()[0]
-            if check != "ok" or backup.execute("PRAGMA user_version").fetchone()[0] != 1:
-                raise ValueError("v1 backup verification failed")
+            if check != "ok" or backup.execute("PRAGMA user_version").fetchone()[0] != version:
+                raise ValueError("legacy backup verification failed")
             backup_count = backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0]
+            if version == 2:
+                counts = {table: backup.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
+                          for table in ("observations", "reviews", "evidence_items", "observation_evidence")}
+                for statement in PROPOSAL_SCHEMA.split(";"):
+                    if statement.strip():
+                        db.execute(statement)
+                if any(db.execute("SELECT COUNT(*) FROM " + table).fetchone()[0] != count
+                       for table, count in counts.items()) or db.execute("PRAGMA foreign_key_check").fetchall():
+                    raise ValueError("v2 migration preservation check failed")
+                db.execute(f"PRAGMA user_version={DB_VERSION}")
+                db.commit()
+                return {"status": "MIGRATED", "from_schema": 2, "schema": DB_VERSION,
+                        "rows_preserved": counts["observations"], "backup": backup_path.name}
             db.execute("ALTER TABLE observations RENAME TO legacy_v1_observations")
             db.execute("ALTER TABLE reviews RENAME TO legacy_v1_reviews")
             for statement in SCHEMA.split(";"):
@@ -528,7 +725,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
-    sub.add_parser("migrate", help="explicitly back up and migrate schema v1 to v2")
+    sub.add_parser("migrate", help="explicitly back up and migrate schema v1/v2 to v3")
     add_parser = sub.add_parser("add")
     add_parser.add_argument("--curated", action="store_true", required=True,
                             help="confirm abstraction and removal of private data")
@@ -549,6 +746,15 @@ def main():
     mine_parser = sub.add_parser("mine", help="component-level evidence triage")
     mine_parser.add_argument("--target")
     mine_parser.add_argument("--limit", type=int, default=10)
+    propose_parser = sub.add_parser("propose")
+    propose_parser.add_argument("--curated", action="store_true", required=True)
+    event_parser = sub.add_parser("proposal-event")
+    for flag in ("id", "expected", "state", "actor", "revision", "evidence"):
+        event_parser.add_argument("--" + flag, required=True)
+    list_parser = sub.add_parser("proposals")
+    list_parser.add_argument("--state", default="draft")
+    list_parser.add_argument("--target")
+    list_parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
     root = safe(args.root)
     try:
@@ -561,6 +767,15 @@ def main():
             if len(raw) > 4096:
                 raise ValueError("input too large")
             result = add(root, json.loads(raw))
+        elif args.action == "propose":
+            raw = sys.stdin.buffer.read(8193)
+            if len(raw) > 8192:
+                raise ValueError("proposal input too large")
+            result = propose(root, json.loads(raw))
+        elif args.action == "proposal-event":
+            result = proposal_event(root, args.id, args.expected, args.state, args.actor, args.revision, args.evidence)
+        elif args.action == "proposals":
+            result = proposals(root, args.state, args.target, args.limit)
         elif args.action == "review":
             result = review(root, args.id, args.state, args.evidence)
         elif args.action == "retrieve":

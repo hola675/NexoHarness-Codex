@@ -78,7 +78,7 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(m.migrate(self.root)["status"], "MIGRATED")
         db = sqlite3.connect(self.root / "learning.sqlite3")
         try:
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
             self.assertEqual(db.execute("SELECT role FROM observations WHERE target='seo-audit'").fetchall(), [("kronos",)])
             self.assertEqual(db.execute("SELECT COUNT(*) FROM observations WHERE role='kronos' AND target='seo-audit'").fetchone()[0], 1)
             self.assertEqual(db.execute("SELECT role FROM legacy_v1_observations WHERE id='kronos-v1'").fetchone()[0], "Team-Kronos")
@@ -193,6 +193,65 @@ class LearningTests(unittest.TestCase):
         finally:
             db.close()
 
+    def proposal_fixture(self):
+        obs = m.add(self.root, self.obj, now=1000)["id"]
+        m.review(self.root, obs, "validated", "test:validate", now=1001)
+        return {"target": self.obj["target"], "author": "coordinator", "baseline": "a" * 40,
+                "observations": [obs], "affected_components": [self.obj["target"], "doctor"],
+                "risk": "medium", "change": "Normalize the documented exit status interpretation.",
+                "acceptance": "Preserve successful and failed exit status fixtures.",
+                "rollback": "Revert the isolated change if regression is observed."}
+
+    def test_proposal_lifecycle_and_idempotent_events(self):
+        raw = self.proposal_fixture()
+        key = m.propose(self.root, raw, now=1002)["id"]
+        self.assertEqual(m.propose(self.root, raw, now=1003)["status"], "EXISTS")
+        event = lambda expected, state, actor, rev, ev: m.proposal_event(self.root, key, expected, state, actor, rev, ev, now=1004)
+        with self.assertRaises(ValueError):
+            event("draft", "reviewed", "coordinator", "a" * 40, "test:self")
+        event("draft", "reviewed", "veritas", "a" * 40, "test:review")
+        event("reviewed", "implemented", "forja", "b" * 40, "commit:" + "b" * 40)
+        with self.assertRaises(ValueError):
+            event("implemented", "verified", "forja", "b" * 40, "test:self")
+        with self.assertRaises(ValueError):
+            event("implemented", "verified", "veritas", "c" * 40, "test:wrong-rev")
+        event("implemented", "verified", "veritas", "b" * 40, "test:regression-check")
+        self.assertEqual(event("implemented", "verified", "veritas", "b" * 40, "test:regression-check")["status"], "EXISTS")
+        event("verified", "regressed", "bastion", "b" * 40, "test:later-regression")
+        rows = m.proposals(self.root, state="regressed")["proposals"]
+        self.assertEqual(len(rows[0]["events"]), 4)
+        self.assertEqual(rows[0]["implementation_revision"], "b" * 40)
+
+    def test_proposal_blocks_stale_or_unvalidated_evidence(self):
+        raw = self.proposal_fixture()
+        key = m.propose(self.root, raw, now=1002)["id"]
+        m.add(self.root, dict(self.obj, evidence="test:new-negative", outcome="negative"), now=1003)
+        with self.assertRaisesRegex(ValueError, "evidence changed"):
+            m.proposal_event(self.root, key, "draft", "reviewed", "veritas", "a" * 40, "test:review", now=1004)
+        m.proposal_event(self.root, key, "draft", "superseded", "coordinator", "a" * 40, "decision:supersede", now=1004)
+        self.assertNotEqual(m.propose(self.root, raw, now=1005)["id"], key)
+        with self.assertRaises(ValueError):
+            m.propose(self.root, dict(raw, target="different"), now=1005)
+
+    def test_v2_migration_preserves_existing_observations(self):
+        key = m.add(self.root, self.obj)["id"]
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        db.executescript("DROP TABLE proposal_events; DROP TABLE proposal_observations; DROP TABLE proposals; PRAGMA user_version=2;")
+        db.close()
+        with self.assertRaisesRegex(ValueError, "explicit `migrate`"):
+            m.mine(self.root)
+        result = m.migrate(self.root)
+        self.assertEqual(result["from_schema"], 2)
+        self.assertEqual(result["schema"], 3)
+        self.assertEqual(m.report(self.root)["observations"][0]["id"], key)
+        self.assertEqual(m.proposals(self.root)["proposals"], [])
+        backup = sqlite3.connect(self.root / result["backup"])
+        try:
+            self.assertEqual(backup.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(backup.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+        finally:
+            backup.close()
+
     def make_v1(self):
         shutil.rmtree(self.root)
         self.root.mkdir(mode=0o700)
@@ -229,7 +288,7 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 2)
         backup.close()
         db = sqlite3.connect(self.root / "learning.sqlite3")
-        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 2)
+        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM legacy_v1_observations").fetchone()[0], 2)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM observation_evidence").fetchone()[0], 2)
