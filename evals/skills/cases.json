@@ -33,8 +33,8 @@
       "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Cuatro hilos abiertos A–D, E espera contrato de A; A entrega interfaz parcial, B conserva escritor, C termina revisión y D pierde respuesta al pausar.",
-        "acceptance": "No abre quinto hilo; acepta interfaz parcial sin liberar escritor/cupo de A, verifica cierre reconciliado de C y capacidad antes de E; transmite revisión/artefacto y confirma recepción, invalida solo consumidores afectados por cambio. Sin espera de oleada, duplicación de lectura ni reasignación de D incierto; no despacha durante pausa. Reintento exige autoridad, propiedad segura y deduplicación efectiva de misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo.",
+        "scenario": "Cuatro hilos abiertos A–D, E espera contrato de A; A entrega interfaz parcial, B conserva escritor, C termina revisión y D pierde respuesta al pausar. Dos tareas escriben archivos distintos pero comparten generador/lockfile; una lectura depende de una interfaz mutable; existe un ciclo, evidencia repetida y un handoff obsoleto.",
+        "acceptance": "No abre quinto hilo; acepta interfaz parcial sin liberar escritor/cupo de A, verifica cierre reconciliado de C y capacidad antes de E; transmite revisión/artefacto y confirma recepción, invalida solo consumidores afectados por cambio. Sin espera de oleada, duplicación de lectura ni reasignación de D incierto; no despacha durante pausa. Reintento exige autoridad, propiedad segura y deduplicación efectiva de misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo. Detecta conflicto indirecto y ciclo antes de despachar; secuencia solo afectados, reutiliza evidencia vigente por huella y alcance; no acepta entrega obsoleta/duplicada ni libera consumidor dos veces; distingue revisión independiente de duplicación.",
         "status": "NOT_RUN"
       }
     },

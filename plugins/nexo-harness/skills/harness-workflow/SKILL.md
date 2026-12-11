@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Coordinate multistep engineering work through implementation and verification; not simple edits."
 ---
 
-<!-- Version 0.14.0 | 2026-12-09 -->
+<!-- Version 0.15.0 | 2026-12-09 -->
 
 # Engineering workflow
 
@@ -19,13 +19,13 @@ Do not expand scope, permissions, costs or external actions. Global configuratio
 
 ## Git integration boundary
 
-For an implementation increment in Git, use git-workflow: reuse the one canonical checkout for the project; never clone per phase or specialist. Keep all agents in the shared workspace with exclusive resources; extra worktree requires explicit authorized isolation and safe retirement. After integration verify local MAIN equals remote MAIN, reconcile and retire only owned redundant copies with no unique data or consumers.  start from synchronized MAIN, reconcile prior branches and use one temporary branch normally (maximum two active beyond MAIN). Lead owns refs and PRs; after verified authorized acceptance, merge promptly, verify remote MAIN, sync and retire verified integrated branches/worktrees safely before the next cycle. Do not leave completed work scattered or create a third active branch; preserve unresolved/unowned work and report blockers. Read-only work needs no branch.
+For an implementation increment in Git, use git-workflow: reuse the one canonical checkout, start from synchronized MAIN, reconcile prior branches and use one temporary branch normally (maximum two active beyond MAIN). Agents share the workspace with exclusive resources; extra worktree requires explicit authorized isolation and safe retirement. After integration verify local MAIN equals remote MAIN and retire only owned redundant copies without unique data or consumers. Lead owns refs and PRs; after verified authorized acceptance, merge promptly, verify remote MAIN, sync and retire verified integrated branches/worktrees safely before the next cycle. Do not leave completed work scattered or create a third active branch; preserve unresolved/unowned work and report blockers. Read-only work needs no branch.
 
 ## Choose and execute the next increment
 
 Use the requested outcome, acceptance criteria, current revision and applicable project instructions as inputs. Separate already verified work, ready work, dependent work and material blockers. For a known small task, act directly; for an unfamiliar system, recover only the missing project facts; for a multi-step objective, use the existing native plan if available. Do not turn a clear request into a new planning phase.
 
-For each increment identify the smallest complete effect, affected consumers, write resources and observable check. Choose direct execution when coordination would cost more than it saves; delegate independent outcomes when actual native capacity and separable resources exist. Route a cross-specialty contract to its owner before dependent implementation. A specialist return is input to integration, not automatic acceptance.
+For each increment identify the smallest complete effect, affected consumers, write resources and observable check. Choose direct execution when coordination would cost more than it saves; delegate independent outcomes when actual native capacity and separable resources exist. Route a cross-specialty contract to its owner before dependent implementation. For material parallel work, check the native task graph for missing/cyclic prerequisites and direct/indirect resource conflicts before dispatch. Use team-coordination for single-producer evidence reuse, versioned handoffs and readiness-based scheduling. Review requirement compliance before technical quality for material risk; combine independent checks where appropriate. A specialist return is input to integration, not automatic acceptance.
 
 Before changing a resource, verify ownership/current state and actual authority. Implement and check the promised effect; a failed check triggers focused diagnosis and correction, not wider unrelated work. If a necessary tool or target is absent, mark that criterion blocked and complete other authorized increments. Stop expanding once the requested outcome and required gates are satisfied; do not continue inventing improvements.
 

@@ -105,6 +105,22 @@ class ParallelCoordinationContractTests(unittest.TestCase):
         self.assertEqual(case["specialized"]["status"], "NOT_RUN")
         self.assertIn("No abre quinto hilo", case["specialized"]["acceptance"])
 
+class PreventiveCoordinationContractTests(unittest.TestCase):
+    def test_graph_footprint_evidence_and_handoff_policy(self):
+        coord = (ROOT / "plugins/nexo-harness/skills/team-coordination/SKILL.md").read_text(encoding="utf-8")
+        global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        for token in ("dependency cycles", "Read/read can share", "Single producer for reusable evidence",
+                      "duplicate/stale handoffs", "No deadline/lease expiry", "distinct oracle"):
+            self.assertIn(token, coord)
+        for token in ("read/write/effect footprints", "one producer per matching evidence key",
+                      "Stale/duplicate handoffs"):
+            self.assertIn(token, global_policy)
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        case = next(row for row in matrix["cases"] if row["skill"] == "team-coordination")
+        self.assertIn("conflicto indirecto y ciclo", case["specialized"]["acceptance"])
+        self.assertIn("no acepta entrega obsoleta/duplicada", case["specialized"]["acceptance"])
+        self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+
 class MigratedSkillContractTests(unittest.TestCase):
     def test_migrated_skill_metadata_and_support_links(self):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
