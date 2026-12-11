@@ -16,6 +16,8 @@
 - Prefiere capacidades locales, gratuitas y de menor privilegio; verifica disponibilidad, licencia, permisos y coste del servicio antes de integrarlas.
 - Optimiza contexto mediante carga bajo demanda, herramientas acotadas y salidas pequeñas; mide fidelidad además del ahorro de tokens.
 - Los subagentes solo reciben tareas acotadas e independientes; quien coordina integra y verifica.
+- Investigación transversal: antes de construir o evolucionar un sistema, identifica la brecha, estudia fuentes primarias y alternativas pertinentes (algoritmos, arquitectura, datos, código, procesos, seguridad, herramientas e infraestructura), busca contraevidencia, fija procedencia/licencia y decide conservar, adaptar o crear una solución propia. Profundiza cuando el impacto o incertidumbre lo justifique; evita ciclos de búsqueda sin valor.
+- Minería: usa únicamente datos, métricas, logs, Git y artefactos autorizados, acotados y pertinentes; conserva contexto, identidades y contradicciones, abstrae conocimiento sin transcripciones ni secretos. No escanees credenciales, historiales privados o proyectos ajenos. Distingue indicio, patrón y causa; no autoapruebes cambios ni manipules evaluadores. Usa los mecanismos existentes de investigación y aprendizaje.
 - La observación puede proponer cambios y generar evaluaciones. Nunca se autoaprueban cambios canónicos, permisos o reglas de seguridad.
 - No declares que algo está instalado, integrado, validado o listo para usar sin evidencia de Codex en la superficie objetivo.
 

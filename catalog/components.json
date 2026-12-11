@@ -597,7 +597,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -612,7 +612,8 @@
         "Original Codex profile derived from the responsibilities described in hola675/Kilo-Global-Harness team/agents/README.md; no verbatim import or runtime dependency.",
         "VS Code discovery and invocation pending.",
         "C09.2: compact technical English; original role, write boundaries, native profile keys and permissions preserved. Generic read-only profiles remain read-only by instruction.",
-        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority."
+        "C09.6a: role mission, actionable procedure, conditional skill routing and observable acceptance; no new authority.",
+        "V1-B: cross-layer deep research, authorized evidence mining and bounded original system evolution; no authority expansion."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -2228,7 +2229,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2243,7 +2244,8 @@
         "Original selective adaptation of team/skills/technical-documentation/references/research-documentation-intelligence.md; source blob 9ffd0fa35c2c2e94dd173b5f1217249af20f3c78. Functional equivalence not established.",
         "C09.3e: compact technical English; retain research provenance, factual accuracy, localization, uncertainty, privacy, authorization and canonical documentation; reference translation deferred to C09.5.",
         "C09.5e: reference 0.2.0 adapted to STE; retain evidence provenance, normative scope, licensing, native tool distinctions, localization, Spanish output, uncertain states and authorization.",
-        "C09.6b.5: decision-oriented research or actionable editorial workflow with source verification, observable acceptance and strengthened existing scenario; no new authority or duplicated knowledge."
+        "C09.6b.5: decision-oriented research or actionable editorial workflow with source verification, observable acceptance and strengthened existing scenario; no new authority or duplicated knowledge.",
+        "V1-B: cross-layer deep research, authorized evidence mining and bounded original system evolution; no authority expansion."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
@@ -2472,7 +2474,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2486,7 +2488,8 @@
         "Procedimiento autónomo para Codex; referencias profundas y equivalencia funcional pendientes de evaluación individual.",
         "C07.6: Síntesis sin informes paralelos.",
         "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
-        "C09.6b.8: actionable cognitive procedure, bounded evidence and observable acceptance; preserve existing authority and scope."
+        "C09.6b.8: actionable cognitive procedure, bounded evidence and observable acceptance; preserve existing authority and scope.",
+        "V1-B: cross-layer deep research, authorized evidence mining and bounded original system evolution; no authority expansion."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
