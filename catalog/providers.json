@@ -2632,7 +2632,7 @@
       }
     ],
     "policy": "Prefer direct UI/native numeric evidence, then explicitly selected synthetic session metadata, then minimal opt-in hook only for a demonstrated measurement gap. Never ingest full history, auth, prompts, tool output, response text or secrets; no remote collector, config changes, hooks or additional services in discovery. Numeric counters must be attributed to their actual scope; cached/reasoning subsets not added again, cumulative totals not summed, unavailable values null, not billing.",
-    "next": "C10.4d.3 design and offline fixture prototype, no global hooks or installation until reviewed and tested. Native hook trust required; global user hooks may run even in untrusted projects, so explicit scope/opt-in and local deny/exclude controls required.",
+    "next": "V1-D3 explicit user hook registration candidate; native trust, shell compatibility and synthetic event acceptance V1-E; no real activation.",
     "localValidation": {
       "date": "2026-12-10",
       "source": "User-supplied C10.4d.2 report, not independently inspected",
@@ -2651,10 +2651,10 @@
       "scope": "One optional user-global addon for official VS Code Codex extension; not per-project and not required by CORE",
       "root": "CODEX_HOME/nexo-harness/addons/observability",
       "proposedFiles": [
-        "collector.py",
-        "metrics.sqlite3",
-        "settings.json",
-        "installed.json"
+        "runtime/tools/observability-collector.py",
+        "addons/observability/metrics.sqlite3",
+        "addons/observability/settings.json",
+        "addons/observability/installed.json"
       ],
       "configuration": "User hook layer CODEX_HOME/hooks.json only after explicit authorization, preflight and native trust review; preserve existing definitions and managed requirements, no project hooks or modifications to model/Auto Approve. If another hook source conflicts or native review unavailable, stop; no bypass.",
       "initialEvents": [
@@ -2677,7 +2677,7 @@
       "path": "tools/observability-collector.py",
       "version": "0.3.0",
       "tests": "tests/test_observability_collector.py",
-      "status": "capture-control-source-candidate",
+      "status": "native-hook-registration-source-candidate",
       "limitations": "SQLite v1 and settings 0.1/0.2/0.3; bounded aggregates and explicit settings-only capture toggle with SHA, backup and advisory lock. No automatic hook registration/trust, no billing, model calls or runtime certification. Operator must reconcile ACL and quiescence.",
       "ci": {
         "run": 48644949118,

@@ -180,7 +180,8 @@ function inspectHooksAndAddons(codex) {
       databaseHeader: sqliteHeader(database), databaseIntegrity: "NOT_CHECKED" };
   }
 
-  const obsScript = ["observability-collector.py", "collector.py"]
+  const runtimeCollector = localStat(path.join(codex, "nexo-harness", "runtime", "tools", "observability-collector.py"))?.isFile() === true;
+  const obsScript = runtimeCollector || ["observability-collector.py", "collector.py"]
     .some(name => localStat(path.join(addonRoot, "observability", name))?.isFile());
   const obs = addons.observability;
   // Compare only bounded known source files; presence and matching bytes are not runtime trust.
@@ -198,7 +199,7 @@ function inspectHooksAndAddons(codex) {
     contextOutput: ["context-output/context-output.py", "context-output.py"],
   };
   const sourceComparisons = Object.fromEntries(Object.entries(ownedSources).map(([id, [dest, src]]) =>
-    [id, sourceMatches(path.join(addonRoot, ...dest.split("/")), path.join(scriptDirectory, src))]));
+    [id, sourceMatches(path.join(codex, "nexo-harness", "runtime", "tools", src), path.join(scriptDirectory, src))]));
   const mcpHeaders = inspectMcpConfig(codex);
   const ownMcpTables = Object.fromEntries(["nexo-context-output", "nexo-learning"].map(name =>
     [name, mcpHeaders.status === "PARTIAL_STATIC" ? (mcpHeaders.mcpServerNames.includes(name) ? "HEADER_PRESENT" : "HEADER_NOT_FOUND") : "UNKNOWN"]));
