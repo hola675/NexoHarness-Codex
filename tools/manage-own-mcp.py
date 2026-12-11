@@ -175,47 +175,92 @@ def require_private_acl(path):
         if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
             raise ValueError("private path has broad permissions")
         return
-    powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    script = r"""
-$ErrorActionPreference = 'Stop'
-try {
-    $a = Get-Acl -LiteralPath $env:NEXO_PRIVATE_ACL_PATH
-    $me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    $allowed = @($me, 'S-1-5-18', 'S-1-5-32-544', 'S-1-3-4')
-    $owner = $a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
-    if ($owner -notin $allowed) { Write-Output 'OWNER_NOT_ALLOWED'; exit 1 }
-    $binary = $a.GetSecurityDescriptorBinaryForm()
-    $raw = [System.Security.AccessControl.RawSecurityDescriptor]::new([byte[]]$binary, 0)
-    if ($null -eq $raw.DiscretionaryAcl -or $raw.DiscretionaryAcl.Count -eq 0) {
-        Write-Output 'NO_RESTRICTIVE_DACL'; exit 1
-    }
-    foreach ($rule in $raw.DiscretionaryAcl) {
-        if ($rule -isnot [System.Security.AccessControl.CommonAce] -or $rule.IsCallback) {
-            Write-Output 'UNSUPPORTED_ACE'; exit 1
-        }
-        if ($rule.AceQualifier -eq 'AccessAllowed' -and $rule.SecurityIdentifier.Value -notin $allowed) {
-            Write-Output 'UNEXPECTED_ALLOW'; exit 1
-        }
-    }
-    Write-Output 'VERIFIED'
-    exit 0
-} catch {
-    Write-Output 'ACL_QUERY_ERROR'
-    exit 1
-}
-"""
-    # EncodedCommand avoids native command-line quoting of the fixed script.
-    import base64
-    encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
-    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
-                            env=dict(os.environ, NEXO_PRIVATE_ACL_PATH=str(path)),
-                            capture_output=True, timeout=15, check=False)
-    reason = result.stdout.decode("ascii", errors="replace").strip()
-    if result.returncode or reason != "VERIFIED":
-        allowed_reasons = {"OWNER_NOT_ALLOWED", "NO_RESTRICTIVE_DACL", "UNSUPPORTED_ACE",
-                           "UNEXPECTED_ALLOW", "ACL_QUERY_ERROR"}
-        raise ValueError("private path ACL not verified: " +
-                         (reason if reason in allowed_reasons else "ACL_PROCESS_ERROR"))
+    # Query the actual Windows security descriptor, without shell or localized output.
+    import ctypes
+    from ctypes import wintypes as w
+
+    adv = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    ptr = ctypes.c_void_p
+    pptr = ctypes.POINTER(ptr)
+
+    def bind(dll, name, restype, args):
+        fn = getattr(dll, name)
+        fn.restype = restype
+        fn.argtypes = args
+        return fn
+
+    named = bind(adv, "GetNamedSecurityInfoW", w.DWORD,
+                 [w.LPWSTR, w.DWORD, w.DWORD, pptr, pptr, pptr, pptr, pptr])
+    get_ace = bind(adv, "GetAce", w.BOOL, [ptr, w.DWORD, pptr])
+    valid_sid = bind(adv, "IsValidSid", w.BOOL, [ptr])
+    sid_length = bind(adv, "GetLengthSid", w.DWORD, [ptr])
+    sid_string = bind(adv, "ConvertSidToStringSidW", w.BOOL, [ptr, pptr])
+    free = bind(kernel, "LocalFree", ptr, [ptr])
+    current = bind(kernel, "GetCurrentProcess", w.HANDLE, [])
+    open_token = bind(adv, "OpenProcessToken", w.BOOL,
+                      [w.HANDLE, w.DWORD, ctypes.POINTER(w.HANDLE)])
+    token_info = bind(adv, "GetTokenInformation", w.BOOL,
+                      [w.HANDLE, w.DWORD, ptr, w.DWORD, ctypes.POINTER(w.DWORD)])
+    close = bind(kernel, "CloseHandle", w.BOOL, [w.HANDLE])
+
+    def sid_text(sid):
+        result = ptr()
+        if not sid or not valid_sid(sid) or not sid_string(sid, ctypes.byref(result)):
+            raise ValueError("private path ACL not verified: INVALID_SID")
+        try:
+            return ctypes.wstring_at(result)
+        finally:
+            free(result)
+
+    token = w.HANDLE()
+    if not open_token(current(), 0x0008, ctypes.byref(token)):  # TOKEN_QUERY
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        size = w.DWORD()
+        token_info(token, 1, None, 0, ctypes.byref(size))  # TokenUser
+        if not 0 < size.value <= 65536:
+            raise ValueError("private path ACL not verified: TOKEN_SIZE")
+        data = ctypes.create_string_buffer(size.value)
+        if not token_info(token, 1, data, size, ctypes.byref(size)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        me = sid_text(ctypes.cast(data, pptr)[0])  # TOKEN_USER begins with SID pointer
+    finally:
+        close(token)
+
+    allowed = {me, "S-1-5-18", "S-1-5-32-544", "S-1-3-4"}
+    owner, dacl, descriptor = ptr(), ptr(), ptr()
+    result = named(str(path), 1, 0x00000005, ctypes.byref(owner), None,
+                   ctypes.byref(dacl), None, ctypes.byref(descriptor))
+    if result:
+        raise ctypes.WinError(result)
+    try:
+        if sid_text(owner) not in allowed:
+            raise ValueError("private path ACL not verified: OWNER_NOT_ALLOWED")
+        if not dacl:
+            raise ValueError("private path ACL not verified: NULL_DACL")
+        # ACL header: revision, padding, size, ACE count, padding.
+        import struct
+        _, _, acl_size, count, _ = struct.unpack("<BBHHH", ctypes.string_at(dacl, 8))
+        if not count or acl_size < 8:
+            raise ValueError("private path ACL not verified: EMPTY_DACL")
+        for index in range(count):
+            ace = ptr()
+            if not get_ace(dacl, index, ctypes.byref(ace)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            kind, _, length = struct.unpack("<BBH", ctypes.string_at(ace, 4))
+            # Only ordinary allow/deny ACEs are understood. Do not silently accept
+            # callback, object-specific, conditional or otherwise unknown ACEs.
+            if kind not in (0, 1) or length < 16 or length > acl_size:
+                raise ValueError("private path ACL not verified: UNSUPPORTED_ACE")
+            sid = ace.value + 8
+            if not valid_sid(sid) or sid_length(sid) > length - 8:
+                raise ValueError("private path ACL not verified: INVALID_ACE_SID")
+            if kind == 0 and sid_text(sid) not in allowed:
+                raise ValueError("private path ACL not verified: UNEXPECTED_ALLOW")
+    finally:
+        if descriptor:
+            free(descriptor)
 
 
 def private_config_dir(state):
