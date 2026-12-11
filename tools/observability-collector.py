@@ -13,7 +13,8 @@ import stat
 import sys
 import time
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
+SETTINGS_VERSIONS = {"0.1.0", VERSION}
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
 MAX_EVENT = 262144
 MAX_ROWS = 50000
@@ -64,7 +65,7 @@ def dump_new(path, data):
 
 def read_settings(root):
     cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
-    if cfg.get("version") != VERSION or type(cfg.get("enabled")) is not bool:
+    if cfg.get("version") not in SETTINGS_VERSIONS or type(cfg.get("enabled")) is not bool:
         raise ValueError("settings schema mismatch")
     if not isinstance(cfg.get("allowed_roots"), list) or not isinstance(cfg.get("excluded_roots"), list):
         raise ValueError("scope schema mismatch")
@@ -255,6 +256,68 @@ def report(root, days=7):
     finally:
         db.close()
 
+def dashboard_report(root, days=7, now=None):
+    """Single bounded read snapshot; no raw event identities or model calls."""
+    if type(days) is not int or not 1 <= days <= 30:
+        raise ValueError("days must be 1..30")
+    now = int(time.time() if now is None else now)
+    since = now - days * 86400
+    root = safe(root)
+    settings = read_settings(root)
+    db = connect(root, True)
+    try:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        rows = db.execute("SELECT received,role,status,usage_state," + ",".join(FIELDS)
+                          + " FROM attempts WHERE received>=? AND received<=? ORDER BY received,id LIMIT ?",
+                          (since, now, MAX_ROWS + 1)).fetchall()
+        if len(rows) > MAX_ROWS:
+            raise ValueError("metrics row bound exceeded")
+    finally:
+        db.close()
+
+    def bucket():
+        return {"attempts": 0, "failed": 0, "cancelled": 0, "usage": {
+            field: {"reported_attempts": 0, "reported_sum": None} for field in FIELDS}}
+
+    def accumulate(b, row):
+        b["attempts"] += 1
+        b["failed"] += int(row[2] == "failed")
+        b["cancelled"] += int(row[2] == "cancelled")
+        if row[3] != "recognized-fields":
+            return
+        for field, value in zip(FIELDS, row[4:]):
+            if count(value) is not None:
+                item = b["usage"][field]
+                item["reported_attempts"] += 1
+                item["reported_sum"] = (item["reported_sum"] or 0) + value
+
+    def finish(b):
+        for item in b["usage"].values():
+            n = item["reported_attempts"]
+            item["not_available_attempts"] = b["attempts"] - n
+            item["status"] = "NOT_AVAILABLE" if not n else ("PARTIAL" if n < b["attempts"] else "REPORTED")
+            # Exact integer representation even beyond JavaScript's safe range.
+            item["reported_sum"] = str(item["reported_sum"]) if n else None
+        return b
+
+    total, day_groups, role_groups = bucket(), {}, {}
+    for row in rows:
+        day = time.strftime("%Y-%m-%d", time.gmtime(row[0]))
+        role = row[1] if row[1] in ROLES else "unknown"
+        accumulate(total, row)
+        accumulate(day_groups.setdefault(day, bucket()), row)
+        accumulate(role_groups.setdefault(role, bucket()), row)
+    return {"status": "REPORT" if rows else "NO_OBSERVED_EVENTS", "collector_enabled": settings["enabled"],
+            "source": "metrics.sqlite3/attempts", "schema": 1, "window_start": since, "window_end": now,
+            "days": days, "captured_at": now, "totals": finish(total),
+            "by_day": [{"day_utc": day, **finish(b)} for day, b in sorted(day_groups.items())],
+            "by_role": [{"role": role, **finish(b)} for role, b in sorted(role_groups.items())],
+            "unavailable": ["active_threads", "request_duration", "retry_count", "tool_calls",
+                            "compactions", "delegations", "acceptance", "billing", "account_quota"],
+            "limitations": "Best-effort observed attempts only; missing rows and token fields are not zero. UTC days may be partial. No raw event identities, transcripts or billing. Token subsets are not added to totals."}
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=ROOT)
@@ -264,6 +327,8 @@ def main():
     p.add_argument("--exclude-root", action="append", default=[])
     sub.add_parser("collect")
     p=sub.add_parser("report")
+    p.add_argument("--days", type=int, default=7)
+    p=sub.add_parser("dashboard")
     p.add_argument("--days", type=int, default=7)
     a=ap.parse_args()
     if a.action == "collect":
@@ -276,7 +341,7 @@ def main():
             pass
         return
     try:
-        result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else report(a.root,a.days)
+        result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else (dashboard_report(a.root,a.days) if a.action=="dashboard" else report(a.root,a.days))
         print(json.dumps(result,indent=2))
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
         print("BLOCKED: invalid scope, destination or metrics database",file=sys.stderr)

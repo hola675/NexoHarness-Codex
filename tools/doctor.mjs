@@ -178,6 +178,25 @@ function inspectHooksAndAddons(codex) {
   const obsScript = ["observability-collector.py", "collector.py"]
     .some(name => localStat(path.join(addonRoot, "observability", name))?.isFile());
   const obs = addons.observability;
+  // Compare only bounded known source files; presence and matching bytes are not runtime trust.
+  const sourceMatches = (installed, source) => {
+    try {
+      const a = localStat(installed), b = localStat(source);
+      if (!a?.isFile() || !b?.isFile() || a.size > 1024 * 1024 || b.size > 1024 * 1024) return "MISSING_OR_UNSAFE";
+      const sha = p => createHash("sha256").update(readFileSync(p)).digest("hex");
+      return sha(installed) === sha(source) ? "MATCHES_CURRENT_SOURCE" : "DIFFERS_FROM_CURRENT_SOURCE";
+    } catch { return "UNKNOWN"; }
+  };
+  const ownedSources = {
+    learning: ["learning/learning-ledger.py", "learning-ledger.py"],
+    observability: ["observability/observability-collector.py", "observability-collector.py"],
+    contextOutput: ["context-output/context-output.py", "context-output.py"],
+  };
+  const sourceComparisons = Object.fromEntries(Object.entries(ownedSources).map(([id, [dest, src]]) =>
+    [id, sourceMatches(path.join(addonRoot, ...dest.split("/")), path.join(scriptDirectory, src))]));
+  const mcpHeaders = inspectMcpConfig(codex);
+  const ownMcpTables = Object.fromEntries(["nexo-context-output", "nexo-learning"].map(name =>
+    [name, mcpHeaders.status === "PARTIAL_STATIC" ? (mcpHeaders.mcpServerNames.includes(name) ? "HEADER_PRESENT" : "HEADER_NOT_FOUND") : "UNKNOWN"]));
   const hookStatus = !hooks.collectorHandlerRegistered ? "NO_MANAGED_COLLECTOR_HANDLER_DETECTED"
     : !obsScript ? "HANDLER_REGISTERED_SOURCE_UNRESOLVED"
     : obs.enabled === false ? "HANDLER_REGISTERED_COLLECTOR_DISABLED"
@@ -206,11 +225,11 @@ function inspectHooksAndAddons(codex) {
     }
   } catch { duplicatePluginCandidates = []; }
 
-  return { configToml: inspectMcpConfig(codex), hooks,
+  return { configToml: mcpHeaders, hooks, ownMcpTables, sourceComparisons,
     observabilityHookStatus: hookStatus, addons, duplicatePluginCandidates,
     cacheRoot: { status: localStat(path.join(codex, "nexo-harness", "cache"))?.isDirectory() ? "PRESENT" : "ABSENT_OR_UNSAFE" },
     runtimeCertified: false,
-    limitations: "Read-only metadata only; config TOML is header-scanned, hook commands are not emitted or executed, SQLite contents/integrity and executable authenticity are not verified." };
+    limitations: "Read-only metadata only; config TOML is header-scanned, hook commands are not emitted or executed, SQLite contents/integrity and executable authenticity are not verified. Bounded known add-on scripts compared with current source; MCP headers are not effective registration." };
 }
 
 function inspectManagedInstall() {
@@ -421,6 +440,12 @@ try {
       `${runtime.hooks.status}; ${runtime.hooks.eventNames.length} event type(s) recognized; handler values were not emitted or executed.`);
     add(runtime.observabilityHookStatus === "NO_MANAGED_COLLECTOR_HANDLER_DETECTED" ? "PASS" : "WARN",
       "observability-hook-linkage", runtime.observabilityHookStatus);
+    for (const [id, status] of Object.entries(runtime.sourceComparisons)) {
+      add(status === "MATCHES_CURRENT_SOURCE" ? "PENDING" : "WARN", `${id}-source-comparison`, `${status}; no runtime or ownership claim.`);
+    }
+    for (const [id, status] of Object.entries(runtime.ownMcpTables)) {
+      add("PENDING", `${id}-mcp-table`, `${status}; effective registration and enabled state not checked.`);
+    }
     for (const id of ["learning", "observability"]) {
       const addon = runtime.addons[id];
       add(addon.databaseHeader === "HEADER_VALID" ? "PENDING" : "WARN", `${id}-addon-static-integrity`,
