@@ -257,6 +257,11 @@ function inspectManagedInstall() {
       missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
       limitation: "global roots overlap a protected or repository path" };
   }
+  if (pathEntryExists(path.join(state, "mcp-config.lock"))) {
+    return { status: "INTERRUPTED", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: true,
+      limitation: "MCP configuration lock detected; manual reconciliation required; contents not read" };
+  }
   const journal = localStat(journalPath);
   if (journal) {
     return { status: "INTERRUPTED", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],

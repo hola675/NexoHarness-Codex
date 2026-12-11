@@ -20,7 +20,7 @@ FILES = {
     "NexoHarness.cmd", "README.md", "AGENTS.md", "SPEC.md",
     "THIRD-PARTY-NOTICES.md", "CAPABILITY-MAP.md",
     ".codex/config.toml", ".agents/plugins/marketplace.json",
-    "tools/install-codex-global.py", "tools/prepare-vscode-pilot.py",
+    "tools/install-codex-global.py", "tools/prepare-vscode-pilot.py", "tools/manage-own-mcp.py", "tests/test_own_mcp.py",
     "tools/doctor.mjs", "tools/validate-catalog.mjs",
     "tools/validate-providers.mjs", "tools/check-candidate.mjs",
     "tools/evaluate-context.mjs", "tools/summarize-codex-events.py",
