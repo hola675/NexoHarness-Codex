@@ -119,6 +119,7 @@ class ControlCenterTests(unittest.TestCase):
         self.assertIn("@media(forced-colors:active)", template)
         self.assertIn("El panel no consulta tools/list", template)
         self.assertIn("Esta vista no aprueba propuestas", template)
+        self.assertIn("esquema ${learningText(String(c.schemaVersion))}", template)
         start = template.index("function renderLearningIntelligence()")
         end = template.index("renderLearningIntelligence();", start)
         renderer = template[start:end]

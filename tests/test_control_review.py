@@ -126,6 +126,26 @@ class ControlReviewIntegrationTests(unittest.TestCase):
             self.assertEqual(self.git("rev-parse", "HEAD"), candidate)
         self.assertEqual(review.ledger.proposals(self.ledger_root, state="implemented")["proposals"][0]["state"], "implemented")
 
+    def test_candidate_rejection_is_recorded_without_applying_or_changing_git(self):
+        candidate = self.advance_to_candidate()
+        with review.make_server(self.source, self.ledger_root, self.proposal) as server:
+            self.assertEqual(server.view["subject"]["stage"], "candidate")
+            self.assertEqual(self.get(server)[0], 200)
+            status, body = self.post(server, decision="reject")
+            self.assertEqual(status, 200, body)
+            self.assertEqual(server.outcome["status"], "RECORDED")
+            self.assertEqual(server.outcome["automatic_application"], False)
+            self.assertEqual(self.decision_count(), 1)
+            uri = (self.ledger_root / "learning.sqlite3").as_uri() + "?mode=ro"
+            db = sqlite3.connect(uri, uri=True, timeout=2)
+            try:
+                self.assertEqual(db.execute("SELECT stage,decision FROM human_decisions").fetchone(),
+                                 ("candidate", "reject"))
+            finally:
+                db.close()
+            self.assertEqual(self.post(server)[0], 409)
+            self.assertEqual(self.git("rev-parse", "HEAD"), candidate)
+
     def test_changed_subject_after_review_page_refuses_without_decision(self):
         with review.make_server(self.source, self.ledger_root, self.proposal) as server:
             self.assertEqual(server.view["subject"]["stage"], "plan")
