@@ -16,6 +16,26 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = "plugins/nexo-harness/skills/"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 FILE = re.compile(r"[A-Za-z0-9._-]+\Z")
+# Fixed first-party runtime inventory; no data, settings, credentials or hooks.
+RUNTIME_FILES = (
+    "tools/context-output.py",
+    "tools/learning-ledger.py",
+    "tools/observability-collector.py",
+    "tools/control-center.py",
+    "tools/control-center.html",
+    "tools/control-review.py",
+    "tools/control-live.py",
+    "catalog/components.json",
+    "catalog/providers.json",
+    "plugins/nexo-harness/plugin.json",
+    ".github/workflows/vscode-pilot-checks.yml",
+    ".github/workflows/learning-addon-checks.yml",
+    ".github/workflows/global-addon-candidates.yml",
+    ".github/workflows/playwright-addon-checks.yml",
+    "config/optional-context-output.toml",
+    "config/optional-learning-mcp.toml",
+)
+RUNTIME_PREFIX = "codex/nexo-harness/runtime/"
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -67,6 +87,8 @@ def roots():
 
 def destination(key, home, codex):
     # Manifest keys cannot address arbitrary files.
+    if key.startswith(RUNTIME_PREFIX) and key[len(RUNTIME_PREFIX):] in RUNTIME_FILES:
+        return checked(codex / "nexo-harness/runtime" / key[len(RUNTIME_PREFIX):])
     if key in ("codex/AGENTS.md", "codex/config.toml"):
         return checked(codex / key.split("/", 1)[1])
     if re.fullmatch(r"codex/agents/[a-z0-9][a-z0-9-]*\.toml", key):
@@ -132,6 +154,12 @@ def plan(home, codex):
             counts["skills"] += 1
     if not all(counts.values()):
         raise ValueError("empty skill or agent catalog")
+    for relative in RUNTIME_FILES:
+        data = source(relative)
+        if len(data) > 1024 * 1024:
+            raise ValueError(f"runtime source exceeds bound: {relative}")
+        add(RUNTIME_PREFIX + relative, data)
+    counts["runtimeFiles"] = len(RUNTIME_FILES)
     preserved = []
     for key, data in (
         ("codex/AGENTS.md", source("templates/vscode/AGENTS.md")),
@@ -186,6 +214,31 @@ def record_files(data, home, codex):
         if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected):
             raise ValueError("invalid recorded digest")
     return record["files"]
+
+def require_clean_runtime(files, owned, home, codex):
+    """No adoption, untracked imports or recursive deletion in executable root."""
+    if not any(key.startswith(RUNTIME_PREFIX) for key in files.keys() | owned.keys()):
+        return
+    root = checked(codex / "nexo-harness/runtime")
+    if not root.exists():
+        return
+    if not root.is_dir():
+        raise ValueError("runtime root is not a directory")
+    allowed_dirs = {root}
+    for relative in RUNTIME_FILES:
+        target = root / relative
+        allowed_dirs.update(p for p in target.parents if p.is_relative_to(root))
+    for parent, dirs, names in os.walk(root, followlinks=False):
+        for name in dirs:
+            directory = checked(Path(parent) / name)
+            if directory not in allowed_dirs:
+                raise ValueError("unowned runtime directory requires reconciliation")
+        for name in names:
+            path = checked(Path(parent) / name)
+            key = RUNTIME_PREFIX + path.relative_to(root).as_posix()
+            if key not in owned:
+                raise ValueError(f"unowned runtime file requires reconciliation: {key}")
+
 
 def require_clean_skill_dirs(files, owned, home, codex):
     for key in files:
@@ -354,6 +407,7 @@ def run(action, confirm_quiescent=False):
         if before_manifest is None:
             return {"status": "NOT_MANAGED", "runtime": "NOT_RUN"}
         return {"status": "DRIFT" if changed or missing else "MANAGED",
+                "runtimeFilesTracked": sum(k.startswith(RUNTIME_PREFIX) for k in owned),
                 "version": json.loads(before_manifest)["version"],
                 "unchanged": len(owned) - len(changed) - len(missing),
                 "modified": changed, "missing": missing, "runtime": "NOT_RUN"}
@@ -367,6 +421,20 @@ def run(action, confirm_quiescent=False):
     preserved = []
     counts = {}
     if action == "remove":
+        # D1 does not manage MCP/hook registrations. Require explicit reconciliation
+        # before retiring code that may still be referenced by registered consumers.
+        if any(k.startswith(RUNTIME_PREFIX) for k in owned):
+            config = codex / "config.toml"
+            hooks = codex / "hooks.json"
+            for path in (config, hooks):
+                data = current(path)
+                if data is not None:
+                    if len(data) > 1024 * 1024:
+                        raise ValueError("configuration too large; reconcile consumers before removal")
+                    normalized = data.decode("utf-8").replace("\\\\", "/").replace("\\", "/").casefold()
+                    if ("nexo-harness/runtime" in normalized or "nexo-context-output" in normalized
+                            or "nexo-learning" in normalized):
+                        raise ValueError("possible registered runtime consumer; reconcile MCP/hooks before removal")
         files = {}
         after_manifest = None
     else:
@@ -385,6 +453,7 @@ def run(action, confirm_quiescent=False):
             raise ValueError("existing unowned files; no adoption or overwrite: " + ", ".join(conflicts))
         require_clean_skill_dirs(files, owned, home, codex)
         after_manifest = make_record(files)
+    require_clean_runtime(files, owned, home, codex)
     delta = {key: (actual.get(key), files.get(key))
              for key in owned.keys() | files.keys()
              if actual.get(key) != files.get(key)}
@@ -393,7 +462,7 @@ def run(action, confirm_quiescent=False):
               "added": sum(old is None for old, new in delta.values()),
               "replaced": sum(old is not None and new is not None for old, new in delta.values()),
               "removed": sum(new is None for old, new in delta.values()),
-              "warning": "Check other installed plugins and project skills for duplicate names; existing config and unowned AGENTS are not modified; managed AGENTS updates only after integrity check."}
+              "warning": "Own runtime files use the same manifest; no MCP or hook registration, database migration or data removal. Existing config and unowned AGENTS preserved; managed AGENTS updates only after integrity check."}
     if action in ("preview", "update-preview"):
         return {**result, "status": "PREVIEW" if action == "preview" else "UPDATE_PREVIEW"}
     if before_manifest == after_manifest and not delta:

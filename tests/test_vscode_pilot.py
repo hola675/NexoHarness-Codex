@@ -134,6 +134,59 @@ class GlobalInstallTests(unittest.TestCase):
             self.assertEqual(reinstalled.returncode, 0, reinstalled.stderr)
             self.assertEqual(json.loads(self.invoke(home, "remove").stdout)["status"], "REMOVED")
 
+    def test_runtime_owned_inventory_and_data_boundary(self):
+        spec = importlib.util.spec_from_file_location("nexo_global", ROOT / "tools/install-codex-global.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            codex = home / ".codex"
+            data = codex / "nexo-harness/addons/learning/learning.sqlite3"
+            data.parent.mkdir(parents=True)
+            data.write_bytes(b"unique synthetic historical data")
+            preview = json.loads(self.invoke(home, "preview").stdout)
+            self.assertEqual(preview["runtimeFiles"], len(module.RUNTIME_FILES))
+            runtime = codex / "nexo-harness/runtime"
+            self.assertFalse(runtime.exists())
+            result = self.invoke(home, "install")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads((codex/"nexo-harness/installed.json").read_text(encoding="utf-8"))
+            for relative in module.RUNTIME_FILES:
+                path = runtime / relative
+                self.assertEqual(path.read_bytes(), (ROOT/relative).read_bytes())
+                self.assertEqual(manifest["files"][module.RUNTIME_PREFIX+relative], module.digest(path.read_bytes()))
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            graph = subprocess.run([sys.executable,"-B",str(runtime/"tools/control-center.py"),
+                                    "--source",str(runtime)], env=env,capture_output=True,encoding="utf-8",timeout=30)
+            self.assertEqual(graph.returncode,0,graph.stderr)
+            self.assertFalse(json.loads(graph.stdout)["runtime_certified"])
+            unknown = runtime/"tools/extra.py"
+            unknown.write_text("unowned",encoding="utf-8")
+            self.assertNotEqual(self.invoke(home,"update").returncode,0)
+            self.assertNotEqual(self.invoke(home,"remove").returncode,0)
+            self.assertTrue(unknown.exists())
+            unknown.unlink()
+            config=codex/"config.toml"
+            saved=config.read_bytes()
+            config.write_bytes(saved+b"\n[mcp_servers.nexo-learning]\nenabled=false\n")
+            self.assertNotEqual(self.invoke(home,"remove").returncode,0)
+            config.write_bytes(saved)
+            self.assertEqual(json.loads(self.invoke(home,"status").stdout)["runtimeFilesTracked"],len(module.RUNTIME_FILES))
+            self.assertEqual(json.loads(self.invoke(home,"remove").stdout)["status"],"REMOVED")
+            self.assertEqual(data.read_bytes(),b"unique synthetic historical data")
+            self.assertFalse((runtime/"tools/control-center.py").exists())
+
+    def test_runtime_collision_refuses_before_mutation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home=Path(temp).resolve()
+            path=home/".codex/nexo-harness/runtime/tools/learning-ledger.py"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"foreign runtime")
+            result=self.invoke(home,"install")
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(path.read_bytes(),b"foreign runtime")
+            self.assertFalse((home/".agents").exists())
+
     def test_global_collision_refuses_before_write(self):
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp).resolve()
