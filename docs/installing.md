@@ -13,6 +13,25 @@ El lanzador también acepta update-preview, update, resume, rollback y remove; r
 
 Desde el repositorio fuente, `python tools/package-global.py --output <directorio nuevo> --smoke` construye la distribución desde HEAD comprometido, verifica todos los bytes y prueba el paquete extraído con la suite existente. La CI publica ZIP y checksum únicamente después de sus comprobaciones. Es candidato de instalación, no release estable: C05 real sigue pendiente.
 
+## Candidato C15.1: 0.13.0-rc.2
+Paquete construido desde el commit candidato `61c55a5f84e3ba1f776cb89b4589ac44277cfb08`, con 49 skills, 13 perfiles y 148 archivos. SHA-256 del ZIP: `8e786d1e482a40e34fdeccfab89198661f67168384a18322956d842058224d41`; smoke PASS y `runtimeCertified=false`. CI de MAIN 48723329220 PASS en Windows y Ubuntu. El preview contra la instalación existente mostró 5 reemplazos, 0 altas/bajas y `config.toml` preservado. El paquete se encuentra localmente en `C:\Users\Admin\AppData\Local\Temp\NexoHarness-C15_1-RC2.zip`; verificar el checksum antes de usarlo. Estos comandos se ejecutan desde una PowerShell independiente cuando VS Code y Codex estén cerrados:
+
+```powershell
+$packageRoot = 'C:\Users\Admin\AppData\Local\Temp\NexoHarness-C15_1-RC2.zip'
+$archive = Join-Path $packageRoot 'NexoHarness-Global-0.13.0-rc.2-Windows.zip'
+$expected = '8e786d1e482a40e34fdeccfab89198661f67168384a18322956d842058224d41'
+if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'SHA-256 no coincide' }
+$installRoot = Join-Path $packageRoot 'NexoHarness-Global-0.13.0-rc.2'
+Expand-Archive -LiteralPath $archive -DestinationPath $installRoot
+Set-Location $installRoot
+python .\tools\install-codex-global.py status
+python .\tools\install-codex-global.py update-preview
+# Revisar el delta y confirmar preservación de config.toml antes de continuar.
+python .\tools\install-codex-global.py update
+python .\tools\install-codex-global.py status
+```
+No correr `update` mientras haya procesos activos. Esta actualización conserva configuración y archivos no administrados; no migra `hooks.json`, el handler `PostModelRequest`, Learning Ledger ni bases de datos. Runtime de Codex solo se evalúa en una sesión nueva.
+
 ## Candidato experimental 0.12.0 — cierre del núcleo
 
 Artefacto separado `NexoHarness-Global-Experimental-Windows` de la rama `research/c09-language-benchmark`, disponible únicamente si su CI termina correctamente. Extraer `NexoHarness-Global-0.12.0-Windows.zip` y checksum, verificar SHA-256 y `PACKAGE.json` (versión, commit e inventario). Núcleo instalado: plantilla global AGENTS.md, 12 perfiles, 49 skills con 27 referencias y licencia MIT, configuración mínima de concurrencia si falta; utilidades de instalación/diagnóstico incluidas en la distribución pero no como capacidades nuevas de Codex. Sin MCP, hooks, plugins externos ni complementos instalados. No instalar ambas versiones simultáneamente; para una instalación gestionada 0.11.0, usar status/update-preview/update solo tras revisar el delta y cerrar escritores. Conservar paquete anterior para volver mediante actualización explícita desde su fuente; rollback solo recupera operación pendiente. No promover como estable: C05 inicial en VS Code favorable según evidencia local (90/90 archivos gestionados); comparación de eficacia y límites de runtime pendientes. Ver calidad. Mismos comandos y salvaguardas que la base.
