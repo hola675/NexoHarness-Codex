@@ -13,7 +13,7 @@ import stat
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MAX_FILE = 4 * 1024 * 1024
 MAX_NODES = 500
 MAX_EDGES = 1500
@@ -21,9 +21,10 @@ ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 OWN_TOOLS = {
     "nexo-context-output": ("tools/context-output.py", ("inspect_output", "json_view", "serve")),
     "nexo-learning": ("tools/learning-ledger.py", ("add", "retrieve", "mine", "propose", "proposals", "proposal_event", "migrate", "mcp_serve")),
-    "observability": ("tools/observability-collector.py", ("normalize", "insert", "report", "dashboard_report")),
+    "observability": ("tools/observability-collector.py", ("normalize", "insert", "report", "dashboard_report", "capture_status", "set_capture")),
     "control-center": ("tools/control-center.py", ("build_graph", "render_html")),
     "control-review": ("tools/control-review.py", ("prepare_review", "make_server")),
+    "control-live": ("tools/control-live.py", ("make_server", "render_live")),
 }
 WORKFLOWS = ("vscode-pilot-checks", "learning-addon-checks", "global-addon-candidates", "playwright-addon-checks")
 
@@ -277,6 +278,16 @@ def database_health(root, filename, schemas):
             db.close()
 
 
+def build_snapshot(source, ledger=None, observability=None, days=7, check_databases=False):
+    graph = build_graph(source, ledger)
+    graph["metrics"] = metrics_snapshot(observability, days)
+    graph["health"] = {"status": "NOT_REQUESTED"} if not check_databases else {
+        "status": "BOUNDED_READ_ONLY",
+        "learning": database_health(ledger, "learning.sqlite3", (4,)),
+        "observability": database_health(observability, "metrics.sqlite3", (1,))}
+    return graph
+
+
 def render_html(graph, template):
     # JSON is data, not executable JS. Escape all characters that could close the script element.
     payload = json.dumps(graph, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -296,12 +307,7 @@ def main():
     parser.add_argument("--output", type=Path, help="new file only; required for HTML")
     args = parser.parse_args()
     try:
-        graph = build_graph(args.source, args.ledger)
-        graph["metrics"] = metrics_snapshot(args.observability, args.days)
-        graph["health"] = {"status": "NOT_REQUESTED"} if not args.check_databases else {
-            "status": "BOUNDED_READ_ONLY",
-            "learning": database_health(args.ledger, "learning.sqlite3", (4,)),
-            "observability": database_health(args.observability, "metrics.sqlite3", (1,))}
+        graph = build_snapshot(args.source, args.ledger, args.observability, args.days, args.check_databases)
         if args.format == "html":
             if args.output is None:
                 raise ValueError("HTML requires a new output path")

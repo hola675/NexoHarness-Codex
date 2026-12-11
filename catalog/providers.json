@@ -2675,10 +2675,10 @@
     },
     "prototype": {
       "path": "tools/observability-collector.py",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "tests": "tests/test_observability_collector.py",
-      "status": "dashboard-source-candidate",
-      "limitations": "SQLite v1 and legacy settings supported; new single snapshot aggregates by UTC day and role with exact decimal sums and field coverage, no identifiers. Hook execution and installed runtime not verified. No automatic activation, billing or model calls.",
+      "status": "capture-control-source-candidate",
+      "limitations": "SQLite v1 and settings 0.1/0.2/0.3; bounded aggregates and explicit settings-only capture toggle with SHA, backup and advisory lock. No automatic hook registration/trust, no billing, model calls or runtime certification. Operator must reconcile ACL and quiescence.",
       "ci": {
         "run": 48644949118,
         "windowsJob": 149504368945,

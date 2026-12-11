@@ -129,6 +129,33 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             obs.dashboard_report(self.root,True)
 
+    def test_capture_settings_transition_is_explicit_and_reversible(self):
+        before = (self.root/"settings.json").read_bytes()
+        status = obs.capture_status(self.root)
+        self.assertEqual(status["status"],"CONFIGURED_DISABLED")
+        digest = status["settings_sha256"]
+        with self.assertRaises(ValueError):
+            obs.set_capture(self.root, True, digest, True, False)
+        with self.assertRaises(ValueError):
+            obs.set_capture(self.root, True, "0"*64, True, True)
+        result = obs.set_capture(self.root, True, digest, True, True)
+        self.assertEqual(result["status"],"UPDATED")
+        self.assertEqual((self.root/result["backup"]).read_bytes(),before)
+        self.assertEqual(obs.capture_status(self.root)["status"],"CONFIGURED_ENABLED")
+        self.assertEqual(obs.insert(self.root,self.event),"RECORDED")
+        disabled = obs.set_capture(self.root,False,result["settings_sha256"],True)
+        self.assertEqual(disabled["status"],"UPDATED")
+        self.assertEqual(obs.insert(self.root,self.event),"DISABLED")
+        self.assertEqual(obs.dashboard_report(self.root)["totals"]["attempts"],1)
+        self.assertFalse((self.root/"capture-change.lock").exists())
+
+    def test_capture_respects_existing_lock(self):
+        lock=self.root/"capture-change.lock"
+        lock.write_text("existing",encoding="utf-8")
+        with self.assertRaises(FileExistsError):
+            obs.set_capture(self.root,False,obs.capture_status(self.root)["settings_sha256"],True)
+        self.assertEqual(lock.read_text(encoding="utf-8"),"existing")
+
     def test_locked_database_bounded(self):
         self.enable_fixture()
         import time
