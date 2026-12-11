@@ -44,6 +44,33 @@ Complementos: Learning Ledger instalado 0.1.0 (DB schema v1); el source del paqu
 
 Aceptación real: Kronos fue invocable como agente nativo en esta sesión y Veritas comprobó las pruebas. La auditoría sobre fixture local sintética fue confirmada independientemente: robots/meta, canonical/sitemap/hreflang, idioma visible y JSON-LD mostraron las contradicciones sembradas; no se usó red y no se afirmaron resultados de búsqueda. HTTP, redirecciones, renderizado, indexación y SERPs siguen NOT_RUN. No se certifica descubrimiento/selección en la extensión oficial VS Code, coordinación IDE ni límite efectivo de concurrencia: el Doctor acredita solo el ajuste del proyecto y había procesos de VS Code/Codex activos. Conservación: no se modificaron modelo, razonamiento, Auto Approve, permisos, configuración, credenciales, hooks, base real del Ledger ni activación del recolector.
 
+## C15.4 — aceptación operativa en VS Code (2026-12-11)
+
+Preflight de esta superficie: host de extensiones de VS Code Stable Windows, VS Code `1.150.0`, extensión oficial `openai.chatgpt@26.1209.21055`; `CODEX_INTERNAL_ORIGINATOR_OVERRIDE=codex_vscode` y `VSCODE_ESM_ENTRYPOINT` apuntan a `extensionHost`. `C:\Users\Admin\.codex\nexo-harness\installed.json` declara CORE `0.13.0-rc.2`; el manifiesto enumera 49 skills CORE y 13 perfiles TOML, incluido Kronos. `config.toml` selecciona `gpt-6-luna`/`medium` y `max_concurrent_threads_per_session = 2`. El identificador de modelo efectivo de las solicitudes no se expone aparte del valor configurado. No se cambió modelo, esfuerzo, Auto Approve, permisos ni configuración.
+
+| Capacidad evaluada | REGISTERED | DISCOVERED | INVOKED | VALIDATED | CERTIFIED |
+|---|---|---|---|---|---|
+| Extensión/Core y preflight de esta sesión | PASS | PASS | PASS | PASS | PASS para versión/superficie; PENDING para identificar modelo/esfuerzo efectivos aparte de config |
+| Routing limpio y handoff a Kronos | PASS | PASS | PASS | PASS | PASS para una asignación conceptual sin sugerencia de perfil |
+| Diagnóstico SEO de una página | PASS (caso sintético) | PASS | PASS (conceptual) | PENDING | PENDING |
+| Revisión independiente de Veritas | PASS | PASS | PASS | PASS | PASS para clasificación del retorno, no para validar páginas |
+| Carga selectiva de skills | PASS (49 gestionadas) | PASS | N/A en tarea conceptual | PASS para no cargar contexto innecesario; primera prueba sí cargó `team-routing`, pero no se cuenta como routing ciego | PENDING para activación positiva de skill en una tarea material |
+| Concurrencia nativa | PASS (límite configurado 2) | PASS (2 activos) | PASS | PASS | PASS para dos tareas simultáneas; no se intentó un tercero |
+| Context7, Microsoft Learn y OpenAI Docs | PASS | PASS | PASS | PASS | PASS para consultas públicas mínimas en esta sesión |
+| Codebase Memory | PASS | PASS | PASS | PASS | PASS en dos fixtures sintéticas: consultas estructurales, reindexación, `.gitignore` e aislamiento entre proyectos |
+| Complemento local Playwright CLI | PASS (0.1.25) | PASS | PASS | PASS | PASS para smoke local de abrir, snapshot, clic, cambio de estado y cierre |
+| Continuidad y compactación/reanudación | N/A | PASS (estado documental) | NOT_RUN | PASS para decisión/evidencia/siguiente acción en docs canónicos | PENDING para recuperación nativa de sesión |
+
+Routing: el primer intento fue descartado como prueba ciega porque `evals/skills/cases.json` incluye `agent: team-kronos`; no se cuenta como evidencia de selección autónoma. La repetición limpia entregó a un coordinador sin contexto previo solo la descripción del caso existente de canonical compartido, `hreflang` a ruta inexistente y traducción incompleta. Sin ver metadata ni recibir el nombre de un perfil, delegó nativamente a Kronos. La regla de `team-routing` en el source seleccionado asigna SEO/GEO a Kronos; Veritas revisó independientemente el expediente y confirma que la respuesta está bien limitada, aunque no comprobó por sí misma el catálogo. Kronos declaró no cargar skills porque la tarea era conceptual; el coordinador no le pidió cargar una. Esto valida no cargar contexto innecesario en este alcance, no la activación de una skill para auditar una página real.
+
+El caso del laboratorio contiene descripciones y criterios, pero esta corrida no aportó ni verificó URL, HTML, headers, respuestas HTTP, redirecciones o contenido materializado. El retorno de Kronos distingue los escenarios de hallazgos observados. No valida rastreo, indexación, ranking, citas GEO ni impacto SEO. Sin datos de página, la aceptación funcional SEO permanece PENDING.
+
+Concurrencia: se observaron dos subagentes activos a la vez además del coordinador, con tareas de solo lectura y recursos separados; ambas devolvieron evidencia. No se modificó el límite. Configuración y máximo observado coinciden en dos; la prueba no intentó excederlo.
+
+Herramientas: Context7 resolvió `/microsoft/playwright-cli` y devolvió documentación del CLI. Microsoft Learn MCP devolvió documentación oficial de su servidor. OpenAI Docs buscó y recuperó el glosario oficial de Codex. Codebase Memory listó inicialmente solo el fixture sintético preexistente con `watch=false`; dos fixtures bajo la raíz ya permitida verificaron `search_graph`, actualización v1→v2, exclusión de archivos `gitignore`, aislamiento de consultas entre proyectos y `watch=false`. Se eliminaron solo los índices y archivos temporales creados; el listado final conservó únicamente el fixture preexistente. Un primer path fuera de allowlist fue rechazado; no se amplió la allowlist ni se indexaron proyectos reales. Playwright CLI local `0.1.25` abrió una página HTML temporal en `127.0.0.1`, observó el cambio `inicial`→`actualizado` y cerró; servidor, sesión y fixtures propios se limpiaron. No se instaló un MCP.
+
+Continuidad: se verificaron las decisiones, evidencia histórica aplicable, límites y próxima acción en los dos documentos canónicos; C15.4 actualiza ese estado para retomar sin reconstruir el contexto. La sesión no expuso comandos/herramientas nativos de compactación o reapertura, por lo que ambos permanecen NOT_RUN. No se traslada evidencia de CLI, Desktop ni de la auditoría histórica C15.3 para certificar estos resultados.
+
 ## Contexto
 ```powershell
 node tools/evaluate-context.mjs evals/fixtures/baseline.txt evals/fixtures/candidate.txt evals/fixtures/required-facts.txt --json
