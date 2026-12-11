@@ -34,3 +34,5 @@ Maintain stable test families by guarantee; aim for up to ten logical groups whe
 ## On-demand knowledge
 
 Quality adoption, evidence freshness, redundancy reduction and impact-based selection. Consult [specialized reference](references/quality-baseline.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.
+
+For existing browser flows, select the managed Playwright CLI only when the changed behavior requires browser-level evidence; use local fixtures and an isolated temporary profile, and reuse existing native browser/CDP coverage when equivalent.

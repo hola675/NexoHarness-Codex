@@ -22,3 +22,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 Independent oracles, integration, E2E, regression and compatibility test design. Consult [specialized reference](references/test-intelligence.md) only when relevant; read needed sections, not all references. Distinguish authorship, review and actual evidence.
+
+For browser automation, reuse the managed Playwright CLI capability when exposed and appropriate; isolate browser state and use synthetic/local fixtures. Do not install a parallel browser tool or rely on personal profiles.

@@ -27,3 +27,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 Render inspection, fidelity, Crystal World finish and independent review. Consult [specialized reference](references/visual-evidence.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
+
+For rendered checks, prefer the existing managed Playwright CLI when available, using a temporary isolated profile and synthetic/local content. Capture viewport/state evidence and inspect responsive and interaction behavior; never use personal browser profiles.

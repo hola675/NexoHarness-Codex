@@ -27,3 +27,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 Flows involving persistence, latency, uncertain effects, navigation or recovery. Consult [specialized reference](references/interaction-contract.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
+
+For browser flow validation, use the existing Playwright CLI with isolated temporary profiles and synthetic/local content when available; verify actual navigation, form feedback and state transitions, not screenshots alone.

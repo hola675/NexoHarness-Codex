@@ -27,3 +27,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 WebView compatibility, Crystal Engineering, components and adaptive profiles. Consult [specialized reference](references/platform-and-components.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
+
+When the managed Playwright CLI is exposed, use it for authorized local browser behavior checks with a temporary isolated profile and synthetic fixtures; verify navigation, forms, loading/error/empty states and reflow. Reuse an existing native browser/CDP path when it provides sufficient evidence; do not start or install another engine.

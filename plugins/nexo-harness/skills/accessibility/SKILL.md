@@ -26,3 +26,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 Complex interactions, composited contrast, keyboard and accessibility verification. Consult [specialized reference](references/accessible-interaction.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
+
+When browser-level evidence is needed, use the existing Playwright CLI with isolated temporary profiles and synthetic fixtures; verify keyboard/focus and real state changes. Do not add axe-core or another dependency unless a demonstrated coverage gap and compatible existing test surface justify it.
