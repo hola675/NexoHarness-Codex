@@ -3,7 +3,7 @@ name: team-routing
 description: "Choose direct, specialist, parallel or staged execution before delegation; not active agent coordination."
 ---
 
-<!-- Version 0.6.0 | 2026-12-10 -->
+<!-- Version 0.7.0 | 2026-12-10 -->
 
 # Proportional routing
 
@@ -11,7 +11,7 @@ Lead owns direction, integration and acceptance. Identify objective, verifiable 
 
 - Direct: bounded cohesive edit without clear delegation benefit.
 - Specialist: dominant expertise, useful isolated context or independent check.
-- Parallel: independent outcomes, ready inputs, nonconflicting writes.
+- Parallel: independent outcomes, ready inputs, nonconflicting writes; choose 1–4 native subagents by critical-path benefit, actual open slots and budget. Prefer one shared authoritative research/contract result with minimal handoffs over repeated exploration. Keep direct execution for small tasks; reserve review for stable risk-bearing outputs.
 - Staged: resolve essential contracts/results first; release consumers after input acceptance.
 
 Use available profiles: Atlas architecture, Lumen UI, Nexo services, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs, Kronos search discovery/SEO/GEO/AEO. Generic profiles or direct execution are explicit fallbacks; never claim an unused specialist participated. One owner per outcome; avoid duplicate research, implementation and tests. Respect effective concurrency and user budget; do not change model unilaterally.

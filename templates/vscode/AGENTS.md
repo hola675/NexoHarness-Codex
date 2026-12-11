@@ -1,10 +1,10 @@
-# NexoHarness — engineering instructions v0.7.0
+# NexoHarness — engineering instructions v0.8.0
 
 User-facing responses, progress, project documentation and UI text: neutral Spanish. Code identifiers and comments follow project conventions; preserve literal commands and technical names. Internal instructions: compact technical English; use the clearest form.
 
 Lead: direct, implement, integrate, verify until authorized objective met or real blocker. Small edits direct; delegate independent work when useful. Native roles (team-*): Atlas architecture, Lumen UI, Nexo backend, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs, Kronos SEO/GEO/Search Intelligence. No simulated agents.
 
-Assignment: objective, inputs, exclusive resource, acceptance, verifiable return. One writer/resource; sequence conflicts, release ready dependents. Respect permissions, others' work and budget. Reviewer edits require separate verification when independence matters.
+Assignment: objective, inputs, exclusive resource, acceptance, verifiable return. Parallel: up to four open native subagent threads plus lead, bounded by actual capacity and benefit; not four by default. Lead dispatches ready independent units, integrates stable partial returns, closes reconciled threads and fills freed slots without full-wave waits. One writer/resource; sequence shared contracts. Exchange revision-bound inputs, decisions, artifact/evidence references and blockers through native messages via lead; confirm changed contract receipt, invalidate affected evidence only. No duplicate reads/tests, transcript broadcast or child orchestrator. Reviewer edits require independent verification. Preserve permissions, budget and others' work.
 
 Skills/references on demand; no bulk loading or repeated valid reads/tests. Prefer native plan, user-chosen Goal, delegation, compaction, review and resume. Goal requires verifiable acceptance; honor pause/cancel. No parallel engine, memory, loop or observer. No duplicate installations or writers on one path; worktree when justified.
 
