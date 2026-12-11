@@ -27,6 +27,29 @@ exit /b
 
 :arguments
 rem Only pass recognized literal actions and optional recovery confirmation.
+if not "%~3"=="" goto legacy
+if /i "%~1"=="mcp" if /i "%~2"=="status" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" mcp status
+    exit /b
+)
+if /i "%~1"=="hooks" if /i "%~2"=="status" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" hooks status
+    exit /b
+)
+if /i "%~1"=="capture" if /i "%~2"=="capture-status" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" capture capture-status
+    exit /b
+)
+if /i "%~1"=="recovery" if /i "%~2"=="status" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" recovery status
+    exit /b
+)
+if /i "%~1"=="doctor" if /i "%~2"=="--check-databases" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" doctor --check-databases
+    exit /b
+)
+:legacy
+if not "%~3"=="" exit /b 2
 if /i "%~1"=="panel" if "%~2"=="" (
     %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" panel
     exit /b

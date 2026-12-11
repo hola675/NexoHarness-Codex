@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sqlite3
 import stat
+import subprocess
 import sys
 import tomllib
 import uuid
@@ -166,18 +167,148 @@ def desired_table(home, codex, owned, name, enabled, allow_drafts=False):
     return {"command": str(executable), "args": args, "enabled": enabled}
 
 
-def publish(path, before, after, operation):
-    """Atomic replacement of one file. Pending lock is retained on uncertainty."""
-    stage = install.checked(path.parent / ("." + path.name + ".nexo-mcp-" + operation + ".tmp"))
-    mode = stat.S_IMODE(path.stat().st_mode) & 0o600
-    fd = os.open(stage, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), mode)
+def require_private_acl(path):
+    """Verify restricted access before writing sensitive bytes; fail closed."""
+    path = install.checked(path)
+    if os.name != "nt":
+        info = path.stat()
+        if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise ValueError("private path has broad permissions")
+        return
+    # Query the actual Windows security descriptor, without shell or localized output.
+    import ctypes
+    from ctypes import wintypes as w
+
+    adv = ctypes.WinDLL("advapi32", use_last_error=True)
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    ptr = ctypes.c_void_p
+    pptr = ctypes.POINTER(ptr)
+
+    def bind(dll, name, restype, args):
+        fn = getattr(dll, name)
+        fn.restype = restype
+        fn.argtypes = args
+        return fn
+
+    named = bind(adv, "GetNamedSecurityInfoW", w.DWORD,
+                 [w.LPWSTR, w.DWORD, w.DWORD, pptr, pptr, pptr, pptr, pptr])
+    get_ace = bind(adv, "GetAce", w.BOOL, [ptr, w.DWORD, pptr])
+    valid_sid = bind(adv, "IsValidSid", w.BOOL, [ptr])
+    sid_length = bind(adv, "GetLengthSid", w.DWORD, [ptr])
+    sid_string = bind(adv, "ConvertSidToStringSidW", w.BOOL, [ptr, pptr])
+    free = bind(kernel, "LocalFree", ptr, [ptr])
+    current = bind(kernel, "GetCurrentProcess", w.HANDLE, [])
+    open_token = bind(adv, "OpenProcessToken", w.BOOL,
+                      [w.HANDLE, w.DWORD, ctypes.POINTER(w.HANDLE)])
+    token_info = bind(adv, "GetTokenInformation", w.BOOL,
+                      [w.HANDLE, w.DWORD, ptr, w.DWORD, ctypes.POINTER(w.DWORD)])
+    close = bind(kernel, "CloseHandle", w.BOOL, [w.HANDLE])
+
+    def sid_text(sid):
+        result = ptr()
+        if not sid or not valid_sid(sid) or not sid_string(sid, ctypes.byref(result)):
+            raise ValueError("private path ACL not verified: INVALID_SID")
+        try:
+            return ctypes.wstring_at(result)
+        finally:
+            free(result)
+
+    token = w.HANDLE()
+    if not open_token(current(), 0x0008, ctypes.byref(token)):  # TOKEN_QUERY
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        size = w.DWORD()
+        token_info(token, 1, None, 0, ctypes.byref(size))  # TokenUser
+        if not 0 < size.value <= 65536:
+            raise ValueError("private path ACL not verified: TOKEN_SIZE")
+        data = ctypes.create_string_buffer(size.value)
+        if not token_info(token, 1, data, size, ctypes.byref(size)):
+            raise ctypes.WinError(ctypes.get_last_error())
+        me = sid_text(ctypes.cast(data, pptr)[0])  # TOKEN_USER begins with SID pointer
+    finally:
+        close(token)
+
+    allowed = {me, "S-1-5-18", "S-1-5-32-544", "S-1-3-4"}
+    owner, dacl, descriptor = ptr(), ptr(), ptr()
+    result = named(str(path), 1, 0x00000005, ctypes.byref(owner), None,
+                   ctypes.byref(dacl), None, ctypes.byref(descriptor))
+    if result:
+        raise ctypes.WinError(result)
+    try:
+        if sid_text(owner) not in allowed:
+            raise ValueError("private path ACL not verified: OWNER_NOT_ALLOWED")
+        if not dacl:
+            raise ValueError("private path ACL not verified: NULL_DACL")
+        # ACL header: revision, padding, size, ACE count, padding.
+        import struct
+        _, _, acl_size, count, _ = struct.unpack("<BBHHH", ctypes.string_at(dacl, 8))
+        if not count or acl_size < 8:
+            raise ValueError("private path ACL not verified: EMPTY_DACL")
+        for index in range(count):
+            ace = ptr()
+            if not get_ace(dacl, index, ctypes.byref(ace)):
+                raise ctypes.WinError(ctypes.get_last_error())
+            kind, _, length = struct.unpack("<BBH", ctypes.string_at(ace, 4))
+            # Only ordinary allow/deny ACEs are understood. Do not silently accept
+            # callback, object-specific, conditional or otherwise unknown ACEs.
+            if kind not in (0, 1) or length < 16 or length > acl_size:
+                raise ValueError("private path ACL not verified: UNSUPPORTED_ACE")
+            sid = ace.value + 8
+            if not valid_sid(sid) or sid_length(sid) > length - 8:
+                raise ValueError("private path ACL not verified: INVALID_ACE_SID")
+            if kind == 0 and sid_text(sid) not in allowed:
+                raise ValueError("private path ACL not verified: UNEXPECTED_ALLOW")
+    finally:
+        if descriptor:
+            free(descriptor)
+
+
+def private_config_dir(state):
+    root = install.checked(state / "recovery")
+    root.mkdir(mode=0o700, exist_ok=True)
+    require_private_acl(root)
+    directory = install.checked(root / "configuration")
+    directory.mkdir(mode=0o700, exist_ok=True)
+    require_private_acl(directory)
+    return directory
+
+
+def write_private_config(path, raw):
+    path = install.checked(path)
+    require_private_acl(path.parent)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     with os.fdopen(fd, "wb") as stream:
-        stream.write(after)
+        require_private_acl(path)
+        stream.write(raw)
         stream.flush()
         os.fsync(stream.fileno())
+    if read_private(path) != raw:
+        raise ValueError("private configuration verification failed")
+
+
+def replace_existing(path, stage):
+    if os.name == "nt":
+        # ReplaceFileW preserves the replaced file's DACL; do not ignore merge errors.
+        import ctypes
+        from ctypes import wintypes
+        replace = ctypes.WinDLL("kernel32", use_last_error=True).ReplaceFileW
+        replace.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.LPCWSTR,
+                            wintypes.DWORD, wintypes.LPVOID, wintypes.LPVOID]
+        replace.restype = wintypes.BOOL
+        if not replace(str(path), str(stage), None, 0, None, None):
+            raise ctypes.WinError(ctypes.get_last_error())
+    else:
+        os.chmod(stage, stat.S_IMODE(path.stat().st_mode))
+        os.replace(stage, path)
+
+
+def publish(path, before, after, operation, private_dir):
+    """Atomic replacement of one file. Pending lock is retained on uncertainty."""
+    stage = install.checked(private_dir / ("." + path.name + ".nexo-mcp-" + operation + ".tmp"))
+    write_private_config(stage, after)
     if read_private(path) != before:
         raise ValueError("file changed during operation; reconcile pending lock")
-    os.replace(stage, path)
+    replace_existing(path, stage)
     if read_private(path) != after:
         raise ValueError("replacement uncertain; reconcile pending lock")
 
@@ -241,30 +372,25 @@ def run(action, name=None, apply=False, expect_config=None, expect_manifest=None
     if expect_config != config_sha or expect_manifest != manifest_sha:
         raise ValueError("expected configuration or manifest changed; preview again")
     operation = uuid.uuid4().hex
-    backup = install.checked(state / ("mcp-" + operation + ".bak"))
+    private_dir = private_config_dir(state)
+    backup = install.checked(private_dir / ("mcp-" + operation + ".bak"))
     install.write_new(lock, (json.dumps({"schema":1,"operation":operation,"action":action,
-                                       "server":name,"backup":backup.name,"before_sha256":install.digest(before),
+                                       "server":name,"backup":backup.name,"backup_scope":"private-configuration","before_sha256":install.digest(before),
                                        "after_sha256":install.digest(after)})+"\n").encode("ascii"))
     started = False
     try:
         if core_lock.exists() or read_private(config_path) != raw or read_private(manifest_path) != manifest:
             raise ValueError("global state changed before publication")
-        fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os,"O_BINARY",0), 0o600)
-        with os.fdopen(fd,"wb") as stream:
-            stream.write(before)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if read_private(backup) != before:
-            raise ValueError("backup verification failed")
+        write_private_config(backup, before)
         started = True
-        publish(target, before, after, operation)
+        publish(target, before, after, operation, private_dir)
         if action == "release-config" and read_private(config_path) != raw:
             raise ValueError("configuration changed during ownership release")
         started = False
     finally:
         if not started:
             lock.unlink()
-    return {"status": "UPDATED", "action": action, "server": name, "backup": backup.name,
+    return {"status": "UPDATED", "action": action, "server": name, "backup": backup.name, "backup_scope": "private-configuration",
             "config_sha256": install.digest(read_private(config_path)),
             "manifest_sha256": install.digest(read_private(manifest_path)),
             "runtime": "NOT_VERIFIED"}
@@ -285,7 +411,7 @@ def main():
         print(json.dumps(run(args.action,args.server,args.apply,args.expect_config_sha256,
                              args.expect_manifest_sha256,args.confirm_quiescent,args.confirm_private_acl,
                              args.allow_drafts),ensure_ascii=True,indent=2))
-    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError):
+    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError,subprocess.SubprocessError):
         print("BLOCKED: review ownership, exact hashes, private ACL, pending operation, data schema and MCP conflicts.",file=sys.stderr)
         return 1
     return 0

@@ -47,6 +47,13 @@ class ManagerTests(unittest.TestCase):
             self.assertNotEqual(run(installed,"capture","--root="+str(home),"capture-status").returncode,0)
             self.assertNotEqual(run(installed,"review","--proposal","a"*64).returncode,0)
             self.assertFalse((codex/"nexo-harness/addons").exists())
+            if os.name == "nt":
+                for args in (("mcp","status"),("hooks","status"),("capture","capture-status"),
+                             ("recovery","status"),("doctor","--check-databases")):
+                    q=subprocess.run([str(runtime/"NexoHarness.cmd"),*args],env=env,
+                                     capture_output=True,timeout=90)
+                    self.assertNotIn(b"Invalid action",q.stdout)
+                    self.assertNotEqual(q.returncode,2)
 
 
 if __name__=="__main__":

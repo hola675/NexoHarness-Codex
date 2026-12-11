@@ -1,6 +1,11 @@
 # Instalación, distribución y operación
 
-## Distribución vigente V1 — 1.0.0-rc.1 (candidato)
+## V1-E — 1.0.0-rc.2 (candidato)
+
+Actualizar únicamente desde CI aprobada de MAIN. No repetir la migración Learning v4. Los nuevos respaldos MCP/hooks y temporales se guardan en `nexo-harness/recovery/configuration`; se verifica ACL de directorio y archivo antes de escribir bytes. Windows usa ReplaceFileW sin ignorar errores de combinación de DACL; POSIX conserva modo del destino. Los journals anteriores siguen siendo reconocidos. Si la ACL no se puede verificar, detenerse; no ampliar permisos globales. Los respaldos SQLite también verifican ACL de destino. Con Python Windows anterior a 3.13, preparar directorios privados explícitamente si la creación no genera ACL restrictiva; no relajar el control. No mover ni borrar respaldos anteriores. El CMD admite consultas directas `mcp status`, `hooks status`, `capture capture-status`, `recovery status` y `doctor --check-databases`; cambios avanzados mediante gestor Python. Instalar código no activa MCP/hooks ni certifica ejecución nativa.
+
+
+## Distribución anterior V1 — 1.0.0-rc.1 (referencia histórica)
 
 Usar el artefacto NexoHarness-Global-Windows de CI exitoso de MAIN de la revisión V1-D7. Extraer primero el ZIP exterior de Actions; comparar el SHA-256 de NexoHarness-Global-1.0.0-rc.1-Windows.zip con su archivo .sha256 y después extraer el ZIP interior a un directorio temporal privado ordinario. Alternativamente usar el checkout canónico D:/Proyectos/NexoHarness-Codex en MAIN limpio, sincronizado con esa revisión aprobada. No crear otro checkout. El paquete contiene 13 perfiles, 49 skills y 23 archivos runtime administrados; no incluye dependencias externas instaladas ni datos de usuario. Los hashes detectan modificaciones accidentales, no autentican un editor.
 
