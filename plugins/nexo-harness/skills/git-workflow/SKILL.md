@@ -3,13 +3,13 @@ name: git-workflow
 description: "Manage branches, commits, worktrees, PRs and integration for material Git operations."
 ---
 
-<!-- Version 0.5.0 | 2026-12-09 -->
+<!-- Version 0.6.0 | 2026-12-09 -->
 
 # Git workflow
 
 - Verify root, branch, HEAD, state, diff and relevant remote refs; preserve others' changes and untracked files.
 - Lead controls index/refs; specialists retain file ownership.
-- MAIN is the only permanent branch by default; one temporary branch per increment, maximum two active work branches beyond MAIN. Use worktrees only for justified isolation.
+- MAIN is the only permanent branch by default; one temporary branch per increment, maximum two active work branches beyond MAIN. Use one canonical checkout; worktrees only for explicitly authorized isolation outside the project collection.
 - Select changes explicitly; inspect staged diff, commit coherent changes with evidence. Git is detailed history; docs keep current decisions/material changes, not duplicate logs or per-commit reports.
 - No destructive reset, force-push, indiscriminate cleanup or protection changes.
 - Before merge: verify base, conflicts, checks and authorization. Delete branches only after verified integration and authorization.
@@ -37,3 +37,11 @@ Acceptance: intended commit/diff and target ref are verified, unrelated work pre
 6. If interrupted or merge/delete response is uncertain, inspect actual refs/PR/worktree before retrying. If permission or tooling is missing, report exact safe pending action; do not claim cleanup. Authorization for implementation plus merge/cleanup covers its ordinary steps only; does not expand scope or waive gates.
 
 Acceptance: MAIN updated and verified; temporary branches retired only after proof of integration and safety; at most two active owned branches; no lost work; report remaining branches and reasons.
+
+## Single Workspace lifecycle
+
+1. Resolve the authorized project root with Git (top-level and common dir), verify normalized remote identity and current branch, and prefer the existing canonical checkout under D:/Proyectos. Do not create another checkout merely to change phase, agent, version, task or session. Do not relocate an existing root or merge unrelated repositories without authority. Read-only inventory is limited to named candidates or the authorized projects parent, not recursive disk scanning.
+2. Lead assigns non-overlapping files and resources in the shared checkout; branch/index changes only after writers reconcile. A second active Git branch does not require a second local copy by default. Only if actual concurrent branch isolation is necessary and explicitly authorized, create one scoped temporary worktree outside the canonical project collection, record exact path/owner/branch and retirement criterion. Never clone per agent. Keep global tools, distribution archives and authorized backups separate from project roots.
+3. Before retiring any named duplicate, verify path and ownership (no links/junctions, protected or ambiguous locations), remote identity, full refs including local-only branches/tags and stashes, integration of every intended commit, staged/unstaged changes, untracked/ignored files, nested repositories/submodules, local settings, databases, user data and necessary artifacts. Inspect metadata and hashes where sufficient; never expose secret contents. Verify active processes, open sessions, consumers and hooks/dependencies that may still reference the path. Equal HEAD or clean Git status alone does not establish equivalence. Preserve unmerged or unique material; migrate it only with authorization and verification. Unknown ownership, unexplained data or an active writer blocks retirement of that candidate only.
+4. After authorized merge, fetch --prune and fast-forward the clean canonical MAIN; verify HEAD equals current remote MAIN, required tests and worktree status. For a reconciled linked worktree use ordinary git worktree remove and prune stale metadata; do not force. For a redundant standalone clone, delete only the exact reviewed directory after proving integration, safe data disposition, no consumers/writers and explicit scope/authority for removal; no wildcard, broad recursive cleanup or link traversal. If deletion is unsafe or unavailable, preserve and report it. Never delete the canonical root, unrelated projects, backups or necessary local runtime data.
+5. Recheck remote and local refs, actual remaining worktrees/directories and canonical HEAD. If deletion response is uncertain, inspect the filesystem before retrying. Report retained paths and precise blockers without claiming cleanup. At rest aim for one local checkout per project and synchronized MAIN; exceptions must be explicit and temporary.

@@ -3,7 +3,7 @@ name: team-coordination
 description: "Coordinate active native agents, exclusive resources, dependencies, integration and uncertain effects."
 ---
 
-<!-- Version 0.7.0 | 2026-12-09 -->
+<!-- Version 0.7.1 | 2026-12-09 -->
 
 # Active coordination
 
@@ -19,7 +19,7 @@ Contract change: communicate delta to owner; invalidate affected evidence; sent 
 
 ## Parallel execution and exchange
 
-- Lead maintains a compact dependency graph in the native plan: ready, active, blocked, accepted; prioritize critical-path units and independent risk checks. Use 0–4 threads by net benefit; avoid slot filling and redundant investigations. Keep lead work disjoint. Two Git work branches maximum remains independent of thread count.
+- Lead maintains a compact dependency graph in the native plan: ready, active, blocked, accepted; prioritize critical-path units and independent risk checks. Use 0–4 threads by net benefit; avoid slot filling and redundant investigations. Keep lead work disjoint. Two Git work branches maximum remains independent of thread count. Use one canonical checkout by default; do not clone or allocate a worktree per agent. Lead may authorize exceptional isolation only within explicit user scope and git-workflow cleanup conditions.
 - Each resource has one writer (files, ports, database, migrations, fixtures, generated outputs, index/refs). Readers/reviewers use an identified stable revision/snapshot; no shared mutable fixture contention. Lead owns commits, integration and PR. Close only completed, reconciled threads; replace a slot only after observed release.
 - Exchange through available native messages/returns mediated by lead: unit ID if available, revision or artifact identity, contract delta, evidence reference, accepted/pending criterion, blocker and next consumer. Receiver confirms current input; producer reports stable partial interface as soon as useful. Share authoritative artifact references, not full chats or duplicated file bodies; do not invent a peer transport.
 - Lead forwards accepted minimal handoffs to affected consumers, updates dependencies, invalidates stale checks on contract change and dispatches newly ready units without waiting for unrelated threads. While waiting, integrate independent outputs or work disjointly. No busy polling; use native wait only when no useful ready action exists. Independent quality/security checks start on stable inputs; no author self-certification.

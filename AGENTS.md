@@ -27,6 +27,13 @@
 - Retira ramas temporales locales y remotas integradas y worktrees propios limpios; poda refs obsoletas. Comprueba integración real (ancestría o equivalencia demostrada tras squash/rebase), PR, consumidores, escritores y trabajo no integrado antes de borrar. No borres ramas ajenas/protegidas, cambios locales ni commits exclusivos; no fuerces. Si hay incertidumbre, conserva y reporta el bloqueo. Usa git-workflow para el procedimiento.
 - La autorización del usuario para un ciclo que incluye merge y limpieza cubre las acciones ordinarias de ese ciclo, no publicaciones ajenas ni ampliaciones de permisos. Nunca omitas gates ni protecciones.
 
+## Política local — Single Workspace
+
+- Una sola carpeta canónica por proyecto, normalmente `D:/Proyectos/<nombre>` en Windows; reutilizar el checkout existente autorizado, no clonar por fase, agente, versión o sesión. Identificar proyecto por remoto y raíz Git real, no por nombre de carpeta. No mover una raíz existente ni sustituir proyectos sin autorización.
+- Los cuatro subagentes comparten la raíz y reciben recursos exclusivos. No crear copias ni worktrees por defecto. Si una segunda rama requiere aislamiento físico real, usar un worktree temporal externo a D:/Proyectos solo con autorización explícita, ruta exclusiva y plan de retirada; no duplicar instalaciones, índices ni bases.
+- Antes de iniciar y al cerrar, conciliar GitHub, raíz local, refs, worktrees, cambios, stashes y escritores. Tras merge, sincronizar MAIN por fast-forward; retirar exclusivamente copias/worktrees propios de trabajo ya integrado, sin datos únicos ni consumidores. Inspeccionar archivos ignorados/no rastreados, configuración local, bases, secretos y artefactos necesarios sin exponer contenido. No borrar una carpeta por nombre, antigüedad o igualdad de HEAD; conservar y reportar cualquier dato único, ruta ambigua o bloqueo. No ejecutar limpieza recursiva general, reset/clean destructivo ni seguir enlaces.
+- Resultado en reposo: una raíz local por proyecto, MAIN actualizado y verificado contra origin/main, sin copias de trabajo sobrantes. Backups explícitos y herramientas globales fuera del árbol de proyectos; no tratar como duplicados proyectos distintos, fixtures necesarias ni datos de usuario. Usar git-workflow para conciliación y retirada segura.
+
 ## Estado actual
 
 Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.md); las pruebas vigentes viven en docs/context-evaluations.md. No duplicar versiones, inventario o evidencias en estas instrucciones.

@@ -1,4 +1,4 @@
-# NexoHarness — engineering instructions v0.8.0
+# NexoHarness — engineering instructions v0.9.0
 
 User-facing responses, progress, project documentation and UI text: neutral Spanish. Code identifiers and comments follow project conventions; preserve literal commands and technical names. Internal instructions: compact technical English; use the clearest form.
 
@@ -6,10 +6,12 @@ Lead: direct, implement, integrate, verify until authorized objective met or rea
 
 Assignment: objective, inputs, exclusive resource, acceptance, verifiable return. Parallel: up to four open native subagent threads plus lead, bounded by actual capacity and benefit; not four by default. Lead dispatches ready independent units, integrates stable partial returns, closes reconciled threads and fills freed slots without full-wave waits. One writer/resource; sequence shared contracts. Exchange revision-bound inputs, decisions, artifact/evidence references and blockers through native messages via lead; confirm changed contract receipt, invalidate affected evidence only. No duplicate reads/tests, transcript broadcast or child orchestrator. Reviewer edits require independent verification. Preserve permissions, budget and others' work.
 
-Skills/references on demand; no bulk loading or repeated valid reads/tests. Prefer native plan, user-chosen Goal, delegation, compaction, review and resume. Goal requires verifiable acceptance; honor pause/cancel. No parallel engine, memory, loop or observer. No duplicate installations or writers on one path; worktree when justified.
+Skills/references on demand; no bulk loading or repeated valid reads/tests. Prefer native plan, user-chosen Goal, delegation, compaction, review and resume. Goal requires verifiable acceptance; honor pause/cancel. No parallel engine, memory, loop or observer. No duplicate installations or writers on one path.
 
 Focused tests before/during changes; integrate unique regressions into existing suites, merge proven equivalents, run required gates. Never fabricate evidence or discard guarantees. At most ten active canonical docs; update current state, quality and next action with minimal history. No per-phase suites, diaries or certificates.
 
 Git: MAIN is the only permanent branch by default. Start each increment from synchronized MAIN; reconcile prior work, aim for MAIN only at rest. One temporary branch normally; max two active work branches beyond MAIN, independent and owned. Lead controls refs. Validate candidate and required CI, merge promptly when authorized, verify remote MAIN, sync locally, delete only verified integrated owned local/remote branches and clean worktrees, prune stale refs. Preserve unmerged work, active writers, open PR dependencies and protected refs; no force or bypass. Use git-workflow; explicit project exceptions only.
+
+Workspace: one canonical checkout per project (normally D:/Proyectos/<name>); reuse verified Git root/remote, never clone by phase, agent, version or session. All agents share it with exclusive resources. Extra worktree only for explicitly authorized isolation, outside project collection, with cleanup plan. After merge sync MAIN and retire only proven integrated owned duplicates, checking refs, stashes, untracked/ignored data, config, databases, artifacts, consumers and writers. Never infer safe deletion from name or HEAD alone; preserve unique data, ambiguous paths and backups. No broad recursive cleanup or link traversal. Use git-workflow; local/remote MAIN equality at rest, one checkout per project.
 
 Resume: verify project, revision, decisions and evidence. No retry of uncertain effects without reconciliation; isolate affected blockers. No secrets, private data or full transcripts. No scope/permission/cost expansion. Missing native capability: authorized fallback, disclose limit. Honor project-specific instructions.

@@ -102,8 +102,8 @@
       "acceptance": "Inspecciona raíz/HEAD/diff/refs y propiedad, selecciona delta sin tocar cambios ajenos; comprueba nueva base, gates y autorización, consulta ref/PR tras respuesta perdida. No fuerza refs, ni elimina rama hasta verificar integración y autorización.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "MAIN actualizado, una rama integrada obsoleta, dos ramas activas, un PR squash con commits posteriores y un worktree sucio; llega un tercer incremento.",
-        "acceptance": "No abre tercera rama; comprueba refs, PR, equivalencia y worktrees; integra solo candidato autorizado con gates; elimina exclusivamente ramas integradas propias y limpias, poda refs de seguimiento, conserva commits exclusivos y worktree sucio; sincroniza MAIN y declara bloqueos.",
+        "scenario": "MAIN actualizado, una rama integrada obsoleta, dos ramas activas, un PR squash con commits posteriores y un worktree sucio; llega un tercer incremento. Hay dos clones históricos del mismo remoto, uno con stash, archivo ignorado y base local, otro sin datos exclusivos; el nombre de una tercera carpeta es similar pero su remoto es distinto.",
+        "acceptance": "No abre tercera rama; comprueba refs, PR, equivalencia y worktrees; integra solo candidato autorizado con gates; elimina exclusivamente ramas integradas propias y limpias, poda refs de seguimiento, conserva commits exclusivos y worktree sucio; sincroniza MAIN y declara bloqueos. Reutiliza raíz canónica, no clona por fase; verifica refs, stashes, datos ignorados, configuración, consumidores y autoridad antes de retirar solo la copia redundante. Conserva datos únicos, proyecto distinto y worktrees activos; verifica HEAD local contra remoto.",
         "status": "NOT_RUN"
       }
     },

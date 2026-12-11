@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Coordinate multistep engineering work through implementation and verification; not simple edits."
 ---
 
-<!-- Version 0.13.0 | 2026-12-09 -->
+<!-- Version 0.14.0 | 2026-12-09 -->
 
 # Engineering workflow
 
@@ -19,7 +19,7 @@ Do not expand scope, permissions, costs or external actions. Global configuratio
 
 ## Git integration boundary
 
-For an implementation increment in Git, use git-workflow: start from synchronized MAIN, reconcile prior branches and use one temporary branch normally (maximum two active beyond MAIN). Lead owns refs and PRs; after verified authorized acceptance, merge promptly, verify remote MAIN, sync and retire verified integrated branches/worktrees safely before the next cycle. Do not leave completed work scattered or create a third active branch; preserve unresolved/unowned work and report blockers. Read-only work needs no branch.
+For an implementation increment in Git, use git-workflow: reuse the one canonical checkout for the project; never clone per phase or specialist. Keep all agents in the shared workspace with exclusive resources; extra worktree requires explicit authorized isolation and safe retirement. After integration verify local MAIN equals remote MAIN, reconcile and retire only owned redundant copies with no unique data or consumers.  start from synchronized MAIN, reconcile prior branches and use one temporary branch normally (maximum two active beyond MAIN). Lead owns refs and PRs; after verified authorized acceptance, merge promptly, verify remote MAIN, sync and retire verified integrated branches/worktrees safely before the next cycle. Do not leave completed work scattered or create a third active branch; preserve unresolved/unowned work and report blockers. Read-only work needs no branch.
 
 ## Choose and execute the next increment
 
