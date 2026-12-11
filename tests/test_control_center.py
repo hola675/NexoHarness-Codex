@@ -54,6 +54,23 @@ class ControlCenterTests(unittest.TestCase):
         self.assertEqual(sum(n["kind"] == "skill" for n in nodes.values()), 49)
         self.assertEqual(nodes["own:nexo-context-output"]["version"], "0.2.1")
         self.assertEqual(nodes["own:nexo-learning"]["version"], "0.6.1")
+        context_tool = nodes["own:nexo-context-output:mcp:inspect_output"]
+        self.assertEqual(context_tool["kind"], "tool")
+        self.assertEqual(context_tool["status"], "source-declared")
+        self.assertNotIn("own:nexo-context-output:inspect_output", nodes)
+        self.assertEqual(nodes["own:nexo-context-output:json_view"]["kind"], "function")
+        self.assertEqual(nodes["own:nexo-context-output:serve"]["kind"], "function")
+        context = graph["context_intelligence"]
+        self.assertEqual(context["declarationStatus"], "SOURCE_DECLARED")
+        self.assertEqual(context["nativeDiscoveryStatus"], "NOT_VERIFIED_BY_PANEL")
+        self.assertEqual([tool["name"] for tool in context["exposedTools"]], ["inspect_output"])
+        self.assertEqual(context["exposedTools"][0]["modes"], ["preview", "match", "range", "json", "diff"])
+        self.assertEqual(context["limits"], {"maxFileBytes": 4194304, "maxLines": 200000,
+                                                "maxRequestBytes": 32768, "minBudgetBytes": 1024,
+                                                "maxBudgetBytes": 12000, "maxItems": 100})
+        self.assertEqual(context["metricsStatus"], "NOT_INSTRUMENTED")
+        self.assertEqual(context["activeRootStatus"], "CONFIGURATION_NOT_READ_BY_PANEL")
+        self.assertNotIn("C:\\Users\\Admin", json.dumps(context))
         self.assertIn("own:nexo-learning:propose", nodes)
         self.assertTrue(any(e["from"] == "component:plugin-packager" and e["to"] == "component:harness-workflow" and e["relation"] == "depends-on" for e in graph["edges"]))
         self.assertTrue(all(e["from"] in nodes and e["to"] in nodes for e in graph["edges"]))
