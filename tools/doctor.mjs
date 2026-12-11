@@ -52,7 +52,7 @@ function scanSkills(root, wanted) {
   return found;
 }
 
-const OWN_RUNTIME_FILES = new Set(["tools/context-output.py","tools/learning-ledger.py","tools/observability-collector.py","tools/control-center.py","tools/control-center.html","tools/control-review.py","tools/control-live.py","catalog/components.json","catalog/providers.json","plugins/nexo-harness/plugin.json",".github/workflows/vscode-pilot-checks.yml",".github/workflows/learning-addon-checks.yml",".github/workflows/global-addon-candidates.yml",".github/workflows/playwright-addon-checks.yml","config/optional-context-output.toml","config/optional-learning-mcp.toml"]);
+const OWN_RUNTIME_FILES = new Set(["tools/context-output.py","tools/learning-ledger.py","tools/observability-collector.py","tools/control-center.py","tools/control-center.html","tools/control-review.py","tools/control-live.py","catalog/components.json","catalog/providers.json","plugins/nexo-harness/plugin.json",".github/workflows/vscode-pilot-checks.yml",".github/workflows/learning-addon-checks.yml",".github/workflows/global-addon-candidates.yml",".github/workflows/playwright-addon-checks.yml","config/optional-context-output.toml","config/optional-learning-mcp.toml","NexoHarness.cmd","tools/nexo-manager.py","tools/install-codex-global.py","tools/manage-own-mcp.py","tools/manage-observability-hook.py","tools/manage-recovery.py","tools/doctor-plus.py"]);
 function managedPath(key, home, codex) {
   const prefix = "codex/nexo-harness/runtime/";
   if (key.startsWith(prefix) && OWN_RUNTIME_FILES.has(key.slice(prefix.length))) {

@@ -22,51 +22,19 @@ if not defined PYEXE (
     exit /b 1
 )
 if not "%~1"=="" goto arguments
-echo NexoHarness Global - Windows / Codex CLI + VS Code
-echo Close Codex and VS Code before installing, updating or removing.
-echo No administrator rights needed. Own runtime files managed; no MCP or hooks activated.
-echo.
-echo [P] Preview installation
-echo [I] Preview and install
-echo [S] Status
-echo [U] Preview and update
-echo [Q] Quit
-choice /c PISUQ /n /m "Select: "
-if errorlevel 5 exit /b 0
-if errorlevel 4 goto update
-if errorlevel 3 goto status
-if errorlevel 2 goto install
-if errorlevel 1 goto preview
-exit /b 1
-
-:preview
-%PYEXE% "%ROOT%tools\install-codex-global.py" preview
-goto finish
-
-:status
-%PYEXE% "%ROOT%tools\install-codex-global.py" status
-goto finish
-
-:install
-%PYEXE% "%ROOT%tools\install-codex-global.py" preview
-if errorlevel 1 goto finish
-choice /c YN /n /m "Install in the current user profile? [Y/N] "
-if errorlevel 2 exit /b 0
-if not errorlevel 1 exit /b 1
-%PYEXE% "%ROOT%tools\install-codex-global.py" install
-goto finish
-
-:update
-%PYEXE% "%ROOT%tools\install-codex-global.py" update-preview
-if errorlevel 1 goto finish
-choice /c YN /n /m "Apply the proposed update? [Y/N] "
-if errorlevel 2 exit /b 0
-if not errorlevel 1 exit /b 1
-%PYEXE% "%ROOT%tools\install-codex-global.py" update
-goto finish
+%PYEXE% -I -B "%ROOT%tools\nexo-manager.py" menu
+exit /b
 
 :arguments
 rem Only pass recognized literal actions and optional recovery confirmation.
+if /i "%~1"=="panel" if "%~2"=="" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" panel
+    exit /b
+)
+if /i "%~1"=="doctor" if "%~2"=="" (
+    %PYEXE% -I -B "%ROOT%tools\nexo-manager.py" doctor
+    exit /b
+)
 set "ACTION="
 for %%A in (preview install status update-preview update resume rollback remove) do if /i "%~1"=="%%A" set "ACTION=%%A"
 if not defined ACTION (

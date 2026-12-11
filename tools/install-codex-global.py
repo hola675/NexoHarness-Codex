@@ -34,6 +34,13 @@ RUNTIME_FILES = (
     ".github/workflows/playwright-addon-checks.yml",
     "config/optional-context-output.toml",
     "config/optional-learning-mcp.toml",
+    "NexoHarness.cmd",
+    "tools/nexo-manager.py",
+    "tools/install-codex-global.py",
+    "tools/manage-own-mcp.py",
+    "tools/manage-observability-hook.py",
+    "tools/manage-recovery.py",
+    "tools/doctor-plus.py",
 )
 RUNTIME_PREFIX = "codex/nexo-harness/runtime/"
 
@@ -80,7 +87,8 @@ def roots():
         raise ValueError("user home must exist")
     agents = home / ".agents"
     if (codex == home or codex.is_relative_to(agents) or agents.is_relative_to(codex)
-            or codex.is_relative_to(ROOT) or ROOT.is_relative_to(codex)
+            or (ROOT != codex / "nexo-harness/runtime" and
+                (codex.is_relative_to(ROOT) or ROOT.is_relative_to(codex)))
             or ROOT.is_relative_to(agents) or agents.is_relative_to(ROOT)):
         raise ValueError("overlapping or repository-managed global directories")
     return home, codex
@@ -375,6 +383,8 @@ def apply_journal(journal, home, codex, manifest, lock, rollback=False):
 
 def run(action, confirm_quiescent=False):
     home, codex = roots()
+    if ROOT == codex / "nexo-harness/runtime" and action != "status":
+        raise ValueError("use a verified complete source or distribution for CORE changes")
     state = checked(codex / "nexo-harness")
     manifest = checked(state / "installed.json")
     lock = checked(state / "operation.lock")
