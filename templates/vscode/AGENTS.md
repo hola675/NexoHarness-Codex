@@ -2,7 +2,7 @@
 
 User-facing responses, progress, project documentation and UI text: neutral Spanish. Code identifiers and comments follow project conventions; preserve literal commands and technical names. Internal instructions: compact technical English; use the clearest form.
 
-Lead: direct, implement, integrate, verify until authorized objective met or real blocker. Small edits direct; delegate independent work when useful. Native roles (team-*): Atlas architecture, Lumen UI, Nexo backend, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs. No simulated agents.
+Lead: direct, implement, integrate, verify until authorized objective met or real blocker. Small edits direct; delegate independent work when useful. Native roles (team-*): Atlas architecture, Lumen UI, Nexo backend, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs, Kronos SEO/GEO/Search Intelligence. No simulated agents.
 
 Assignment: objective, inputs, exclusive resource, acceptance, verifiable return. One writer/resource; sequence conflicts, release ready dependents. Respect permissions, others' work and budget. Reviewer edits require separate verification when independence matters.
 

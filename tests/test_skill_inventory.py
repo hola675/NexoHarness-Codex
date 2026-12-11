@@ -48,6 +48,27 @@ class MainLifecycleContractTests(unittest.TestCase):
         self.assertEqual(case["specialized"]["status"], "NOT_RUN")
         self.assertIn("worktree sucio", case["specialized"]["acceptance"])
 
+    def test_kronos_synthetic_scenarios_are_complete_and_unrun(self):
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        scenarios = matrix.get("agentScenarios")
+        self.assertIsInstance(scenarios, list)
+        expected = {
+            "robots-noindex-conflict", "canonical-target", "redirect-http-status",
+            "sitemap-consistency", "rendered-dynamic-metadata", "structured-visible-mismatch",
+            "multilingual-content", "local-seo", "geo-aeo-evidence", "search-console-absent",
+            "unauthorized-publication", "coordinator-selection", "lumen-veritas-handoff",
+        }
+        self.assertEqual({case["id"] for case in scenarios}, expected)
+        self.assertEqual(len(scenarios), len(expected))
+        for case in scenarios:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(case["agent"], "team-kronos")
+                self.assertEqual(case["status"], "NOT_RUN")
+                self.assertTrue(case["scenario"].strip())
+                self.assertTrue(case["acceptance"].strip())
+                self.assertNotIn("observedResult", case)
+                self.assertNotIn("searchResults", case)
+
 class MigratedSkillContractTests(unittest.TestCase):
     def test_migrated_skill_metadata_and_support_links(self):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
@@ -347,13 +368,39 @@ class AgentProfileContractTests(unittest.TestCase):
         import tomllib
         row = next(row for row in json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"] if row["id"] == "team-kronos")
         profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
-        instructions = profile["developer_instructions"]
+        instructions = profile["developer_instructions"].casefold()
+        self.assertEqual(row["source"]["version"], "0.2.0")
         self.assertIn("SEO", profile["description"])
         self.assertIn("GEO", profile["description"])
-        for required in ("For GEO", "search volume", "Do not promise rankings", "without explicit owner authorization"):
+        for required in (
+            "search intelligence", "technical seo", "generative engine optimization (geo)",
+            "answer engine optimization (aeo)", "local seo", "search analytics", "content strategy",
+            "tool selection is conditional", "codex-native", "local parsing", "managed playwright",
+            "codebase memory", "official documentation mcp", "github", "unknown/not_available",
+            "do not invent rankings", "do not promise rankings", "without explicit owner authorization",
+        ):
             self.assertIn(required, instructions)
+        for peer in ("atlas", "lumen", "nexo", "prisma", "faro", "forja", "veritas", "bastion", "agora"):
+            self.assertIn(peer, instructions)
         self.assertEqual(row["kind"], "agent")
         self.assertEqual(row["destination"], ".codex/agents/team-kronos.toml")
+
+
+    def test_kronos_is_selectable_and_handoffs_are_bounded(self):
+        import tomllib
+        routing = (ROOT / "plugins/nexo-harness/skills/team-routing/SKILL.md").read_text(encoding="utf-8").casefold()
+        template = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8").casefold()
+        profile = tomllib.loads((ROOT / ".codex/agents/team-kronos.toml").read_text(encoding="utf-8"))
+        instructions = profile["developer_instructions"].casefold()
+        for role in ("kronos", "lumen", "veritas"):
+            self.assertIn(role, routing)
+            self.assertIn(role, template)
+        self.assertIn("seo", routing)
+        self.assertIn("geo", routing)
+        self.assertIn("lumen", instructions)
+        self.assertIn("veritas", instructions)
+        self.assertTrue(any(term in routing + instructions for term in ("one writer", "one explicit writer", "one owner per outcome")))
+
 
 class ProviderRegistryContractTests(unittest.TestCase):
     order = ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"]
@@ -396,6 +443,21 @@ class ProviderRegistryContractTests(unittest.TestCase):
                 self.assertTrue(provider["responsibleSpecialists"])
                 self.assertIn(provider["lifecycle"]["certified"], ("certified", "not-certified"))
         self.assertEqual(self.validate().returncode, 0)
+
+    def test_kronos_provider_assignments_use_existing_short_alias(self):
+        components = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"]
+        kronos = next(row for row in components if row["id"] == "team-kronos")
+        self.assertEqual(kronos["source"]["version"], "0.2.0")
+        alias = kronos["id"].removeprefix("team-")
+        registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
+        providers = {row["id"]: row for row in registry["providers"]}
+        expected = {"codebase-memory", "playwright", "playwright-cli", "openai-developer-docs", "context7", "github"}
+        self.assertTrue(expected <= providers.keys())
+        for provider_id in expected:
+            with self.subTest(provider=provider_id):
+                provider = providers[provider_id]
+                self.assertIn(alias, provider["responsibleSpecialists"])
+                self.assertEqual(provider["lifecycle"]["certified"], "not-certified")
 
     def test_lifecycle_validator_rejects_invocation_without_discovery(self):
         registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))

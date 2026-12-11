@@ -748,7 +748,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -760,8 +760,8 @@
       ],
       "networkAccess": false,
       "changes": [
-        "First-party Codex specialist for technical SEO, content strategy and GEO; no third-party source or runtime dependency.",
-        "Uses existing skills and tools conditionally; forbids fabricated metrics, spam tactics and unapproved publishing or indexing changes."
+        "First-party Codex specialist for technical SEO, Search Intelligence, GEO, AEO, local SEO, content strategy and Search Analytics; no third-party source or runtime dependency.",
+        "C15.1: conditional native/local/Playwright/Codebase Memory/documentation MCP/GitHub routing, explicit cross-specialist ownership, authorization boundaries and synthetic evaluation scenarios; no search outcome is simulated."
       ],
       "evidence": {
         "officialFormatReviewed": "pending",
@@ -784,7 +784,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -799,7 +799,8 @@
         "C07.6: Distingue selección de encargado, contrato y coordinación activa.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
-        "C09.6a: concrete procedure, activation gap, observable result and actual capabilities."
+        "C09.6a: concrete procedure, activation gap, observable result and actual capabilities.",
+        "C15.1: adds Kronos SEO/GEO/AEO selection, ownership boundaries and coordinated handoffs."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
