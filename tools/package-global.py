@@ -30,6 +30,10 @@ FILES = {
     "tests/test_skill_inventory.py",
     "tools/context-output.py", "tests/test_context_output.py", "config/optional-context-output.toml",
     "tools/control-center.py", "tools/control-center.html", "tools/control-review.py", "tools/control-live.py", "tests/test_control_center.py",
+    ".github/workflows/vscode-pilot-checks.yml",
+    ".github/workflows/learning-addon-checks.yml",
+    ".github/workflows/global-addon-candidates.yml",
+    ".github/workflows/playwright-addon-checks.yml",
 }
 PREFIXES = (".codex/agents/", "plugins/nexo-harness/", "catalog/", "docs/",
             "templates/vscode/", "evals/vscode-pilot/", "evals/skills/",

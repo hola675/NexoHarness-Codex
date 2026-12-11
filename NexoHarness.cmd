@@ -24,7 +24,7 @@ if not defined PYEXE (
 if not "%~1"=="" goto arguments
 echo NexoHarness Global - Windows / Codex CLI + VS Code
 echo Close Codex and VS Code before installing, updating or removing.
-echo No administrator rights needed. No MCP or external add-ons installed.
+echo No administrator rights needed. Own runtime files managed; no MCP or hooks activated.
 echo.
 echo [P] Preview installation
 echo [I] Preview and install
