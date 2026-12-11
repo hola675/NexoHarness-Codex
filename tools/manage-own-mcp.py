@@ -241,13 +241,21 @@ def run(action, name=None, apply=False, expect_config=None, expect_manifest=None
     if expect_config != config_sha or expect_manifest != manifest_sha:
         raise ValueError("expected configuration or manifest changed; preview again")
     operation = uuid.uuid4().hex
+    backup = install.checked(state / ("mcp-" + operation + ".bak"))
     install.write_new(lock, (json.dumps({"schema":1,"operation":operation,"action":action,
-                                       "server":name,"before_sha256":install.digest(before),
+                                       "server":name,"backup":backup.name,"before_sha256":install.digest(before),
                                        "after_sha256":install.digest(after)})+"\n").encode("ascii"))
     started = False
     try:
         if core_lock.exists() or read_private(config_path) != raw or read_private(manifest_path) != manifest:
             raise ValueError("global state changed before publication")
+        fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os,"O_BINARY",0), 0o600)
+        with os.fdopen(fd,"wb") as stream:
+            stream.write(before)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if read_private(backup) != before:
+            raise ValueError("backup verification failed")
         started = True
         publish(target, before, after, operation)
         if action == "release-config" and read_private(config_path) != raw:
@@ -256,7 +264,7 @@ def run(action, name=None, apply=False, expect_config=None, expect_manifest=None
     finally:
         if not started:
             lock.unlink()
-    return {"status": "UPDATED", "action": action, "server": name,
+    return {"status": "UPDATED", "action": action, "server": name, "backup": backup.name,
             "config_sha256": install.digest(read_private(config_path)),
             "manifest_sha256": install.digest(read_private(manifest_path)),
             "runtime": "NOT_VERIFIED"}
