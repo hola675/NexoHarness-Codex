@@ -146,5 +146,42 @@ class ReviewPanelTests(unittest.TestCase):
                 self.assertEqual(request("POST",server.review_path,"http://"+server.host),409)
 
 
+class LivePanelTests(unittest.TestCase):
+    def test_local_refresh_and_close(self):
+        spec=importlib.util.spec_from_file_location("control_live",ROOT/"tools/control-live.py")
+        live=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(live)
+        with live.make_server(ROOT) as server:
+            def request(method,path,origin=None,host=None):
+                thread=threading.Thread(target=server.handle_request)
+                thread.start()
+                conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=10)
+                try:
+                    headers={}
+                    if host: headers["Host"]=host
+                    if origin: headers["Origin"]=origin
+                    conn.request(method,path,body="close=yes" if method=="POST" else None,headers=headers)
+                    response=conn.getresponse()
+                    return response.status,response.read().decode("utf-8")
+                finally:
+                    conn.close()
+                    thread.join(10)
+            self.assertEqual(request("GET","/wrong")[0],403)
+            self.assertEqual(request("GET",server.panel_path,host="example.invalid")[0],403)
+            status,body=request("GET",server.panel_path)
+            self.assertEqual(status,200)
+            self.assertIn("Actualización manual",body)
+            self.assertNotIn("setTimeout",body)
+            status,body=request("GET",server.panel_path+"?auto=1")
+            self.assertEqual(status,200)
+            self.assertIn("document.hidden",body)
+            self.assertIn("15000",body)
+            self.assertEqual(request("POST",server.panel_path,"http://example.invalid")[0],403)
+            self.assertFalse(server.closed)
+            self.assertEqual(request("POST",server.panel_path,"http://"+server.host)[0],200)
+            self.assertTrue(server.closed)
+            self.assertEqual(request("GET",server.panel_path)[0],403)
+
+
 if __name__ == "__main__":
     unittest.main()

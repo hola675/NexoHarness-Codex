@@ -13,8 +13,8 @@ import stat
 import sys
 import time
 
-VERSION = "0.2.0"
-SETTINGS_VERSIONS = {"0.1.0", VERSION}
+VERSION = "0.3.0"
+SETTINGS_VERSIONS = {"0.1.0", "0.2.0", VERSION}
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
 MAX_EVENT = 262144
 MAX_ROWS = 50000
@@ -318,6 +318,102 @@ def dashboard_report(root, days=7, now=None):
             "limitations": "Best-effort observed attempts only; missing rows and token fields are not zero. UTC days may be partial. No raw event identities, transcripts or billing. Token subsets are not added to totals."}
 
 
+def settings_snapshot(root):
+    root = safe(root)
+    path = safe(root / "settings.json")
+    st = path.stat()
+    if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or st.st_size > 65536:
+        raise ValueError("unsafe or oversized settings")
+    raw = path.read_bytes()
+    if len(raw) > 65536:
+        raise ValueError("settings bound exceeded")
+    cfg = json.loads(raw)
+    if (not isinstance(cfg, dict) or cfg.get("version") not in SETTINGS_VERSIONS
+            or type(cfg.get("enabled")) is not bool
+            or not isinstance(cfg.get("allowed_roots"), list)
+            or not isinstance(cfg.get("excluded_roots"), list)
+            or len(cfg["allowed_roots"]) > 128 or len(cfg["excluded_roots"]) > 128):
+        raise ValueError("unsupported settings")
+    return path, raw, cfg
+
+
+def capture_status(root):
+    """Configuration evidence only, never hook trust or actual runtime state."""
+    root = safe(root)
+    _, raw, cfg = settings_snapshot(root)
+    db = connect(root, True)
+    db.close()
+    return {"status": "CONFIGURED_ENABLED" if cfg["enabled"] else "CONFIGURED_DISABLED",
+            "settings_version": cfg["version"], "collector_version": VERSION,
+            "settings_sha256": hashlib.sha256(raw).hexdigest(),
+            "allowed_root_count": len(cfg["allowed_roots"]), "excluded_root_count": len(cfg["excluded_roots"]),
+            "schema": 1, "hook_trust": "NOT_CHECKED", "runtime": "NOT_VERIFIED",
+            "notice": "Settings only; no hook registration, active agent or receipt claim."}
+
+
+def set_capture(root, enabled, expected_sha256, confirm_quiescent=False, confirm_hook_reviewed=False):
+    """Explicit settings-only transition; no hook edits. Requires exclusive local operator window."""
+    if type(enabled) is not bool or not confirm_quiescent or (enabled and not confirm_hook_reviewed):
+        raise ValueError("explicit quiescence and, for enable, hook review required")
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("expected settings SHA-256 required")
+    root = safe(root)
+    lock = root / "capture-change.lock"
+    # Advisory ownership only. Refuse an existing lock, including an interrupted operation.
+    with lock.open("xb") as stream:
+        stream.write(b"settings-only change; reconcile before removing\n")
+    temporary = None
+    preserve_lock = False
+    try:
+        path, raw, cfg = settings_snapshot(root)
+        if hashlib.sha256(raw).hexdigest() != expected_sha256:
+            raise ValueError("settings changed; refresh status")
+        db = connect(root, True)
+        db.close()
+        if enabled:
+            allowed = [canonical(x) for x in cfg["allowed_roots"]]
+            excluded = [canonical(x) for x in cfg["excluded_roots"]]
+            if not allowed or any(Path(x).parent == Path(x) or Path(x) == Path.home().resolve() for x in allowed):
+                raise ValueError("explicit narrow allowed roots required")
+            if any(all(within(a, e) for a in allowed) for e in excluded):
+                raise ValueError("excluded root covers all allowed roots")
+            salt = safe(root / "salt.bin")
+            if not salt.is_file() or salt.stat().st_nlink != 1 or salt.stat().st_size != 32:
+                raise ValueError("invalid existing salt")
+        if cfg["enabled"] == enabled:
+            return {"status": "UNCHANGED", "enabled": enabled, "settings_sha256": expected_sha256}
+        updated = dict(cfg, enabled=enabled)
+        data = (json.dumps(updated, ensure_ascii=True, indent=2) + "\n").encode("ascii")
+        suffix = secrets.token_hex(12)
+        backup = root / ("settings.capture-" + suffix + ".json.bak")
+        temporary = root / ("settings.capture-" + suffix + ".tmp")
+        mode = stat.S_IMODE(path.stat().st_mode)
+        # New files use restricted POSIX mode; Windows ACL inherits from the authorized private root.
+        for dest, payload in ((backup, raw), (temporary, data)):
+            fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), mode & 0o600)
+            with os.fdopen(fd, "wb") as output:
+                output.write(payload)
+                output.flush()
+                os.fsync(output.fileno())
+        if settings_snapshot(root)[1] != raw:
+            raise ValueError("settings changed; no replacement")
+        preserve_lock = True
+        os.replace(temporary, path)
+        temporary = None
+        if settings_snapshot(root)[1] != data:
+            raise ValueError("uncertain replacement; reconcile lock and backup")
+        preserve_lock = False
+        return {"status": "UPDATED", "enabled": enabled, "backup": backup.name,
+                "settings_sha256": hashlib.sha256(data).hexdigest(),
+                "hook_trust": "OPERATOR_DECLARED" if enabled else "NOT_CHECKED",
+                "runtime": "NOT_VERIFIED"}
+    finally:
+        if temporary is not None and temporary.exists() and not preserve_lock:
+            temporary.unlink()
+        if not preserve_lock:
+            lock.unlink()
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=ROOT)
@@ -330,6 +426,12 @@ def main():
     p.add_argument("--days", type=int, default=7)
     p=sub.add_parser("dashboard")
     p.add_argument("--days", type=int, default=7)
+    sub.add_parser("capture-status")
+    p=sub.add_parser("set-capture")
+    p.add_argument("--state", choices=("enabled", "disabled"), required=True)
+    p.add_argument("--expect-sha256", required=True)
+    p.add_argument("--confirm-quiescent", action="store_true")
+    p.add_argument("--confirm-hook-reviewed", action="store_true")
     a=ap.parse_args()
     if a.action == "collect":
         # Fail open; no output to model, even on invalid data or locked DB.
@@ -341,7 +443,12 @@ def main():
             pass
         return
     try:
-        result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else (dashboard_report(a.root,a.days) if a.action=="dashboard" else report(a.root,a.days))
+        if a.action == "capture-status":
+            result = capture_status(a.root)
+        elif a.action == "set-capture":
+            result = set_capture(a.root, a.state == "enabled", a.expect_sha256, a.confirm_quiescent, a.confirm_hook_reviewed)
+        else:
+            result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else (dashboard_report(a.root,a.days) if a.action=="dashboard" else report(a.root,a.days))
         print(json.dumps(result,indent=2))
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
         print("BLOCKED: invalid scope, destination or metrics database",file=sys.stderr)
