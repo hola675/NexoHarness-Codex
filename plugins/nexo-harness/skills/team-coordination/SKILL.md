@@ -3,7 +3,7 @@ name: team-coordination
 description: "Coordinate active native agents, exclusive resources, dependencies, integration and uncertain effects."
 ---
 
-<!-- Version 0.7.1 | 2026-12-09 -->
+<!-- Version 0.8.0 | 2026-12-09 -->
 
 # Active coordination
 
@@ -24,6 +24,18 @@ Contract change: communicate delta to owner; invalidate affected evidence; sent 
 - Exchange through available native messages/returns mediated by lead: unit ID if available, revision or artifact identity, contract delta, evidence reference, accepted/pending criterion, blocker and next consumer. Receiver confirms current input; producer reports stable partial interface as soon as useful. Share authoritative artifact references, not full chats or duplicated file bodies; do not invent a peer transport.
 - Lead forwards accepted minimal handoffs to affected consumers, updates dependencies, invalidates stale checks on contract change and dispatches newly ready units without waiting for unrelated threads. While waiting, integrate independent outputs or work disjointly. No busy polling; use native wait only when no useful ready action exists. Independent quality/security checks start on stable inputs; no author self-certification.
 - Record only exposed elapsed time, usage, repeated reads/tests, accepted results and rework for comparable tasks. Missing metrics are NOT_MEASURED; four slots do not imply speed or token savings.
+
+## Preventive dispatch and evidence reuse
+
+For materially parallel work, use the native plan as the only live task graph. Record short unit IDs, accepted prerequisites, output/consumer, read inputs, exclusive write/effect footprint and acceptance oracle. Expand footprints to shared interfaces, generated outputs, migrations, lockfiles, mutable test data, ports and services; two different files can still conflict. Normalize paths to the same canonical root (including case/aliases on Windows); uncertain overlap means sequence affected units. Read/read can share; read/write requires a stable immutable input or an accepted contract and revalidation of affected consumers. Do not grant a technical lock by instruction.
+
+Before dispatch, reject missing prerequisites, self-dependencies and dependency cycles. Resolve shared contracts before dependent implementation. Prefer ready work that unlocks other units or reduces critical risk, then related-context affinity if equally suitable. Dispatch independent ready units together when native tools permit; do not wait for a batch to finish. Do not split a cohesive small task merely for occupancy.
+
+Single producer for reusable evidence: key by project, exact input/artifact revision or fingerprint, scope, tool/version/options and relevant environment; reuse only accepted evidence matching the current question and unchanged inputs. Assign one producer for identical exploration/test work; share result references with consumers, not full logs. Independent review with a distinct oracle is not duplication. If inputs change, invalidate only affected evidence; do not assume unrelated changes invalidate all checks or that matching filenames prove freshness.
+
+Minimal handoff: unit, input version, output reference/fingerprint, criterion and state, consumer, blocker/next dependency. Lead records accepted version and forwards only deltas. Distinguish sent, acknowledged, accepted, superseded and reconciled; duplicate/stale handoffs cannot release a dependency twice or transfer ownership. An acknowledgement is not approval. On missing response consult native state once as needed, not a polling loop; use bounded native wait when no useful independent work remains. No deadline/lease expiry alone proves cessation. Rebalance only after reconciling writer/effect state.
+
+Quality gate: for material risk, check requirement/contract compliance first, then technical quality/security with a stable result and independent reviewer. Combine checks in one independent review when sufficient; fix only failed criteria and recheck affected consumers. Integrate cross-cutting checks once at the correct revision. Keep author self-checks separate from independent evidence.
 
 ## Dispatch and integrate by readiness
 
