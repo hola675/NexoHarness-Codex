@@ -61,8 +61,12 @@ class ControlCenterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.build_graph(ROOT, root)
             self.assertFalse(path.exists())
-            with sqlite3.connect(path) as db:
+            db = sqlite3.connect(path)
+            try:
                 db.execute("PRAGMA user_version=1")
+                db.commit()
+            finally:
+                db.close()
             before = path.read_bytes()
             graph = m.build_graph(ROOT, root)
             self.assertEqual(graph["ledger_status"], "unsupported-schema-1")
