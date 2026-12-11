@@ -16,7 +16,7 @@ SPEC = importlib.util.spec_from_file_location("own_mcp", Path(__file__).with_nam
 manager = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(manager)
 install = manager.install
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 EVENT = "PostModelRequest"
 MARKER = "NexoHarness Observability"
 
@@ -112,6 +112,21 @@ def plan(raw, action, desired, expected_group=None):
     return after, rows
 
 
+def inline_hooks_present(cfg):
+    """Native hooks.state is trust/enable metadata, not an executable hook source.
+    Unknown keys or malformed containers remain fail-closed.
+    Never edit trust state or infer trust from its presence.
+    """
+    if "hooks" not in cfg:
+        return False
+    table = cfg["hooks"]
+    if not isinstance(table, dict):
+        return True
+    if set(table) - {"state"}:
+        return True
+    return "state" in table and not isinstance(table["state"], dict)
+
+
 def run(action, apply=False, expect_hooks=None, expect_manifest=None, expect_config=None,
         expect_group=None, confirm_quiescent=False, confirm_private_acl=False, confirm_scope_review=False):
     home, codex = install.roots()
@@ -135,13 +150,15 @@ def run(action, apply=False, expect_hooks=None, expect_manifest=None, expect_con
     data = install.checked(state / "addons/observability")
     desired = make_group(Path(sys.executable).resolve(), script, data)
     after, rows = plan(raw, action, desired, expect_group)
+    inline = inline_hooks_present(cfg)
     info = {"hooks_sha256": install.hash_or_none(raw), "manifest_sha256": install.digest(manifest_raw),
             "config_sha256": install.digest(cfg_raw), "groups": rows, "runtime": "NOT_VERIFIED",
             "trust": "NATIVE_REVIEW_REQUIRED", "capture_activation": False,
-            "inline_hooks_present": "hooks" in cfg}
+            "inline_hooks_present": inline,
+            "native_hook_state_present": isinstance(cfg.get("hooks"), dict) and "state" in cfg["hooks"]}
     if action == "status":
         return {"status": "STATIC", **info}
-    if action != "remove" and ("hooks" in cfg or cfg.get("features", {}).get("hooks") is False
+    if action != "remove" and (inline or cfg.get("features", {}).get("hooks") is False
                                 or cfg.get("features", {}).get("codex_hooks") is False):
         raise ValueError("inline hooks or disabled feature require native reconciliation")
     settings = manager.read_private(data / "settings.json")

@@ -43,6 +43,7 @@ class DoctorPlusTests(unittest.TestCase):
             self.assertEqual(p.returncode,0,p.stderr)
             config=codex/"config.toml"
             config.write_bytes(config.read_bytes()+b'\n# PRIVATE_SENTINEL\n')
+            config.write_bytes(config.read_bytes()+b'\n[hooks.state."fixture"]\ntrusted_hash = "fixture-trust"\n')
             before=config.read_bytes()
             r=m.diagnose(home,codex)
             rows={x["component"]:x for x in r["checks"]}
@@ -50,6 +51,9 @@ class DoctorPlusTests(unittest.TestCase):
             self.assertEqual(rows["configuration"]["status"],"CHECKED")
             self.assertEqual(rows["control-center"]["status"],"CHECKED")
             self.assertEqual(rows["nexo-learning"]["status"],"MISSING")
+            self.assertFalse(rows["observability-hook"]["evidence"]["inline_hooks_present"])
+            self.assertTrue(rows["observability-hook"]["evidence"]["native_hook_state_present"])
+            self.assertNotIn("fixture-trust",json.dumps(r))
             self.assertNotIn("PRIVATE_SENTINEL",json.dumps(r))
             self.assertFalse(r["runtime_certified"])
             self.assertEqual(config.read_bytes(),before)
