@@ -168,35 +168,29 @@ def run(action, apply=False, expect_hooks=None, expect_manifest=None, expect_con
             or expect_config != info["config_sha256"]):
         raise ValueError("preview hashes changed")
     operation = uuid.uuid4().hex
-    backup = install.checked(state / ("hooks-" + operation + ".json.bak"))
+    private_dir = manager.private_config_dir(state)
+    backup = install.checked(private_dir / ("hooks-" + operation + ".json.bak"))
     install.write_new(lock, (json.dumps({"schema":1,"action":"observability-hook","operation":operation,
         "before_sha256":info["hooks_sha256"],"after_sha256":install.digest(after),
-        "backup":backup.name if raw is not None else None})+"\n").encode("ascii"))
+        "backup":backup.name if raw is not None else None,"backup_scope":"private-configuration"})+"\n").encode("ascii"))
     started = False
     try:
         if (core_lock.exists() or install.current(hooks) != raw or manager.read_private(config) != cfg_raw
                 or manager.read_private(manifest) != manifest_raw or manager.read_private(data/"settings.json") != settings):
             raise ValueError("state changed")
         if raw is not None:
-            # Private backup, never emitted or uploaded. Windows inherits reviewed root ACL.
-            fd = os.open(backup, os.O_WRONLY|os.O_CREAT|os.O_EXCL|getattr(os,"O_BINARY",0), 0o600)
-            with os.fdopen(fd,"wb") as stream:
-                stream.write(raw)
-                stream.flush()
-                os.fsync(stream.fileno())
-            if manager.read_private(backup) != raw:
-                raise ValueError("backup verification failed")
+            manager.write_private_config(backup, raw)
         started = True
         if raw is None:
             install.transition_file(hooks, None, after, operation)
         else:
-            manager.publish(hooks, raw, after, operation)
+            manager.publish(hooks, raw, after, operation, private_dir)
         started = False
     finally:
         if not started:
             lock.unlink()
     return {"status":"UPDATED","hooks_sha256":install.digest(after),"backup":backup.name if raw is not None else None,
-            "trust":"NATIVE_REVIEW_REQUIRED","capture_activation":False,"runtime":"NOT_VERIFIED"}
+            "backup_scope":"private-configuration","trust":"NATIVE_REVIEW_REQUIRED","capture_activation":False,"runtime":"NOT_VERIFIED"}
 
 
 def main():
@@ -211,7 +205,7 @@ def main():
     try:
         print(json.dumps(run(a.action,a.apply,a.expect_hooks_sha256,a.expect_manifest_sha256,a.expect_config_sha256,
             a.expect_group_sha256,a.confirm_quiescent,a.confirm_private_acl,a.confirm_scope_review),indent=2))
-    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError):
+    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError,manager.subprocess.SubprocessError):
         print("BLOCKED: review exact hook group, scope, capture disabled, hashes and private ACL.",file=sys.stderr)
         return 1
     return 0
