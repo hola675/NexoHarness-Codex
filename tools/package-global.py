@@ -29,7 +29,7 @@ FILES = {
     "tools/learning-ledger.py", "tests/test_learning_ledger.py", "config/optional-learning-mcp.toml", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
     "tools/context-output.py", "tests/test_context_output.py", "config/optional-context-output.toml",
-    "tools/control-center.py", "tools/control-center.html", "tests/test_control_center.py",
+    "tools/control-center.py", "tools/control-center.html", "tools/control-review.py", "tests/test_control_center.py",
 }
 PREFIXES = (".codex/agents/", "plugins/nexo-harness/", "catalog/", "docs/",
             "templates/vscode/", "evals/vscode-pilot/", "evals/skills/",

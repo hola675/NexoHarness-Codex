@@ -2899,11 +2899,11 @@
       ],
       "remoteProposal": "config/optional-docs-mcp.toml",
       "learning": {
-        "version": "0.5.0",
+        "version": "0.6.0",
         "path": "tools/learning-ledger.py",
-        "status": "stdio-mcp-source-candidate",
+        "status": "local-review-source-candidate",
         "attribution": "Inspired by Task Observer, Eoghan Henn and contributors, CC BY 4.0, https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0; independent Python implementation, no upstream scripts copied",
-        "limit": "Same SQLite v3; bounded query tool and explicit optional observation/draft tool; no MCP review, migration, code execution, approval, transcript capture or authenticated attestation. Disabled configuration proposal. IDE acceptance pending.",
+        "limit": "SQLite v4, existing stdio query/draft tools and separate local operator decision records. Explicit backed-up migration v1/v2/v3. No MCP approval, automatic code edits, authenticated operator identity or runtime certification.",
         "ci": {
           "run": 48656264256,
           "windowsJob": 149544781090,

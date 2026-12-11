@@ -1,5 +1,8 @@
 """Source graph and offline dashboard contract."""
 import importlib.util
+from unittest.mock import patch
+import http.client
+import threading
 import json
 from pathlib import Path
 import sqlite3
@@ -23,7 +26,7 @@ class ControlCenterTests(unittest.TestCase):
         self.assertEqual(sum(n["kind"] == "agent" for n in nodes.values()), 13)
         self.assertEqual(sum(n["kind"] == "skill" for n in nodes.values()), 49)
         self.assertEqual(nodes["own:nexo-context-output"]["version"], "0.2.0")
-        self.assertEqual(nodes["own:nexo-learning"]["version"], "0.5.0")
+        self.assertEqual(nodes["own:nexo-learning"]["version"], "0.6.0")
         self.assertIn("own:nexo-learning:propose", nodes)
         self.assertTrue(any(e["from"] == "component:plugin-packager" and e["to"] == "component:harness-workflow" and e["relation"] == "depends-on" for e in graph["edges"]))
         self.assertTrue(all(e["from"] in nodes and e["to"] in nodes for e in graph["edges"]))
@@ -84,6 +87,45 @@ class ControlCenterTests(unittest.TestCase):
             self.assertEqual(graph["ledger_status"], "read-only-v3")
             self.assertNotIn("PRIVATE TEST PROSE", json.dumps(graph))
             self.assertTrue(any(e["from"]=="proposal:"+"a"*64 and e["to"]=="component:context-budget" and e["evidence"]=="ledger-record" for e in graph["edges"]))
+
+
+class ReviewPanelTests(unittest.TestCase):
+    def test_review_html_escapes_and_session_origin(self):
+        spec = importlib.util.spec_from_file_location("control_review", ROOT / "tools/control-review.py")
+        review = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(review)
+        subject = {"id":"a"*64,"stage":"plan","state":"draft","baseline":"b"*40,"revision":"b"*40,
+                   "review_digest":"c"*64,"payload":{"target":"doctor","affected_components":["doctor"],
+                   "risk":"low","change":"<script>TEST</script>","acceptance":"Check exit status.","rollback":"Revert change."},
+                   "evidence":[],"events":[]}
+        view = {"subject":subject,"diff":"","diff_sha256":None,"approval_blocked":False}
+        self.assertNotIn("<script>TEST</script>",review.review_html(view,"/review/test"))
+        with patch.object(review,"prepare_review",return_value=view), patch.object(review.ledger,"human_decision",return_value={"status":"RECORDED"}) as decision:
+            with review.make_server(ROOT,ROOT,"a"*64) as server:
+                def request(method,path,origin=None):
+                    thread = threading.Thread(target=server.handle_request)
+                    thread.start()
+                    conn = http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5)
+                    try:
+                        headers = {}
+                        body = None
+                        if method == "POST":
+                            headers = {"Content-Type":"application/x-www-form-urlencoded","Origin":origin}
+                            body = "operator=Operator&decision=approve&confirm=yes"
+                        conn.request(method,path,body,headers)
+                        response = conn.getresponse()
+                        response.read()
+                        return response.status
+                    finally:
+                        conn.close()
+                        thread.join(5)
+                self.assertEqual(request("GET","/wrong"),403)
+                self.assertEqual(request("GET",server.review_path),200)
+                self.assertEqual(request("POST",server.review_path,"http://example.invalid"),403)
+                decision.assert_not_called()
+                self.assertEqual(request("POST",server.review_path,"http://"+server.host),200)
+                decision.assert_called_once()
+                self.assertEqual(request("POST",server.review_path,"http://"+server.host),409)
 
 
 if __name__ == "__main__":

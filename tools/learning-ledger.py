@@ -15,8 +15,8 @@ import time
 import unicodedata
 
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
-VERSION = "0.5.0"
-DB_VERSION = 3
+VERSION = "0.6.0"
+DB_VERSION = 4
 ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos", "coordinator"}
 KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
 OUTCOMES = {"unknown", "positive", "negative"}
@@ -93,7 +93,22 @@ CREATE TABLE proposal_events (
  UNIQUE(proposal_id,evidence_id)
 );
 """
-SCHEMA += PROPOSAL_SCHEMA + "PRAGMA user_version=3;"
+HUMAN_SCHEMA = """
+CREATE TABLE human_decisions (
+ request_id TEXT PRIMARY KEY,
+ proposal_id TEXT NOT NULL REFERENCES proposals(id),
+ review_digest TEXT NOT NULL,
+ stage TEXT NOT NULL CHECK(stage IN ('plan','candidate')),
+ revision TEXT NOT NULL,
+ decision TEXT NOT NULL CHECK(decision IN ('approve','reject','revise')),
+ operator TEXT NOT NULL,
+ diff_sha256 TEXT,
+ created INTEGER NOT NULL,
+ CHECK((stage='plan' AND diff_sha256 IS NULL) OR (stage='candidate' AND diff_sha256 IS NOT NULL))
+);
+CREATE INDEX human_decisions_proposal ON human_decisions(proposal_id,created,request_id);
+"""
+SCHEMA += PROPOSAL_SCHEMA + HUMAN_SCHEMA + "PRAGMA user_version=4;"
 
 
 
@@ -120,7 +135,7 @@ def connect(root, read_only=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if version != DB_VERSION:
         db.close()
-        if version in (1, 2):
+        if version in (1, 2, 3):
             raise ValueError(f"schema v{version} requires explicit `migrate`; no automatic writes performed")
         raise ValueError(f"schema mismatch: expected {DB_VERSION}, found {version}")
     return db
@@ -612,8 +627,88 @@ def proposals(root, state="draft", target=None, limit=5):
         db.close()
 
 
+def review_document(db, key, now):
+    """Exact review subject, with current evidence; decision history is not authority."""
+    key = hex_id(key)
+    row = db.execute("SELECT * FROM proposals WHERE id=?", (key,)).fetchone()
+    if row is None or row["state"] not in ("draft", "reviewed", "implemented", "verified"):
+        raise ValueError("proposal unavailable for review")
+    payload = json.loads(row["payload"])
+    if proposal_snapshot(db, payload["observations"], row["target"], now) != row["snapshot"]:
+        raise ValueError("proposal evidence changed; reassess before human review")
+    stage = "candidate" if row["implementation_revision"] else "plan"
+    revision = hex_id(row["implementation_revision"] or row["baseline"], 40)
+    events = [dict(e) for e in db.execute(
+        "SELECT p.previous,p.next,p.actor,p.revision,e.ref FROM proposal_events p "
+        "JOIN evidence_items e ON e.id=p.evidence_id WHERE p.proposal_id=? ORDER BY p.id", (key,))]
+    evidence = []
+    total_refs = 0
+    for oid in payload["observations"]:
+        obs = db.execute("SELECT id,lesson,state,expires_at FROM observations WHERE id=?", (oid,)).fetchone()
+        refs = [dict(e) for e in db.execute(
+            "SELECT e.ref,oe.outcome FROM observation_evidence oe JOIN evidence_items e ON e.id=oe.evidence_id "
+            "WHERE oe.observation_id=? ORDER BY e.ref LIMIT 101", (oid,))]
+        total_refs += len(refs)
+        if total_refs > 100:
+            raise ValueError("review evidence exceeds bounded view; split proposal or reassess")
+        evidence.append({**dict(obs), "references": refs})
+    subject = {"id": key, "state": row["state"], "baseline": row["baseline"], "stage": stage,
+               "revision": revision, "snapshot": row["snapshot"], "updated": row["updated"],
+               "payload": payload, "events": events, "evidence": evidence}
+    subject["review_digest"] = digest_object(subject)
+    return subject
+
+
+def get_review(root, key, now=None):
+    now = int(time.time() if now is None else now)
+    db = connect(root, read_only=True)
+    try:
+        db.execute("BEGIN")
+        return review_document(db, key, now)
+    finally:
+        db.close()
+
+
+def human_decision(root, key, expected_digest, decision, operator, request_id, diff_sha256=None, now=None):
+    """Append a local operator declaration; never promote agent state or execute anything."""
+    key, expected_digest, request_id = hex_id(key), hex_id(expected_digest), hex_id(request_id)
+    if decision not in ("approve", "reject", "revise"):
+        raise ValueError("invalid decision")
+    if not isinstance(operator, str) or not 1 <= len(operator.strip()) <= 64 or any(
+            not (c.isalnum() or c in " ._-") for c in operator):
+        raise ValueError("invalid local operator label")
+    operator = operator.strip()
+    if diff_sha256 is not None:
+        diff_sha256 = hex_id(diff_sha256)
+    now = int(time.time() if now is None else now)
+    db = connect(root)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            subject = review_document(db, key, now)
+            if subject["review_digest"] != expected_digest:
+                raise ValueError("review subject changed; open a fresh review")
+            if (subject["stage"] == "candidate") != (diff_sha256 is not None):
+                raise ValueError("candidate review requires exact diff fingerprint; plan review does not")
+            previous = db.execute("SELECT * FROM human_decisions WHERE request_id=?", (request_id,)).fetchone()
+            values = (key, expected_digest, subject["stage"], subject["revision"], decision, operator, diff_sha256)
+            if previous:
+                existing = tuple(previous[k] for k in ("proposal_id", "review_digest", "stage", "revision", "decision", "operator", "diff_sha256"))
+                if existing != values:
+                    raise ValueError("decision request already used")
+                status = "EXISTS"
+            else:
+                db.execute("INSERT INTO human_decisions VALUES(?,?,?,?,?,?,?,?,?)", (request_id, *values, now))
+                status = "RECORDED"
+        return {"status": status, "proposal_id": key, "decision": decision, "stage": subject["stage"],
+                "revision": subject["revision"], "review_digest": expected_digest,
+                "identity": "local-operator-declaration", "automatic_application": False}
+    finally:
+        db.close()
+
+
 def migrate(root):
-    """Explicit, backed-up v1/v2 -> v3 migration. Nothing calls this implicitly."""
+    """Explicit, backed-up v1/v2/v3 -> v4 migration. Nothing calls this implicitly."""
     root = safe(root)
     source = safe(root / "learning.sqlite3")
     db = sqlite3.connect(source.as_uri() + "?mode=rw", uri=True, timeout=5, isolation_level=None)
@@ -623,7 +718,7 @@ def migrate(root):
         version = db.execute("PRAGMA user_version").fetchone()[0]
         if version == DB_VERSION:
             return {"status": "CURRENT", "schema": DB_VERSION}
-        if version not in (1, 2):
+        if version not in (1, 2, 3):
             raise ValueError(f"unsupported schema version {version}")
         backup_path = safe(root / f"learning.v{version}-{time.time_ns()}.sqlite3.bak")
         backup = sqlite3.connect(backup_path, timeout=5)
@@ -638,18 +733,22 @@ def migrate(root):
             if check != "ok" or backup.execute("PRAGMA user_version").fetchone()[0] != version:
                 raise ValueError("legacy backup verification failed")
             backup_count = backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0]
-            if version == 2:
+            if version in (2, 3):
+                tables = ["observations", "reviews", "evidence_items", "observation_evidence"]
+                if version == 3:
+                    tables += ["proposals", "proposal_observations", "proposal_events"]
                 counts = {table: backup.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
-                          for table in ("observations", "reviews", "evidence_items", "observation_evidence")}
-                for statement in PROPOSAL_SCHEMA.split(";"):
+                          for table in tables}
+                additions = (PROPOSAL_SCHEMA if version == 2 else "") + HUMAN_SCHEMA
+                for statement in additions.split(";"):
                     if statement.strip():
                         db.execute(statement)
                 if any(db.execute("SELECT COUNT(*) FROM " + table).fetchone()[0] != count
                        for table, count in counts.items()) or db.execute("PRAGMA foreign_key_check").fetchall():
-                    raise ValueError("v2 migration preservation check failed")
+                    raise ValueError("legacy migration preservation check failed")
                 db.execute(f"PRAGMA user_version={DB_VERSION}")
                 db.commit()
-                return {"status": "MIGRATED", "from_schema": 2, "schema": DB_VERSION,
+                return {"status": "MIGRATED", "from_schema": version, "schema": DB_VERSION,
                         "rows_preserved": counts["observations"], "backup": backup_path.name}
             db.execute("ALTER TABLE observations RENAME TO legacy_v1_observations")
             db.execute("ALTER TABLE reviews RENAME TO legacy_v1_reviews")
@@ -932,7 +1031,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
-    sub.add_parser("migrate", help="explicitly back up and migrate schema v1/v2 to v3")
+    sub.add_parser("migrate", help="explicitly back up and migrate schema v1/v2/v3 to v4")
     add_parser = sub.add_parser("add")
     add_parser.add_argument("--curated", action="store_true", required=True,
                             help="confirm abstraction and removal of private data")

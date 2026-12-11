@@ -81,7 +81,7 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(m.migrate(self.root)["status"], "MIGRATED")
         db = sqlite3.connect(self.root / "learning.sqlite3")
         try:
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 4)
             self.assertEqual(db.execute("SELECT role FROM observations WHERE target='seo-audit'").fetchall(), [("kronos",)])
             self.assertEqual(db.execute("SELECT COUNT(*) FROM observations WHERE role='kronos' AND target='seo-audit'").fetchone()[0], 1)
             self.assertEqual(db.execute("SELECT role FROM legacy_v1_observations WHERE id='kronos-v1'").fetchone()[0], "Team-Kronos")
@@ -239,13 +239,13 @@ class LearningTests(unittest.TestCase):
     def test_v2_migration_preserves_existing_observations(self):
         key = m.add(self.root, self.obj)["id"]
         db = sqlite3.connect(self.root / "learning.sqlite3")
-        db.executescript("DROP TABLE proposal_events; DROP TABLE proposal_observations; DROP TABLE proposals; PRAGMA user_version=2;")
+        db.executescript("DROP TABLE human_decisions; DROP TABLE proposal_events; DROP TABLE proposal_observations; DROP TABLE proposals; PRAGMA user_version=2;")
         db.close()
         with self.assertRaisesRegex(ValueError, "explicit `migrate`"):
             m.mine(self.root)
         result = m.migrate(self.root)
         self.assertEqual(result["from_schema"], 2)
-        self.assertEqual(result["schema"], 3)
+        self.assertEqual(result["schema"], 4)
         self.assertEqual(m.report(self.root)["observations"][0]["id"], key)
         self.assertEqual(m.proposals(self.root)["proposals"], [])
         backup = sqlite3.connect(self.root / result["backup"])
@@ -320,6 +320,56 @@ class LearningTests(unittest.TestCase):
         finally:
             db.close()
 
+    def test_human_decision_is_separate_revision_bound_and_idempotent(self):
+        raw = self.proposal_fixture()
+        key = m.propose(self.root, raw, now=1002)["id"]
+        subject = m.get_review(self.root, key, now=1003)
+        self.assertEqual(subject["stage"], "plan")
+        args = (self.root, key, subject["review_digest"], "approve", "Local operator", "d"*64)
+        self.assertEqual(m.human_decision(*args, now=1004)["status"], "RECORDED")
+        self.assertEqual(m.human_decision(*args, now=1004)["status"], "EXISTS")
+        self.assertEqual(m.proposals(self.root)["proposals"][0]["state"], "draft")
+        with self.assertRaises(ValueError):
+            m.human_decision(*args, diff_sha256="e"*64, now=1004)
+        m.proposal_event(self.root, key, "draft", "reviewed", "veritas", "a"*40, "test:review", now=1005)
+        with self.assertRaisesRegex(ValueError, "subject changed"):
+            m.human_decision(*args, now=1006)
+        m.proposal_event(self.root, key, "reviewed", "implemented", "forja", "b"*40, "commit:"+"b"*40, now=1006)
+        candidate = m.get_review(self.root, key, now=1007)
+        self.assertEqual(candidate["revision"], "b"*40)
+        args = (self.root, key, candidate["review_digest"], "revise", "Local operator", "f"*64)
+        with self.assertRaises(ValueError):
+            m.human_decision(*args, now=1007)
+        self.assertEqual(m.human_decision(*args, diff_sha256="c"*64, now=1007)["stage"], "candidate")
+        self.assertEqual(m.proposals(self.root, state="implemented")["proposals"][0]["state"], "implemented")
+        with self.assertRaises(ValueError):
+            m.mcp_call(self.root, "learning_record", {"action": "approve", "curated": True, "data": raw}, True)
+
+    def test_human_review_refuses_changed_evidence(self):
+        key = m.propose(self.root, self.proposal_fixture(), now=1002)["id"]
+        subject = m.get_review(self.root, key, now=1003)
+        m.add(self.root, dict(self.obj, evidence="test:later"), now=1004)
+        with self.assertRaisesRegex(ValueError, "evidence changed"):
+            m.human_decision(self.root, key, subject["review_digest"], "approve", "Operator", "a"*64, now=1005)
+
+    def test_v3_migration_preserves_proposals(self):
+        key = m.propose(self.root, self.proposal_fixture(), now=1002)["id"]
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        try:
+            db.executescript("DROP TABLE human_decisions; PRAGMA user_version=3;")
+        finally:
+            db.close()
+        result = m.migrate(self.root)
+        self.assertEqual(result["from_schema"], 3)
+        self.assertEqual(result["schema"], 4)
+        self.assertEqual(m.proposals(self.root)["proposals"][0]["id"], key)
+        db = sqlite3.connect(self.root / result["backup"])
+        try:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+        finally:
+            db.close()
+
     def make_v1(self):
         shutil.rmtree(self.root)
         self.root.mkdir(mode=0o700)
@@ -356,7 +406,7 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 2)
         backup.close()
         db = sqlite3.connect(self.root / "learning.sqlite3")
-        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 3)
+        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 4)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM legacy_v1_observations").fetchone()[0], 2)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 1)
         self.assertEqual(db.execute("SELECT COUNT(*) FROM observation_evidence").fetchone()[0], 2)
