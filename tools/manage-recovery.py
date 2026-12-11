@@ -41,10 +41,14 @@ def sha_file(path):
     return digest.hexdigest()
 
 
-def write_private(path, data):
+def write_private(path, data, verify_acl=False):
     path = install.checked(path)
+    if verify_acl:
+        manager.require_private_acl(path.parent)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     with os.fdopen(fd, "wb") as stream:
+        if verify_acl:
+            manager.require_private_acl(path)
         stream.write(data)
         stream.flush()
         os.fsync(stream.fileno())
@@ -100,7 +104,7 @@ def sqlite_copy(source, destination, component):
     """SQLite backup API includes committed WAL data, not a raw file copy."""
     info = inspect_db(source, component)
     destination = install.checked(destination)
-    write_private(destination, b"")
+    write_private(destination, b"", verify_acl=True)
     src = open_db(source)
     dst = sqlite3.connect(destination, timeout=0.25)
     try:
@@ -130,7 +134,9 @@ def create_backup(state, component, rehearse=False):
     source = install.checked(state / "addons" / component / filename)
     root = backup_dir(state, uuid.uuid4().hex)
     root.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    manager.require_private_acl(root.parent)
     root.mkdir(mode=0o700, exist_ok=False)
+    manager.require_private_acl(root)
     result = sqlite_copy(source, root / filename, component)
     record = {"schema": 1, "component": component, "backup_id": root.name,
               "database": filename, "backup": result, "created": int(time.time())}
@@ -139,6 +145,7 @@ def create_backup(state, component, rehearse=False):
             raise ValueError("only Learning needs migration")
         trial = install.checked(root / "rehearsal")
         trial.mkdir(mode=0o700)
+        manager.require_private_acl(trial)
         sqlite_copy(root / filename, trial / filename, component)
         spec = importlib.util.spec_from_file_location("nexo_learning", Path(__file__).with_name("learning-ledger.py"))
         ledger = importlib.util.module_from_spec(spec)
@@ -149,7 +156,7 @@ def create_backup(state, component, rehearse=False):
             raise ValueError("rehearsal verification failed")
         record["rehearsal"] = {"status": migration["status"], "from_schema": result["schema"],
                                "to_schema": verified["schema"], "integrity": verified["integrity"]}
-    write_private(root / "snapshot.json", (json.dumps(record, indent=2)+"\n").encode("ascii"))
+    write_private(root / "snapshot.json", (json.dumps(record, indent=2)+"\n").encode("ascii"), verify_acl=True)
     return {"status": "BACKUP_VERIFIED", **record, "live_database_replaced": False}
 
 
@@ -173,11 +180,13 @@ def recover_copy(state, backup_id):
     root, record = load_backup(state, backup_id)
     component, filename = record["component"], record["database"]
     destination = backup_dir(state, uuid.uuid4().hex)
+    manager.require_private_acl(destination.parent)
     destination.mkdir(mode=0o700, exist_ok=False)
+    manager.require_private_acl(destination)
     result = sqlite_copy(root / filename, destination / filename, component)
     manifest = {"schema":1, "backup_id":destination.name, "component":component, "database":filename,
                 "backup":result, "recovered_from":backup_id, "created":int(time.time())}
-    write_private(destination / "snapshot.json", (json.dumps(manifest, indent=2)+"\n").encode("ascii"))
+    write_private(destination / "snapshot.json", (json.dumps(manifest, indent=2)+"\n").encode("ascii"), verify_acl=True)
     return {"status":"RECOVERY_COPY_VERIFIED", **manifest, "live_database_replaced":False}
 
 
@@ -214,7 +223,18 @@ def config_reconciliation(codex, state, apply=False, expect_lock=None, confirm=F
     actual = optional_hash(target)
     stage_paths = [install.checked(target.parent / ("."+target.name+".nexo-mcp-"+op+".tmp")),
                    install.stage_path(target,op)]
+    scope = record.get("backup_scope")
+    if scope not in (None, "private-configuration"):
+        raise ValueError("unknown configuration backup scope")
+    backup_root = state if scope is None else install.checked(state / "recovery/configuration")
+    if scope is not None:
+        manager.require_private_acl(backup_root)
+        stage_paths.append(install.checked(backup_root / ("."+target.name+".nexo-mcp-"+op+".tmp")))
     stages = [p for p in stage_paths if p.exists()]
+    if scope is not None:
+        for stage in stages:
+            if stage.parent == backup_root:
+                manager.require_private_acl(stage)
     # A hard-link publication interrupted before stage cleanup needs explicit manual review.
     stage_hashes = [optional_hash(p) for p in stages]
     valid = actual in (before,after) and all(x == after for x in stage_hashes) and len(stages)<=1
@@ -223,7 +243,10 @@ def config_reconciliation(codex, state, apply=False, expect_lock=None, confirm=F
         expected = ("hooks-"+op+".json.bak") if action=="observability-hook" else ("mcp-"+op+".bak")
         if backup_name != expected:
             raise ValueError("unexpected backup identity")
-        backup_hash = optional_hash(state / expected)
+        backup_path = install.checked(backup_root / expected)
+        if scope is not None and backup_path.exists():
+            manager.require_private_acl(backup_path)
+        backup_hash = optional_hash(backup_path)
         # Before publication may have been interrupted before backup creation.
         valid = valid and (backup_hash == before or (backup_hash is None and actual == before and not stages))
     if actual == after and action == "release-config":
@@ -304,7 +327,7 @@ def main():
     try:
         print(json.dumps(run(a.action,a.component,a.backup_id,a.apply,a.expect_lock_sha256,
             a.confirm_quiescent,a.confirm_private_acl),ensure_ascii=True,indent=2))
-    except (ValueError,OSError,KeyError,TypeError,sqlite3.Error,RecursionError):
+    except (ValueError,OSError,KeyError,TypeError,sqlite3.Error,RecursionError,manager.subprocess.SubprocessError):
         print("BLOCKED: inspect private data, backup integrity, pending operation and exact hashes.",file=sys.stderr)
         return 1
     return 0
