@@ -14,6 +14,7 @@ on:
       - 'evals/vscode-pilot/**'
       - 'tools/**'
       - 'tests/test_vscode_pilot.py'
+      - 'tests/test_own_mcp.py'
       - 'tests/test_skill_inventory.py'
       - 'tests/test_context_output.py'
       - 'tests/test_control_center.py'
@@ -47,6 +48,8 @@ jobs:
         run: node tools/validate-catalog.mjs
       - name: Verify portable preparation and negative fixture baseline
         run: python -B tests/test_vscode_pilot.py -v
+      - name: Verify native own MCP configuration management
+        run: python -B tests/test_own_mcp.py -v
       - name: Verify skill and canonical document inventory
         run: python -B tests/test_skill_inventory.py -v
       - name: Verify bounded output CLI and optional MCP

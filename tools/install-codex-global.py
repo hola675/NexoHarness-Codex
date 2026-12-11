@@ -378,6 +378,11 @@ def run(action, confirm_quiescent=False):
     state = checked(codex / "nexo-harness")
     manifest = checked(state / "installed.json")
     lock = checked(state / "operation.lock")
+    mcp_lock = checked(state / "mcp-config.lock")
+    if mcp_lock.exists():
+        if action == "status":
+            return {"status": "INTERRUPTED", "operation": "mcp-config", "recovery": "manual inspection required", "runtime": "NOT_RUN"}
+        raise ValueError("pending MCP configuration operation; reconcile before CORE changes")
     if lock.exists():
         if action == "status":
             try:
@@ -471,6 +476,8 @@ def run(action, confirm_quiescent=False):
     # The lock is also the only pending journal. Written and synced before
     # changes. Recovery requires the operator to confirm no live writer.
     write_new(lock, (json.dumps(journal, indent=2) + "\n").encode())
+    if mcp_lock.exists():
+        raise ValueError("concurrent MCP operation detected; preserve pending journal and reconcile")
     apply_journal(journal, home, codex, manifest, lock)
     return {**result, "status": {"install": "INSTALLED", "update": "UPDATED", "remove": "REMOVED"}[action]}
 
