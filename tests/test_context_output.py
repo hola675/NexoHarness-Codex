@@ -1,11 +1,13 @@
 """Synthetic CLI/MCP tests: output fidelity, bounded retrieval and scope."""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "tools/context-output.py"
 SPEC = importlib.util.spec_from_file_location("context_output", SCRIPT)
@@ -64,6 +66,25 @@ class ContextOutputTests(unittest.TestCase):
         v = self.view(mode="range")
         self.assertEqual(v["rows"][0]["text"], "updated after creation")
 
+    def test_concurrent_path_replacement_is_refused(self):
+        original_open = os.open
+        replaced = False
+
+        def replace_before_open(path, flags):
+            nonlocal replaced
+            if Path(path) == self.file and not replaced:
+                replacement = self.root / "replacement.tmp"
+                replacement.write_bytes(b"changed by concurrent writer\n")
+                os.replace(replacement, self.file)
+                replaced = True
+            return original_open(path, flags)
+
+        with patch.object(M.os, "open", side_effect=replace_before_open):
+            with self.assertRaisesRegex(ValueError, "artifact changed; retry after writer closes"):
+                self.view(mode="range")
+        self.assertTrue(replaced)
+        self.assertEqual(self.file.read_bytes(), b"changed by concurrent writer\n")
+
     def test_changed_hash_refused(self):
         old = self.view()["sha256"]
         self.file.write_text("changed", encoding="utf-8")
@@ -85,7 +106,6 @@ class ContextOutputTests(unittest.TestCase):
             self.view()
 
     def test_hardlink_refused(self):
-        import os
         other = self.root / "alias.log"
         try:
             os.link(self.file, other)
@@ -93,6 +113,34 @@ class ContextOutputTests(unittest.TestCase):
             self.skipTest("hardlinks not supported in fixture filesystem")
         with self.assertRaises(ValueError):
             M.inspect_output(self.root, {"file": "alias.log"})
+
+    def test_symlink_and_reparse_paths_refused(self):
+        outside = Path(self.temp.name) / "outside.log"
+        outside.write_text("synthetic only\n", encoding="utf-8")
+        alias = self.root / "linked.log"
+        try:
+            os.symlink(outside, alias)
+        except OSError:
+            self.skipTest("symlink creation denied by this account or filesystem")
+        with self.assertRaisesRegex(ValueError, "links/reparse points are not allowed"):
+            M.inspect_output(self.root, {"file": alias.name})
+
+        linked_root = Path(self.temp.name) / "linked-artifacts"
+        try:
+            os.symlink(self.root, linked_root, target_is_directory=True)
+        except OSError:
+            self.skipTest("directory symlink creation denied by this account or filesystem")
+        with self.assertRaisesRegex(ValueError, "links/reparse points are not allowed"):
+            M.inspect_output(linked_root, {"file": "build.log"})
+
+    def test_file_size_and_line_count_limits(self):
+        self.file.write_bytes(b"x" * (M.MAX_FILE + 1))
+        with self.assertRaisesRegex(ValueError, "regular single-link file at most 4 MiB required"):
+            self.view()
+
+        self.file.write_bytes(b"x\n" * (M.MAX_LINES + 1))
+        with self.assertRaisesRegex(ValueError, "too many lines; produce a smaller explicit artifact"):
+            self.view()
 
     def test_json_exact_pointer_and_number(self):
         p = self.root / "result.json"
@@ -121,6 +169,28 @@ class ContextOutputTests(unittest.TestCase):
         v = M.inspect_output(self.root, {**q, "start": 2, "sha256": v["sha256"]})
         self.assertEqual(v["rows"][0]["value"], "42")
         self.assertLessEqual(len(M.encoded(v)), 1024)
+
+    def test_json_malformed_and_insufficient_budget(self):
+        p = self.root / "result.json"
+        p.write_text('{"unterminated":', encoding="utf-8")
+        with self.assertRaises(ValueError) as malformed:
+            M.inspect_output(self.root, {"file": p.name, "mode": "json"})
+        self.assertEqual(M.context_error_code(malformed.exception), "INVALID_ARGUMENT_OR_FORMAT")
+
+        p.write_text('[1]', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "invalid budget") as insufficient:
+            M.inspect_output(self.root, {"file": p.name, "mode": "json", "budget": 1023})
+        self.assertEqual(M.context_error_code(insufficient.exception), "INVALID_ARGUMENT_OR_FORMAT")
+
+        keys = ["a"] * 256
+        nested = ["x" * 2000]
+        for _ in keys:
+            nested = {"a": nested}
+        p.write_text(json.dumps(nested), encoding="utf-8")
+        pointer = "/" + "/".join(keys)
+        with self.assertRaisesRegex(ValueError, "budget too small for JSON view") as output_bound:
+            M.inspect_output(self.root, {"file": p.name, "mode": "json", "pointer": pointer, "budget": 1024})
+        self.assertEqual(M.context_error_code(output_bound.exception), "OUTPUT_BOUND")
 
     def test_diff_navigation_and_exact_recovery(self):
         p = self.root / "changes.diff"
@@ -154,7 +224,19 @@ class ContextOutputTests(unittest.TestCase):
             {"id": 10, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}, "_meta": "DO_NOT_ECHO"}},
             {"id": 11, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}, "task": {}}},
             {"id": 12, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log", "unknown": "DO_NOT_ECHO"}}},
+            {"id": 13, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "malformed.json", "mode": "json"}}},
+            {"id": 14, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log", "budget": 1023}}},
         ]
+        (self.root / "malformed.json").write_text('{"unterminated":', encoding="utf-8")
+        keys = ["a"] * 256
+        nested = ["x" * 2000]
+        for _ in keys:
+            nested = {"a": nested}
+        long_name = "a" * 115 + ".json"
+        (self.root / long_name).write_text(json.dumps(nested), encoding="utf-8")
+        requests.append({"id": 15, "method": "tools/call", "params": {
+            "name": "inspect_output", "arguments": {"file": long_name, "mode": "json",
+            "pointer": "/" + "/".join(keys), "budget": 1024}}})
         payload = b"".join(M.encoded({"jsonrpc": "2.0", **r}) + b"\n" for r in requests)
         p = subprocess.run([sys.executable, "-B", str(SCRIPT), "--root", str(self.root), "mcp"],
                            input=payload, capture_output=True, timeout=10)
@@ -170,7 +252,9 @@ class ContextOutputTests(unittest.TestCase):
         for key, code in ((4, "ARTIFACT_SCOPE"), (7, "NULL_ARGUMENT"),
                           (8, "SHA_MISMATCH"), (9, "ARTIFACT_NOT_FOUND"),
                           (10, "INVALID_ENVELOPE"), (11, "INVALID_ENVELOPE"),
-                          (12, "INVALID_ARGUMENT_OR_FORMAT")):
+                          (12, "INVALID_ARGUMENT_OR_FORMAT"),
+                          (13, "INVALID_ARGUMENT_OR_FORMAT"), (14, "INVALID_ARGUMENT_OR_FORMAT"),
+                          (15, "OUTPUT_BOUND")):
             self.assertTrue(messages[key]["result"]["isError"])
             self.assertEqual(messages[key]["result"]["content"][0]["text"], "Context request rejected: " + code)
         self.assertNotIn(b"DO_NOT_ECHO", p.stdout)

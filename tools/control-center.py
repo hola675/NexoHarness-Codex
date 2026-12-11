@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import operator
 from pathlib import Path, PurePosixPath
 import re
 import sqlite3
@@ -19,7 +20,7 @@ MAX_NODES = 500
 MAX_EDGES = 1500
 ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 OWN_TOOLS = {
-    "nexo-context-output": ("tools/context-output.py", ("inspect_output", "json_view", "serve")),
+    "nexo-context-output": ("tools/context-output.py", ("json_view", "serve")),
     "nexo-learning": ("tools/learning-ledger.py", ("add", "retrieve", "mine", "propose", "proposals", "proposal_event", "migrate", "mcp_serve")),
     "observability": ("tools/observability-collector.py", ("normalize", "insert", "report", "dashboard_report", "capture_status", "set_capture")),
     "control-center": ("tools/control-center.py", ("build_graph", "render_html")),
@@ -68,6 +69,76 @@ def text_field(value, limit=240):
     if not isinstance(value, str):
         return ""
     return value[:limit]
+
+
+def static_integer(expression):
+    """Evaluate bounded integer literals/operators from source AST without execution."""
+    if type(expression) is int:
+        return expression
+    if isinstance(expression, ast.Constant) and type(expression.value) is int:
+        return expression.value
+    if isinstance(expression, ast.BinOp):
+        left, right = static_integer(expression.left), static_integer(expression.right)
+        operations = {ast.Add: operator.add, ast.Sub: operator.sub,
+                      ast.Mult: operator.mul, ast.FloorDiv: operator.floordiv}
+        fn = operations.get(type(expression.op))
+        if fn is not None:
+            try:
+                value = fn(left, right)
+            except ArithmeticError as exc:
+                raise ValueError("invalid bounded integer expression") from exc
+            if type(value) is int and abs(value) <= 1_000_000_000:
+                return value
+    raise ValueError("expected bounded integer constant")
+
+
+def context_contract(tree, version):
+    tool_assignment = next((item for item in tree.body if isinstance(item, ast.Assign)
+                            and any(isinstance(target, ast.Name) and target.id == "TOOL"
+                                    for target in item.targets)), None)
+    constants = {target.id: item.value for item in tree.body if isinstance(item, ast.Assign)
+                 for target in item.targets if isinstance(target, ast.Name)}
+    if tool_assignment is None:
+        raise ValueError("context MCP tool declaration missing")
+    declaration = ast.literal_eval(tool_assignment.value)
+    if not isinstance(declaration, dict) or not isinstance(declaration.get("name"), str):
+        raise ValueError("context MCP tool declaration invalid")
+    schema = declaration.get("inputSchema", {})
+    properties = schema.get("properties", {}) if isinstance(schema, dict) else {}
+    modes = properties.get("mode", {}).get("enum", [])
+    if not isinstance(modes, list) or not modes or any(not isinstance(mode, str) for mode in modes):
+        raise ValueError("context MCP tool modes missing")
+    limits = {
+        "maxFileBytes": static_integer(constants["MAX_FILE"]),
+        "maxLines": static_integer(constants["MAX_LINES"]),
+        "maxRequestBytes": static_integer(constants["MAX_REQUEST"]),
+        "minBudgetBytes": static_integer(properties["budget"]["minimum"]),
+        "maxBudgetBytes": static_integer(properties["budget"]["maximum"]),
+        "maxItems": static_integer(properties["limit"]["maximum"]),
+    }
+    return {
+        "version": version,
+        "declarationStatus": "SOURCE_DECLARED",
+        "nativeDiscoveryStatus": "NOT_VERIFIED_BY_PANEL",
+        "exposedTools": [{"name": declaration["name"],
+                          "description": text_field(declaration.get("description", ""), 320),
+                          "readOnly": declaration.get("annotations", {}).get("readOnlyHint") is True,
+                          "modes": modes}],
+        "internalFunctions": [
+            {"name": "json_view", "role": "Función auxiliar de vista estructural JSON"},
+            {"name": "serve", "role": "Bucle del servidor MCP stdio"}],
+        "limits": limits,
+        "recovery": ["Rango fijado por SHA-256", "Coincidencia literal", "JSON Pointer", "Navegación de encabezados diff"],
+        "testSource": "tests/test_context_output.py",
+        "metricsStatus": "NOT_INSTRUMENTED",
+        "securityStatus": "SOURCE_CONTROLS_ONLY_NOT_RUNTIME_CERTIFIED",
+        "securityControls": [
+            "Nombres simples dentro de una raíz explícita; se rechazan rutas y nombres sensibles",
+            "Se rechazan enlaces simbólicos, puntos de reanálisis y archivos con varios enlaces",
+            "UTF-8 estricto, límites de archivo/líneas/solicitud/salida y rechazo de hashes obsoletos",
+            "MCP no expone escritura, captura ni ejecución de comandos"],
+        "activeRootStatus": "CONFIGURATION_NOT_READ_BY_PANEL",
+    }
 
 
 def build_graph(source_root, ledger_root=None):
@@ -148,6 +219,7 @@ def build_graph(source_root, ledger_root=None):
                 node(target, dep, "dependency", status="declared", source=provider_path)
             edge(key, target, "depends-on", provider_path)
     # Parse fixed first-party source paths without importing or executing them.
+    context_snapshot = None
     for name, (path, functions) in OWN_TOOLS.items():
         tree = ast.parse(read_source(root, path, fingerprints), filename=path)
         declarations = {item.name: item for item in tree.body if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))}
@@ -159,6 +231,14 @@ def build_graph(source_root, ledger_root=None):
         key = "own:" + name
         node(key, name, "own-tool", version, "source", path)
         edge("core", key, "contains", path, "static")
+        if name == "nexo-context-output":
+            context_snapshot = context_contract(tree, version)
+            for exposed in context_snapshot["exposedTools"]:
+                target = key + ":mcp:" + exposed["name"]
+                node(target, exposed["name"], "tool", version, "source-declared", path,
+                     {"discovery": context_snapshot["nativeDiscoveryStatus"],
+                      "read_only": exposed["readOnly"], "modes": exposed["modes"]})
+                edge(key, target, "declares", path, "static")
         for function in functions:
             if function not in declarations:
                 raise ValueError("missing first-party declaration: " + function)
@@ -226,6 +306,7 @@ def build_graph(source_root, ledger_root=None):
     return {"schema": 1, "version": VERSION, "created_utc": datetime.now(timezone.utc).isoformat(),
             "source_fingerprint": digest, "source_files": fingerprints,
             "ledger_status": ledger_status, "runtime_certified": False,
+            "context_intelligence": context_snapshot,
             "notice": "Source snapshot and declared relations; not a live runtime, call graph or authenticated approval.",
             "warnings": sorted(set(warnings)), "nodes": list(nodes.values()), "edges": list(edges.values())}
 
