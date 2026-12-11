@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.16.0",
+        "version": "0.17.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -33,7 +33,8 @@
         "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
         "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending.",
         "C15.4d: preventive dependency/resource planning, revision-scoped evidence reuse, idempotent handoffs and risk-based independent review; native runtime evaluation pending.",
-        "V1-B4: bounded evidence-backed cross-component proposals and revision-specific regression lifecycle; no autoapproval."
+        "V1-B4: bounded evidence-backed cross-component proposals and revision-specific regression lifecycle; no autoapproval.",
+        "V1-B5: optional bounded learning MCP query/draft routing, no approval or automatic adoption."
       ],
       "evidence": {
         "catalogValidation": "pending",
