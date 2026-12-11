@@ -60,6 +60,12 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(report["usage"]["input_tokens"]["status"],"NOT_AVAILABLE")
         self.assertEqual(report["usage"]["input_tokens"]["not_available_attempts"],2)
 
+    def test_kronos_role_is_normalized_and_retained(self):
+        self.cfg["enabled"] = True
+        row = obs.normalize(dict(self.event, agent_type="Team-Kronos"), self.cfg, b"synthetic-salt", now=1234)
+        self.assertIsNotNone(row)
+        self.assertEqual(row[5], "kronos")
+
     def test_coverage_does_not_infer_unreported_metrics(self):
         self.enable_fixture()
         obs.insert(self.root,self.event)

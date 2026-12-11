@@ -17,7 +17,7 @@ import unicodedata
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
 VERSION = "0.2.0"
 DB_VERSION = 2
-ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "coordinator"}
+ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos", "coordinator"}
 KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
 OUTCOMES = {"unknown", "positive", "negative"}
 TRANSITIONS = {
@@ -37,7 +37,7 @@ CREATE TABLE observations (
  id TEXT PRIMARY KEY,
  created INTEGER NOT NULL,
  updated INTEGER NOT NULL,
- role TEXT NOT NULL CHECK(role IN ('atlas','lumen','nexo','prisma','forja','faro','veritas','bastion','agora','coordinator')),
+ role TEXT NOT NULL CHECK(role IN ('atlas','lumen','nexo','prisma','forja','faro','veritas','bastion','agora','kronos','coordinator')),
  kind TEXT NOT NULL CHECK(kind IN ('correction','failure','repetition','decision','improvement')),
  target TEXT NOT NULL,
  lesson TEXT NOT NULL,
@@ -138,8 +138,11 @@ def short_list(value, allowed=None):
         raise ValueError("invalid bounded list")
     output = []
     for item in value:
-        if not isinstance(item, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", item):
+        flags = re.I if allowed is not None else 0
+        if not isinstance(item, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", item, flags):
             raise ValueError("invalid identifier")
+        if allowed is not None:
+            item = canonical_role(item)
         if allowed is not None and item not in allowed:
             raise ValueError("unknown role")
         if item not in output:
@@ -147,10 +150,21 @@ def short_list(value, allowed=None):
     return sorted(output)
 
 
+def canonical_role(value):
+    """Normalize specialist display names to the stable ledger role IDs."""
+    if not isinstance(value, str):
+        raise ValueError("invalid role")
+    role = value.strip().casefold()
+    if role.startswith("team-"):
+        role = role[5:]
+    return role
+
+
 def normalize(obj):
     if not isinstance(obj, dict) or not BASE_FIELDS <= set(obj) or set(obj) - BASE_FIELDS - OPTIONAL_FIELDS:
         raise ValueError("unexpected observation fields")
-    if obj["role"] not in ROLES or obj["kind"] not in KINDS:
+    role = canonical_role(obj["role"])
+    if role not in ROLES or obj["kind"] not in KINDS:
         raise ValueError("invalid role or kind")
     target = obj["target"]
     if not isinstance(target, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", target):
@@ -164,14 +178,14 @@ def normalize(obj):
     outcome = obj.get("outcome", "unknown")
     if outcome not in OUTCOMES:
         raise ValueError("invalid evidence outcome")
-    affected = short_list(obj.get("affected_roles", [obj["role"]]), ROLES)
+    affected = short_list(obj.get("affected_roles", [role]), ROLES)
     skills = short_list(obj.get("skills", []))
     validity = obj.get("validity_days", DEFAULT_VALIDITY_DAYS)
     if type(validity) is not int or not 1 <= validity <= MAX_VALIDITY_DAYS:
         raise ValueError("validity_days outside allowed range")
     lesson = " ".join(lesson.split())
     return {
-        "role": obj["role"], "kind": obj["kind"], "target": target,
+        "role": role, "kind": obj["kind"], "target": target,
         "lesson": lesson, "canonical_lesson": canonical_lesson(lesson),
         "evidence": ref(obj["evidence"]), "outcome": outcome,
         "affected_roles": affected, "skills": skills, "validity_days": validity,
@@ -352,18 +366,21 @@ def migrate(root):
                     db.execute(statement)
             source_rows = db.execute("SELECT * FROM legacy_v1_observations ORDER BY created,id").fetchall()
             for old in source_rows:
+                role = canonical_role(old["role"])
+                if role not in ROLES:
+                    raise ValueError(f"unsupported legacy role {old['role']!r}")
                 lesson = " ".join(old["lesson"].split())
                 canon = canonical_lesson(lesson)
-                normalized = {"role": old["role"], "kind": old["kind"], "target": old["target"], "canonical_lesson": canon}
+                normalized = {"role": role, "kind": old["kind"], "target": old["target"], "canonical_lesson": canon}
                 key = hashlib.sha256(("nexoharness-learning-observation-v2\0" + json.dumps(normalized, sort_keys=True, ensure_ascii=False, separators=(",", ":"))).encode("utf-8")).hexdigest()
-                roles = json.dumps([old["role"]])
+                roles = json.dumps([role])
                 expires = old["created"] + DEFAULT_VALIDITY_DAYS * 86400
                 current = db.execute("SELECT state,created,updated,expires_at FROM observations WHERE id=?", (key,)).fetchone()
                 if current is None:
                     db.execute(
                         "INSERT INTO observations(id,created,updated,role,kind,target,lesson,canonical_lesson,affected_roles,skills,expires_at,state) "
                         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (key, old["created"], old["created"], old["role"], old["kind"], old["target"], lesson, canon, roles, "[]", expires, old["state"]),
+                        (key, old["created"], old["created"], role, old["kind"], old["target"], lesson, canon, roles, "[]", expires, old["state"]),
                     )
                 else:
                     # Preserve the most conservative non-terminal state. Exact legacy rows remain archived below.
@@ -379,8 +396,9 @@ def migrate(root):
             old_reviews = db.execute("SELECT * FROM legacy_v1_reviews ORDER BY id").fetchall()
             old_id_to_new = {}
             for old in source_rows:
+                role = canonical_role(old["role"])
                 old_id_to_new[old["id"]] = observation_id({
-                    "role": old["role"], "kind": old["kind"], "target": old["target"],
+                    "role": role, "kind": old["kind"], "target": old["target"],
                     "canonical_lesson": canonical_lesson(" ".join(old["lesson"].split())),
                 })
             for old in old_reviews:
