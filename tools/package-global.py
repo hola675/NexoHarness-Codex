@@ -149,6 +149,24 @@ def build(output, smoke):
                     raise ValueError(f"final archive byte mismatch: {path}")
             archive.extractall(unpacked)
         if smoke:
+            # Exercise the actual extracted package, including manifest rejection.
+            env = dict(os.environ, HOME=str(temp / "package-verification-home"),
+                       USERPROFILE=str(temp / "package-verification-home"),
+                       CODEX_HOME=str(temp / "package-verification-home" / ".codex"))
+            (temp / "package-verification-home").mkdir()
+            command = [sys.executable, "-B", "tools/install-codex-global.py", "preview"]
+            preview = subprocess.run(command, cwd=unpacked, env=env, capture_output=True, timeout=60, check=True)
+            if json.loads(preview.stdout)["packageManifestVerified"] is not True:
+                raise ValueError("extracted manifest was not verified")
+            probe = unpacked / "tools/control-center.html"
+            original = probe.read_bytes()
+            try:
+                probe.write_bytes(original + b"\n<!-- synthetic tamper -->\n")
+                rejected = subprocess.run(command, cwd=unpacked, env=env, capture_output=True, timeout=60)
+                if rejected.returncode == 0 or b"extracted package differs from manifest" not in rejected.stderr:
+                    raise ValueError("tampered package was not rejected for digest mismatch")
+            finally:
+                probe.write_bytes(original)
             # Exercise the actual extracted package, using the existing suite.
             subprocess.run([sys.executable, "-B", "tests/test_vscode_pilot.py",
                             "GlobalInstallTests.test_global_preview_install_status_remove",
