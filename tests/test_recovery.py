@@ -90,6 +90,29 @@ class RecoveryTests(unittest.TestCase):
                 m.config_reconciliation(codex,state,True,p["lock_sha256"],True)
             self.assertTrue(lock.exists())
 
+    def test_private_and_legacy_config_backup_reconciliation(self):
+        with tempfile.TemporaryDirectory() as d:
+            codex=Path(d).resolve()
+            state=codex/"nexo-harness"
+            state.mkdir()
+            path=codex/"config.toml"
+            before,after=b"model='old'\n",b"model='new'\n"
+            path.write_bytes(after)
+            op="b"*32
+            name="mcp-"+op+".bak"
+            private=m.manager.private_config_dir(state)
+            m.manager.write_private_config(private/name,before)
+            record={"schema":1,"operation":op,"action":"register","server":"nexo-learning",
+                    "before_sha256":m.install.digest(before),"after_sha256":m.install.digest(after),
+                    "backup":name,"backup_scope":"private-configuration"}
+            lock=state/"mcp-config.lock"
+            lock.write_text(json.dumps(record),encoding="utf-8")
+            self.assertEqual(m.config_reconciliation(codex,state)["status"],"AFTER_VERIFIED")
+            del record["backup_scope"]
+            (state/name).write_bytes(before)
+            lock.write_text(json.dumps(record),encoding="utf-8")
+            self.assertEqual(m.config_reconciliation(codex,state)["status"],"AFTER_VERIFIED")
+
     def test_preview_and_pending_lock_no_mutation(self):
         with tempfile.TemporaryDirectory() as d:
             home=Path(d).resolve()
