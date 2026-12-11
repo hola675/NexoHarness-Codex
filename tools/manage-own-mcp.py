@@ -178,24 +178,44 @@ def require_private_acl(path):
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     script = r"""
 $ErrorActionPreference = 'Stop'
-$a = Get-Acl -LiteralPath $env:NEXO_PRIVATE_ACL_PATH
-$me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$allowed = @($me, 'S-1-5-18', 'S-1-5-32-544', 'S-1-3-4')
-$owner = $a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
-if ($owner -notin $allowed) { exit 1 }
-$raw = [System.Security.AccessControl.RawSecurityDescriptor]::new($a.GetSecurityDescriptorBinaryForm(), 0)
-if ($null -eq $raw.DiscretionaryAcl -or $raw.DiscretionaryAcl.Count -eq 0) { exit 1 }
-foreach ($rule in $raw.DiscretionaryAcl) {
-    if ($rule -isnot [System.Security.AccessControl.CommonAce] -or $rule.IsCallback) { exit 1 }
-    if ($rule.AceQualifier -eq 'AccessAllowed' -and $rule.SecurityIdentifier.Value -notin $allowed) { exit 1 }
+try {
+    $a = Get-Acl -LiteralPath $env:NEXO_PRIVATE_ACL_PATH
+    $me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $allowed = @($me, 'S-1-5-18', 'S-1-5-32-544', 'S-1-3-4')
+    $owner = $a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+    if ($owner -notin $allowed) { Write-Output 'OWNER_NOT_ALLOWED'; exit 1 }
+    $binary = $a.GetSecurityDescriptorBinaryForm()
+    $raw = [System.Security.AccessControl.RawSecurityDescriptor]::new([byte[]]$binary, 0)
+    if ($null -eq $raw.DiscretionaryAcl -or $raw.DiscretionaryAcl.Count -eq 0) {
+        Write-Output 'NO_RESTRICTIVE_DACL'; exit 1
+    }
+    foreach ($rule in $raw.DiscretionaryAcl) {
+        if ($rule -isnot [System.Security.AccessControl.CommonAce] -or $rule.IsCallback) {
+            Write-Output 'UNSUPPORTED_ACE'; exit 1
+        }
+        if ($rule.AceQualifier -eq 'AccessAllowed' -and $rule.SecurityIdentifier.Value -notin $allowed) {
+            Write-Output 'UNEXPECTED_ALLOW'; exit 1
+        }
+    }
+    Write-Output 'VERIFIED'
+    exit 0
+} catch {
+    Write-Output 'ACL_QUERY_ERROR'
+    exit 1
 }
-exit 0
 """
-    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
+    # EncodedCommand avoids native command-line quoting of the fixed script.
+    import base64
+    encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
                             env=dict(os.environ, NEXO_PRIVATE_ACL_PATH=str(path)),
                             capture_output=True, timeout=15, check=False)
-    if result.returncode:
-        raise ValueError("private path ACL not verified")
+    reason = result.stdout.decode("ascii", errors="replace").strip()
+    if result.returncode or reason != "VERIFIED":
+        allowed_reasons = {"OWNER_NOT_ALLOWED", "NO_RESTRICTIVE_DACL", "UNSUPPORTED_ACE",
+                           "UNEXPECTED_ALLOW", "ACL_QUERY_ERROR"}
+        raise ValueError("private path ACL not verified: " +
+                         (reason if reason in allowed_reasons else "ACL_PROCESS_ERROR"))
 
 
 def private_config_dir(state):
