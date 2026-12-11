@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.15.0",
+        "version": "0.16.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -32,7 +32,8 @@
         "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work.",
         "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
         "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending.",
-        "C15.4d: preventive dependency/resource planning, revision-scoped evidence reuse, idempotent handoffs and risk-based independent review; native runtime evaluation pending."
+        "C15.4d: preventive dependency/resource planning, revision-scoped evidence reuse, idempotent handoffs and risk-based independent review; native runtime evaluation pending.",
+        "V1-B4: bounded evidence-backed cross-component proposals and revision-specific regression lifecycle; no autoapproval."
       ],
       "evidence": {
         "catalogValidation": "pending",
