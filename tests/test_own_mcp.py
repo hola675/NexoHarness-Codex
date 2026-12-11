@@ -42,6 +42,46 @@ class McpTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.plan_change(edited,name,"remove")
 
+    def test_private_backup_rejects_broad_acl_before_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()/"recovery"
+            root.mkdir(mode=0o700)
+            m.require_private_acl(root)
+            if os.name == "nt":
+                p=subprocess.run(["icacls",str(root),"/grant","*S-1-1-0:(RX)"],
+                                 capture_output=True,timeout=15)
+                self.assertEqual(p.returncode,0,p.stderr)
+            else:
+                root.chmod(0o755)
+            with self.assertRaises(ValueError):
+                m.write_private_config(root/"sensitive.bak",b"synthetic secret")
+            self.assertFalse((root/"sensitive.bak").exists())
+
+    def test_replacement_preserves_active_permissions(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            target=root/"config.toml"
+            target.write_bytes(b"old")
+            stage=m.private_config_dir(root)
+            if os.name == "nt":
+                p=subprocess.run(["icacls",str(target),"/grant","*S-1-1-0:(RX)"],
+                                 capture_output=True,timeout=15)
+                self.assertEqual(p.returncode,0,p.stderr)
+                ps=Path(os.environ["SystemRoot"])/"System32/WindowsPowerShell/v1.0/powershell.exe"
+                def acl():
+                    return subprocess.check_output([str(ps),"-NoProfile","-NonInteractive","-Command",
+                        "(Get-Acl -LiteralPath $env:NEXO_TEST_ACL).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)"],
+                        env=dict(os.environ,NEXO_TEST_ACL=str(target)),timeout=15).strip()
+            else:
+                target.chmod(0o640)
+                def acl():
+                    return target.stat().st_mode & 0o777
+            before=acl()
+            m.publish(target,b"old",b"new","a"*32,stage)
+            self.assertEqual(target.read_bytes(),b"new")
+            self.assertEqual(acl(),before)
+            self.assertEqual(list(stage.iterdir()),[])
+
     def test_global_release_register_enable_disable_remove(self):
         with tempfile.TemporaryDirectory() as d:
             home=Path(d).resolve()
@@ -67,7 +107,13 @@ class McpTests(unittest.TestCase):
                 self.assertEqual(apply("release-config")["status"],"UPDATED")
                 self.assertEqual(config.read_bytes(),original)
                 name,learning=m.NAMES
-                self.assertEqual(apply("register",name)["status"],"UPDATED")
+                registered=apply("register",name)
+                self.assertEqual(registered["status"],"UPDATED")
+                self.assertEqual(registered["backup_scope"],"private-configuration")
+                backup=codex/"nexo-harness/recovery/configuration"/registered["backup"]
+                self.assertEqual(backup.read_bytes(),original)
+                m.require_private_acl(backup)
+                self.assertFalse((codex/"nexo-harness"/registered["backup"]).exists())
                 with self.assertRaises(ValueError):
                     m.run("enable",name)
                 (codex/"nexo-harness/artifacts/context-output").mkdir(parents=True)
