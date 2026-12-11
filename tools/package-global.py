@@ -21,7 +21,7 @@ FILES = {
     "THIRD-PARTY-NOTICES.md", "CAPABILITY-MAP.md",
     ".codex/config.toml", ".agents/plugins/marketplace.json",
     "tools/install-codex-global.py", "tools/prepare-vscode-pilot.py", "tools/manage-own-mcp.py", "tests/test_own_mcp.py", "tools/manage-observability-hook.py", "tests/test_observability_hook.py", "tools/manage-recovery.py", "tests/test_recovery.py",
-    "tools/doctor.mjs", "tools/validate-catalog.mjs",
+    "tools/doctor.mjs", "tools/doctor-plus.py", "tests/test_doctor_plus.py", "tools/validate-catalog.mjs",
     "tools/validate-providers.mjs", "tools/check-candidate.mjs",
     "tools/evaluate-context.mjs", "tools/summarize-codex-events.py",
     "tools/package_plugin.py", "tools/playwright-addon.py",

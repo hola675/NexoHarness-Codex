@@ -11,6 +11,7 @@ const jsonOutput = process.argv.includes("--json");
 const staticOnly = process.argv.includes("--static");
 let skillMetadata = null;
 let globalDiscovery = null;
+let deepDiagnostics = null;
 const inspectGlobal = process.argv.includes("--global-discovery");
 const results = [];
 
@@ -506,12 +507,39 @@ add("PENDING", "ide-runtime", "verify extension version, discovery, delegation a
 add("N/A", "desktop-runtime", "outside the supported target scope; not certified");
 add("PENDING", "effective-skill-catalog", "source catalog does not establish visible or enabled skills, duplicates, truncation or model usage");
 
+// Explicit local Python diagnostic; never execute a command from the inspected configuration.
+const deep = process.argv.includes("--deep-global");
+if (deep) {
+  const i = process.argv.indexOf("--python");
+  const executable = i >= 0 ? process.argv[i + 1] : null;
+  if (!inspectGlobal || !executable || !path.isAbsolute(executable) || !localStat(executable)?.isFile()) {
+    add("FAIL", "deep-global", "Requires --global-discovery and an explicit absolute Python executable.");
+  } else {
+    const args = ["-I", "-B", path.join(scriptDirectory, "doctor-plus.py")];
+    if (process.argv.includes("--check-databases")) args.push("--check-databases");
+    const probe = spawnSync(executable, args, {cwd: repositoryRoot, encoding: "utf8",
+      timeout: 60_000, maxBuffer: 1024 * 1024, windowsHide: true, shell: false});
+    try {
+      if (probe.status !== 0) throw new Error("diagnostic unavailable");
+      deepDiagnostics = JSON.parse(probe.stdout);
+      if (deepDiagnostics.runtime_certified !== false || !Array.isArray(deepDiagnostics.checks)) throw new Error("invalid diagnostic");
+      for (const row of deepDiagnostics.checks) {
+        add(row.status === "CHECKED" ? "PASS" : "WARN", "deep-" + row.component,
+          row.status + "; " + row.next_action);
+      }
+    } catch {
+      deepDiagnostics = null;
+      add("WARN", "deep-global", "Local diagnostic unavailable or timed out; raw output suppressed.");
+    }
+  }
+}
+
 const failed = results.some((result) => result.status === "FAIL");
 const incomplete = results.some((result) => result.status === "WARN" || result.status === "PENDING");
 if (jsonOutput) {
   console.log(JSON.stringify({ status: failed ? "FAIL" : incomplete ? "INCOMPLETE" : "PASS",
     scope: inspectGlobal ? "repository and explicit read-only user-global inspection" : "repository checks only",
-    staticOnly, runtimeCertified: false, skillMetadata, globalDiscovery, results }, null, 2));
+    staticOnly, runtimeCertified: false, skillMetadata, globalDiscovery, deepDiagnostics, results }, null, 2));
 } else {
   for (const result of results) {
     console.log(`${result.status.padEnd(7)} ${result.check}: ${result.detail}`);
