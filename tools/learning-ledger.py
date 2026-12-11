@@ -15,7 +15,7 @@ import time
 import unicodedata
 
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 DB_VERSION = 4
 ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos", "coordinator"}
 KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
@@ -1014,12 +1014,32 @@ def mcp_serve(root, allow_drafts=False, source=None, sink=None):
             result = {"tools": [QUERY_TOOL, DRAFT_TOOL] if allow_drafts else [QUERY_TOOL]}
         elif method == "tools/call":
             try:
-                if set(params) - {"name", "arguments"}:
-                    raise ValueError("invalid call")
-                value = mcp_call(root, params.get("name"), params.get("arguments", {}), allow_drafts)
+                # MCP 2025-11-25 permits request metadata independently of tool arguments.
+                # Ignore its contents after validating the envelope; never persist or echo it.
+                meta = params.get("_meta", {})
+                if set(params) - {"name", "arguments", "_meta"} or not isinstance(meta, dict) or (
+                        "progressToken" in meta and type(meta["progressToken"]) not in (str, int)):
+                    raise ValueError("INVALID_ENVELOPE")
+                args = params.get("arguments", {})
+                if not isinstance(args, dict):
+                    raise ValueError("INVALID_ARGUMENT_OBJECT")
+                if any(v is None for v in args.values()):
+                    raise ValueError("NULL_ARGUMENT")
+                value = mcp_call(root, params.get("name"), args, allow_drafts)
                 result = {"content": [{"type": "text", "text": compact_json(value)}], "isError": False}
-            except (ValueError, TypeError, KeyError, OSError, sqlite3.Error, RecursionError):
-                result = {"content": [{"type": "text", "text": "Rejected request; verify curated data, scope, schema, evidence and write opt-in."}], "isError": True}
+            except (ValueError, TypeError, KeyError, OSError, sqlite3.Error, RecursionError) as exc:
+                # Fixed codes only: no arguments, paths, SQL, lesson text or metadata.
+                if isinstance(exc, PermissionError):
+                    code = "ACCESS_DENIED"
+                elif isinstance(exc, sqlite3.Error):
+                    code = "SQLITE_ERROR"
+                elif isinstance(exc, OSError):
+                    code = "STORAGE_IO"
+                elif str(exc) in ("INVALID_ENVELOPE", "INVALID_ARGUMENT_OBJECT", "NULL_ARGUMENT"):
+                    code = str(exc)
+                else:
+                    code = "ARGUMENT_OR_POLICY_REJECTED"
+                result = {"content": [{"type": "text", "text": "Learning request rejected: " + code}], "isError": True}
         else:
             error(key, -32601, "Method not found")
             continue

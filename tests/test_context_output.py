@@ -147,6 +147,13 @@ class ContextOutputTests(unittest.TestCase):
             {"id": 3, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}}},
             {"id": 4, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "../build.log"}}},
             {"id": 5, "method": "tools/call", "params": {"name": "execute", "arguments": {}}},
+            {"id": 6, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}, "_meta": {"progressToken": "fixture", "opaque": "DO_NOT_ECHO"}}},
+            {"id": 7, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log", "limit": None}}},
+            {"id": 8, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log", "sha256": "0"*64}}},
+            {"id": 9, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "absent.log"}}},
+            {"id": 10, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}, "_meta": "DO_NOT_ECHO"}},
+            {"id": 11, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log"}, "task": {}}},
+            {"id": 12, "method": "tools/call", "params": {"name": "inspect_output", "arguments": {"file": "build.log", "unknown": "DO_NOT_ECHO"}}},
         ]
         payload = b"".join(M.encoded({"jsonrpc": "2.0", **r}) + b"\n" for r in requests)
         p = subprocess.run([sys.executable, "-B", str(SCRIPT), "--root", str(self.root), "mcp"],
@@ -159,6 +166,14 @@ class ContextOutputTests(unittest.TestCase):
         self.assertFalse(messages[3]["result"]["isError"])
         self.assertTrue(messages[4]["result"]["isError"])
         self.assertEqual(messages[5]["error"]["code"], -32601)
+        self.assertEqual(messages[6]["result"], messages[3]["result"])
+        for key, code in ((4, "ARTIFACT_SCOPE"), (7, "NULL_ARGUMENT"),
+                          (8, "SHA_MISMATCH"), (9, "ARTIFACT_NOT_FOUND"),
+                          (10, "INVALID_ENVELOPE"), (11, "INVALID_ENVELOPE"),
+                          (12, "INVALID_ARGUMENT_OR_FORMAT")):
+            self.assertTrue(messages[key]["result"]["isError"])
+            self.assertEqual(messages[key]["result"]["content"][0]["text"], "Context request rejected: " + code)
+        self.assertNotIn(b"DO_NOT_ECHO", p.stdout)
 
 
 if __name__ == "__main__":

@@ -266,6 +266,12 @@ class LearningTests(unittest.TestCase):
             {"id": 4, "method": "tools/call", "params": {"name": "learning_record", "arguments": {
                 "action": "observe", "curated": True, "data": dict(self.obj, evidence="test:blocked")}}},
             {"id": 5, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine", "limit": True}}},
+            {"id": 6, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine"}, "_meta": {"progressToken": "fixture", "opaque": "DO_NOT_ECHO"}}},
+            {"id": 7, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine", "limit": None}}},
+            {"id": 8, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine"}, "_meta": "DO_NOT_ECHO"}},
+            {"id": 9, "method": "tools/call", "params": {"name": "learning_record", "arguments": {"action": "observe", "curated": True, "data": dict(self.obj, evidence="test:blocked")}, "_meta": {"progressToken": 1}}},
+            {"id": 10, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine"}, "task": {}}},
+            {"id": 11, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine", "unknown": "DO_NOT_ECHO"}}},
         ]
         payload = b"".join((json.dumps({"jsonrpc": "2.0", **q}) + "\n").encode() for q in messages)
         proc = subprocess.run([sys.executable, "-B", str(script), "--root", str(self.root), "mcp"],
@@ -279,6 +285,13 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(json.loads(replies[3]["content"][0]["text"])["component_count"], 1)
         self.assertTrue(replies[4]["isError"])
         self.assertTrue(replies[5]["isError"])
+        self.assertEqual(replies[6], replies[3])
+        for key, code in ((7, "NULL_ARGUMENT"), (8, "INVALID_ENVELOPE"),
+                          (9, "ARGUMENT_OR_POLICY_REJECTED"), (10, "INVALID_ENVELOPE"),
+                          (11, "ARGUMENT_OR_POLICY_REJECTED")):
+            self.assertTrue(replies[key]["isError"])
+            self.assertEqual(replies[key]["content"][0]["text"], "Learning request rejected: " + code)
+        self.assertNotIn(b"DO_NOT_ECHO", proc.stdout)
         self.assertEqual(m.mine(self.root)["candidates"][0]["references_count"], 1)
 
     def test_mcp_draft_opt_in_and_no_review_or_migration(self):

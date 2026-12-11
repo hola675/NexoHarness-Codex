@@ -9,7 +9,7 @@ import re
 import stat
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 MAX_FILE = 4 * 1024 * 1024
 MAX_LINES = 200_000
 MAX_REQUEST = 32 * 1024
@@ -320,6 +320,37 @@ TOOL = {"name": "inspect_output", "description": "Read bounded exact lines, JSON
         "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}}
 
 
+def call_error(code):
+    # Only fixed diagnostic codes; never echo paths, arguments or exception text.
+    return {"content": [{"type": "text", "text": "Context request rejected: " + code}], "isError": True}
+
+
+def context_error_code(exc):
+    if isinstance(exc, UnicodeError):
+        return "INVALID_ENCODING"
+    if isinstance(exc, FileNotFoundError):
+        return "ARTIFACT_NOT_FOUND"
+    if isinstance(exc, PermissionError):
+        return "ACCESS_DENIED"
+    if isinstance(exc, OSError):
+        return "ARTIFACT_IO"
+    reason = str(exc)
+    if reason == "artifact SHA-256 changed; do not reuse stale evidence":
+        return "SHA_MISMATCH"
+    if reason == "artifact changed; retry after writer closes":
+        return "ARTIFACT_CHANGED"
+    if reason in ("links/reparse points are not allowed", "explicit absolute artifact directory required",
+                  "artifact directory required", "use a simple log artifact filename, not a path",
+                  "sensitive artifact filename refused", "reserved filename",
+                  "regular single-link file at most 4 MiB required"):
+        return "ARTIFACT_SCOPE"
+    if reason in ("output bound exceeded", "budget too small for metadata",
+                  "budget too small for JSON view; use raw range",
+                  "too many lines; produce a smaller explicit artifact"):
+        return "OUTPUT_BOUND"
+    return "INVALID_ARGUMENT_OR_FORMAT"
+
+
 def serve(root):
     root = root_path(root)
     phase = "new"
@@ -360,11 +391,21 @@ def serve(root):
             elif method == "tools/list":
                 value = {"tools": [TOOL]}
             elif method == "tools/call" and params.get("name") == TOOL["name"]:
-                try:
-                    data = inspect_output(root, params.get("arguments", {}))
-                    value = {"content": [{"type": "text", "text": encoded(data).decode("ascii")}], "isError": False}
-                except (ValueError, OSError, UnicodeError):
-                    value = {"content": [{"type": "text", "text": "Rejected artifact or arguments; check scope, SHA, encoding, bounds and writer state."}], "isError": True}
+                args = params.get("arguments", {})
+                meta = params.get("_meta", {})
+                if set(params) - {"name", "arguments", "_meta"} or not isinstance(meta, dict) or (
+                        "progressToken" in meta and type(meta["progressToken"]) not in (str, int)):
+                    value = call_error("INVALID_ENVELOPE")
+                elif not isinstance(args, dict):
+                    value = call_error("INVALID_ARGUMENT_OBJECT")
+                elif any(v is None for v in args.values()):
+                    value = call_error("NULL_ARGUMENT")
+                else:
+                    try:
+                        data = inspect_output(root, args)
+                        value = {"content": [{"type": "text", "text": encoded(data).decode("ascii")}], "isError": False}
+                    except (ValueError, OSError, UnicodeError) as exc:
+                        value = call_error(context_error_code(exc))
             else:
                 send({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32601, "message": "Method not found"}})
                 continue

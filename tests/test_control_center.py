@@ -25,8 +25,8 @@ class ControlCenterTests(unittest.TestCase):
         nodes = {n["id"]: n for n in graph["nodes"]}
         self.assertEqual(sum(n["kind"] == "agent" for n in nodes.values()), 13)
         self.assertEqual(sum(n["kind"] == "skill" for n in nodes.values()), 49)
-        self.assertEqual(nodes["own:nexo-context-output"]["version"], "0.2.0")
-        self.assertEqual(nodes["own:nexo-learning"]["version"], "0.6.0")
+        self.assertEqual(nodes["own:nexo-context-output"]["version"], "0.2.1")
+        self.assertEqual(nodes["own:nexo-learning"]["version"], "0.6.1")
         self.assertIn("own:nexo-learning:propose", nodes)
         self.assertTrue(any(e["from"] == "component:plugin-packager" and e["to"] == "component:harness-workflow" and e["relation"] == "depends-on" for e in graph["edges"]))
         self.assertTrue(all(e["from"] in nodes and e["to"] in nodes for e in graph["edges"]))
