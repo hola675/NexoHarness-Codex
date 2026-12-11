@@ -1,6 +1,12 @@
 # Instalación, distribución y operación
 
-## V1-E — 1.0.0-rc.3 (candidato de compatibilidad MCP)
+## V1-E — 1.0.0-rc.4 (candidato de conciliación de hooks)
+
+RC3 instalada y aceptada en Windows VS Code: Context 8/8 (incluidos tres rechazos esperados); Learning tres consultas y ausencia de escritura PASS. El almacenamiento Context se corrigió localmente: propietario usuario habitual y DACL protegida explícita para usuario, SYSTEM y Administradores; hashes intactos y acceso sin elevación PASS. No repetir reparación ni migración. Preparar directorios privados desde la cuenta habitual no elevada y comprobar propietario y acceso antes de habilitar; prevención automática sigue pendiente.
+
+RC4 distingue `hooks.state` (estado nativo de confianza) de declaraciones ejecutables en TOML. Cualquier otra clave o contenedor no válido sigue bloqueando el reemplazo. No borra estado de confianza, no confía hooks automáticamente y no activa captura. E06: revisar fuentes y comando exacto, preview con fingerprint, autorización y revisión nativa; no usar bypass. Si la extensión no ofrece revisión de confianza, registrar BLOCKED sin cambiar la superficie operativa. Actualizar solo desde CI aprobada de MAIN.
+
+## V1-E — 1.0.0-rc.3 (referencia de compatibilidad MCP)
 
 Actualizar solo desde CI aprobada de MAIN. RC2 instalada e íntegra; ambos MCP habilitados, cuatro backups SHA-256/ACL PASS, ambas bases intactas. Codex descubre ambas herramientas, pero las llamadas nativas resultaron rechazadas. JSON-RPC directo Windows/Python 3.15.2: ambas llamadas básicas PASS; con `_meta`, Context PASS y Learning FAIL. RC3 acepta metadatos válidos MCP 2025-11-25 y añade códigos de rechazo fijos, sin datos privados. La causa de Context en Codex sigue sin confirmar. No repetir registro, activación, migración o instalación desde cero; conservar ACL y no habilitar drafts ni captura. Validar nuevamente la ejecución nativa tras actualizar.
 

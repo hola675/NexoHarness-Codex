@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 HERE = Path(__file__).resolve().parent
 
 
@@ -126,9 +126,10 @@ def diagnose(home, codex, check_databases=False):
         _, groups = hook.plan(raw, "status", desired)
         kinds = [g["kind"] for g in groups]
         exact = kinds == ["CURRENT_DECLARATION"] and "tools/observability-collector.py" in verified_runtime
-        inline = isinstance(config, dict) and "hooks" in config
-        add("observability-hook", "CHECKED" if exact and not inline else "ATTENTION",
-            {"groups": kinds, "inline_hooks_present": inline if config is not None else None,
+        inline = hook.inline_hooks_present(config) if isinstance(config, dict) else None
+        add("observability-hook", "CHECKED" if exact and inline is False else "ATTENTION",
+            {"groups": kinds, "inline_hooks_present": inline,
+             "native_hook_state_present": (isinstance(config.get("hooks"), dict) and "state" in config["hooks"]) if isinstance(config, dict) else None,
              "native_trust": "NOT_CHECKED"},
             "Review native scope, trust and synthetic event receipt before capture.")
 
