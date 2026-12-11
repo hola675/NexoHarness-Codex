@@ -1,0 +1,5 @@
+# Proposal only. Replace both absolute paths; review and authorize before enabling.
+[mcp_servers.nexo-context-output]
+command = "C:/REPLACE/python.exe"
+args = ["-B", "C:/REPLACE/context-output.py", "--root", "C:/REPLACE/approved-artifacts", "mcp"]
+enabled = false

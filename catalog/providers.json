@@ -2866,6 +2866,25 @@
         "role": "Explicit compression and retrieval of long structured tool outputs",
         "limit": "Compression may omit facts until original is retrieved; local cache privacy, resource requirements and Codex compatibility unverified. Do not route model traffic or credentials through proxy.",
         "decision": "Compare against native bounded output and Context Mode on identical synthetic fixtures before selecting a single optional tool; no install."
+      },
+      {
+        "id": "nexo-context-output",
+        "kind": "first-party-local-cli-optional-mcp",
+        "priority": "targeted-acceptance",
+        "source": "tools/context-output.py",
+        "version": "0.1.0",
+        "role": "Bounded recoverable log views before model ingestion; one stdio tool",
+        "limit": "Explicit flat approved non-sensitive UTF-8 artifacts only, 4 MiB/200k lines, output byte cap; no execution, hooks, capture, index or proxy; classic MCP 2025-11-25 fixture, IDE not tested",
+        "decision": "Package source and tests; disabled TOML proposal, not installed or registered. Native concise output first; compare actual usage and fidelity before activation."
+      },
+      {
+        "id": "rtk",
+        "kind": "local-cli",
+        "priority": "conditional",
+        "source": "https://github.com/rtk-ai/rtk",
+        "role": "Filter shell outputs before model ingestion",
+        "limit": "Upstream reduction claims are not NexoHarness quota evidence; command-specific fidelity and Windows integration require acceptance; automatic hooks not authorized",
+        "decision": "Compare selective native flags and first-party artifact views before acquiring; no install or proxy."
       }
     ],
     "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance.",

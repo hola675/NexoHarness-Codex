@@ -3,7 +3,7 @@ name: context-budget
 description: "Bound context, reads and large logs without losing facts or evidence; not product performance."
 ---
 
-<!-- Version 0.6.0 | 2026-12-09 -->
+<!-- Version 0.7.0 | 2026-12-09 -->
 
 # Context budget and fidelity
 
@@ -25,3 +25,7 @@ Return actionable facts, paths, uncertainties and results, not a history copy.
 5. Before acting, compare retained facts against required inputs and recover missing detail. If measuring efficiency, compare equivalent task, output fidelity, errors and actual reported usage where exposed; bytes or tokenizer estimates are not billed tokens.
 
 Acceptance: decision can be made from preserved facts with traceable sources, material errors/uncertainties remain visible, and any omitted necessary detail is recoverable or explicitly blocked. No unsupported savings claim.
+
+## Local output views (optional)
+
+For verbose, authorized non-sensitive command results, first use native concise flags or selective output. If a complete UTF-8 log already exists in a dedicated approved artifact directory, use the optional first-party context-output CLI or its single inspect_output MCP tool when actually available. Do not pass the entire log through the model to compress it. The tool reads only named flat artifacts, does not execute commands, and returns a bounded preview, literal match or exact range with SHA-256 and omitted-line metadata. Preview error markers are heuristic; recover all material diagnostics and context with the pinned hash and range/column cursor, or use original native evidence. A preview is never proof of command success; preserve exit status separately and do not rerun a mutation for output. No credentials, private histories or sensitive raw logs in the artifact directory. No auto capture, proxy, hook, index or forced filtering. Use direct/native fallback if optional tool absent. Compare output bytes, quality and available model usage separately; no quota claim from byte reduction.

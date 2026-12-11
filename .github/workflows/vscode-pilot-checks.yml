@@ -15,6 +15,8 @@ on:
       - 'tools/**'
       - 'tests/test_vscode_pilot.py'
       - 'tests/test_skill_inventory.py'
+      - 'tests/test_context_output.py'
+      - 'config/optional-context-output.toml'
       - 'evals/skills/**'
       - '.github/workflows/vscode-pilot-checks.yml'
   push:
@@ -45,6 +47,8 @@ jobs:
         run: python -B tests/test_vscode_pilot.py -v
       - name: Verify skill and canonical document inventory
         run: python -B tests/test_skill_inventory.py -v
+      - name: Verify bounded output CLI and optional MCP
+        run: python -B tests/test_context_output.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
       - name: Build and verify global Windows installation candidate

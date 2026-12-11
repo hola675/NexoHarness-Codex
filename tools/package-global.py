@@ -28,6 +28,7 @@ FILES = {
     "tools/observability-collector.py", "tools/codebase-memory-addon.py",
     "tools/learning-ledger.py", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
+    "tools/context-output.py", "tests/test_context_output.py", "config/optional-context-output.toml",
 }
 PREFIXES = (".codex/agents/", "plugins/nexo-harness/", "catalog/", "docs/",
             "templates/vscode/", "evals/vscode-pilot/", "evals/skills/",
