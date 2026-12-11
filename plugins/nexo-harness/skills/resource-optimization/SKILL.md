@@ -3,7 +3,7 @@ name: resource-optimization
 description: "Reduce rework and coordination, tool and agent costs; not context volume alone."
 ---
 
-<!-- Version 0.5.0 | 2026-12-09 -->
+<!-- Version 0.6.0 | 2026-12-09 -->
 
 # Resource optimization
 
@@ -18,3 +18,5 @@ description: "Reduce rework and coordination, tool and agent costs; not context 
 Acceptance: measured or observable waste is removed while acceptance and evidence remain intact. Return delta, comparable metrics or limits and remaining bottleneck. context-budget owns input/output volume; focused-testing owns test equivalence; performance-profiling owns product performance.
 
 Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.
+
+For high-volume output, context-budget owns selection and recoverability. Prefer native quiet/structured flags, one shared accepted evidence producer, then optional bounded artifact views if useful. Do not call a compressor for already-small responses or add an extra tool round trip merely to summarize text already in context. Track the entire interaction, including schema, tool calls, recovery, cache and reasoning when exposed; compare equivalent tasks with unchanged model/effort. Separate input/output bytes, measured tokens, duration and actual quota/account data; none implies the others. Do not register an additional MCP merely because it claims compression.

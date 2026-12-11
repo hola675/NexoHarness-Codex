@@ -122,7 +122,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -139,7 +139,8 @@
         "C07.6: Reuse current canonical map and evidence; avoid historical logs unless material.",
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
-        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
+        "Optional local bounded output views and native-first selection; recover exact evidence, preserve status, compare bytes separately from token/usage metrics."
       ],
       "evidence": {
         "localValidation": "passed",
@@ -2508,7 +2509,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -2523,7 +2524,8 @@
         "C07.6: Separa consumo operativo, contexto, calidad y rendimiento.",
         "C08.1: concise and differentiated discovery description; procedure and supporting references unchanged.",
         "C09.4b: compact technical English; preserve activation boundary, evidence, authority and existing canonical sources.",
-        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references."
+        "C09.6b.9: reinforce adaptive procedure and observable acceptance; preserve authority, scope and existing references.",
+        "Optional local bounded output views and native-first selection; recover exact evidence, preserve status, compare bytes separately from token/usage metrics."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
