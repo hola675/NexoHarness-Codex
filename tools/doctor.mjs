@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync, lstatSync, realpathSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -50,6 +51,101 @@ function scanSkills(root, wanted) {
   return found;
 }
 
+function managedPath(key, home, codex) {
+  if (key === "codex/AGENTS.md") return path.join(codex, "AGENTS.md");
+  if (key === "codex/config.toml") return null; // Protected configuration is never read by Doctor.
+  if (/^codex\/agents\/[a-z0-9][a-z0-9-]*\.toml$/.test(key)) {
+    return path.join(codex, ...key.split("/").slice(1));
+  }
+  if (key === "home/.agents/vendor/agent-harness-skills/LICENSE") {
+    return path.join(home, ".agents", "vendor", "agent-harness-skills", "LICENSE");
+  }
+  const parts = key.split("/");
+  if (parts.length >= 5 && parts.slice(0, 3).join("/") === "home/.agents/skills" &&
+      /^[a-z0-9][a-z0-9-]*$/.test(parts[3]) &&
+      (parts.slice(4).join("/") === "SKILL.md" ||
+       parts.length === 6 && parts[4] === "references" && /\.(md|json)$/.test(parts[5]))) {
+    return path.join(home, ...parts.slice(1));
+  }
+  throw new Error("manifest contains an unrecognized managed path");
+}
+
+function inspectManagedInstall() {
+  const home = path.resolve(homedir());
+  const codex = path.resolve(process.env.CODEX_HOME || path.join(home, ".codex"));
+  const agents = path.join(home, ".agents");
+  const repository = path.resolve(repositoryRoot);
+  const state = path.join(codex, "nexo-harness");
+  const manifestPath = path.join(state, "installed.json");
+  const journalPath = path.join(state, "operation.lock");
+  const within = (parent, child) => {
+    const relative = path.relative(parent, child);
+    return relative === "" || (!path.isAbsolute(relative) && relative !== ".." &&
+      !relative.startsWith(`..${path.sep}`));
+  };
+  if ([home, codex].some(root => root === path.parse(root).root ||
+      within(root, repository) || within(repository, root)) ||
+      within(agents, codex) || within(codex, agents)) {
+    return { status: "UNKNOWN", trackedFiles: 0, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
+      limitation: "global roots overlap a protected or repository path" };
+  }
+  const journal = localStat(journalPath);
+  if (journal) {
+    return { status: "INTERRUPTED", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: true,
+      limitation: "pending journal detected by file presence only; contents were not read" };
+  }
+  const stat = localStat(manifestPath);
+  if (!stat) {
+    return { status: "NOT_MANAGED", trackedFiles: 0, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
+      limitation: "managed installation manifest is absent or is not a regular local file" };
+  }
+  if (!stat.isFile() || stat.size > 1024 * 1024) {
+    return { status: "UNKNOWN", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
+      limitation: "manifest is not a bounded regular file" };
+  }
+  try {
+    const record = JSON.parse(readFileSync(manifestPath, "utf8"));
+    if (record.schema !== 1 || typeof record.version !== "string" || !record.version.trim() ||
+        !record.files || typeof record.files !== "object" || Array.isArray(record.files) ||
+        Object.keys(record.files).length === 0) throw new Error("invalid manifest schema");
+    const driftedFiles = [];
+    const missingFiles = [];
+    let verifiedFiles = 0;
+    let skippedProtectedFiles = 0;
+    for (const [key, expected] of Object.entries(record.files)) {
+      if (typeof expected !== "string" || !/^[a-f0-9]{64}$/.test(expected)) {
+        throw new Error("invalid manifest digest");
+      }
+      const file = managedPath(key, home, codex);
+      if (file === null) {
+        skippedProtectedFiles += 1;
+        continue;
+      }
+      const fileStat = localStat(file);
+      if (!fileStat || !fileStat.isFile()) {
+        missingFiles.push(key);
+        continue;
+      }
+      if (fileStat.size > 1024 * 1024) throw new Error("managed file exceeds inspection limit");
+      const digest = createHash("sha256").update(readFileSync(file)).digest("hex");
+      if (digest === expected) verifiedFiles += 1;
+      else driftedFiles.push(key);
+    }
+    return { status: driftedFiles.length || missingFiles.length ? "DRIFT" : "CLEAN",
+      version: record.version, trackedFiles: Object.keys(record.files).length, verifiedFiles,
+      driftedFiles, missingFiles, skippedProtectedFiles, pendingJournal: false,
+      limitation: "checks manifest-listed regular files only; config.toml is excluded and runtime is not certified" };
+  } catch {
+    return { status: "UNKNOWN", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
+      limitation: "manifest or managed file could not be safely validated" };
+  }
+}
+
 function inspectUserCatalog(skills, agents) {
   const home = homedir();
   const codex = path.resolve(process.env.CODEX_HOME || path.join(home, ".codex"));
@@ -76,7 +172,11 @@ function inspectUserCatalog(skills, agents) {
     userSkillCount: user.size, projectSkillCount: local.size,
     missingUserSkills: missing, missingProfileFiles: missingProfiles, duplicateCandidates: duplicates,
     projectInspected: Boolean(project), runtimeCertified: false,
-    limitations: "Does not inspect plugin caches, admin/system scopes, nested folders, effective config, enabled skills or agent invocation. Linked/oversized files are not inspected."
+    managedInstall: inspectManagedInstall(),
+    runtimeBoundaries: { effectiveConfig: "NOT_INSPECTED", mcpDiscovery: "NOT_DISCOVERED",
+      hooks: "NOT_INSPECTED", sqlite: "NOT_INSPECTED", executables: "NOT_PROBED",
+      runtime: "NOT_CERTIFIED" },
+    limitations: "Inspects direct user and optional project skill folders plus hashes in the managed install manifest. Does not inspect protected config, hooks, plugin caches, SQLite contents, admin/system scopes, nested folders, enabled skills or agent invocation. Linked/oversized files are not inspected."
   };
 }
 
@@ -157,6 +257,12 @@ try {
       globalDiscovery.duplicateCandidates.length;
     add(issues ? "WARN" : "PASS", "global-file-discovery",
       `${globalDiscovery.userSkillCount} cataloged user skills; ${globalDiscovery.duplicateCandidates.length} duplicate candidates. Not effective runtime discovery.`);
+    const integrity = globalDiscovery.managedInstall;
+    const integrityStatus = integrity.status === "CLEAN" ? "PASS"
+      : integrity.status === "DRIFT" || integrity.status === "INTERRUPTED" ? "WARN"
+      : "PENDING";
+    add(integrityStatus, "managed-install-integrity",
+      `${integrity.status}; ${integrity.verifiedFiles} manifest-listed files verified; ${integrity.skippedProtectedFiles} protected files skipped. ${integrity.limitation}`);
   }
 
   const agentConfigPath = path.join(repositoryRoot, ".codex", "config.toml");
@@ -198,7 +304,9 @@ add("PENDING", "effective-skill-catalog", "source catalog does not establish vis
 
 const failed = results.some((result) => result.status === "FAIL");
 if (jsonOutput) {
-  console.log(JSON.stringify({ status: failed ? "FAIL" : "PASS", scope: "repository checks only", staticOnly, runtimeCertified: false, skillMetadata, globalDiscovery, results }, null, 2));
+  console.log(JSON.stringify({ status: failed ? "FAIL" : "PASS",
+    scope: inspectGlobal ? "repository and explicit read-only user-global inspection" : "repository checks only",
+    staticOnly, runtimeCertified: false, skillMetadata, globalDiscovery, results }, null, 2));
 } else {
   for (const result of results) {
     console.log(`${result.status.padEnd(7)} ${result.check}: ${result.detail}`);

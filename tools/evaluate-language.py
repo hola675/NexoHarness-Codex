@@ -51,8 +51,14 @@ def evaluate(use_tokens):
     paths = ["templates/vscode/AGENTS.md"] + sorted(
         row["destination"] for row in catalog["components"]
         if row.get("evidence", {}).get("linguisticMigration") == "candidate")
+    reference_paths = sorted({p for row in catalog["components"]
+                              if row.get("evidence", {}).get("referenceLinguisticMigration") == "candidate"
+                              for p in row["evidence"]["referenceLinguisticPaths"]})
+    for p in reference_paths:
+        if not any(p in row.get("supportFiles", []) for row in catalog["components"]):
+            raise ValueError("reference not declared in supportFiles")
     migrated = []
-    for path in paths:
+    for path in paths + reference_paths:
         previous = subprocess.check_output(["git", "show", data["baselineCommit"] + ":" + path],
                                            cwd=ROOT, timeout=30).decode("utf-8")
         current = (ROOT / path).read_text(encoding="utf-8")
@@ -61,11 +67,17 @@ def evaluate(use_tokens):
                      if key != "tokens" or encoding else None
                      for key in ("characters", "utf8Bytes", "tokens")}
               for side in ("before", "after")}
-    return {"sourceCommit": data["baselineCommit"], "migration": {"files": migrated, "totals": totals}, "cases": len(data["cases"]),
+    groups = {}
+    for label, selected in (("instructions", paths), ("references", reference_paths)):
+        subset = [row for row in migrated if row["path"] in selected]
+        groups[label] = {"count": len(subset), "totals": {side: {key: sum(row[side][key] for row in subset)
+                          if key != "tokens" or encoding else None
+                          for key in ("characters", "utf8Bytes", "tokens")} for side in ("before", "after")}}
+    return {"sourceCommit": data["baselineCommit"], "migration": {"files": migrated, "totals": totals, "groups": groups}, "cases": len(data["cases"]),
             "tokenizer": "o200k_base / tiktoken 0.12.0" if encoding else None,
             "sharedOutputPolicy": measure(data["sharedOutputPolicy"]), "rows": rows,
             "semanticEquivalence": "NOT_RUN", "modelExecution": "NOT_RUN",
-            "limitations": "Separately encoded excerpts, public tokenizer proxy, not Codex runtime or billed usage."}
+            "limitations": "Separately encoded excerpts/files; references on demand, not assumed session context; public tokenizer proxy, not Codex runtime or billed usage."}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

@@ -1,26 +1,26 @@
-# Línea base de calidad — Codex
-Versión 0.2.0 | 2026-12-09
+# Quality baseline — Codex
+Version 0.3.0 | 2026-12-09
 
-## Adopción
-En primer trabajo material, identificar raíz, instrucciones, runners, scripts, fixtures, CI, pruebas manuales y puertas obligatorias. Reutilizar roadmap/registro de calidad existente; no imponer un archivo, marcador Kilo, servicio, runner ni tag. Si no existe sistema, establecer comprobaciones mínimas y pendientes reales. Una nota inicial no prueba auditoría concluida. Codex principal o escritor asignado mantiene estado; Veritas verifica según rol.
+## Adoption
+At first material work, identify root, instructions, runners, scripts, fixtures, CI, manual tests and mandatory gates. Reuse existing roadmap/quality record; no imposed file, Kilo marker, service, runner or tag. If no system, establish minimal checks and actual pending work. Initial note does not prove completed audit. Lead or assigned writer maintains state; Veritas verifies per role.
 
-## Contenido proporcional
-Registrar ámbito, revisión/inputs, garantías y oráculos, pruebas y resultados observados, dependencia material, riesgos, pendientes, dueño y siguiente paso. Usar estados de evidencia explícitos; distinguir sistema reconocido/parcial/bloqueado de validación de cambio y aceptación de release. No declarar completo por mero archivo. Evitar secretos y datos de clientes.
+## Proportional content
+Record scope, revision/inputs, guarantees/oracles, tests and observed results, material dependency, risks, pending work, owner and next step. Explicit evidence states; distinguish recognized/partial/blocked system from change validation and release acceptance. File presence is not completion. Exclude secrets/customer data.
 
-## Vigencia
-Al retomar, comprobar identidad del proyecto, revisión, configuración, dependencias, entorno y criterios pertinentes. Reutilizar evidencia válida, no repetir por turno/agente. Un fork/worktree divergente no hereda automáticamente resultados. Cambio local invalida comprobaciones afectadas; cambios de runner, CI o contrato común exigen revisar alcance dependiente. No imponer caducidad arbitraria ni reescribir todo por versión. Si falta evidencia, preservar lo válido y seleccionar pendientes.
+## Freshness
+On resume check project identity, revision, config, dependencies, environment and relevant criteria. Reuse valid evidence; no per-turn/agent repetition. Divergent fork/worktree does not automatically inherit results. Local change invalidates affected checks; runner, CI or shared contract change requires dependent-scope review. No arbitrary expiry or full rewrite per version. Missing evidence: preserve valid results and select pending checks.
 
-## Optimizar sin pérdida
-Antes de retirar tests, mapear garantía, oráculo, frontera, negativos, regresiones únicas, plataformas y sensibilidad. Dos tests con distinto nivel pueden ser complementarios. Comparar candidato y base con selección, resultado, duración, recursos y estabilidad cuando medibles. No reducir por cuota ni eliminar casos por flakiness; corregir causa. Si equivalencia incierta, conservar ambos. Reducción material requiere comprobación separada de quien la implementó. Aceptar no cambiar si no hay reducción segura.
+## Lossless optimization
+Before removing tests, map guarantee, oracle, boundary, negatives, unique regressions, platforms and sensitivity. Different test levels may complement. Compare candidate/base by selection, result, duration, resources and stability when measurable. No reduction by quota or deletion for flakiness; fix cause. Uncertain equivalence: retain both. Material reduction requires verification separate from implementer. Keep unchanged when safe reduction unavailable.
 
-## Entrega
-Registrar comando, casos ejecutados/omitidos, exit/resultado, revisión, entorno, evidencia y límites. No confundir PASS estático con ejecución, ni auditoría de suite con aprobación de release. Actualizar estado solo por cambio material, sin segundo tablero. Si una comprobación obligatoria está bloqueada, continuar partes independientes autorizadas y no promover el resultado como certificado.
+## Delivery
+Record command, executed/skipped cases, exit/result, revision, environment, evidence and limits. Static PASS is not execution; suite audit is not release approval. Update state only for material change, no second board. Mandatory check blocked: continue authorized independent parts, never promote as certified.
 
-## Ciclo de implementación y cierre
-- Antes: identificar contrato, delta, dependencias directas, suite y oráculo existente. Seleccionar pruebas focalizadas; cuando viable obtener resultado de referencia, no repetir toda la suite por rutina.
-- Durante: modificar producto y pruebas asignadas; ejecutar selección por incremento. Reutilizar casos parametrizados y fixtures; añadir regresión única cuando el defecto lo justifique. Experimentos temporales aislados con dueño, propósito y condición de retiro; no convertirlos en suite permanente por defecto.
-- Integración: mapear casos nuevos a garantías existentes; integrar en suite mantenida, eliminar duplicados solo con equivalencia semántica comprobada y revisión separada si material. Conservar negativos, casos límite, compatibilidad, concurrencia, seguridad y recuperación. Ejecutar selección integrada, vecinos y puertas obligatorias. Si no se acredita equivalencia, conservar casos y registrar pendiente.
-- Cierre: actualizar QUALITY.md o equivalente con revisión, alcance, casos/selección, comandos, entorno, resultado, evidencia y pendientes. No crear documento de certificación por incremento. CI/logs/artefactos se referencian por identidad; no copiar salidas enteras. No etiquetar NOT_RUN, skip ni evidencia antigua como PASS de candidato. Mantener únicamente cambio histórico material y requisitos de retención.
+## Implementation and closure
+- Before: identify contract, delta, direct dependencies, suite and existing oracle. Select focused checks; obtain baseline when feasible, no routine full-suite rerun.
+- During: change assigned product/tests; run selection per increment. Reuse parameterized cases/fixtures; add unique regression when defect warrants it. Temporary isolated experiments need owner, purpose and retirement condition; no default permanent suite.
+- Integration: map new cases to guarantees, integrate into maintained suite; remove duplicates only with proven semantic equivalence and separate review if material. Retain negatives, boundaries, compatibility, concurrency, security and recovery. Run integrated selection, neighbors and mandatory gates. Unproven equivalence: retain cases and record pending.
+- Closure: update QUALITY.md or equivalent with revision, scope, cases/selection, commands, environment, result, evidence and pending work. No per-increment certification document. Link CI/logs/artifacts by identity, no full output copies. NOT_RUN, skip or old evidence is not candidate PASS. Keep only material history and required retention.
 
-## Inventario sostenible
-Organizar por familias lógicas (unidad, contrato, integración, datos, UI/E2E, seguridad, compatibilidad, recuperación, rendimiento, distribución, solo las necesarias). Objetivo hasta diez grupos canónicos; no crear diez, no limitar cantidad de casos ni forzar archivos grandes. Respetar estructura del stack, descubrimiento y suites por módulo/target. Reutilizar runner, fixtures y utilidades; retirar experimentos propios solo tras incorporar garantías útiles y verificar que no hay consumidor, obligación o pérdida. No borrar evidencia ajena ni resultados requeridos. Medir casos, duración, estabilidad y garantías antes/después cuando comparable; si no hay reducción segura, conservar. Un grupo nuevo requiere brecha real; si superar objetivo es necesario para claridad o cobertura, justificarlo sin debilitar pruebas.
+## Sustainable inventory
+Logical families as needed: unit, contract, integration, data, UI/E2E, security, compatibility, recovery, performance, distribution. Aim for at most ten canonical groups; no mandatory ten, case cap or forced large files. Respect stack structure, discovery and module/target suites. Reuse runner, fixtures and utilities. Retire owned experiments only after integrating useful guarantees and verifying no consumer, obligation or loss. Never delete others' evidence or required results. Measure cases, duration, stability and guarantees before/after when comparable; retain if no safe reduction. New group needs real gap; justify exceeding target for clarity/coverage without weakening tests.

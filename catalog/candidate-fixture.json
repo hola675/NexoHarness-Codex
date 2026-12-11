@@ -11,7 +11,34 @@
   },
   "platform": {
     "codexWindows": "Codex skill package",
-    "windowsTested": true
+    "windowsTested": true,
+    "compatibility": {
+      "windows": "synthetic fixture only",
+      "linux": "not evaluated by synthetic fixture",
+      "macos": "not evaluated by synthetic fixture",
+      "codexRuntime": "synthetic fixture only"
+    }
+  },
+  "capability": {
+    "function": "Synthetic local repository guidance example",
+    "modality": "skill",
+    "availability": "synthetic-fixture",
+    "provider": "synthetic fixture",
+    "version": "1.0.0",
+    "cost": "none in synthetic fixture",
+    "authentication": "none in synthetic fixture",
+    "effects": ["read synthetic repository documentation"],
+    "scopeRestrictions": ["synthetic fixture only"],
+    "owner": "local Codex project in synthetic fixture",
+    "fallback": "Codex native file reading in synthetic fixture",
+    "lastEvidence": "synthetic fixture; not runtime evidence",
+    "updateProcedure": "replace from a reviewed source in the synthetic fixture",
+    "retirementProcedure": "remove from the synthetic fixture after checking references"
+  },
+  "resolution": {
+    "order": ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"],
+    "demonstratedGap": false,
+    "fallbackTested": false
   },
   "runtime": {
     "dependencies": [],

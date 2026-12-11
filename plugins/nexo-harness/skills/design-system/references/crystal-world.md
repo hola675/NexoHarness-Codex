@@ -1,29 +1,29 @@
 # Crystal World 2.0 — Lumen Design Intelligence
 
-Versión 0.1.0 | 2026-12-09
+Version 0.2.0 | 2026-12-09
 
-Dirección artística propia, no librería ni tema obligatorio. Conservar marca aprobada. En creación visual autorizada comparar dos direcciones breves y elegir por tarea, carácter, legibilidad, soporte y coste. Contrato: composición, protagonismo, paleta, tipografía, material y luz, estados, recursos y evidencia.
+Original art direction, not library or mandatory theme. Preserve approved brand. For authorized visual creation, compare two brief directions by task, character, legibility, support and cost. Contract: composition, focal priority, palette, type, material/light, states, assets and evidence.
 
-## Gramática de profundidad
-- L0 ambiente: atmósfera cromática y luz sin competir con información.
-- L1 escenario: organizar planos y ritmo, zonas estables de lectura.
-- L2 estructura: navegación y regiones con material consistente.
-- L3 superficie: tarjetas, tablas y formularios según función.
-- L4 interacción: controles, foco, selección, relieve y feedback.
-- L5 protagonista: acción, dato o pieza visual prioritaria.
-Son niveles conceptuales, no z-index ni seis capas CSS obligatorias. Material focal expresivo, quiet discreto, solid readable para lectura/operación crítica. No multiplicar tarjetas, círculos o brillos sin función.
+## Depth grammar
+- L0 ambient: chromatic atmosphere and light without competing with information.
+- L1 stage: planes, rhythm and stable reading zones.
+- L2 structure: navigation/regions with consistent material.
+- L3 surface: cards, tables and forms by function.
+- L4 interaction: controls, focus, selection, relief and feedback.
+- L5 focal: priority action, data or visual piece.
+Conceptual levels, not z-index values or six mandatory CSS layers. Expressive focal material, restrained quiet material, solid readable material for critical reading/operations. No purposeless cards, circles or highlights.
 
 ## Crystal Premium Finish
-Una superficie representativa debe mostrar espesor óptico aparente, arista/bisel, reflejo dirigido, sombra de contacto, elevación y tintes coherentes; no solo un rectángulo con blur. Escoger una dirección de luz y mantenerla en bordes y sombras. Reflejos no cruzan texto. Gradientes y transparencias controlados, fondos de lectura estables. El CSS aproxima materialidad, no demuestra refracción física. Antes de extender, comprobar muestra real con estados y contenido.
+Representative surface: apparent optical thickness, edge/bevel, directed reflection, contact shadow, elevation and coherent tints; not merely blurred rectangle. Choose one light direction; maintain across edges/shadows. Reflections never cross text. Controlled gradients/transparency, stable reading backgrounds. CSS approximates material, not physical refraction proof. Verify actual sample with states/content before extending.
 
-## Perfiles independientes de tema y marca
-Premium: riqueza de material en áreas elegibles, profundidad y movimiento contextual. Professional: conserva firma, biseles y elevación con menor difusión y coste. Lite: superficies sólidas, paleta, tipografía, geometría y respuesta funcional. No son licencias ni niveles de funcionalidad. Claro/oscuro mantienen misma identidad. Preferencias de accesibilidad y soporte real prevalecen; reducir decoración antes que información. No inferir potencia por ancho de pantalla.
+## Profiles independent of theme and brand
+Premium: rich material on eligible areas, depth, contextual motion. Professional: signature, bevels and elevation with less diffusion/cost. Lite: solid surfaces, palette, typography, geometry and functional response. Not license or feature tiers. Light/dark retain identity. Accessibility preferences and actual support prevail; reduce decoration before information. Viewport width does not establish device power.
 
-## Color, tipo y componentes
-Definir primitivos, roles semánticos y variantes: fondo, superficie, borde, texto, foco, acción, estado. Azul/cian, ámbar, jade, violeta o coral son posibilidades, no paleta universal. Armonía análoga, complementaria o acento único según intención. Controlar luminosidad/croma; OKLCH no prueba contraste ni soporte. Fallback sRGB y opaco. Definir escala tipográfica, pesos, cifras, métricas y fuentes aprobadas. Componentes con estados normal, hover cuando aplica, foco, press, seleccionado, disabled y error; misma semántica entre perfiles.
+## Color, type and components
+Define primitives, semantic roles and variants: background, surface, border, text, focus, action, status. Blue/cyan, amber, jade, violet or coral are options, not universal palette. Analogous/complementary harmony or single accent by intent. Control lightness/chroma; OKLCH does not prove contrast/support. sRGB and opaque fallbacks. Define type scale, weights, numerals, metrics, approved fonts. Component states: default, hover when applicable, focus, press, selected, disabled, error; same semantics across profiles.
 
-## Assets y dirección creativa
-Elegir firma visual: geometría, cámara, materiales, iluminación y familia de iconos coherentes. Reutilizar inventario antes de producir. Brief: rol, silueta, formato, tamaño, alfa, fondo, licencia y presupuesto. Comprobar archivo real, dimensiones, peso, transparencia, halos y recortes; no declarar generado sin salida. SVG para geometría cuando apropiado y seguro (revisar scripts y referencias externas), PNG para alfa compatible, formatos modernos solo por soporte. Mantener maestro/derivados si útiles. No rasterizar controles ni texto funcional. No copiar marcas ni enviar datos privados a generadores.
+## Assets and creative direction
+Visual signature: coherent geometry, camera, materials, lighting, icon family. Reuse inventory first. Brief: role, silhouette, format, size, alpha, background, license, budget. Verify actual file, dimensions, weight, transparency, halos and clipping; no generated claim without output. SVG for suitable safe geometry (check scripts/external refs), PNG for compatible alpha, modern formats only by support. Keep masters/derivatives if useful. Do not rasterize controls/functional text, copy brands or send private data to generators.
 
-## Motion y aceptación
-Movimiento breve y orientado a continuidad o feedback; nunca demora acción, ejecuta efecto de dominio ni simula progreso. Interrupción rápida termina en estado correcto. Reduced motion conserva información y respuesta; sin filtros, fallback cuidado. Verificar identidad, contraste compuesto, foco, lectura, reflow, estados, recursos y coste real. Captura no prueba interacción ni fluidez; no evaluar por cantidad de efectos. Si no hay renderer, NOT_VERIFIED para acabado.
+## Motion and acceptance
+Brief motion for continuity/feedback; never delay actions, execute domain effects or fake progress. Rapid interruption ends in correct state. Reduced motion retains information/response; polished fallback without filters. Verify identity, composited contrast, focus, reading, reflow, states, assets and actual cost. Screenshot does not prove interaction or smoothness. No effect-count scoring. Without renderer, finish NOT_VERIFIED.

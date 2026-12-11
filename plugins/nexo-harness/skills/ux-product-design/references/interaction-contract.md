@@ -1,13 +1,13 @@
-# Crystal UX — contrato de interacción
+# Crystal UX — interaction contract
 
-Versión 0.1.0 | 2026-12-09
+Version 0.2.0 | 2026-12-09
 
-Brief mínimo: actor, tarea, contexto, dispositivo, frecuencia, datos imprescindibles, riesgos, éxito y límites. Mapear destinos, entrada, retorno, pasos, información y acción por estado. Comparar simplificar y conservar; menos clics no prueba mejor experiencia.
+Minimum brief: actor, task, context, device, frequency, essential data, risks, success and limits. Map destinations, entry, return, steps, information and action per state. Compare simplify versus preserve; fewer clicks do not prove better UX.
 
-Por transición material: estado previo, evento, precondición, autoridad, evidencia, estado nuevo, acciones permitidas, información y recuperación. Separar formulario, transporte y operación. Estados aplicables: vacío (no confundir con error), enviando (recepción sin confirmación), rechazo corregible, sin permiso, desconectado, confirmado, incierto, conflicto y recuperación. Progreso solo si observable; cancelación de vista no implica cancelación del efecto.
+Material transition: prior state, event, precondition, authority, evidence, new state, allowed actions, information and recovery. Separate form, transport and operation. Applicable states: empty (not error), sending (receipt without confirmation), correctable rejection, unauthorized, offline, confirmed, uncertain, conflict, recovery. Show progress only if observable; cancelling observation does not cancel effect.
 
-Ejemplo: una reserva con timeout conserva su identidad. Mostrar resultado pendiente de conciliación, bloquear el reenvío de esa intención y permitir otras acciones independientes autorizadas. Solo reintentar con ausencia acreditada de efecto y de ejecutor previo capaz de producirlo, o deduplicación efectiva de la misma identidad/intención y autorización vigente. No generar otra identidad para escapar de incertidumbre. Mantener todos los pendientes, no solo el último; tras recarga o cambio de perfil, conservarlos y revalidar autoridad. No restaurar acceso revocado. La interfaz no es una barrera de seguridad ni garantiza idempotencia.
+Example: booking timeout retains identity. Show pending reconciliation, block resending that intent, allow independent authorized actions. Retry only with current authorization AND (verified absence of effect and of any prior executor capable of producing it OR effective deduplication of same identity/intent). Never mint new identity to evade uncertainty. Retain ALL pending operations, not just latest; preserve across reload/profile change and revalidate authority. Never restore revoked access. UI is neither security boundary nor idempotency guarantee.
 
-Usar navegación y jerarquía orientadas a tareas; etiquetas persistentes, unidades, información previa al error, teclado y recuperación. Crystal World: protagonismo, ritmo y profundidad orientan, las superficies frecuentes favorecen lectura estable. No esconder acciones esenciales por gesto ni mostrar confirmación ficticia.
+Task-oriented navigation/hierarchy; persistent labels, units, pre-error guidance, keyboard and recovery. Crystal World: focal priority, rhythm and depth guide tasks; frequent surfaces favor stable reading. Do not hide essential actions behind gestures or fake confirmation.
 
-Evaluar completar, corregir, regresar, recuperar interrupción y distinguir resultados. Prototipo, inspección heurística, render y estudio con personas son evidencias distintas. No inventar participantes. Entregar estados, acciones, criterios, dependencias y límites en contrato existente.
+Evaluate completion, correction, return, interruption recovery and result discrimination. Prototype, heuristic inspection, render and human study are distinct evidence. Never invent participants. Deliver states, actions, criteria, dependencies and limits in existing contract.

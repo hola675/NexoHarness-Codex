@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Coordinate multistep engineering work through implementation and verification; not simple edits."
 ---
 
-<!-- Version 0.10.0 | 2026-12-09 -->
+<!-- Version 0.11.0 | 2026-12-09 -->
 
 # Engineering workflow
 
@@ -16,6 +16,18 @@ description: "Coordinate multistep engineering work through implementation and v
 7. At most ten active canonical project docs. Use canonical-project-documentation for material organization, consolidation or updates. Update existing sources, state and quality record at material checkpoints only; minimal history. No per-phase docs, suites or certificates; no transcripts/secrets. Continue authorized increments until objective met or real blocker; isolate local blockers.
 
 Do not expand scope, permissions, costs or external actions. Global configuration changes and publication require user authorization. No automatic promotion of harness proposals. For catalog maintenance, consult docs/skills-migration.md if present; not a runtime dependency.
+
+## Choose and execute the next increment
+
+Use the requested outcome, acceptance criteria, current revision and applicable project instructions as inputs. Separate already verified work, ready work, dependent work and material blockers. For a known small task, act directly; for an unfamiliar system, recover only the missing project facts; for a multi-step objective, use the existing native plan if available. Do not turn a clear request into a new planning phase.
+
+For each increment identify the smallest complete effect, affected consumers, write resources and observable check. Choose direct execution when coordination would cost more than it saves; delegate independent outcomes when actual native capacity and separable resources exist. Route a cross-specialty contract to its owner before dependent implementation. A specialist return is input to integration, not automatic acceptance.
+
+Before changing a resource, verify ownership/current state and actual authority. Implement and check the promised effect; a failed check triggers focused diagnosis and correction, not wider unrelated work. If a necessary tool or target is absent, mark that criterion blocked and complete other authorized increments. Stop expanding once the requested outcome and required gates are satisfied; do not continue inventing improvements.
+
+Example: backend and UI share an operation contract. Stabilize the interface and state semantics, then dispatch independent owned files if possible. Verify real effect and UI recovery at integration. If a device test is unavailable, keep only its criterion pending; do not call the whole product certified. If user pauses, stop dispatching and reconcile active work.
+
+Acceptance: requested change exists in actual files/artifacts or observed effect, relevant consumer checks and required gates have evidence or explicit pending status, active writers/effects are reconciled, and next safe action is recoverable from canonical state. Report actual results in Spanish under the global language policy, not an implementation plan masquerading as completion.
 
 ## Native Goal — authorized long work only
 - Short task: normal execution. Material ambiguity: use native plan if available; establish verifiable outcome, limits, acceptance, dependencies and pause conditions. Do not replan clear objectives.

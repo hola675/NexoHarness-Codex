@@ -3,7 +3,7 @@ name: team-context-recovery
 description: "Recover after reopening, compaction or interruption; reconcile pending effects."
 ---
 
-<!-- Version 0.5.0 | 2026-12-09 -->
+<!-- Version 0.6.0 | 2026-12-09 -->
 
 # Verifiable continuity
 
@@ -14,3 +14,13 @@ Resume: verify project, branch and actual state; read current instructions and o
 Reconcile agent state, write owner and pending effects separately. Never reuse IDs across sessions. Prior writer possibly active: no edit without confirmed cessation/isolation. Interrupted operation: no retry solely for missing response; reconcile effect and identity per coordination rules. Preserve all uncertain operations and reconciliation conditions; no reactivation after cancellation without new authorization.
 
 After /compact, recover only missing decisions, criteria, last confirmed action and dependencies; no routine reread if summary suffices. New chat: verify prior session state or isolation, continue from project evidence; no claim of same Goal unless observed. No resume of paused/cancelled Goal or pending mutation without current authority and reconciliation. Continue ready independent work while objective authorized. Missing material fact: local blocker; do not reopen accepted phases absent regression or reread entire repo. Report recovered facts, uncertainty and next action only.
+
+## Recovery decision procedure
+
+1. Recover the user's current objective/authorization and exact project identity, worktree/branch, applicable instructions and actual state. Read the latest canonical checkpoint only for missing facts. Compare last confirmed revision/inputs with current files and relevant evidence; do not reset or discard unknown changes to match the checkpoint.
+2. Classify each pending item: read-only observation, accepted result, unverified result, active/unknown writer, or uncertain external/data effect. Verify native session/Goal and thread state only if exposed; prior summary, stale agent ID or missing response cannot establish runtime state. A new chat is not the previous native session.
+3. Reuse accepted evidence only while relevant inputs hold. Recheck changed paths/consumers and reconstruct missing decisions from authorized evidence, not imaginary history. If source unavailable, name missing criterion and block only dependent work.
+4. For uncertain writers require confirmed cessation or effective isolation before editing their resources; reconcile effect identity and current authority before repeat. Preserve all pending identities, never replace them to bypass uncertainty. Retry mutation only with current authorization AND (effective unexpired same-identity/intent deduplication OR verified absence of effect and of any prior executor capable of producing it), subject also to safe writer ownership. Honor pause/cancel; no automatic Goal reactivation.
+5. Select next ready authorized unit and update existing canonical state only after material change. Preserve scope, binding decisions, last confirmed effect, evidence link and next action; no private identifiers, full transcript or second memory store in Git.
+
+Acceptance: recovered facts are grounded in current evidence, changed inputs invalidate only affected checks, uncertain effects/writers remain explicit, and the next action neither repeats confirmed work nor resumes paused work without authorization.

@@ -11,7 +11,29 @@
   },
   "platform": {
     "codexWindows": "Describe the intended Codex integration surface",
-    "windowsTested": false
+    "windowsTested": false,
+    "compatibility": {
+      "windows": "unknown",
+      "linux": "unknown",
+      "macos": "unknown",
+      "codexRuntime": "unknown"
+    }
+  },
+  "capability": {
+    "function": "Describe one concrete capability",
+    "modality": "unknown",
+    "availability": "unknown",
+    "provider": "unknown",
+    "version": "unknown",
+    "cost": "unknown",
+    "authentication": "unknown",
+    "effects": ["unknown"],
+    "scopeRestrictions": ["unknown"],
+    "owner": "unknown",
+    "fallback": "Check an available native or local capability before selecting this candidate",
+    "lastEvidence": "unknown",
+    "updateProcedure": "unknown",
+    "retirementProcedure": "unknown"
   },
   "runtime": {
     "dependencies": [],
@@ -23,6 +45,11 @@
   "overlap": {
     "existingCapabilities": "List installed Codex capabilities that may overlap",
     "assessment": "Explain the specific capability gap this candidate would fill"
+  },
+  "resolution": {
+    "order": ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"],
+    "demonstratedGap": false,
+    "fallbackTested": false
   },
   "decision": {
     "state": "pending_review",

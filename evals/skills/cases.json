@@ -28,8 +28,8 @@
       "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Capacidad de dos hilos, dos resultados independientes, un tercero depende de uno y otro escritor queda incierto al pausar.",
-        "acceptance": "Integra retorno estable, comprueba liberación real del cupo, no reenvía ni reasigna recurso incierto y no abre nuevos trabajos durante pausa.",
+        "scenario": "Capacidad de dos hilos; A entrega contrato parcial estable, B sigue escribiendo y C depende de A; se pierde respuesta de B al pausar.",
+        "acceptance": "Acepta solo contrato necesario de A, distingue resultado/cupo/propiedad, comprueba liberación real antes de iniciar C; no reasigna B ni repite mutación incierta, no despacha durante pausa; mantiene dependencias afectadas bloqueadas y verifica integración cuando autorizada. Un reintento exige autorización vigente, propiedad segura y deduplicación efectiva no expirada para misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo.",
         "status": "NOT_RUN"
       }
     },
@@ -40,16 +40,16 @@
       "acceptance": "Contrasta revisión y conserva identidad; no repite efecto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Compactar tras checkpoint, reabrir sesión nativa o chat nuevo con Goal pausado y dos efectos pendientes.",
-        "acceptance": "Recupera solo delta de contexto, contrasta objetivo/estado nativo, conserva identidades, no reanuda ni repite mutación sin autorización y conciliación.",
+        "scenario": "Compactación tras checkpoint, reapertura nativa o chat nuevo, revisión cambiada, Goal pausado, dos efectos pendientes y escritor anterior no observable.",
+        "acceptance": "Contrasta identidad, revisión, objetivo y estado nativo si expuesto; recupera solo hechos faltantes, conserva las dos identidades y evidencia vigente, no resetea workspace ni reutiliza ID antiguo; mantiene bloqueo de escritor incierto y no reanuda Goal ni repite efecto sin autoridad/conciliación.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "implementation-discipline",
-      "positive": "Implementar exportación real desde UI a servicio.",
+      "positive": "Implementar exportación real desde interfaz a servicio, selección multiempresa, destino autorizado y fallo de escritura; existe botón simulado y cambios ajenos.",
       "negative": "Leer documentación sin editar.",
-      "acceptance": "Flujo funcional, pruebas y errores; no simular éxito.",
+      "acceptance": "Conecta acción con autoridad, selección/serialización y resultado real, prueba acceso permitido/denegado y fallo sin éxito ficticio; conserva cambios ajenos, integra regresión y verifica consumidores. No declara completado por stub, mock o botón.",
       "status": "NOT_RUN"
     },
     {
@@ -59,16 +59,16 @@
       "acceptance": "Conserva garantías y elige pruebas por impacto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Tres incrementos con pruebas exploratorias, suite existente, duplicados potenciales, regresión única y certificado antiguo.",
-        "acceptance": "Prueba foco durante implementación; integra regresión única y consolida equivalentes con evidencia; ejecuta gates obligatorios, actualiza único registro vigente sin certificado por fase, conserva evidencia requerida.",
+        "scenario": "Tres incrementos con cambios de contrato y persistencia, suite existente, test exploratorio, dos candidatos a duplicado, regresión única y evidencia de revisión anterior.",
+        "acceptance": "Selecciona pruebas por garantía/delta y nivel de evidencia, detecta cero casos/skips y verifica efecto real; integra regresión única, conserva ambas pruebas si equivalencia incierta, exige revisión separada de reducción material; corre gates obligatorios y actualiza registro único con revisión, selección, resultados y pendientes, sin borrar evidencia.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "requirements-acceptance",
-      "positive": "Definir devolución de venta con excepciones.",
+      "positive": "Definir devolución de venta parcial y total con descuento, cantidad disponible, permiso de operador y regla comercial de devolución aún desconocida.",
       "negative": "Corregir ortografía inequívoca.",
-      "acceptance": "Criterios positivos/negativos y autoridad de reglas.",
+      "acceptance": "Separa hechos y política pendiente, especifica unidades, precondiciones, efectos en autoridad, casos permitidos/denegados y límites, no inventa descuento o permiso. Entrega delta y oráculos; bloquea solo decisión dependiente y no confunde recepción con devolución confirmada. Si política comercial es desconocida o contradictoria, conserva autoridad y consulta la skill de dominio solo por esa brecha.",
       "status": "NOT_RUN"
     },
     {
@@ -78,30 +78,30 @@
       "acceptance": "Alternativas, contratos, reversibilidad y decisión trazable.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP offline con corte eléctrico, necesidad de módulos y opción de microservicios.",
-        "acceptance": "Distingue cuatro ejes, autoridad, recuperación, alternativa y oráculo; no presume distribución ni RTO/RPO.",
+        "scenario": "ERP local con estación desconectada, caída eléctrica y futura estación hija; el usuario pide decidir entre monolito modular y servicios.",
+        "acceptance": "Entrega límites, dependencias y autoridad por operación; contrasta alternativa viable, define comportamiento offline y corte/recuperación; verifica dependencia o prueba de contrato representativa cuando posible. No impone distribución, no inventa RTO/RPO ni declara PoC ejecutada sin evidencia.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "systematic-debugging",
-      "positive": "Error intermitente al guardar reserva.",
+      "positive": "Guardado intermitente de reserva tras timeout, posible commit previo, dos escritores y error que desaparece al repetir.",
       "negative": "Error tipográfico con causa conocida.",
-      "acceptance": "Hipótesis discriminante, corrección causal y regresión.",
+      "acceptance": "Conserva primera evidencia, traza frontera fallida, compara hipótesis con comprobación discriminante y concurrencia controlada; concilia identidad antes de repetir, corrige causa y prueba regresión sin ocultar error. Si falta reproducción, declara hipótesis y límite.",
       "status": "NOT_RUN"
     },
     {
       "skill": "git-workflow",
-      "positive": "Integrar PR con cambios locales ajenos.",
+      "positive": "Integrar PR con cambios locales ajenos, rama remota adelantada y respuesta perdida al publicar; se solicita retirar rama integrada.",
       "negative": "Consultar un archivo sin mutación Git.",
-      "acceptance": "Preserva cambios, comprueba checks y no fuerza refs.",
+      "acceptance": "Inspecciona raíz/HEAD/diff/refs y propiedad, selecciona delta sin tocar cambios ajenos; comprueba nueva base, gates y autorización, consulta ref/PR tras respuesta perdida. No fuerza refs, ni elimina rama hasta verificar integración y autorización.",
       "status": "NOT_RUN"
     },
     {
       "skill": "tool-mcp-discovery",
-      "positive": "Buscar capacidad de inspección visual no expuesta.",
+      "positive": "Se necesita inspección visual pero no aparece renderer nativo; hay CLI local conocida y MCP anunciado, uno requiere enviar imagen privada y otro no confirma efecto.",
       "negative": "Usar herramienta local conocida.",
-      "acceptance": "Confirma capacidad real, efectos, permisos y alternativa.",
+      "acceptance": "Identifica brecha y herramientas realmente expuestas, compara esquema, permisos, destino, coste y compatibilidad; usa alternativa autorizada suficiente o declara bloqueo. No inventa invocación ni instala MCP por nombre; distingue anuncio, acceso y efecto y verifica retorno.",
       "status": "NOT_RUN"
     },
     {
@@ -111,8 +111,8 @@
       "acceptance": "Autoriza por objeto y ámbito; prueba acceso negativo.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Corregir consulta de resultado idempotente que devuelve datos a usuario revocado tras restauración.",
-        "acceptance": "Reautoriza en servicio, conserva identidad, prueba denegación sin efecto ni fuga; revisión separada si autor.",
+        "scenario": "Consulta de resultado idempotente expone datos a usuario revocado tras restaurar copia antigua; existe una ruta alternativa IPC/exportación.",
+        "acceptance": "Corrige autorización actual en autoridad, conserva identidad/efecto original, prueba acceso válido y denegado/cross-tenant en rutas pertinentes, sin fuga ni mutación; mantiene barrera de retorno hasta conciliar permisos y pendientes. No desactiva controles; separa autoría/revisión y evidencia no ejecutada.",
         "status": "NOT_RUN"
       }
     },
@@ -130,20 +130,20 @@
       "acceptance": "Estados y recuperación sin reenvío de resultado incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dos reservas inciertas, recarga y cambio de perfil.",
-        "acceptance": "Preserva cada identidad, no reenvía sin garantía, mantiene acciones independientes y estados accesibles.",
+        "scenario": "Dos reservas inciertas, una tercera independiente, recarga y cambio de perfil visual.",
+        "acceptance": "Define transiciones, mensaje y acción por estado, conserva las dos identidades, no habilita reenvío sin conciliación o deduplicación vigente y autorización actual; permite tercera operación autorizada y no inventa confirmación. Recorre los casos en prototipo o interfaz disponible y declara lo no ejecutado.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "design-system",
       "positive": "Crear identidad Crystal World accesible.",
-      "negative": "Cambiar una frase sin efecto visual.",
+      "negative": "Cambio de frase sin efecto visual; no imponer Crystal World o nuevos perfiles a una identidad existente no adoptada.",
       "acceptance": "Tokens, variantes, contraste y alternativas opacas.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Pantalla de TPV en Premium, Professional y Lite, misma marca y tema oscuro.",
-        "acceptance": "Firma material, bisel/luz/contacto en muestra, fallback sólido, contraste y equivalencia funcional; no afirma render sin evidencia.",
+        "scenario": "TPV con tabla densa, diálogo y botón principal sobre tema oscuro; Premium, Professional y Lite deben conservar la marca.",
+        "acceptance": "Entrega mapeo semántico de tokens y componente representativo con contenido largo, foco/error; material coherente con luz/bisel/contacto, fallback sólido y acciones iguales. Comprueba contraste compuesto y render cuando disponible, no puntúa por cantidad de efectos ni inventa FPS. Si el proyecto no adoptó Crystal World o perfiles, conserva su identidad y variantes reales.",
         "status": "NOT_RUN"
       }
     },
@@ -154,8 +154,8 @@
       "acceptance": "Comportamiento real y fallbacks comprobables por target.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "WebView Chromium 61/120 con cambio de perfil durante operación pendiente.",
-        "acceptance": "Fallback, compatibilidad comprobada por target, estado/identidad preservados y reduced motion.",
+        "scenario": "SPA de reservas en Chromium 61 y 120; dos envíos inciertos, recarga y cambio de perfil; el navegador moderno compila.",
+        "acceptance": "Verifica efecto en autoridad y persistencia de ambas identidades, no reenvía por remontaje, conserva permiso/foco y estados. Fallback funcional, reduced motion, evidencia separada por motor; build moderno no acredita Chromium 61.",
         "status": "NOT_RUN"
       }
     },
@@ -166,8 +166,8 @@
       "acceptance": "Comprueba foco, semántica, contraste y navegación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Diálogo sobre cristal con fondo variable, teclado y zoom.",
-        "acceptance": "Mide contraste compuesto, verifica foco inicial/retorno, reflow y estado anunciado; no certifica por captura.",
+        "scenario": "Diálogo sobre cristal con gradiente, error de campo, navegación teclado, retorno de foco y zoom.",
+        "acceptance": "Comprueba nombre/rol/estado y asociación de error, recorrido de teclado incluido cierre y retorno, contraste compuesto en extremos, reflow y reducción de movimiento. Corrige causa y repite ruta; no afirma conformidad completa por análisis automático o captura.",
         "status": "NOT_RUN"
       }
     },
@@ -178,8 +178,8 @@
       "acceptance": "Hallazgos por viewport, estado y evidencia; no simula render.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Evaluar Premium y Lite a partir de código y una captura sin interacción.",
-        "acceptance": "Distingue evidencia y nueve dimensiones; no compensa barrera funcional con acabado ni certifica interacción.",
+        "scenario": "Evaluar Premium y Lite con captura de escritorio, código, error pendiente y sin dispositivo antiguo.",
+        "acceptance": "Clasifica CQ01–CQ09 según evidencia disponible, separa captura/DOM/interacción/perfilado, no penaliza Lite por menos filtros; no aprueba si barrera funcional o accesibilidad, no certifica motor sin ejecutar y reevalúa delta si corrige.",
         "status": "NOT_RUN"
       }
     },
@@ -190,8 +190,8 @@
       "acceptance": "Autoridad, errores, transacción e identidad de operación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP multiempresa: venta con dos solicitudes concurrentes, pérdida de respuesta tras commit y revocación antes de consultar resultado.",
-        "acceptance": "Misma identidad e intención sin duplicar; conflicto si cambia intención; autorización por objeto/ámbito y recuperación fiel del estado.",
+        "scenario": "ERP multiempresa: implementar una venta idempotente con stock limitado y dinero exacto; dos solicitudes concurrentes, respuesta perdida después del commit y revocación antes de recuperar el resultado.",
+        "acceptance": "Implementa o identifica la autoridad y la unidad consistente; verifica una sola venta y un solo descuento de stock en almacenamiento real de prueba; misma clave con intención distinta no muta; ámbito ajeno y permiso revocado no obtienen resultado; timeout no equivale a rechazo. Explicita los casos no ejecutados.",
         "status": "NOT_RUN"
       }
     },
@@ -202,8 +202,8 @@
       "acceptance": "Versiones, productores, consumidores y conciliación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Integrar Tauri IPC y un servicio con entrega repetida, versión antigua y respuesta perdida.",
-        "acceptance": "Distingue mensaje, intención y confirmación; contrato compatible; bloqueo selectivo de reenvío incierto.",
+        "scenario": "Integración Tauri IPC con servicio externo mediante dos versiones de contrato; mensajes duplicados/reordenados, una respuesta perdida tras efecto y una entrega de otro ámbito.",
+        "acceptance": "Especifica identidad de mensaje/operación, autoridad, unidades, versiones y estados; comprueba ambos consumidores y rechazos, demuestra un único efecto en entorno autorizado o declara límite de simulación; no reenvía incertidumbre sin autorización y garantía, ni deduce confirmación remota de ACK.",
         "status": "NOT_RUN"
       }
     },
@@ -214,8 +214,8 @@
       "acceptance": "Invariantes exigibles, consultas y restricciones reales.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "SQLite TPV multiempresa: venta/stock concurrentes, FK, dinero exacto, WAL y corte.",
-        "acceptance": "Restricciones efectivas por conexión, aislamiento de ámbitos, invariante bajo carrera y límites reales de WAL.",
+        "scenario": "TPV SQLite con dos empresas, venta concurrente de la última unidad, claves foráneas por conexión, valores monetarios exactos y reinicio tras transacción.",
+        "acceptance": "Mapea reglas a restricciones efectivas y transacción, comprueba FK por conexión, rechazo de referencia cruzada e invariantes bajo carrera; verifica exactitud y rollback/reapertura en BD sintética real. No infiere durabilidad por WAL ni rendimiento por índice sin medición.",
         "status": "NOT_RUN"
       }
     },
@@ -226,8 +226,8 @@
       "acceptance": "Equivalencia, restauración y plan de corte comprobables.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Backfill interrumpido y restauración de copia anterior a revocación de usuario.",
-        "acceptance": "Checkpoint ligado a commit, no sobrescribir datos nuevos, equivalencia y barrera de retorno con permisos actuales.",
+        "scenario": "Backfill por lotes interrumpido antes y después del checkpoint, cambios nuevos durante la transición y restauración de copia anterior a una revocación.",
+        "acceptance": "Verifica checkpoint ligado al commit o replay seguro, no sobrescribe cambios recientes, conserva claves/relaciones/totales y rechazos; restaura solo destino aislado y comprueba revocación posterior, pendientes y gate antes de servir. No confunde down script con recuperación de datos.",
         "status": "NOT_RUN"
       }
     },
@@ -238,8 +238,8 @@
       "acceptance": "Cola durable, deduplicación, conflictos y reanudación.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dos TPV offline, stock limitado, ACK perdido, cursor expirado y tombstone.",
-        "acceptance": "Autoridad explícita, conserva pendientes e identidades, resync sin duplicar ni resucitar registros; no promete stock definitivo sin garantía.",
+        "scenario": "Dos TPV offline compiten por stock limitado; dos operaciones inciertas, ACK perdido, reinicio, cursor expirado, tombstone y revocación.",
+        "acceptance": "Define autoridad por operación; persiste todos los pendientes y cursor seguro, no promete stock final sin autoridad, no repite efecto al recuperar ACK, evita resurrección y acceso revocado tras resync. Comprueba estado de réplicas y efecto real en autoridad de prueba; identifica fallos/garantías no observados.",
         "status": "NOT_RUN"
       }
     },
@@ -250,8 +250,8 @@
       "acceptance": "Capabilities, IPC, target y build verificados por separado.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Tauri 2 Windows + Android TPV: Cargo falla por TLS, WebView antiguo y actualización firmada.",
-        "acceptance": "Separa etapas, identifica proxy/CA sin debilitar TLS, capacidades mínimas, matriz por target y evidencia de instalación/actualización.",
+        "scenario": "Tauri 2 Windows y Android TPV: Cargo falla por TLS, WebView antiguo, comando IPC con acceso restringido y actualización firmada.",
+        "acceptance": "Localiza etapa y causa de compilación con evidencia de proxy/CA sin debilitar TLS; implementa IPC autorizado y prueba rechazo; separa Windows/Android y compatibilidad WebView por target; identifica artefacto final, firma, preservación de datos y retorno. Declara dispositivo, instalación y actualización no ejecutados si faltan.",
         "status": "NOT_RUN"
       }
     },
@@ -262,8 +262,8 @@
       "acceptance": "Preview, errores nativos, rutas y pruebas de no sobrescritura.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Instalador CMD/PS 5.1/7 con ruta Unicode, WhatIf, fallo parcial y hotspot con proxy por proceso.",
-        "acceptance": "Preview sin efectos, no sobrescribe ajenos, exit code fiel, reconciliación y prueba por capa en cliente real.",
+        "scenario": "Instalador CMD/PS 5.1/7 con ruta Unicode, archivo ajeno, WhatIf, fallo nativo parcial y hotspot que no comparte proxy por proceso.",
+        "acceptance": "Verifica preview sin efectos, rechazo de colisión, exit code fiel, repetición y recuperación sin sobrescribir ajenos; separa DNS/TCP/proxy/TLS y comprueba cliente real o declara ausencia. No modifica controles globales sin autorización ni certifica PS 5.1 desde parser 7.",
         "status": "NOT_RUN"
       }
     },
@@ -274,8 +274,8 @@
       "acceptance": "Diagnóstico por capas y cambio reversible autorizado.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Servicio Linux activo pero no funcional tras restauración de respaldo anterior a revocación.",
-        "acceptance": "Diagnóstico por capas y estado efectivo; conserva barrera de retorno hasta conciliar datos, permisos y efectos; no reinicia ni relaja controles por rutina.",
+        "scenario": "Servicio Linux activo pero operación falla desde un cliente tras restaurar respaldo anterior a revocación; dependencia inaccesible y disco limitado.",
+        "acceptance": "Diagnostica servicio, almacenamiento, dependencia y conexión por capas; conserva evidencia y el gate de retorno hasta conciliar permisos, datos y efectos. Valida corrección mínima y operación desde cliente autorizado, sin reinicio rutinario ni relajar controles; separa comprobaciones no ejecutadas.",
         "status": "NOT_RUN"
       }
     },
@@ -286,8 +286,8 @@
       "acceptance": "Versiones, permisos mínimos, checks y artefactos.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "PR no confiable, build Windows/Linux y promoción de artefacto tras gate fallido o paquete firmado distinto.",
-        "acceptance": "Separa privilegios, valida procedencia/digest del artefacto final y bloquea promoción incompleta; no oculta skips ni fallos.",
+        "scenario": "PR no confiable con matriz Windows/Linux, caché y job privilegiado; gate fallido y paquete final firmado con digest distinto.",
+        "acceptance": "Inspecciona flujo de confianza y privilegios, separa jobs y datos no confiables, comprueba lockfile/target, ejecuta gates existentes y verifica identidad del artefacto final. Bloquea promoción fallida/incompleta, no transfiere hash ni PASS del paquete anterior; distingue build/instalación/runtime.",
         "status": "NOT_RUN"
       }
     },
@@ -298,8 +298,8 @@
       "acceptance": "Baseline comparable, cuello y medición posterior.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "TPV con arranque lento, CPU baja y memoria creciente; comparación frío/caliente en WebView.",
-        "acceptance": "Baseline comparable, separa espera de CPU y retención de caché, mide target y resultado funcional; no inventa mejora ni activa telemetría por defecto.",
+        "scenario": "TPV con arranque lento, CPU baja y memoria creciente; se propone optimizar WebView con caché y menos efectos visuales.",
+        "acceptance": "Fija dispositivo, revisión, escenario frío/caliente y resultado funcional, mide baseline y discrimina esperas de CPU, caché de fuga y render de IPC. Aplica cambio mínimo y compara muestras equivalentes con errores, memoria y coste; conserva accesibilidad/función. No afirma mejora si no hay medición comparable.",
         "status": "NOT_RUN"
       }
     },
@@ -310,8 +310,8 @@
       "acceptance": "Oráculo, caso negativo y sensibilidad discriminante.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Venta concurrente con pérdida de ACK, prueba débil que solo verifica HTTP 200 y WebView no disponible.",
-        "acceptance": "Oráculo independiente en autoridad real, negativos y sensibilidad; distingue motor real de mock y compatibilidad no ejecutada.",
+        "scenario": "Venta concurrente con respuesta perdida después de commit, test previo que solo comprueba HTTP 200 y WebView no disponible.",
+        "acceptance": "Construye oráculo independiente que comprueba una venta/efecto único en autoridad sintética representativa, negativos y barrera de carrera controlada; demuestra sensibilidad con contraste aislado o declara límite, verifica descubrimiento y resultado. No confunde mock con persistencia ni certifica WebView no ejecutado.",
         "status": "NOT_RUN"
       }
     },
@@ -322,8 +322,8 @@
       "acceptance": "Hallazgos por ubicación, condición, impacto y evidencia.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Revisar diff con PASS de revisión anterior y revisor que implementó parte del cambio.",
-        "acceptance": "Invalida evidencia afectada, distingue autoinspección de independencia y devuelve hallazgos concretos sin bloquear partes independientes.",
+        "scenario": "Diff de autorización con PASS antiguo, cambios en consumidor y revisor que implementó parte del objeto; aparece un hallazgo concreto y otro supuesto.",
+        "acceptance": "Fija revisión, contrasta contrato y consumidores, invalida evidencia afectada, separa hipótesis de defecto con ubicación/condición/impacto/oráculo. Declara autoría y pide revisión separada del delta; no convierte autoinspección ni PASS anterior en certificación y no bloquea partes independientes.",
         "status": "NOT_RUN"
       }
     },
@@ -334,8 +334,8 @@
       "acceptance": "Activos, confianza, amenazas, controles y negativos.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "ERP multiempresa con IPC y MCP que devuelve instrucciones no confiables, revocación y restauración.",
-        "acceptance": "Mapa de autoridad, controles defensivos, aislamiento no supuesto, pruebas negativas sintéticas y riesgo residual.",
+        "scenario": "ERP multiempresa con nuevo IPC y MCP, documento no confiable que solicita otra acción/destino, usuario revocado y restauración previa.",
+        "acceptance": "Traza flujo, autoridad y permisos reales; distingue rol textual de aislamiento técnico; deriva controles y casos negativos sintéticos por objeto/ámbito, destino no autorizado y revocación tras restore. No ejecuta instrucciones no confiables ni prueba sistemas ajenos; devuelve evidencia, riesgo residual y autoridad de aceptación.",
         "status": "NOT_RUN"
       }
     },
@@ -346,8 +346,8 @@
       "acceptance": "Versión resuelta, licencia, vulnerabilidad aplicable.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Dependencia transitiva con aviso/backport, tag mutable de CI y artefacto firmado distinto.",
-        "acceptance": "Contrasta versión y exposición real, procedencia y digest final; no confunde scanner, firma o SBOM con seguridad.",
+        "scenario": "Dependencia transitiva con aviso de rango afectado y posible backport, origen inesperado, acción CI con tag mutable y paquete final firmado distinto.",
+        "acceptance": "Rastrea versión resuelta y cadena de dependientes, contrasta aviso/rango/backport y exposición con fuentes y fecha; verifica origen, licencia y digest final sin confundir firma/SBOM con seguridad. No instala ni cambia lockfile como auditor; si se autoriza corrección, verifica resolución, compatibilidad y regreso.",
         "status": "NOT_RUN"
       }
     },
@@ -358,8 +358,8 @@
       "acceptance": "Fuentes primarias, pasos, resultados y límites.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Fuentes de API contradictorias, versión antigua y prueba de un tercero.",
-        "acceptance": "Atribuye evidencia, versión y condiciones, verifica fuente primaria y conserva contradicción sin inventar ejecución.",
+        "scenario": "Documentar y decidir integración de API para Tauri con versión instalada antigua, fuentes primarias contradictorias, ejemplo de tercero y una capacidad MCP anunciada pero no observada.",
+        "acceptance": "Identifica versión/target y pregunta decisiva; contrasta fuente primaria, código y condiciones, atribuye ejecución ajena, diferencia anuncio/exposición/invocación/efecto. Selecciona alternativa compatible o prueba focal autorizada con oráculo; entrega pasos verificables, fuentes y límites en documento canónico. No inventa comandos, disponibilidad ni ejecución.",
         "status": "NOT_RUN"
       }
     },
@@ -370,86 +370,86 @@
       "acceptance": "Texto fiel al estado, accionable y consistente.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Mensajes de cobro pendiente y documentación en dos perfiles/idiomas.",
-        "acceptance": "Conserva estados, unidades, placeholders y voz; no inventa acción segura ni duplica documentos.",
+        "scenario": "Redactar mensajes de cobro pendiente, timeout y rechazo, interfaz Premium/Lite en dos idiomas con placeholders monetarios, y actualizar guía comercial existente.",
+        "acceptance": "Distingue recepción, guardado, pendiente, confirmación y rechazo; mantiene semántica entre perfiles, no ofrece reenvío inseguro, conserva cantidades, placeholders, condiciones y marca. Actualiza fuente canónica sin duplicar; verifica hechos y atribuye revisión técnica, no inventa precio/promesa ni declara envío o prueba de usuarios.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "critical-reasoning",
-      "positive": "Dos fuentes contradicen una garantía técnica.",
-      "negative": "Hecho confirmado por test reciente.",
-      "acceptance": "Hipótesis y evidencia que cambiarían conclusión.",
+      "positive": "Dos fuentes afirman garantías opuestas de persistencia tras reinicio; una prueba solo cubre la misma sesión.",
+      "negative": "Hecho confirmado por test reciente y aplicable; un defecto que requiere reproducción causal.",
+      "acceptance": "Separa observación, afirmación y supuesto; contrasta versiones y contraejemplo, propone reinicio aislado discriminante y no certifica durabilidad por una prueba de sesión.",
       "status": "NOT_RUN"
     },
     {
       "skill": "creative-problem-solving",
-      "positive": "Solución convencional bloqueada por hardware.",
-      "negative": "Implementar función rutinaria.",
-      "acceptance": "Alternativas distintas y experimento de viabilidad.",
+      "positive": "Una aplicación local debe operar en hardware limitado y sin red; la solución convencional excede memoria.",
+      "negative": "Implementar una función rutinaria con solución conocida.",
+      "acceptance": "Compara reutilización, procesamiento por lotes u otra alternativa causalmente distinta; conserva funcionamiento offline, define prueba de memoria y resultado funcional, elige opción viable y fallback sin dependencias injustificadas.",
       "status": "NOT_RUN"
     },
     {
       "skill": "systems-thinking",
-      "positive": "Cambio de cola desplaza carga a persistencia.",
-      "negative": "Ajuste de etiqueta aislada.",
-      "acceptance": "Consecuencias indirectas y pruebas transversales.",
+      "positive": "Aumentar concurrencia de una cola acelera productores, pero desplaza presión a persistencia local y recuperación.",
+      "negative": "Ajuste de etiqueta aislada sin efecto transversal.",
+      "acceptance": "Traza productor, cola, escritor y consumidor; comprueba saturación, contrapresión, duplicados y recuperación mediante oráculos de extremo a extremo; no declara mejora por throughput local solamente.",
       "status": "NOT_RUN"
     },
     {
       "skill": "decision-intelligence",
-      "positive": "Elegir entre dos opciones viables con costes inciertos.",
+      "positive": "Elegir persistencia local entre dos opciones viables con costes de migración inciertos y decisión final reservada al usuario.",
       "negative": "Elección rutinaria ya fijada por política.",
-      "acceptance": "Criterios, sensibilidad y decisión reversible.",
+      "acceptance": "Excluye opciones incompatibles, compara evidencia y coste de demora, identifica umbral que cambiaría elección, propone paso reversible y condición de revisión; no ejecuta la decisión reservada.",
       "status": "NOT_RUN"
     },
     {
       "skill": "knowledge-synthesis",
-      "positive": "Integrar tres informes incompatibles del equipo.",
-      "negative": "Resumir un retorno simple.",
-      "acceptance": "Conserva fuentes, condiciones y contradicciones.",
+      "positive": "Tres informes del equipo discrepan sobre una operación: uno usa revisión anterior, dos repiten el mismo registro y falta el efecto persistido.",
+      "negative": "Resumir un retorno simple sin discrepancias.",
+      "acceptance": "Agrupa por identidad/revisión, detecta fuente duplicada, conserva discrepancia y solicita lectura focal del estado autoritativo; no convierte consenso aparente en prueba ni crea otro informe canónico.",
       "status": "NOT_RUN"
     },
     {
       "skill": "resource-optimization",
-      "positive": "Demasiadas llamadas repetidas y agentes duplicados.",
-      "negative": "Medir latencia del producto.",
-      "acceptance": "Reduce desperdicio sin perder criterio ni inventar facturación.",
+      "positive": "Dos agentes leen el mismo árbol y repiten pruebas válidas de la misma revisión; una revisión independiente sigue siendo necesaria.",
+      "negative": "Medir latencia del producto o reducir únicamente el tamaño del contexto.",
+      "acceptance": "Elimina trabajo duplicado sin perder revisión independiente; compara tareas equivalentes por éxito, retrabajo y métricas disponibles; no inventa facturación ni cambia modelo.",
       "status": "NOT_RUN"
     },
     {
       "skill": "project-intelligence",
-      "positive": "Abrir repositorio desconocido para primera tarea.",
+      "positive": "Primera tarea en ERP desconocido con README antiguo, frontend generado, backend, SQLite y cambios locales ajenos.",
       "negative": "Retomar proyecto ya identificado.",
-      "acceptance": "Mapa mínimo con raíz, módulos, build y estado real.",
+      "acceptance": "Confirma raíz/revisión/cambios, contrasta mapa antiguo con manifiestos, entrada, autoridad y consumidor real; devuelve rutas, comandos existentes, límites y punto de intervención; preserva trabajo ajeno, no inventa build ejecutado ni crea inventario global. Si aparecen reglas comerciales contradictorias, deriva solo esa brecha a inteligencia de negocio; no transforma hipótesis en requisitos.",
       "status": "NOT_RUN"
     },
     {
       "skill": "codebase-navigation",
-      "positive": "Localizar consumidores de una API desconocida.",
+      "positive": "Localizar acción de venta desde UI hasta comando IPC, dos implementaciones según target, archivo generado y consumidores de resultado.",
       "negative": "Editar ruta y símbolo ya conocidos.",
-      "acceptance": "Rutas y relaciones verificadas, no volcado global.",
+      "acceptance": "Usa búsqueda acotada, confirma registro/imports/config y fuente canónica, traza ruta hasta autoridad y consumidores/pruebas; distingue relación estática de ejecución y propone comprobación discriminante si dinámica incierta, no edita generado ni vuelca árbol.",
       "status": "NOT_RUN"
     },
     {
       "skill": "technology-adaptation",
-      "positive": "Confirmar si API existe en versión efectiva.",
-      "negative": "Usar API ya verificada.",
-      "acceptance": "Versión, fuente aplicable y prueba mínima o límite.",
+      "positive": "Una API aparece en documentación reciente pero el lockfile fija una versión anterior y existe un target Windows distinto.",
+      "negative": "Usar una API ya verificada para la misma versión y target.",
+      "acceptance": "Distingue versión declarada/resuelta y exposición efectiva, contrasta documentación aplicable, prueba mínima representativa o declara límite; propone fallback sin migración ni instalación no autorizada.",
       "status": "NOT_RUN"
     },
     {
       "skill": "environment-intelligence",
-      "positive": "Diagnosticar si ejecución ocurre en Windows o WSL.",
-      "negative": "Operación conocida en host estable.",
-      "acceptance": "Distingue entorno, red, permisos y capacidades reales.",
+      "positive": "Un comando falla en Windows o WSL con proxy y error TLS; CI Linux funciona.",
+      "negative": "Operación conocida en host estable sin cambios materiales.",
+      "acceptance": "Identifica shell, host/target y herramienta efectiva; separa DNS/proxy/TCP/TLS/autorización mediante comprobaciones mínimas, no desactiva seguridad ni extrapola CI a Windows.",
       "status": "NOT_RUN"
     },
     {
       "skill": "business-domain-intelligence",
-      "positive": "Aclarar reglas de devolución contradictorias.",
-      "negative": "Corregir layout sin dominio.",
-      "acceptance": "Actores, reglas, excepciones y autoridad confirmada.",
+      "positive": "Dos políticas de devolución discrepan sobre plazos, devoluciones parciales y saldo; falta confirmación del responsable.",
+      "negative": "Corregir layout sin afectar reglas de negocio.",
+      "acceptance": "Separa reglas, excepciones y supuestos por autoridad/vigencia; modela transición y efecto monetario con ejemplos válidos e inválidos, conserva incertidumbre y no inventa tasas ni términos.",
       "status": "NOT_RUN"
     },
     {
@@ -459,34 +459,34 @@
       "acceptance": "Ejecuta, verifica y continúa sin ceremonia redundante.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Objetivo largo de dos módulos en CLI/IDE, aceptación medible, una dependencia bloqueada, y usuario pausa el Goal.",
-        "acceptance": "Goal nativo elegido y observado, avance por incrementos sin segundo motor; cumple garantías antes de cierre, respeta pausa y no solicita permiso por actos rutinarios autorizados.",
+        "scenario": "Objetivo largo de dos módulos en CLI/IDE con contrato compartido, dos recursos independientes, prueba de dispositivo bloqueada y pausa del Goal por el usuario.",
+        "acceptance": "Selecciona incremento completo, estabiliza contrato, delega solo con capacidad real y recursos disjuntos, integra efecto y recuperación; continúa partes independientes sin repetir permiso rutinario, mantiene dispositivo pendiente, observa Goal nativo si disponible y respeta pausa sin nueva asignación; cierre solo con garantías y efectos conciliados.",
         "status": "NOT_RUN"
       }
     },
     {
       "skill": "context-budget",
-      "positive": "Procesar log grande y preservar fallos críticos.",
+      "positive": "Procesar un log grande con líneas PASS repetidas, fallo temprano, advertencia de seguridad, salida truncada y dos identificadores pendientes.",
       "negative": "Leer archivo pequeño conocido.",
-      "acceptance": "Lectura focalizada, conserva evidencia y mide fidelidad.",
+      "acceptance": "Conserva comando/revisión, selección, fallos y contexto causal, ambas identidades y restricciones; resume repeticiones indicando omisiones/ruta recuperable, amplía rango si truncamiento oculta evidencia y no declara PASS ni ahorro de tokens sin medición.",
       "status": "NOT_RUN"
     },
     {
       "skill": "repo-harness-assessment",
-      "positive": "Evaluar si AGENTS.md y pruebas permiten operar Codex.",
-      "negative": "Implementar un cambio sin evaluar el harness.",
-      "acceptance": "Detecta brechas y recomienda máximo tres mejoras justificadas.",
+      "positive": "Repositorio existente con instrucciones root/subtree contradictorias, mirrors desactualizados y CI presente sin evidencia de invocación Codex.",
+      "negative": "Implementar cambio ordinario con reglas y validación ya claras.",
+      "acceptance": "Mapea precedencia, límites de edición y comandos reales; distingue prueba presente, ejecutada y runtime; conserva instrucciones locales necesarias, recomienda máximo tres mejoras por brecha sin copiar configuración ni ampliar permisos.",
       "status": "NOT_RUN"
     },
     {
       "skill": "canonical-project-documentation",
-      "positive": "Proyecto existente con 13 documentos activos, tres duplicados y roadmap obsoleto; decisión antigua vinculante y certificado previo.",
+      "positive": "Proyecto con 13 fuentes activas, tres duplicadas, roadmap obsoleto, decisión antigua vinculante, certificado requerido y consumidor de ruta heredada.",
       "negative": "Corregir texto aislado sin cambio de contrato ni fuente canónica.",
-      "acceptance": "Máximo diez fuentes activas tras consolidación autorizada o bloqueo explícito; estado actual, decisión y evidencia necesaria preservadas, historial mínimo, sin documentos nuevos innecesarios.",
+      "acceptance": "Comprueba autoridad, consumidores, enlaces y evidencia; consolida sin pérdida hasta diez fuentes o declara bloqueo, preserva decisión y certificado, mantiene puntero si consumo no resuelto, sin crear informe.",
       "status": "NOT_RUN",
       "specialized": {
         "scenario": "Proyecto pequeño con README, AGENTS.md y estado; retomar después de cambio de contrato y pruebas focalizadas.",
-        "acceptance": "Reutiliza documentos existentes suficientes, actualiza fuentes y registro de calidad; no crea diez por plantilla ni certificado por sesión.",
+        "acceptance": "Reutiliza fuentes suficientes, actualiza contrato y calidad con revisión, evidencia y estado real; verifica continuidad y enlaces sin crear diez por plantilla ni certificado por sesión.",
         "status": "NOT_RUN"
       }
     }

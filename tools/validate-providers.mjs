@@ -8,6 +8,7 @@ const inputRelative = path.relative(root, inputPath);
 const secretKey = /^(token|access_token|refresh_token|client_secret|api[_-]?key|password|authorization|cookie|credential)$/i;
 const forbiddenSecretValue = /(?:\bBearer\s+[A-Za-z0-9._~+/-]{12,}|\bsk-[A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,})/i;
 const unverifiedMetadata = /\bunknown\b|\btbd\b|\bnot\s+(?:yet\s+)?(?:recorded|verified|reviewed|stated)\b|\bno\b.*\b(?:version|license|pricing|cost)\b/i;
+const resolutionOrder = ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"];
 const errors = [];
 
 if (process.argv.length > 3 || inputRelative === ".." || inputRelative.startsWith(`..${path.sep}`) || path.isAbsolute(inputRelative)) {
@@ -41,6 +42,16 @@ if (registry.schemaVersion !== 1) errors.push("schemaVersion must be 1");
 if (registry.policy?.credentialsStored !== false) errors.push("policy.credentialsStored must be false");
 if (registry.policy?.unknownCapabilitiesBundled !== false) errors.push("policy.unknownCapabilitiesBundled must be false");
 if (!Array.isArray(registry.providers)) errors.push("providers must be an array");
+if (registry.policy?.resolutionOrder !== undefined) {
+  if (JSON.stringify(registry.policy.resolutionOrder) !== JSON.stringify(resolutionOrder)) {
+    errors.push(`policy.resolutionOrder must be ${resolutionOrder.join(" -> ")}`);
+  }
+  for (const route of resolutionOrder) {
+    if (typeof registry.policy?.resolutionRules?.[route] !== "string" || !registry.policy.resolutionRules[route].trim()) {
+      errors.push(`policy.resolutionRules.${route} must describe the route`);
+    }
+  }
+}
 checkNoSecrets(registry);
 
 const ids = new Set();
@@ -84,6 +95,44 @@ for (const provider of Array.isArray(registry.providers) ? registry.providers : 
   }
   if (provider.availability === "observed-in-current-session" && provider.integrationOwner !== "host-managed") {
     errors.push(`${provider.id}: session observations must remain marked host-managed`);
+  }
+  // Extended capability metadata is optional for legacy registries. Once present,
+  // validate the complete block while preserving schemaVersion 1 consumers.
+  if (provider.modality !== undefined) {
+    for (const field of ["function", "modality", "dependencyStatus", "fallback", "updateProcedure", "retirementProcedure", "selectionRule"]) {
+      if (typeof provider[field] !== "string" || !provider[field].trim()) errors.push(`${provider.id}: ${field} must be recorded`);
+    }
+    for (const field of ["dependencies", "effects", "scopeRestrictions"]) {
+      if (!Array.isArray(provider[field]) || (field !== "dependencies" && provider[field].length === 0)) {
+        errors.push(`${provider.id}: ${field} must be an array${field === "dependencies" ? "" : " with at least one item"}`);
+      } else if (provider[field].some((item) => typeof item !== "string" || !item.trim())) {
+        errors.push(`${provider.id}: ${field} entries must be non-empty strings`);
+      }
+    }
+    const compatibility = provider.runtimeCompatibility;
+    if (!compatibility || typeof compatibility !== "object" || Array.isArray(compatibility)) {
+      errors.push(`${provider.id}: runtimeCompatibility must be an object`);
+    } else {
+      for (const field of ["windows", "linux", "macos", "codexSurface"]) {
+        if (typeof compatibility[field] !== "string" || !compatibility[field].trim()) {
+          errors.push(`${provider.id}: runtimeCompatibility.${field} must be recorded`);
+        }
+      }
+    }
+    const evidence = provider.lastEvidence;
+    if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) {
+      errors.push(`${provider.id}: lastEvidence must be an object`);
+    } else {
+      for (const field of ["status", "date", "scope"]) {
+        if (typeof evidence[field] !== "string" || !evidence[field].trim()) errors.push(`${provider.id}: lastEvidence.${field} must be recorded`);
+      }
+      if (evidence.status === "observed-in-current-session" && provider.availability !== "observed-in-current-session") {
+        errors.push(`${provider.id}: observed lastEvidence must match current-session availability`);
+      }
+    }
+    if (provider.runtimeCompatibility?.windows === "observed-in-current-session" && provider.availability !== "observed-in-current-session") {
+      errors.push(`${provider.id}: Windows session observation must match current-session availability`);
+    }
   }
 }
 

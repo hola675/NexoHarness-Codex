@@ -1,0 +1,88 @@
+import importlib.util
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
+
+spec=importlib.util.spec_from_file_location("obs",Path(__file__).resolve().parents[1]/"tools/observability-collector.py")
+obs=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(obs)
+
+class CollectorTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.p=Path(self.tmp.name).resolve()
+        self.w=self.p/"work"; self.w.mkdir()
+        self.w2=self.p/"other"; self.w2.mkdir()
+        self.ex=self.w/"sensitive"; self.ex.mkdir()
+        self.root=self.p/"addon"
+        obs.init(self.root,[str(self.w),str(self.w2)],[str(self.ex)])
+        self.cfg=obs.read_settings(self.root)
+        self.event={"hook_event_name":"PostModelRequest","cwd":str(self.w),"session_id":"synthetic-session",
+                    "turn_id":"synthetic-turn","agent_id":"synthetic-agent","agent_type":"team-nexo",
+                    "model":"gpt-6-luna","status":"completed",
+                    "token_usage":{"input_tokens":100,"cached_input_tokens":40,"output_tokens":20,"reasoning_output_tokens":8},
+                    "error":"SENSITIVE_MARKER","prompt":"SENSITIVE_MARKER","transcript_path":"SENSITIVE_MARKER"}
+    def enable_fixture(self):
+        self.cfg["enabled"]=True
+        (self.root/"settings.json").write_text(json.dumps(self.cfg),encoding="utf-8")
+    def test_disabled_and_collision(self):
+        self.assertEqual(obs.insert(self.root,self.event),"DISABLED")
+        with self.assertRaises(FileExistsError):
+            obs.init(self.root,[str(self.w)],[])
+    def test_privacy_and_sums(self):
+        self.enable_fixture()
+        self.assertEqual(obs.insert(self.root,self.event),"RECORDED")
+        self.assertEqual(obs.insert(self.root,self.event),"RECORDED")
+        r=obs.report(self.root)
+        self.assertEqual(r["observed_attempts"],2)
+        self.assertEqual(r["usage"]["input_tokens"]["reported_sum"],200)
+        self.assertEqual(r["usage"]["total_tokens"]["reported_sum"],None)
+        self.assertNotIn("synthetic-session",json.dumps(r))
+        self.assertNotIn(b"SENSITIVE_MARKER",(self.root/"metrics.sqlite3").read_bytes())
+    def test_exclusions_and_two_workspaces(self):
+        self.enable_fixture()
+        self.assertEqual(obs.insert(self.root,dict(self.event,cwd=str(self.ex))),"SKIPPED")
+        self.assertEqual(obs.insert(self.root,dict(self.event,cwd=str(self.p))),"SKIPPED")
+        obs.insert(self.root,self.event)
+        obs.insert(self.root,dict(self.event,cwd=str(self.w2)))
+        self.assertEqual(len(obs.report(self.root)["workspace_role_groups"]),2)
+    def test_unknown_and_invalid(self):
+        self.enable_fixture()
+        obs.insert(self.root,dict(self.event,token_usage=None))
+        obs.insert(self.root,dict(self.event,token_usage={"input_tokens":True}))
+        self.assertEqual(obs.report(self.root)["usage"]["input_tokens"]["reported_attempts"],0)
+    def test_retention_and_cap(self):
+        self.enable_fixture()
+        import time
+        now=int(time.time())
+        obs.insert(self.root,self.event,now-obs.RETENTION_SECONDS-1)
+        with patch.object(obs,"MAX_ROWS",2):
+            for _ in range(3): obs.insert(self.root,self.event,now)
+        db=obs.connect(self.root,True)
+        try:self.assertEqual(db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0],2)
+        finally:db.close()
+    def test_concurrency(self):
+        self.enable_fixture()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results=list(pool.map(lambda _:obs.insert(self.root,self.event),range(12)))
+        self.assertTrue(all(x in ("RECORDED","DROPPED_BUSY") for x in results))
+        self.assertGreater(results.count("RECORDED"),0)
+        self.assertEqual(obs.report(self.root)["observed_attempts"],results.count("RECORDED"))
+        print("Concurrency fixture recorded/dropped:",results.count("RECORDED"),results.count("DROPPED_BUSY"))
+    def test_locked_database_bounded(self):
+        self.enable_fixture()
+        import time
+        db=obs.connect(self.root)
+        db.execute("BEGIN IMMEDIATE")
+        start=time.monotonic()
+        try:
+            self.assertEqual(obs.insert(self.root,self.event),"DROPPED_BUSY")
+            self.assertLess(time.monotonic()-start,2)
+        finally:db.rollback();db.close()
+
+if __name__=="__main__":unittest.main()

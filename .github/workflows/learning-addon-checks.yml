@@ -1,0 +1,26 @@
+name: Learning addon checks
+on:
+  push:
+    branches: ['research/c09-language-benchmark']
+    paths:
+      - 'tools/learning-ledger.py'
+      - 'tests/test_learning_ledger.py'
+      - 'config/optional-docs-mcp.toml'
+      - '.github/workflows/learning-addon-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  learning:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -B tests/test_learning_ledger.py -v
+      - name: Verify disabled public MCP proposal
+        run: python -c "import tomllib; from pathlib import Path; x=tomllib.loads(Path('config/optional-docs-mcp.toml').read_text(encoding='utf-8'))['mcp_servers']; assert len(x)==3 and all(v['enabled'] is False and v['url'].startswith('https://') for v in x.values()); print('DOCS_PROPOSAL_PASS')"

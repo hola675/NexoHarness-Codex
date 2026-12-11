@@ -48,13 +48,13 @@ jobs:
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
       - name: Build and verify global Windows installation candidate
-        if: runner.os == 'Windows' && github.ref != 'refs/heads/research/c09-language-benchmark'
+        if: runner.os == 'Windows'
         run: python tools/package-global.py --output "${{ runner.temp }}/nexo-global" --smoke
       - name: Publish verified installation candidate
-        if: runner.os == 'Windows' && github.ref != 'refs/heads/research/c09-language-benchmark'
+        if: runner.os == 'Windows'
         uses: actions/upload-artifact@v4
         with:
-          name: NexoHarness-Global-Windows
+          name: ${{ github.ref == 'refs/heads/research/c09-language-benchmark' && 'NexoHarness-Global-Experimental-Windows' || 'NexoHarness-Global-Windows' }}
           path: ${{ runner.temp }}/nexo-global/*
           if-no-files-found: error
           retention-days: 30

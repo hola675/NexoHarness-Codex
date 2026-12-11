@@ -3,7 +3,7 @@ name: focused-testing
 description: "Select tests by delta, integrate regressions, consolidate equivalents and validate delivery; not new-suite design."
 ---
 
-<!-- Version 0.5.0 | 2026-12-09 -->
+<!-- Version 0.6.0 | 2026-12-09 -->
 
 # Continuous quality
 
@@ -14,6 +14,16 @@ Select cheapest reliable check per criterion/delta: static, types, unit, contrac
 Merge redundant tests only if guarantees, negatives, boundaries, observables and regression sensitivity survive. Unit/E2E may complement each other. Retain unique regressions, platform and recovery coverage. Never delete tests, weaken assertions or rerun until green to conceal failures. Uncertain equivalence: retain. Material reductions require separate verification.
 
 Record PASS, FAIL, BLOCKED or NOT_RUN per criterion, command, result, revision and material environment. Reuse evidence only while applicable to object and dependencies; no per-agent repetition. Veritas may write tests and fix assigned defects; if modifying reviewed object, lead or another reviewer checks afterward. Close on verifiable results or explicit limitation, not agent return alone.
+
+## Operational selection and consolidation
+
+Start with actual diff/base, affected requirement and consumer graph. Map each material guarantee to existing oracle, relevant state, environment and evidence freshness. Choose direct selection for local change; include contract/consumer tests for interface changes, actual engine/restart for persistence, negative cases for authorization, target gates for distribution. Uncertain affected scope: broaden relevant selection, not every suite by habit.
+
+When executing, inspect runner discovery, counts, exit, skips and result; separate setup failure from defect. Preserve first failing evidence and compare known baseline only under equivalent inputs. If runner/target unavailable, record BLOCKED or NOT_RUN; a cheaper unrelated check cannot replace mandatory evidence.
+
+Consolidation decision: compare two candidate tests by guarantee, failure condition, initial state, boundary, oracle, target and defect sensitivity. If all relevant guarantees demonstrably equivalent, retain stronger/maintainable case and verify integrated selection; material deletion requires authorization and separate verification. If one covers different concurrency, recovery, negative, platform or integration behavior, keep both. No quota-driven deletion. Verify consumers and retention before retiring owned temporary tests.
+
+Acceptance: affected guarantees have valid evidence or explicit pending gate; unique regressions remain discoverable; existing canonical quality record names candidate revision, commands, selection, observed results and unresolved criteria. Do not transfer a prior certificate to changed inputs.
 
 ## Focused cycle and canonical consolidation
 

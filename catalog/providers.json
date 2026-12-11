@@ -3,36 +3,56 @@
   "policy": {
     "credentialsStored": false,
     "unknownCapabilitiesBundled": false,
-    "environmentEvidenceScope": "current Codex work session only; does not prove availability in Codex Desktop"
+    "environmentEvidenceScope": "Scoped session observations, not authentication, permissions, invocation or universal availability. Current snapshot: user-reported VS Code 2026-12-10; historical observations preserved separately."
   },
   "providers": [
     {
       "id": "codebase-memory",
       "namespace": "mcp__codebase_memory_mcp",
       "category": "mcp",
-      "availability": "observed-in-current-session",
-      "integrationOwner": "host-managed",
-      "capabilities": ["repository code graph", "symbol search", "dependency tracing"],
-      "permissions": ["repository source and metadata access; exact indexed scope is project-dependent"],
+      "availability": "official-release-source-reviewed",
+      "integrationOwner": "optional-local-tool",
+      "capabilities": [
+        "repository code graph",
+        "symbol search",
+        "dependency tracing"
+      ],
+      "permissions": [
+        "repository source and metadata access; exact indexed scope is project-dependent"
+      ],
       "networkAccess": "unknown",
       "source": {
-        "repository": "unknown",
-        "version": "unknown",
-        "license": "unknown",
-        "pricing": "unknown"
+        "repository": "https://github.com/DeusData/codebase-memory-mcp",
+        "version": "0.13.0",
+        "license": "MIT (source LICENSE reviewed)",
+        "pricing": "Open source; usage costs not measured"
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "Full Windows MCP smoke CI PASS (48652624586); local candidate preparation, legacy replacement and native IDE discovery pending.",
+        "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
+        "No automated indexing or source artifacts; user requested global indexer, not global scan"
+      ],
+      "evaluationPriority": "candidate-global-repository-indexer",
+      "userApproval": {
+        "date": "2026-12-10",
+        "scope": "User requested installation of Codebase Memory or better equivalent as repository indexing MCP; controlled staged acceptance."
+      }
     },
     {
       "id": "playwright",
       "namespace": "mcp__playwright",
       "category": "mcp",
-      "availability": "observed-in-current-session",
+      "availability": "observed-in-prior-session",
       "integrationOwner": "host-managed",
-      "capabilities": ["browser automation and inspection"],
-      "permissions": ["browser interaction and network requests to user-selected pages"],
+      "capabilities": [
+        "browser automation and inspection"
+      ],
+      "permissions": [
+        "browser interaction and network requests to user-selected pages"
+      ],
       "networkAccess": true,
       "source": {
         "repository": "unknown",
@@ -42,16 +62,26 @@
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "MCP not observed in C10.1 VS Code inventory; historical observation only",
+        "compare existing local browser, Playwright CLI and test runner before introducing persistent MCP",
+        "version, dependency integrity, runtime and cost remain unverified"
+      ]
     },
     {
       "id": "rea",
       "namespace": "mcp__rea",
       "category": "mcp",
-      "availability": "observed-in-current-session",
+      "availability": "observed-in-prior-session",
       "integrationOwner": "host-managed",
-      "capabilities": ["local artifact inspection", "reverse engineering"],
-      "permissions": ["artifact reads; some exposed tools can execute commands or alter analysis state"],
+      "capabilities": [
+        "local artifact inspection",
+        "reverse engineering"
+      ],
+      "permissions": [
+        "artifact reads; some exposed tools can execute commands or alter analysis state"
+      ],
       "networkAccess": "unknown",
       "source": {
         "repository": "unknown",
@@ -61,7 +91,10 @@
       },
       "accountRequirement": "unknown",
       "distribution": "not-included",
-      "reviewStatus": "pending"
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+      ]
     },
     {
       "id": "openai-developer-docs",
@@ -69,8 +102,12 @@
       "category": "mcp",
       "availability": "official-public-service-documented",
       "integrationOwner": "optional-remote-provider",
-      "capabilities": ["read-only search and retrieval of OpenAI developer documentation"],
-      "permissions": ["send documentation search queries to the public OpenAI docs MCP endpoint"],
+      "capabilities": [
+        "read-only search and retrieval of OpenAI developer documentation"
+      ],
+      "permissions": [
+        "send documentation search queries to the public OpenAI docs MCP endpoint"
+      ],
       "networkAccess": true,
       "source": {
         "repository": "https://developers.openai.com/resources/docs-mcp",
@@ -86,8 +123,1759 @@
       "reviewStatus": "pending",
       "decisionBlockers": [
         "official docs describe anonymous read-only access but do not state a service pricing commitment",
-        "Codex Desktop discovery and invocation have not been verified in this project"
+        "VS Code discovery and invocation not verified"
       ]
+    },
+    {
+      "id": "automations",
+      "namespace": "mcp__codex_apps__automations_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar o actualizar automatizaciones; update tiene efectos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 2,
+      "observedToolSuffixes": [
+        "peek",
+        "update"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "canva",
+      "namespace": "mcp__codex_apps__canva_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Lectura, búsqueda y edición/creación de diseños; algunas operaciones modifican contenido remoto."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 36,
+      "observedToolSuffixes": [
+        "autofill_design",
+        "copy_design",
+        "create_brand_template_draft",
+        "create_design",
+        "create_design_from_brand_template",
+        "create_folder",
+        "create_upload_url",
+        "create_video",
+        "edit_design",
+        "fetch",
+        "generate_image",
+        "get_assets",
+        "get_brand_template_dataset",
+        "get_create_design_async_job",
+        "get_design_dataset",
+        "get_design_pages",
+        "get_generate_image_job",
+        "get_video_generation_status",
+        "get_video_production_guide",
+        "image_to_design",
+        "import_design_from_url",
+        "list_brand_kits",
+        "list_comments",
+        "list_folder_items",
+        "merge_designs",
+        "move_item_to_folder",
+        "publish_brand_template",
+        "read_design",
+        "remove_background",
+        "resize_design",
+        "resolve_shortlink",
+        "search",
+        "search_brand_templates",
+        "search_designs",
+        "search_folders",
+        "upload_asset_from_url"
+      ],
+      "evaluationPriority": "conditional-design",
+      "potentialSpecialists": [
+        "team-agora",
+        "team-lumen"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "metadata-reviewed-functional-not-run",
+        "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
+        "costObservation": "Unknown from exposed metadata."
+      }
+    },
+    {
+      "id": "chatgpt-space",
+      "namespace": "mcp__codex_apps__chatgpt_space_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar, leer, editar y compartir Pages/Spaces; también permite borrar páginas o espacios."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 39,
+      "observedToolSuffixes": [
+        "attach_automation_to_page",
+        "create_page",
+        "create_page_visualization",
+        "create_space",
+        "create_template",
+        "duplicate_page",
+        "edit_page",
+        "edit_page_metadata",
+        "find_pages",
+        "get_artifact_execution_status",
+        "get_page_sharing",
+        "get_presentation_import_status",
+        "get_sharing_availability",
+        "get_space",
+        "get_space_sharing",
+        "inspect_page_reference",
+        "list_page_automations",
+        "list_page_comments",
+        "list_pages",
+        "list_spaces",
+        "manage_page_comment",
+        "move_page",
+        "patch_page",
+        "progress_update",
+        "read_page",
+        "read_page_changes",
+        "read_page_reference",
+        "read_page_transcript",
+        "reply_page_comment",
+        "search_page_file_references",
+        "search_sharing_recipients",
+        "search_templates",
+        "trash_page",
+        "trash_space",
+        "update_page_sharing",
+        "update_space_sharing",
+        "upload_artifact_images",
+        "use_native_template",
+        "write_page_reference"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "codex-document-control",
+      "namespace": "mcp__codex_apps__codex_document_control_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Descubrimiento de sesiones y ejecución de comandos sobre documentos conectados; execute puede escribir."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 3,
+      "observedToolSuffixes": [
+        "execute_document_command",
+        "get_document_tool_schemas",
+        "list_document_sessions"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "exa",
+      "namespace": "mcp__codex_apps__exa_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda y recuperación web; agent_run ejecuta una investigación remota."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 4,
+      "observedToolSuffixes": [
+        "agent_run",
+        "agent_run_status",
+        "web_fetch_exa",
+        "web_search_exa"
+      ],
+      "evaluationPriority": "conditional-research",
+      "potentialSpecialists": [
+        "team-faro",
+        "team-atlas"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "figma",
+      "namespace": "mcp__codex_apps__figma_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Diseño, lectura y edición en Figma/FigJam, Code Connect y workflows Weave; muchas operaciones tienen efectos remotos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 56,
+      "observedToolSuffixes": [
+        "add_code_connect_map",
+        "create_branch",
+        "create_custom_skill",
+        "create_generative_plugin",
+        "create_new_file",
+        "create_session",
+        "create_shader",
+        "download_assets",
+        "edit_custom_skill",
+        "export_video",
+        "generate_diagram",
+        "generate_figma_design",
+        "generate_image",
+        "generate_vector_illustration",
+        "get_code_connect_map",
+        "get_code_connect_suggestions",
+        "get_comments",
+        "get_context_for_code_connect",
+        "get_design_context",
+        "get_figjam",
+        "get_generative_plugin",
+        "get_interaction_context",
+        "get_libraries",
+        "get_metadata",
+        "get_motion_context",
+        "get_profile_for_chatgpt",
+        "get_screenshot",
+        "get_shader",
+        "get_variable_defs",
+        "list_file_shaders",
+        "list_generative_plugins",
+        "list_shaders",
+        "open_figma_mcp_app_in_thread",
+        "search_design_system",
+        "send_code_connect_mappings",
+        "send_code_to_figma",
+        "send_feedback",
+        "update_generative_plugin",
+        "update_shader",
+        "upload_assets",
+        "use_figma",
+        "weave_build_workflow",
+        "weave_cancel_tool_run",
+        "weave_find_model",
+        "weave_get_model_run_output",
+        "weave_get_node_catalog",
+        "weave_get_tool_inputs",
+        "weave_get_tool_run_output",
+        "weave_get_workflow",
+        "weave_list_tools",
+        "weave_request_report",
+        "weave_run_model",
+        "weave_run_tool",
+        "weave_search_workspace",
+        "weave_upload_asset",
+        "weave_whoami"
+      ],
+      "evaluationPriority": "conditional-design",
+      "potentialSpecialists": [
+        "team-lumen",
+        "team-atlas",
+        "team-veritas"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "metadata-reviewed-functional-not-run",
+        "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
+        "costObservation": "AI generation described as consuming plan credits; amount and entitlement unverified."
+      }
+    },
+    {
+      "id": "github",
+      "namespace": "mcp__codex_apps__github_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Lectura y escritura de repositorios, issues, PR, revisiones y workflows; incluye merge, commits y cambios remotos."
+      ],
+      "permissions": [
+        "Read access to hola675/NexoHarness-Codex observed in user-reported VS Code C10.2b; effective account grants and write permissions unverified. External effects require mission authorization."
+      ],
+      "networkAccess": true,
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 89,
+      "observedToolSuffixes": [
+        "add_comment_to_issue",
+        "add_issue_assignees",
+        "add_issue_labels",
+        "add_reaction_to_issue_comment",
+        "add_reaction_to_pr",
+        "add_reaction_to_pr_review_comment",
+        "add_review_to_pr",
+        "compare_commits",
+        "convert_pull_request_to_draft",
+        "create_blob",
+        "create_branch",
+        "create_commit",
+        "create_file",
+        "create_issue",
+        "create_pull_request",
+        "create_tree",
+        "delete_file",
+        "dismiss_pull_request_review",
+        "download_user_content",
+        "download_workflow_artifact",
+        "enable_auto_merge",
+        "fetch",
+        "fetch_blob",
+        "fetch_commit",
+        "fetch_commit_workflow_runs",
+        "fetch_file",
+        "fetch_issue",
+        "fetch_issue_comments",
+        "fetch_pr",
+        "fetch_pr_comments",
+        "fetch_pr_file_patch",
+        "fetch_pr_patch",
+        "fetch_workflow_job_logs",
+        "fetch_workflow_job_steps",
+        "fetch_workflow_run_artifacts",
+        "fetch_workflow_run_jobs",
+        "get_commit_combined_status",
+        "get_issue_comment_reactions",
+        "get_pr_diff",
+        "get_pr_info",
+        "get_pr_reactions",
+        "get_pr_review_comment_reactions",
+        "get_profile",
+        "get_repo",
+        "get_repo_collaborator_permission",
+        "get_user_login",
+        "get_users_recent_prs_in_repo",
+        "label_pr",
+        "list_installations",
+        "list_installed_accounts",
+        "list_pr_changed_filenames",
+        "list_pull_request_review_threads",
+        "list_pull_request_reviews",
+        "list_recent_issues",
+        "list_repositories",
+        "list_repositories_by_affiliation",
+        "list_repositories_by_installation",
+        "list_user_org_memberships",
+        "list_user_orgs",
+        "lock_issue_conversation",
+        "mark_pull_request_ready_for_review",
+        "merge_pull_request",
+        "remove_issue_assignees",
+        "remove_issue_label",
+        "remove_pull_request_reviewers",
+        "remove_reaction_from_issue_comment",
+        "remove_reaction_from_pr",
+        "remove_reaction_from_pr_review_comment",
+        "reply_to_review_comment",
+        "request_pull_request_reviewers",
+        "rerun_failed_workflow_run_jobs",
+        "rerun_workflow_job",
+        "resolve_review_thread",
+        "search",
+        "search_branches",
+        "search_commits",
+        "search_installed_repositories_streaming",
+        "search_installed_repositories_v2",
+        "search_issues",
+        "search_prs",
+        "search_repositories",
+        "unlock_issue_conversation",
+        "unresolve_review_thread",
+        "update_file",
+        "update_issue",
+        "update_issue_comment",
+        "update_pull_request",
+        "update_ref",
+        "update_review_comment"
+      ],
+      "evaluationPriority": "engineering-primary",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-veritas",
+        "team-atlas",
+        "team-nexo",
+        "team-bastion",
+        "team-faro",
+        "team-agora"
+      ],
+      "decisionBlockers": [
+        "write operations, full account grants, quotas and cost unverified; no bundled installation justified"
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied execution report",
+        "status": "read-functional-pass-with-limits",
+        "repository": "hola675/NexoHarness-Codex",
+        "ref": "b9d97624dfcac0a02a855223e8ae27ebc0d40738",
+        "workflowRunId": 48593336304,
+        "invokedToolSuffixes": [
+          "fetch_file",
+          "fetch",
+          "fetch_commit",
+          "fetch_workflow_run_jobs",
+          "fetch_workflow_job_logs",
+          "get_commit_combined_status"
+        ],
+        "limitations": "Combined status return not detailed; branch endpoint containing slash failed, commit list fallback succeeded. No writes or installations; cost and full permissions unknown.",
+        "independentCorroboration": "GitHub Actions run 68 completed successfully; all three jobs success, independently checked in ChatGPT maintenance session."
+      }
+    },
+    {
+      "id": "gmail",
+      "namespace": "mcp__codex_apps__gmail_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda, lectura, organización y envío de correo; send y delete producen efectos externos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 23,
+      "observedToolSuffixes": [
+        "apply_labels_to_emails",
+        "archive_emails",
+        "batch_modify_email",
+        "batch_read_email",
+        "batch_read_email_threads",
+        "bulk_label_matching_emails",
+        "create_draft",
+        "create_label",
+        "delete_emails",
+        "forward_emails",
+        "get_profile",
+        "list_drafts",
+        "list_labels",
+        "list_sending_addresses",
+        "read_attachment",
+        "read_email",
+        "read_email_thread",
+        "search_email_ids",
+        "search_emails",
+        "send_draft",
+        "send_email",
+        "set_label_color",
+        "update_draft"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-calendar",
+      "namespace": "mcp__codex_apps__google_calendar_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar y cambiar eventos y calendarios."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 15,
+      "observedToolSuffixes": [
+        "batch_read_event",
+        "create_event",
+        "delete_event",
+        "fetch",
+        "get_availability",
+        "get_colors",
+        "get_profile",
+        "list_calendars",
+        "list_event_labels",
+        "read_event",
+        "respond_event",
+        "search",
+        "search_events",
+        "set_event_label_silently",
+        "update_event"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-contacts",
+      "namespace": "mcp__codex_apps__google_contacts_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar y leer contactos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 3,
+      "observedToolSuffixes": [
+        "get_profile",
+        "read_contact",
+        "search_contacts"
+      ],
+      "evaluationPriority": "defer",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "google-drive",
+      "namespace": "mcp__codex_apps__google_drive_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Buscar y leer archivos/documentos, hojas y presentaciones; también crear, editar, compartir y borrar."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 49,
+      "observedToolSuffixes": [
+        "batch_update_document",
+        "batch_update_presentation",
+        "batch_update_spreadsheet",
+        "bulk_update_file_comments",
+        "copy_file",
+        "copy_sheet_to_spreadsheet",
+        "create_file",
+        "create_folder",
+        "create_presentation_from_template",
+        "delete_file",
+        "duplicate_sheet_in_new_spreadsheet",
+        "export_file",
+        "fetch",
+        "fetch_file_revision",
+        "find_document_text_range",
+        "get_document",
+        "get_document_comments",
+        "get_document_paragraph_range",
+        "get_document_tables",
+        "get_document_text",
+        "get_file_comments",
+        "get_file_metadata",
+        "get_presentation",
+        "get_presentation_comments",
+        "get_presentation_outline",
+        "get_presentation_tables",
+        "get_presentation_text",
+        "get_profile",
+        "get_slide",
+        "get_slide_thumbnail",
+        "get_spreadsheet_cells",
+        "get_spreadsheet_comments",
+        "get_spreadsheet_metadata",
+        "get_spreadsheet_range",
+        "import_document",
+        "import_presentation",
+        "import_spreadsheet",
+        "list_drives",
+        "list_file_revisions",
+        "list_folder",
+        "list_folder_page",
+        "recent_documents",
+        "remove_public_link_access",
+        "search",
+        "search_spreadsheet_rows",
+        "share_file",
+        "trash_file",
+        "update_file",
+        "upload_file"
+      ],
+      "evaluationPriority": "conditional-documentation",
+      "potentialSpecialists": [
+        "team-agora",
+        "team-prisma",
+        "team-faro"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "hotline",
+      "namespace": "mcp__codex_apps__hotline_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consulta de líneas de ayuda locales."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 1,
+      "observedToolSuffixes": [
+        "get_local_hotline"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "pets",
+      "namespace": "mcp__codex_apps__pets_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Crear, leer, validar y gestionar mascotas animadas; algunas acciones cambian o comparten contenido."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 11,
+      "observedToolSuffixes": [
+        "adopt",
+        "create_pet",
+        "delete_pet",
+        "get_pet_download_link",
+        "list_pets",
+        "prepare_pet_upload",
+        "select_pet",
+        "share_pet",
+        "unshare_pet",
+        "update_pet",
+        "validate_pet_spritesheet"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "plugin-management",
+      "namespace": "mcp__codex_apps__plugin_management_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Descubrir conectores y administrar permisos/desinstalación; estos cambios tienen efectos."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 6,
+      "observedToolSuffixes": [
+        "get_app_permissions",
+        "get_plugin_dependencies",
+        "search_plugins",
+        "suggest_plugins",
+        "uninstall_app",
+        "update_app_permissions"
+      ],
+      "evaluationPriority": "discovery-only",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-bastion"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "safety-settings",
+      "namespace": "mcp__codex_apps__safety_settings_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Leer y cambiar controles parentales y contacto de confianza."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 5,
+      "observedToolSuffixes": [
+        "get_family_info",
+        "get_parental_controls",
+        "get_trusted_contact",
+        "prepare_parental_control_update",
+        "update_parental_control"
+      ],
+      "evaluationPriority": "out-of-core",
+      "potentialSpecialists": [],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "sites",
+      "namespace": "mcp__codex_apps__sites_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Consultar, publicar y administrar sitios y despliegues; incluye dominio, credenciales y variables de entorno."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 26,
+      "observedToolSuffixes": [
+        "add_custom_domain",
+        "change_site_slug",
+        "create_schedule",
+        "create_site",
+        "create_source_repository_write_credential",
+        "deploy_private_site_version",
+        "deploy_site_version",
+        "generate_siwc_bypass_token",
+        "get_deployment_status",
+        "get_environment_variables",
+        "get_site",
+        "get_site_version",
+        "get_site_worker_logs",
+        "list_custom_domains",
+        "list_site_versions",
+        "list_sites",
+        "read_database_overview",
+        "read_database_table_rows",
+        "refresh_custom_domain_status",
+        "remix_site",
+        "remove_custom_domain",
+        "save_site_version",
+        "save_version_and_deploy_private",
+        "update_environment_variables",
+        "update_site_access",
+        "update_site_metadata"
+      ],
+      "evaluationPriority": "conditional-deployment",
+      "potentialSpecialists": [
+        "team-forja",
+        "team-lumen"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ]
+    },
+    {
+      "id": "tinyfish",
+      "namespace": "mcp__codex_apps__tinyfish_",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        "Búsqueda y automatización web, datasets, monitorización y deep research; esta última figura descrita como lenta y facturada por ejecución."
+      ],
+      "permissions": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "unknown",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown; deep research described as billed per execution"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "observedToolCount": 34,
+      "observedToolSuffixes": [
+        "cancel_dataset_run",
+        "cancel_deep_research",
+        "cancel_monitor",
+        "cancel_profile_setup_session",
+        "cancel_run",
+        "create_dataset",
+        "create_monitor",
+        "create_profile",
+        "delete_dataset",
+        "fetch_content",
+        "get_dataset",
+        "get_dataset_rows",
+        "get_deep_research",
+        "get_monitor",
+        "get_run",
+        "get_wallet",
+        "list_datasets",
+        "list_deep_research",
+        "list_monitors",
+        "list_profiles",
+        "list_runs",
+        "pause_monitor",
+        "plan_dataset",
+        "populate_dataset",
+        "resume_monitor",
+        "run_deep_research",
+        "run_monitor",
+        "run_web_automation",
+        "save_profile_setup_session",
+        "search",
+        "set_wallet_auto_reload",
+        "start_profile_setup_session",
+        "update_monitor",
+        "wait_for_run"
+      ],
+      "evaluationPriority": "conditional-cost-review",
+      "potentialSpecialists": [
+        "team-faro",
+        "team-veritas"
+      ],
+      "decisionBlockers": [
+        "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "validation": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; metadata report",
+        "status": "metadata-reviewed-functional-not-run",
+        "costObservation": "Web automation described as metered against wallet; deep research billed per execution; exact tariff and account unknown.",
+        "limitations": "Not a local browser; no invocation performed."
+      }
+    },
+    {
+      "id": "playwright-cli",
+      "namespace": "playwright-cli",
+      "category": "cli",
+      "availability": "official-release-source-reviewed",
+      "integrationOwner": "optional-local-tool",
+      "capabilities": [
+        "Interactive local browser automation via named sessions and concise snapshots",
+        "Viewport, tabs, screenshots, interaction and network inspection; not a substitute for project regression suite or manual accessibility testing"
+      ],
+      "permissions": [
+        "Launch dedicated browser process and write isolated session/artifact files",
+        "Browser navigation may access network or perform application actions; limit to authorized target",
+        "Do not attach to personal profiles or use global cleanup"
+      ],
+      "networkAccess": true,
+      "source": {
+        "repository": "https://github.com/microsoft/playwright-cli",
+        "version": "0.1.25",
+        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
+        "releaseDate": "2026-11-18",
+        "license": "Apache-2.0",
+        "licenseUrlOrFile": "https://github.com/microsoft/playwright-cli/blob/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42/LICENSE",
+        "pricing": "Open-source package; additional service, browser download, bandwidth and model usage costs not measured"
+      },
+      "accountRequirement": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "evaluationPriority": "optional-local-browser-accepted",
+      "potentialSpecialists": [
+        "team-lumen",
+        "team-veritas",
+        "team-forja",
+        "team-bastion"
+      ],
+      "dependencyReview": {
+        "node": ">=20",
+        "lockfileVersion": 3,
+        "production": [
+          {
+            "name": "playwright",
+            "version": "1.66.0-alpha-2026-11-18",
+            "integrity": "sha512-otQ+PFujQwUSpcLjoZ1zocwpEEF/5WhsBKaOuZeRhJ3ifjyRJJskKeosaw55WYdJzwlmfugK7OMX/tey1ExhWQ==",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "playwright-core",
+            "version": "1.66.0-alpha-2026-11-18",
+            "integrity": "sha512-VQ60tKPjqhf/3tHJGKuQ8Qn6e28Ziorhpmh4DGBZThgQp5geZeyKmuoJF2o/OwQBs5K7LNkhxNbOclBoAicqPg==",
+            "license": "Apache-2.0"
+          }
+        ],
+        "provenance": "Pinned upstream source package.json/package-lock.json plus Windows CI acquisition, npm ci and source/blob verification; local managed installation and integrity reported by user. Root registry-derived SHA-512 pinned separately; no independent publisher signature claim.",
+        "rootIntegrity": "sha512-v1qjq3/ssK2lf9z/+Cu0gHGXm2uDgAQwq5fWPCBM1SxkJqcB0FOyvbbsTrpPn4j4WJey8bLTYT4tEB8o4FbwBw==",
+        "rootIntegrityEvidence": "Windows Actions run 48615992135, job 149400904062: npm registry metadata, npm ci and pinned source comparison succeeded, 196 managed files. This is registry-derived, not independent publisher signature."
+      },
+      "validation": {
+        "date": "2026-12-10",
+        "status": "source-reviewed-ci-and-user-local-smoke-pass",
+        "filesInspected": [
+          "package.json",
+          "package-lock.json",
+          "LICENSE",
+          "README.md",
+          "playwright-cli.js",
+          "skillCheck.js"
+        ],
+        "installerExecuted": true,
+        "windowsTested": true,
+        "findings": [
+          "Release tag v0.1.25 is not marked prerelease, but both production dependencies are alpha builds.",
+          "Entry point checks npm registry on selected workflow-start commands when cache stale; NO_UPDATE_NOTIFIER or CI bypasses this code path, not all browser networking.",
+          "Skill check may recommend installing/updating project-local skills; do not invoke install --skills automatically.",
+          "Named session lifecycle on Windows needs verification across separate invocations; historical issue #364 concerns v0.1.7, not proof of failure in v0.1.25."
+        ],
+        "sources": [
+          "https://github.com/microsoft/playwright-cli/releases/tag/v0.1.25",
+          "https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
+          "https://github.com/microsoft/playwright-cli/issues/364"
+        ]
+      },
+      "decisionBlockers": [
+        "Disable not exercised; production stability and comparative benefit versus CDP remain unverified",
+        "Alpha dependencies accepted for controlled optional use only; no mandatory distribution"
+      ],
+      "userApproval": {
+        "date": "2026-12-10",
+        "scope": "User approved optional local installation, configuration and controlled use; CI and local acceptance recorded, no mandatory bundling."
+      },
+      "integrationPlan": {
+        "adapter": "tools/playwright-addon.py",
+        "workflow": ".github/workflows/playwright-addon-checks.yml",
+        "installScope": "User-global isolated addon; CORE untouched; optional discovery skill only after local smoke",
+        "status": "accepted-optional-local-use-discovery-and-routing-pass",
+        "runtimePolicy": "Pinned version and dependencies, npm strict TLS/ignore-scripts; existing Chrome/Edge; unique named loopback session with explicitly owned temporary disk profile, no reuse, profile cleanup after verified close; no attach or global cleanup. Config only on open. Origin allowlist not a security sandbox.; dedicated per-session HOME/APPDATA/LOCALAPPDATA/cache and temporary files, no pipe capture of detached process, positive close acknowledgement before profile cleanup",
+        "ciValidation": {
+          "date": "2026-12-10",
+          "sourceCommit": "cbe9d83d855d0c552e17e0ced2e0d22376a66ef7",
+          "addonRun": 48620656914,
+          "coreRun": 48620657066,
+          "job": 149417686807,
+          "controlsPassed": 8,
+          "managedFiles": 196,
+          "checks": [
+            "viewport",
+            "keyboard",
+            "two-tabs",
+            "reload",
+            "close"
+          ],
+          "runtime": "SMOKE_PASS",
+          "discovery": false,
+          "limitations": "Hosted Windows fixture only; discovery enable/disable, local Windows/VS Code, comparative efficiency and production stability not verified. Combined correction passed; exact cause of earlier timeout not isolated."
+        },
+        "localValidation": {
+          "date": "2026-12-10",
+          "source": "User-supplied C11.1 execution report from local VS Code environment; not independently inspected",
+          "sourceCommit": "cbe9d83d855d0c552e17e0ced2e0d22376a66ef7",
+          "adapterGitBlob": "732f005858c6285b5e86ccc7b09c13dcb75af4a9",
+          "version": "0.1.25",
+          "node": "v26.12.1",
+          "browser": "Existing Chrome; no browser download",
+          "managedFiles": 196,
+          "checks": [
+            "viewport",
+            "keyboard focus",
+            "two tabs",
+            "reload persistence",
+            "close"
+          ],
+          "runtime": "SMOKE_PASS",
+          "discovery": true,
+          "discoverySkill": "nexo-playwright-local",
+          "transferIncident": "Initially empty destination file detected before execution, retained separately as evidence; corrected transfer hash verified before and after. Temporary transfer file removed according to report.",
+          "limitations": "Enable and fresh-session discovery/routing passed according to user reports. Disable, production stability and comparative efficiency not tested.",
+          "runtimeDiscovery": {
+            "date": "2026-12-10",
+            "source": "User-supplied C11.1e report",
+            "skill": "nexo-playwright-local",
+            "catalogVisible": true,
+            "commands": [
+              "open",
+              "snapshot --depth=3",
+              "close"
+            ],
+            "target": "Synthetic HTML on IPv4 loopback",
+            "result": "PASS",
+            "cleanup": "Temporary server stopped and its directory removed, exact browser session closed; reported by user",
+            "limitations": "No independent local filesystem/process inspection; not a token benchmark or production certification."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "observedInventory": {
+    "date": "2026-12-10",
+    "surface": "VS Code extension; user-supplied C10.1 inventory",
+    "catalogNames": 415,
+    "mcpNames": 402,
+    "auxiliaryNames": [
+      "apply_patch",
+      "clock__curr_time",
+      "create_goal",
+      "exec_command",
+      "get_goal",
+      "image_gen__imagegen",
+      "list_mcp_resource_templates",
+      "list_mcp_resources",
+      "read_mcp_resource",
+      "update_goal",
+      "view_image",
+      "web__run",
+      "write_stdin"
+    ],
+    "directNamespaces": {
+      "functions": [
+        "exec",
+        "wait",
+        "request_user_input",
+        "request_user_input_async"
+      ],
+      "collaboration": [
+        "followup_task",
+        "interrupt_agent",
+        "list_agents",
+        "send_message",
+        "spawn_agent",
+        "wait_agent"
+      ],
+      "clock": [
+        "sleep",
+        "curr_time"
+      ],
+      "image_gen": [
+        "imagegen"
+      ],
+      "web": [
+        "run"
+      ]
+    },
+    "limitations": "Direct namespaces are enumerated separately and may overlap catalog names; do not sum. No connector invoked; authentication, account permissions, quotas, pricing and plugin enablement unverified. Reported filesystem unrestricted and approval never; do not treat as authorization.",
+    "nativeValidation": {
+      "web": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2c execution report",
+        "status": "research-functional-pass-with-limits",
+        "tool": "web__run",
+        "sourceUrl": "https://docs.python.org/3.15/library/sqlite3.html#transaction-control-via-the-autocommit-attribute",
+        "limitations": "Search extract reportedly 3.15.2; opened page reportedly 3.15.3; exact patch not independently verified. Maintenance web retrieval returned older 3.15.0b1 crawl, corroborates transaction semantics only. Local static review; no new runtime tests.",
+        "additionalProvidersNeeded": false
+      },
+      "visual": {
+        "date": "2026-12-10",
+        "surface": "VS Code extension; user-supplied C10.2d report",
+        "status": "native-image-output-verified-figma-canva-functional-not-run",
+        "tools": [
+          "image_gen__imagegen",
+          "image_gen.imagegen"
+        ],
+        "limitations": "C10.2d originally reviewed metadata only; subsequent user-supplied PNG inspected and native origin reported. Figma/Canva not invoked. No cost or quota verified in local session. C05.5 local Chrome/CDP evidence reused.",
+        "localUiEvidence": "C05.5 desktop and emulated 390 px, no horizontal overflow reported; manual keyboard and assistive technology not tested.",
+        "imageGeneration": {
+          "date": "2026-12-10",
+          "status": "output-verified-user-reported-native-origin",
+          "surface": "VS Code extension; user attributes supplied PNG to requested native generation test",
+          "format": "PNG",
+          "width": 1536,
+          "height": 1024,
+          "channels": "RGBA",
+          "alphaMin": 0,
+          "alphaMax": 254,
+          "fullyTransparentPixels": 913289,
+          "sha256": "6c0d867f6eb6d3732dcc2697c6736dfc8b68a6961c74e54c5b7e7964fc7ee0dd",
+          "limitations": "Uploaded copy inspected locally in ChatGPT; exact tool invocation/model, original file before upload, quota, cost and timing not independently verified. Image not committed."
+        }
+      }
+    }
+  },
+  "browserCapabilityReview": {
+    "date": "2026-12-10",
+    "status": "optional-local-use-accepted-ci-and-user-local-evidence",
+    "preferredCandidate": "Playwright CLI 0.1.25 (candidate; not admitted)",
+    "sources": [
+      "https://github.com/microsoft/playwright-cli",
+      "https://github.com/microsoft/playwright-mcp",
+      "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "https://github.com/openai/skills/blob/main/skills/.curated/playwright/SKILL.md"
+    ],
+    "decision": "Use existing Chrome/CDP or project test runner when sufficient. Candidate source v0.1.25 pinned and reviewed; admit only after local inventory, verified acquisition/lock, isolated Windows session smoke and measured benefit. MCP only by demonstrated residual gap.",
+    "limitations": "No new browser session, package download or installation. Root npm distribution integrity and runtime still unknown. No measured token/time benefit."
+  },
+  "codeIntelligenceReview": {
+    "date": "2026-12-10",
+    "status": "global-indexer-user-requested-pinned-candidate-acquisition-implemented",
+    "baseline": [
+      "rg and Git for tracked paths and exact textual matches",
+      "VS Code language providers for definitions/references/symbols when available",
+      "Python ast standard library for bounded Python syntax inspection without importing target code"
+    ],
+    "candidates": [
+      {
+        "name": "ast-grep",
+        "repository": "https://github.com/ast-grep/ast-grep",
+        "license": "MIT (repository API metadata)",
+        "role": "Stateless structural pattern matching via CLI; not full semantic call resolution",
+        "decision": "First external candidate only if baseline fails on structural pattern task"
+      },
+      {
+        "name": "Codebase Memory MCP",
+        "repository": "https://github.com/DeusData/codebase-memory-mcp",
+        "license": "MIT (repository API metadata)",
+        "role": "Persistent local graph and dependency traversal according to upstream; exact historical provider identity unverified",
+        "decision": "Evaluate only if repeated cross-module navigation warrants indexing, privacy and resource costs"
+      },
+      {
+        "name": "Universal Ctags",
+        "repository": "https://github.com/universal-ctags/ctags",
+        "license": "GPL-2.0 (repository API metadata)",
+        "role": "Symbol index; JSON Lines requires compatible build",
+        "decision": "Secondary; no need to bundle or duplicate editor symbols"
+      }
+    ],
+    "sources": [
+      "https://code.visualstudio.com/api/language-extensions/programmatic-language-features",
+      "https://learn.chatgpt.com/docs/codex/ide",
+      "https://docs.python.org/3/library/ast.html",
+      "https://ast-grep.github.io/reference/cli/run",
+      "https://docs.ctags.io/en/stable/man/ctags-json-output.5.html",
+      "https://github.com/DeusData/codebase-memory-mcp"
+    ],
+    "limitations": "No proof Codex extension can invoke VS Code language-provider commands directly; IDE capabilities distinct from exposed agent tools. Repository metadata and docs only, not version pin, security/license review, benchmarks or Windows runtime. Historical codebase-memory namespace not identified as this exact binary. No additional install.",
+    "next": "Close bounded evaluation; revisit only on real cross-module or repeated structural search gap. Proceed to C10.4d native observability.",
+    "baselineValidation": {
+      "date": "2026-12-10",
+      "source": "User-supplied local C10.4c.2 report, not independently inspected",
+      "coreVersion": "0.12.0",
+      "versions": {
+        "rg": "15.2.0",
+        "git": "2.56.0",
+        "python": "3.15.2",
+        "codexExtension": "26.1204.51411",
+        "pythonExtension": "2026.14.0",
+        "pylance": "2026.4.1"
+      },
+      "pythonFiles": 8,
+      "reportedBatchSecondsApprox": 7,
+      "toolOutputTruncated": true,
+      "measuredTokens": null,
+      "workflow": "Mini ERP POST /api/orders -> InventoryStore.create_order -> process_order -> subtotal_cents / remaining_stock -> update stock / insert order / commit or rollback",
+      "anchors": [
+        "local_app.py:205",
+        "storage.py:244",
+        "storage.py:269",
+        "orders.py:9",
+        "price.py:3",
+        "stock.py:3",
+        "storage.py:282",
+        "storage.py:315",
+        "storage.py:40",
+        "storage.py:68",
+        "test_orders.py:7",
+        "test_application.py:90",
+        "test_application.py:203",
+        "test_application.py:229",
+        "test_application.py:248"
+      ],
+      "limitations": "Report describes static relationships and inferred impact; no target execution or type/dynamic resolution verified. Installed editor extensions do not prove accessible LSP. No Tree-sitter, ast-grep, Ctags or code-memory MCP observed in focused inventory. Approximate batch time not end-to-end; no token measurement.",
+      "decision": "Existing rg/Git/Python AST sufficient for bounded Mini ERP task. Defer all external structural tools until representative larger task demonstrates gap; no persistent index."
+    },
+    "globalIndexer": {
+      "selected": "DeusData/codebase-memory-mcp",
+      "version": "0.13.0",
+      "releaseDate": "2026-12-09",
+      "archiveBytes": 50189003,
+      "sha256": "8b73424bf60e94f74ab8a87476d69f999c6285400ef9e3e42cf391e7ad5f5f1e",
+      "source": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0",
+      "alternative": "tigercosmos/code-cortex-mcp v0.24.0; Windows x64 archive 21566034 bytes; related fork, no independent benchmark",
+      "status": "windows-ci-complete-pass-local-migration-pending",
+      "controls": "Dedicated cache, approved root, auto_index/auto_watch/watcher/UI disabled, 2 workers, index caps 20000 files/256 MiB source/1024 MiB RSS/180s; config proposal disabled, no vendor installer/agents/hooks; no real repositories until validation.; install_hooks=false; explicit managed CBM_RUNTIME_DIR, native cache creation; profile path preferred",
+      "ci": {
+        "run": 48648766493,
+        "job": 149518108238,
+        "acquisition": "PASS",
+        "verification": "PASS",
+        "configuration": "PASS",
+        "disabledMcpProposal": "PASS",
+        "limitations": "Combined profile-path/native-cache/explicit runtime change passed; cause not isolated. Graph, native VS Code discovery and daemon lifetime not yet accepted."
+      },
+      "migration": {
+        "status": "local-acquire-status-configure-fragment-pass-reported-enable-and-retirement-pending",
+        "policy": "Stage verified replacement before retiring legacy. Inventory exact source/package/registration/cache and active ownership; do not remove unrelated components or user-authored ADR/graph artifacts. Native uninstall preview by matching installed version, inspect changes and preserve foreign config/CORE. Remove only confirmed legacy CBM components and generated indexes explicitly authorized, reconcile locks, no wildcard deletion or broad process termination. Single managed global MCP entry, authorized root, no automatic indexing, no vendor install.",
+        "inventory": {
+          "date": "2026-12-10",
+          "source": "User-supplied C11.2 inventory; not independently inspected",
+          "legacyExecutable": "%LOCALAPPDATA%/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+          "legacyApproxMiB": 318,
+          "installer": "install.ps1",
+          "onPath": true,
+          "versionAndOrigin": "unknown",
+          "npmPip": "not observed in focused inventory",
+          "globalCodexMcp": "not observed",
+          "localRegistrations": "not confirmed",
+          "hooksAgentsSkills": "no attributed components found in checked locations",
+          "cache": "no positively attributed cache found",
+          "activeProcess": "none observed",
+          "decision": "Remove only verified legacy executable/installer and exact PATH entry after candidate acceptance. Preserve ambiguous artifacts and other clients; no legacy binary execution until origin established."
+        },
+        "localPreparation": {
+          "date": "2026-12-10",
+          "source": "User report, not independently inspected",
+          "adapterBlob": "dd15414642ec696e8cc89e8509c45c572ecfaac1",
+          "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
+          "acquire": "PASS",
+          "status": "PASS",
+          "configure": "PASS",
+          "fragment": "PASS disabled",
+          "scope": "Dedicated synthetic acceptance directory under NexoHarness tools location",
+          "legacy": "intact",
+          "configAndPath": "unchanged"
+        }
+      },
+      "binaryBytes": 352054272,
+      "binarySha256": "cff0f3e761b3ac63200447f3673be7f087de87393c0e671978b22efb3ecc68dd",
+      "smoke": {
+        "path": "tests/test_codebase_memory_mcp.py",
+        "status": "PASS_WINDOWS_CI",
+        "scope": "Two synthetic Git repositories, MCP initialize/tools/list/call over stdio, explicit fast index, isolated project queries, caller/callee, ignore and root guard, manual refresh after commit, no source artifact, frontend close and daemon status diagnostic. Semantic quality and incremental algorithm efficiency not tested.",
+        "ci": {
+          "run": 48651765742,
+          "job": 149528798627,
+          "initialize": "PASS",
+          "toolsList": "PASS",
+          "twoIndexes": "PASS",
+          "projectList": "PASS",
+          "symbolSearch": "PASS",
+          "projectSeparation": "PASS",
+          "ignoredFile": "PASS",
+          "directCall": "PASS",
+          "watchDisabled": "PASS",
+          "outsideRootReject": "PASS",
+          "refresh": "PASS",
+          "noRepositoryArtifact": "PASS",
+          "frontendClose": "PASS",
+          "daemonStatus": "exit 1; stdout daemon: not running; upstream returns EXIT_FAILURE for this state",
+          "overall": "FAIL due to generic exit-code handling; corrected specific predicate",
+          "timingsSeconds": {
+            "indexAlpha": 1.696,
+            "indexBeta": 1.792,
+            "search": 0.023,
+            "trace": 0.015,
+            "refresh": 1.834
+          },
+          "limitations": "No semantic or production benchmark. Daemon state reported by native command, no independent process sweep."
+        },
+        "finalCi": {
+          "run": 48652624586,
+          "job": 149531811153,
+          "markers": [
+            "DAEMON_STATUS_FIXTURE_PASS",
+            "MCP_GRAPH_PASS",
+            "MCP_FRONTEND_CLOSE_PASS",
+            "DAEMON_SHUTDOWN_PASS",
+            "SMOKE_PASS"
+          ],
+          "result": "success",
+          "limitations": "Direct MCP stdio fixture, not native IDE or production; local acceptance and legacy removal pending."
+        }
+      }
+    }
+  },
+  "observabilityReview": {
+    "date": "2026-12-10",
+    "status": "offline-prototype-implemented-ci-pending",
+    "sources": [
+      "https://learn.chatgpt.com/docs/config-file/config-advanced#observability-and-telemetry",
+      "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "https://learn.chatgpt.com/docs/hooks",
+      "https://learn.chatgpt.com/docs/ide/settings",
+      "https://developers.openai.com/codex/app-server/",
+      "https://developers.openai.com/codex/hooks/",
+      "https://developers.openai.com/codex/config-advanced/"
+    ],
+    "nativeCapabilities": [
+      {
+        "name": "Goal totals and interactive status",
+        "state": "prior user reports contain aggregate totals; metric semantics and IDE availability need verification"
+      },
+      {
+        "name": "PostModelRequest hook",
+        "state": "official docs describe attempt status, nullable token_usage and agent_id/agent_type when available; installed IDE compatibility unverified; candidate for minimal local aggregation only after review"
+      },
+      {
+        "name": "PreModelRequest hook",
+        "state": "documented per attempt; possible correlation/timing complement, not required if post hook sufficient"
+      },
+      {
+        "name": "OpenTelemetry",
+        "state": "documented API/stream/tool events and counters; opt-in log/trace export; metrics default statsig follows analytics.enabled. No exporter activated by Harness."
+      },
+      {
+        "name": "Existing tools/summarize-codex-events.py",
+        "state": "reviewed source consumes explicit Codex exec --json stream, not a verified IDE session parser; no standalone CLI requirement"
+      }
+    ],
+    "policy": "Prefer direct UI/native numeric evidence, then explicitly selected synthetic session metadata, then minimal opt-in hook only for a demonstrated measurement gap. Never ingest full history, auth, prompts, tool output, response text or secrets; no remote collector, config changes, hooks or additional services in discovery. Numeric counters must be attributed to their actual scope; cached/reasoning subsets not added again, cumulative totals not summed, unavailable values null, not billing.",
+    "next": "C10.4d.3 design and offline fixture prototype, no global hooks or installation until reviewed and tested. Native hook trust required; global user hooks may run even in untrusted projects, so explicit scope/opt-in and local deny/exclude controls required.",
+    "localValidation": {
+      "date": "2026-12-10",
+      "source": "User-supplied C10.4d.2 report, not independently inspected",
+      "coreVersion": "0.12.0",
+      "method": "Bounded read-only inspection of manifest, CLI version, configuration key presence, hook file presence and local log database schema only; no rows/history read",
+      "goal": "get_goal returned null according to report; no active goal",
+      "hooks": "No hooks section or checked user/system/project hook files; managed requirements not inspected",
+      "otel": "No otel or analytics sections observed; effective analytics/export policies not verified",
+      "appServer": "Documented client protocol, not exposed directly to inspected agent",
+      "tokens": "No numeric usage values acquired; per-request token_usage schema/coverage unverified in installed IDE",
+      "modelAndEffort": "Effective model/effort not verified",
+      "compaction": "Not measured",
+      "limitations": "No IDE UI observation, no hook execution, no telemetry activation, no new tests; managed policy and actual event availability unverified."
+    },
+    "globalDesign": {
+      "scope": "One optional user-global addon for official VS Code Codex extension; not per-project and not required by CORE",
+      "root": "CODEX_HOME/nexo-harness/addons/observability",
+      "proposedFiles": [
+        "collector.py",
+        "metrics.sqlite3",
+        "settings.json",
+        "installed.json"
+      ],
+      "configuration": "User hook layer CODEX_HOME/hooks.json only after explicit authorization, preflight and native trust review; preserve existing definitions and managed requirements, no project hooks or modifications to model/Auto Approve. If another hook source conflicts or native review unavailable, stop; no bypass.",
+      "initialEvents": [
+        "PostModelRequest"
+      ],
+      "laterEvents": [
+        "PostCompact",
+        "SubagentStart",
+        "SubagentStop",
+        "SessionStart",
+        "SessionEnd",
+        "PostToolUse"
+      ],
+      "dataPolicy": "Allowlisted numeric counters and bounded status/model identifiers only, pseudonymized session/turn/agent/project identifiers with local salt; use normalized cwd as workspace grouping only if provided, do not infer exact repository or specialist from cwd/agent_type. Never persist prompts, responses, error text, arguments, output, transcript path or raw event. No historical ingestion. Explicit opt-in, local-only, exclusion control for sensitive workspaces, no network or remote service.",
+      "storagePolicy": "One SQLite database per CODEX_HOME, short transactions, bounded busy timeout, concurrency tests, nullable fields, no persistent daemon, proposed default retention 30 days plus size cap (parameters subject to review); separate addon ownership and reversible disable, no auto-delete foreign files.",
+      "measurementPolicy": "Record scope and schema; unknown token fields omitted/null, reject invalid values, cached/reasoning treated as subsets only when documented. Do not invent attempt ID, pair requests by model+turn, infer billing, or sum cumulative totals. Duplicate protection only when stable event identifier exists; identical usage can be legitimate. Latency measured for collector, not model request unless source provides duration.",
+      "acceptance": "Offline fixtures first: schema, unknown fields, privacy, concurrency, locked DB, error handling, bounded overhead, retention, install/disable and preservation of foreign config; verify native hook trust and actual payload in isolated synthetic local session before global enable. Global usage cross two distinct synthetic workspaces, no real repositories; no dependency on standalone Codex CLI. Fail-open for telemetry failures without changing model context; verify actual behavior."
+    },
+    "prototype": {
+      "path": "tools/observability-collector.py",
+      "version": "0.1.0",
+      "tests": "tests/test_observability_collector.py",
+      "status": "bounded-lock-retry-fixtures-pass-windows-linux-native-hook-pending",
+      "limitations": "Token field names are candidate mapping, actual IDE schema not verified; report only aggregates, no automatic prompt/profile changes. Scope defaults disabled; explicit registered roots only. Retention on successful insert; max_page_count caps main DB not temporary journal. Windows ACL and hook trust/install/disable integration remain pending.",
+      "ci": {
+        "run": 48644949118,
+        "windowsJob": 149504368945,
+        "linuxJob": 149504368302,
+        "testsPerPlatform": 7,
+        "result": "success"
+      },
+      "repeatCi": {
+        "run": 48644197488,
+        "windowsJob": 149501657341,
+        "result": "failure",
+        "cause": "BEGIN IMMEDIATE SQLITE_BUSY under concurrent fixture; bounded pre-mutation retry and explicit best-effort drop accounting in test, no replay after uncertain commit."
+      },
+      "latestCi": {
+        "run": 48652624586,
+        "windowsJob": 149531810360,
+        "linuxJob": 149531811081,
+        "result": "success"
+      }
+    }
+  },
+  "contextToolCandidateReview": {
+    "date": "2026-12-10",
+    "status": "selected-wave-implementation-started",
+    "criteria": [
+      "Global user install or shared remote service; official VS Code Codex compatibility must be measured",
+      "Unique capability beyond existing native tools, Playwright, CBM and metrics collector",
+      "Local-first where private data involved; no secrets or private code sent to public services",
+      "Bounded output, dependency/resource cost and reproducibility; no automatic hooks, trust edits or updates"
+    ],
+    "candidates": [
+      {
+        "id": "task-observer",
+        "kind": "skill",
+        "priority": "very-high-adapt",
+        "source": "https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0",
+        "version": "3.14.0",
+        "commit": "407f62489d7553c67e7579c4f16ecd20f05371c2",
+        "license": "CC-BY-4.0",
+        "role": "Qualitative learning from evidence and corrections, staged skill proposals",
+        "limit": "600-line core plus long references and Bash scripts; per-third-todo disk checkpoint and session-start scans; release notes disclose six untested and three partial changes; no verified native Codex execution",
+        "decision": "Adapt selected methodology in NexoHarness with attribution, not wholesale install; global private observation store, coordinator-only writes, concise evidence, bounded review and staged changes, no raw history/backfill or automatic CORE updates"
+      },
+      {
+        "id": "context7",
+        "kind": "remote-mcp-or-cli",
+        "priority": "high",
+        "source": "https://github.com/upstash/context7",
+        "role": "Version-specific public library docs",
+        "limit": "Remote queries and usage limits; verify library/version, avoid private code",
+        "decision": "First new remote docs candidate, compare to native search; two core tools only"
+      },
+      {
+        "id": "context-mode",
+        "kind": "local-mcp-plugin",
+        "priority": "high-conditional",
+        "source": "https://github.com/mksglu/context-mode",
+        "role": "Bound tool output with explicit execution/search and local FTS5",
+        "limit": "Codex adapter limitations on output replacement; upstream setup modifies hooks/trust/skills; tool output persistence sensitive; claimed byte savings not measured here",
+        "decision": "Evaluate explicit MCP retrieval without auto hooks/routing/auto-trust; no install yet"
+      },
+      {
+        "id": "qmd",
+        "kind": "local-cli-or-mcp",
+        "priority": "high-conditional",
+        "source": "https://github.com/tobi/qmd",
+        "role": "Local Markdown knowledge retrieval BM25/vector/reranking",
+        "limit": "Node/native/model resources and Windows compatibility need check; overlaps CBM doc retrieval",
+        "decision": "Prefer lexical baseline, scope curated global documentation only if retrieval gap"
+      },
+      {
+        "id": "serena",
+        "kind": "local-mcp",
+        "priority": "conditional",
+        "source": "https://github.com/oraios/serena",
+        "role": "Language-server symbol/reference/type-aware navigation and edits",
+        "limit": "Language server dependencies, writes, startup/resource cost; overlaps CBM",
+        "decision": "Evaluate only read-only semantic gap CBM cannot resolve; no editing tools initially"
+      },
+      {
+        "id": "openai-developer-docs",
+        "kind": "remote-mcp",
+        "priority": "high",
+        "source": "https://developers.openai.com/learn/docs-mcp",
+        "role": "Official OpenAI/Codex docs",
+        "limit": "Public query only; existing catalog entry",
+        "decision": "Evaluate alongside Context7 using official service, not duplicate plugin"
+      },
+      {
+        "id": "microsoft-learn",
+        "kind": "remote-mcp-or-cli",
+        "priority": "high",
+        "source": "https://learn.microsoft.com/en-us/training/support/mcp-developer-reference",
+        "role": "Microsoft official docs, code samples",
+        "limit": "Remote only public queries, overlap with web",
+        "decision": "Optional documentation routing for Windows/.NET"
+      },
+      {
+        "id": "mcp-inspector",
+        "kind": "dev-cli",
+        "priority": "high-for-quality",
+        "source": "https://github.com/modelcontextprotocol/inspector",
+        "role": "Protocol debugging and test",
+        "limit": "Dev/test only, local endpoint controls and pinned version",
+        "decision": "Forja/Veritas use on demand, not agent-global runtime server"
+      },
+      {
+        "id": "mcp-conformance",
+        "kind": "dev-cli",
+        "priority": "conditional",
+        "source": "https://github.com/modelcontextprotocol/conformance",
+        "role": "Protocol conformance fixtures",
+        "limit": "Not application/security acceptance",
+        "decision": "Use only when own MCP/protocol validation needs it"
+      },
+      {
+        "id": "chrome-devtools",
+        "kind": "local-mcp-or-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "role": "CDP performance/debug",
+        "limit": "Telemetry opt-outs and browser access scope, overlap with Playwright",
+        "decision": "Performance gap only; no routine parallel browser server"
+      },
+      {
+        "id": "observer-proxy",
+        "kind": "local-proxy",
+        "priority": "conditional",
+        "source": "https://github.com/valtors/observer",
+        "role": "MCP call traces and timing",
+        "limit": "Stores raw inputs/outputs, replay tool may repeat side effects; token estimate not model usage; proxy adds a hop",
+        "decision": "Do not adopt by default, use sanitized own collector"
+      },
+      {
+        "id": "deepwiki",
+        "kind": "remote-mcp",
+        "priority": "medium",
+        "source": "https://docs.devin.ai/work-with-devin/deepwiki-mcp",
+        "role": "Public repo wiki/questions",
+        "limit": "Generated docs may lag; validate code/commit; public only",
+        "decision": "Conditional research tool"
+      },
+      {
+        "id": "grep-app",
+        "kind": "remote-mcp",
+        "priority": "medium",
+        "source": "https://vercel.com/blog/grep-a-million-github-repositories-via-mcp",
+        "role": "Public source pattern search",
+        "limit": "Remote, snippet licenses and provenance; overlaps GitHub/Exa",
+        "decision": "Conditional when exact public examples missing"
+      },
+      {
+        "id": "exa",
+        "kind": "host-managed",
+        "priority": "retain",
+        "source": "https://github.com/exa-labs/exa-mcp-server",
+        "role": "External web and code research",
+        "limit": "Already present in inventory; exact local tool availability must be checked",
+        "decision": "No second registration; use selectively"
+      },
+      {
+        "id": "ccusage",
+        "kind": "dev-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ccusage/ccusage",
+        "role": "Local usage reports from Codex logs",
+        "limit": "Reads session logs, coverage of installed VS Code unverified; estimated cost not billing",
+        "decision": "Do not scan history by default; compare only explicit synthetic fixture if needed"
+      },
+      {
+        "id": "ast-grep",
+        "kind": "local-cli",
+        "priority": "conditional",
+        "source": "https://github.com/ast-grep/ast-grep",
+        "role": "AST pattern search",
+        "limit": "Existing baseline sufficient for prior fixture",
+        "decision": "Defer to representative pattern gap"
+      },
+      {
+        "id": "headroom",
+        "kind": "local-cli-or-mcp",
+        "priority": "high-conditional",
+        "source": "https://github.com/headroomlabs-ai/headroom/tree/v0.46.0",
+        "version": "0.46.0",
+        "role": "Explicit compression and retrieval of long structured tool outputs",
+        "limit": "Compression may omit facts until original is retrieved; local cache privacy, resource requirements and Codex compatibility unverified. Do not route model traffic or credentials through proxy.",
+        "decision": "Compare against native bounded output and Context Mode on identical synthetic fixtures before selecting a single optional tool; no install."
+      }
+    ],
+    "next": "Local CBM acceptance already instructed; C12 shortlist docs providers and Task Observer methodology; C11.3 native collector payload and privacy; no new installs without targeted acceptance.",
+    "installationWave": {
+      "selected": [
+        "codebase-memory",
+        "context7",
+        "openai-developer-docs",
+        "microsoft-learn",
+        "learning-ledger",
+        "observability"
+      ],
+      "remoteProposal": "config/optional-docs-mcp.toml",
+      "learning": {
+        "version": "0.1.0",
+        "path": "tools/learning-ledger.py",
+        "status": "offline-ci-pass-local-acceptance-pending",
+        "attribution": "Inspired by Task Observer, Eoghan Henn and contributors, CC BY 4.0, https://github.com/rebelytics/one-skill-to-rule-them-all/tree/v3.14.0; independent Python implementation, no upstream scripts copied",
+        "limit": "Explicit curated notes only, no hooks/transcripts, transitions and exact duplicate detection, no automatic edit or approval attestation; privacy screening heuristic only",
+        "ci": {
+          "run": 48656264256,
+          "windowsJob": 149544781090,
+          "linuxJob": 149544780453,
+          "result": "success"
+        }
+      },
+      "contextMode": {
+        "version": "2.2.12",
+        "source": "https://github.com/mksglu/context-mode/tree/v2.2.12",
+        "status": "reviewed-not-installed",
+        "decision": "Host code execution, raw result storage and setup changes to hooks/trust require separate controlled acquisition; no automatic setup, no Gateway"
+      },
+      "otherPins": {
+        "qmd": "2.9.0",
+        "serena": "2.1.0",
+        "inspector": "2.18.0"
+      },
+      "remoteSources": [
+        "https://context7.com/docs/clients/codex",
+        "https://context7.com/docs/installation",
+        "https://developers.openai.com/learn/docs-mcp",
+        "https://learn.microsoft.com/training/support/mcp"
+      ],
+      "decision": "Register public remote endpoints globally without local package or duplicate registration; use actual discovery and public smoke; no private queries. User requested expedited grouped install/adaptation. Native hook review remains mandatory. QMD/Serena/Inspector only on distinct gap.",
+      "coreCi": {
+        "run": 48656264078,
+        "result": "success"
+      }
+    }
+  }
 }

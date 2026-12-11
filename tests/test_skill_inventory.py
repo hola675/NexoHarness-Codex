@@ -33,7 +33,7 @@ class MigratedSkillContractTests(unittest.TestCase):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
         skills = [row for row in catalog["components"] if row["kind"] == "skill"
                   and row.get("evidence", {}).get("linguisticMigration") == "candidate"]
-        self.assertGreaterEqual(len(skills), 12)
+        self.assertEqual(len(skills), 49)
         for row in skills:
             with self.subTest(skill=row["id"]):
                 source = ROOT / row["destination"]
@@ -42,7 +42,9 @@ class MigratedSkillContractTests(unittest.TestCase):
                 self.assertIn("name: " + row["id"], header)
                 self.assertRegex(header, r"(?m)^description: .+")
                 if row["source"]["type"] == "first-party":
-                    self.assertIn("Version " + row["source"]["version"], body)
+                    self.assertIn("Version " + row["source"]["version"] + " |", body)
+                elif row.get("adaptationVersion"):
+                    self.assertIn("Adaptation version " + row["adaptationVersion"] + " |", body)
                 for relative in row.get("supportFiles", []):
                     target = ROOT / relative
                     self.assertTrue(target.is_file())
@@ -152,6 +154,68 @@ class NativeDoctorTests(unittest.TestCase):
             self.assertEqual(before, {p.relative_to(home).as_posix(): p.read_bytes()
                                       for p in home.rglob("*") if p.is_file()})
 
+    def test_managed_install_integrity_is_bounded_and_redacts_pending_journal(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp).resolve()
+            codex = home / ".codex"
+            skill = home / ".agents/skills/design-system/SKILL.md"
+            profile = codex / "agents/team-lumen.toml"
+            config = codex / "config.toml"
+            for file, content in ((skill, b"synthetic skill\n"),
+                                  (profile, b"synthetic profile\n"),
+                                  (config, b"protected config marker\n")):
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(content)
+            files = {
+                "home/.agents/skills/design-system/SKILL.md": skill.read_bytes(),
+                "codex/agents/team-lumen.toml": profile.read_bytes(),
+                "codex/config.toml": config.read_bytes(),
+            }
+            manifest = codex / "nexo-harness/installed.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps({
+                "schema": 1,
+                "version": "0.12.0",
+                "files": {key: hashlib.sha256(data).hexdigest()
+                          for key, data in files.items()},
+            }), encoding="utf-8")
+            env = dict(os.environ, HOME=str(home), USERPROFILE=str(home),
+                       CODEX_HOME=str(codex))
+
+            def inspect():
+                return subprocess.run(
+                    ["node", str(ROOT / "tools/doctor.mjs"), "--static", "--json",
+                     "--global-discovery"], cwd=ROOT, env=env, capture_output=True,
+                    encoding="utf-8", timeout=40)
+
+            clean = inspect()
+            self.assertEqual(clean.returncode, 0, clean.stderr + clean.stdout)
+            integrity = json.loads(clean.stdout)["globalDiscovery"]["managedInstall"]
+            self.assertEqual(integrity["status"], "CLEAN")
+            self.assertEqual(integrity["trackedFiles"], 3)
+            self.assertEqual(integrity["verifiedFiles"], 2)
+            self.assertEqual(integrity["skippedProtectedFiles"], 1)
+            self.assertNotIn("protected config marker", clean.stdout + clean.stderr)
+
+            skill.write_bytes(b"changed synthetic skill\n")
+            drift = inspect()
+            self.assertEqual(drift.returncode, 0, drift.stderr + drift.stdout)
+            integrity = json.loads(drift.stdout)["globalDiscovery"]["managedInstall"]
+            self.assertEqual(integrity["status"], "DRIFT")
+            self.assertEqual(integrity["driftedFiles"], [
+                "home/.agents/skills/design-system/SKILL.md"])
+
+            journal_marker = "SYNTHETIC_PRIVATE_JOURNAL_MARKER"
+            (manifest.parent / "operation.lock").write_text(journal_marker, encoding="utf-8")
+            interrupted = inspect()
+            self.assertEqual(interrupted.returncode, 0,
+                             interrupted.stderr + interrupted.stdout)
+            integrity = json.loads(interrupted.stdout)["globalDiscovery"]["managedInstall"]
+            self.assertEqual(integrity["status"], "INTERRUPTED")
+            self.assertTrue(integrity["pendingJournal"])
+            self.assertNotIn(journal_marker, interrupted.stdout + interrupted.stderr)
+
 class NativeEventSummaryTests(unittest.TestCase):
     def invoke(self, events):
         import sys
@@ -235,7 +299,20 @@ class AgentProfileContractTests(unittest.TestCase):
                 self.assertTrue(profile["description"].strip())
                 self.assertTrue(profile["developer_instructions"].strip())
                 self.assertEqual(row["evidence"]["linguisticMigration"], "candidate")
-                self.assertEqual(row["source"]["version"], "0.2.0")
+                self.assertRegex(row["source"]["version"], r"^\d+\.\d+\.\d+$")
+                self.assertIn("# Version " + row["source"]["version"] + " |",
+                              (ROOT / row["destination"]).read_text(encoding="utf-8").splitlines()[0])
+                instructions = profile["developer_instructions"]
+                self.assertIn("Mission:", instructions)
+                self.assertIn("Procedure:", instructions)
+                self.assertIn("Acceptance:", instructions)
+                self.assertIn("Skill routes (select only matching gaps):", instructions)
+                known_skills = {c["id"] for c in catalog["components"] if c["kind"] == "skill"}
+                routes = re.findall(r"(?m)^- ([a-z][a-z0-9-]+): .+$", instructions)
+                self.assertGreaterEqual(len(routes), 2)
+                self.assertEqual(len(routes), len(set(routes)))
+                self.assertTrue(set(routes) <= known_skills, (row["id"], routes))
+                self.assertIn("independently spawn subagents", instructions)
                 self.assertFalse(row["networkAccess"])
                 if row["id"].startswith("team-"):
                     self.assertIn("within effective session permissions", profile["developer_instructions"])

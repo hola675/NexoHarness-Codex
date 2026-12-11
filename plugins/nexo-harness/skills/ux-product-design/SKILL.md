@@ -3,7 +3,7 @@ name: ux-product-design
 description: "Design task flows, navigation and forms when task completion changes; not isolated styling."
 ---
 
-<!-- Version 0.3.0 | 2026-12-09 -->
+<!-- Version 0.4.0 | 2026-12-09 -->
 
 # Product interaction
 
@@ -13,6 +13,14 @@ description: "Design task flows, navigation and forms when task completion chang
 - Validate scenarios with a prototype or actual render when available.
 - Crystal World: use depth and clarity to guide the task, not decoration that hides hierarchy.
 - Hand off flow, states and acceptance to Lumen.
+
+## Flow construction
+
+1. Use existing task, actor, device, permissions and actual service contract. Identify primary action, required data, entry/return path and success evidence. If contract is missing, mark assumption or coordinate owner; do not invent backend outcomes.
+2. Map each material state as event, precondition, authority, next state, visible message, allowed action and recovery. Separate form validation, local persistence, transport receipt and authoritative outcome. For uncertainty preserve every operation identity, block only its unsafe repeat and keep independent actions available.
+3. Build the smallest task flow with meaningful labels, defaults, correction and confirmation proportionate to consequence. Inspect real implementation/prototype using available tools. Walk through success, invalid input, denied permission, timeout, reload and return; include keyboard and narrow viewport where applicable.
+
+Acceptance: each critical action has a truthful result and recovery path; no fake completion, dead end, unapproved policy or loss of pending intents. Hand off transitions and actual evidence to the implementation owner; unresolved states stay explicit.
 
 Respect AGENTS.md, scope and effective permissions. Use necessary tools only; select other skills only for distinct gaps. Report evidence and limits; never fabricate execution.
 

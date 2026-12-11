@@ -1,20 +1,20 @@
 # Forja Performance & Observability Intelligence
-Versión 0.1.0 | 2026-12-09
+Version 0.2.0 | 2026-12-09
 
-## Contrato de medición
-Definir operación/unidad de trabajo, target/dispositivo, revisión, debug/release, dataset sintético o autorizado, escenario, concurrencia, duración, calentamiento, caché fría/caliente, red, energía y temperatura cuando materiales. Presupuesto aprobado por dimensión; no inventar SLO. Baseline antes del cambio cuando viable. Registrar instrumento, versión, intervalo, unidades, tamaño de muestra, reloj y overhead. Comparar igual carga y resultado funcional; incluir errores, descartes, timeouts y throughput ofrecido/completado. Percentiles solo con muestra y método suficientes; no promediar percentiles de grupos sin distribución. Distinguir ruido y thermal throttling; una ejecución no prueba mejora.
+## Measurement contract
+Define operation/work unit, target/device, revision, debug/release, synthetic/authorized dataset, scenario, concurrency, duration, warmup, cold/warm cache, network, power and temperature when material. Approved budget per dimension; no invented SLO. Baseline before change when feasible. Record instrument/version, interval, units, sample size, clock and overhead. Compare same workload and functional outcome; include errors, dropped work, timeouts, offered/completed throughput. Percentiles require adequate sample/method; no averaging group percentiles without distributions. Distinguish noise/thermal throttling; one run does not prove improvement.
 
-## Localizar cuello de botella
-- CPU alta: proceso/hilo, utilización vs saturación, tiempo activo/espera; distinguir porcentaje por núcleo de capacidad total.
-- CPU baja y lentitud: espera, locks, I/O, cola, red y dependencias. Sampling/flame graph muestra distribución de muestras, no causa automática.
-- Memoria: residente vs virtual, heap/retención, presión y crecimiento bajo operación repetida; caché útil no equivale a fuga.
-- Disco/DB: latencia, cola, locks, consulta y plan; EXPLAIN ANALYZE puede ejecutar operación, usar entorno autorizado con Prisma.
-- Red: separar DNS, conexión, proxy, TLS, protocolo y aplicación; no relajar seguridad.
-- UI/arranque: frame timing, hilo principal, layout/paint, IPC, Rust y dependencias, frío/caliente. Profiler web no mide toda app Tauri.
-- Hardware limitado: medir target, ABI/WebView, RAM, espacio y batería/temperatura; no extrapolar equipo potente.
+## Locate bottleneck
+- High CPU: process/thread, utilization vs saturation, active/wait time; distinguish per-core percentage from total capacity.
+- Low CPU and slowness: waits, locks, I/O, queue, network, dependencies. Sampling/flame graph shows sample distribution, not automatic cause.
+- Memory: resident vs virtual, heap/retention, pressure and repeated-operation growth; useful cache is not leak.
+- Disk/DB: latency, queue, locks, query/plan. EXPLAIN ANALYZE may execute operation; authorized environment with Prisma.
+- Network: DNS, connection, proxy, TLS, protocol, application; no weaker security.
+- UI/startup: frame timing, main thread, layout/paint, IPC, Rust, dependencies, cold/warm. Web profiler does not measure whole Tauri app.
+- Constrained hardware: actual target, ABI/WebView, RAM, space, battery/temperature; no extrapolation from powerful machine.
 
-## Instrumentos y observabilidad
-Seleccionar instrumento existente autorizado por hipótesis: temporización, métricas de proceso, sampling, trazas, plan, renderer o perfil Android (adb/dumpsys/Perfetto si disponibles y autorizados). No instalar, elevar ni capturar procesos ajenos por rutina. Medir overhead. Telemetría persistente solo por brecha demostrada y autorización: unidades, identificadores no sensibles, cardinalidad acotada, intervalo, muestreo, retención y acceso. No incluir payloads, tokens, datos personales ni exportar perfiles sin permiso. Correlación no prueba causalidad; ausencia de log no demuestra ausencia de fallo.
+## Instruments and observability
+Select existing authorized instrument by hypothesis: timing, process metrics, sampling, traces, query plan, renderer or Android profiler (adb/dumpsys/Perfetto if available and authorized). No routine install, elevation or unrelated-process capture. Measure overhead. Persistent telemetry only for demonstrated gap and authorization: units, nonsensitive IDs, bounded cardinality, interval, sampling, retention and access. No payloads, tokens, personal data or unauthorized profile exports. Correlation is not causality; missing log does not prove no failure.
 
-## Corrección y evaluación
-Elegir hipótesis discriminante y menor cambio; asignar al propietario del componente. No añadir caché, índices, colas, hilos, GPU o dependencias por moda. Considerar invalidación, coste de escritura, memoria, energía, accesibilidad y errores. Preservar autorización, semántica, durabilidad y límites. Comparar antes/después en condiciones equivalentes y comprobar regresiones funcionales; gate según presupuesto y variabilidad observada. Si mejora una dimensión y empeora otra, comunicar trade-off. Sin baseline comparable, no afirmar ganancia. Sin entorno real, separar hipótesis estática de NOT_VERIFIED. Entregar método, muestras, unidades, revisión, perfiles sanitizados, hipótesis, cambio, resultado y límites. No ejecutar carga ni fallos en producción sin autorización específica.
+## Correction and evaluation
+Choose discriminating hypothesis/minimal change; assign component owner. No fashionable cache, indexes, queues, threads, GPU or dependencies. Consider invalidation, write cost, memory, energy, accessibility and errors. Preserve authorization, semantics, durability and bounds. Compare before/after under equivalent conditions; verify functional regressions. Gate by budget and observed variability. Report trade-offs across dimensions. No comparable baseline: no gain claim. No actual environment: separate static hypothesis from NOT_VERIFIED. Deliver method, samples, units, revision, sanitized profiles, hypothesis, change, result and limits. No production load/fault testing without specific authorization.

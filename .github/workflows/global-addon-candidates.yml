@@ -1,0 +1,56 @@
+name: Global addon candidate checks
+on:
+  push:
+    branches: ['research/c09-language-benchmark']
+    paths:
+      - 'tools/observability-collector.py'
+      - 'tests/test_observability_collector.py'
+      - 'tools/codebase-memory-addon.py'
+      - 'tests/test_codebase_memory_mcp.py'
+      - '.github/workflows/global-addon-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collector:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -B tests/test_observability_collector.py -v
+  codebase-memory:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Acquire pinned Windows artifact in user profile
+        shell: pwsh
+        run: |
+          $addon = Join-Path $env:USERPROFILE ('nexo-cbm-ci-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          $fixture = Join-Path $env:RUNNER_TEMP ('cbm-fixture-' + $env:GITHUB_RUN_ID)
+          New-Item -ItemType Directory -Path $fixture -ErrorAction Stop | Out-Null
+          "CBM_CI_ROOT=$addon" >> $env:GITHUB_ENV
+          "CBM_CI_FIXTURE=$fixture" >> $env:GITHUB_ENV
+          python -B tools/codebase-memory-addon.py --root $addon acquire
+      - name: Verify archive and executable
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT status
+      - name: Configure isolated candidate
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT --synthetic-ci-diagnostic configure --scope $env:CBM_CI_FIXTURE
+      - name: Verify disabled global MCP proposal
+        shell: pwsh
+        run: python -B tools/codebase-memory-addon.py --root $env:CBM_CI_ROOT fragment --scope $env:CBM_CI_FIXTURE
+      - name: Real isolated MCP graph smoke
+        shell: pwsh
+        run: python -B tests/test_codebase_memory_mcp.py --root $env:CBM_CI_ROOT --scope $env:CBM_CI_FIXTURE
