@@ -381,6 +381,34 @@ def apply_journal(journal, home, codex, manifest, lock, rollback=False):
         raise ValueError("final manifest verification failed")
     lock.unlink()
 
+def verify_package_if_present():
+    """Check extracted distribution bytes against its manifest; not publisher authentication."""
+    path = checked(ROOT / "PACKAGE.json")
+    if not path.exists():
+        return False  # verified Git checkout remains a supported source
+    if not path.is_file() or path.stat().st_size > 1024 * 1024:
+        raise ValueError("invalid package manifest")
+    record = json.loads(regular(path))
+    hashes = record["sha256"]
+    if (record["schema"] != 1 or record["runtimeCertified"] is not False
+            or not re.fullmatch(r"[0-9a-f]{40}", record["sourceCommit"])
+            or not isinstance(hashes, dict) or not 1 <= len(hashes) <= 1000
+            or record["counts"] != {"skill": 49, "agent": 13}):
+        raise ValueError("unsupported package manifest")
+    required = set(RUNTIME_FILES) | {"tools/install-codex-global.py", "templates/vscode/AGENTS.md",
+                ".codex/config.toml", "catalog/components.json", "NexoHarness.cmd"}
+    if not required <= hashes.keys():
+        raise ValueError("incomplete package manifest")
+    for relative, expected in hashes.items():
+        if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError("invalid package digest")
+        if digest(source(relative)) != expected:
+            raise ValueError("extracted package differs from manifest: " + relative)
+    if json.loads(source("plugins/nexo-harness/plugin.json"))["version"] != record["version"]:
+        raise ValueError("package version mismatch")
+    return True
+
+
 def run(action, confirm_quiescent=False):
     home, codex = roots()
     if ROOT == codex / "nexo-harness/runtime" and action != "status":
@@ -453,7 +481,9 @@ def run(action, confirm_quiescent=False):
         files = {}
         after_manifest = None
     else:
+        package_verified = verify_package_if_present()
         files, counts, preserved = plan(home, codex)
+        counts["packageManifestVerified"] = package_verified
         # User-owned instructions and configuration are preserved by plan().
         # Update our own unchanged AGENTS.md so policy improvements reach
         # managed installations. The preflight above rejects all drift.

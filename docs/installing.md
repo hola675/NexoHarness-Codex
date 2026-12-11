@@ -1,5 +1,26 @@
 # Instalación, distribución y operación
 
+## Distribución vigente V1 — 1.0.0-rc.1 (candidato)
+
+Usar el artefacto NexoHarness-Global-Windows de CI exitoso de MAIN de la revisión V1-D7. Extraer primero el ZIP exterior de Actions; comparar el SHA-256 de NexoHarness-Global-1.0.0-rc.1-Windows.zip con su archivo .sha256 y después extraer el ZIP interior a un directorio temporal privado ordinario. Alternativamente usar el checkout canónico D:/Proyectos/NexoHarness-Codex en MAIN limpio, sincronizado con esa revisión aprobada. No crear otro checkout. El paquete contiene 13 perfiles, 49 skills y 23 archivos runtime administrados; no incluye dependencias externas instaladas ni datos de usuario. Los hashes detectan modificaciones accidentales, no autentican un editor.
+
+Cerrar Codex CLI, VS Code y otros escritores. Conservar el paquete anterior y no borrar datos, hooks o carpetas históricas. Desde la fuente completa verificada:
+
+```powershell
+.\NexoHarness.cmd status
+# Si MANAGED:
+.\NexoHarness.cmd update-preview
+# Si NOT_MANAGED: usar preview en su lugar.
+# Revisar preservación de config y delta antes de seleccionar actualización/instalación en el menú.
+.\NexoHarness.cmd
+```
+
+Usar opción 3 para actualizar o 2 para instalar. Si DRIFT, INTERRUPTED o conflicto, detenerse y revisar; no sobrescribir. Si la única discrepancia es config.toml propiedad CORE legítimamente editado, revisar y autorizar release-config con el gestor MCP, siguiendo D2, antes de repetir preview. No liberar otros archivos ni adoptar configuraciones ajenas.
+
+Después de instalar: status debe mostrar MANAGED y versión 1.0.0-rc.1, hashes correctos; iniciar desde CODEX_HOME/nexo-harness/runtime/NexoHarness.cmd (por defecto USERPROFILE/.codex). Ejecutar Doctor Plus y abrir Control Center; no iniciar agentes residentes. La instalación de archivos no activa MCP/hooks, no migra bases ni instala otros proveedores. V1-E: preparar copia y ensayo Learning; autorizar migración real, registrar/activar MCP y hook solo tras revisión, comprobar señales nativas, ejecutar aceptación y comparación. Mantener modelo, esfuerzo, permisos y otros MCP. Conservar respaldo privado y código anterior hasta aceptar. Ver [piloto](vscode-pilot.md) y [roadmap](vscode-migration.md). No declarar runtime certificado ni publicar 1.0.0 estable antes de V1-E.
+
+Los apartados históricos siguientes describen versiones anteriores y no sustituyen esta entrada.
+
 ## Primera distribución instalable: núcleo global 0.11.0
 Descargar el artefacto NexoHarness-Global-Windows de una ejecución CI aprobada en GitHub Actions. El ZIP exterior de Actions contiene NexoHarness-Global-0.11.0-Windows.zip y su archivo .sha256; extraer ambos, verificar el ZIP interior con `Get-FileHash .\NexoHarness-Global-0.11.0-Windows.zip -Algorithm SHA256` y comparar con el checksum publicado. Extraer el ZIP interior en una carpeta local ordinaria fuera de los proyectos, por ejemplo D:\Herramientas\NexoHarness. PACKAGE.json identifica el commit fuente y SHA-256 por archivo. El checksum verifica integridad, no firma de editor.
 
