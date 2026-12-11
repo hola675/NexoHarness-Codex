@@ -2675,10 +2675,10 @@
     },
     "prototype": {
       "path": "tools/observability-collector.py",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "tests": "tests/test_observability_collector.py",
-      "status": "bounded-lock-retry-fixtures-pass-windows-linux-native-hook-pending",
-      "limitations": "Token field names are candidate mapping, actual IDE schema not verified; report only aggregates, no automatic prompt/profile changes. Scope defaults disabled; explicit registered roots only. Retention on successful insert; max_page_count caps main DB not temporary journal. Windows ACL and hook trust/install/disable integration remain pending.",
+      "status": "dashboard-source-candidate",
+      "limitations": "SQLite v1 and legacy settings supported; new single snapshot aggregates by UTC day and role with exact decimal sums and field coverage, no identifiers. Hook execution and installed runtime not verified. No automatic activation, billing or model calls.",
       "ci": {
         "run": 48644949118,
         "windowsJob": 149504368945,

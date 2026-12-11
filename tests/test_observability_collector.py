@@ -99,6 +99,36 @@ class CollectorTests(unittest.TestCase):
         self.assertGreater(results.count("RECORDED"),0)
         self.assertEqual(obs.report(self.root)["observed_attempts"],results.count("RECORDED"))
         print("Concurrency fixture recorded/dropped:",results.count("RECORDED"),results.count("DROPPED_BUSY"))
+    def test_dashboard_coverage_exact_sums_and_no_identities(self):
+        self.enable_fixture()
+        import time
+        now = int(time.time())
+        event = dict(self.event, token_usage={"input_tokens": 2**53-1, "output_tokens": 0})
+        obs.insert(self.root, event, now-100)
+        obs.insert(self.root, event, now-90)
+        obs.insert(self.root, dict(self.event, agent_type="unknown", token_usage=None, status="failed"), now-80)
+        r = obs.dashboard_report(self.root, 7, now)
+        self.assertEqual(r["totals"]["attempts"],3)
+        self.assertEqual(r["totals"]["usage"]["input_tokens"]["reported_sum"],str(2*(2**53-1)))
+        self.assertEqual(r["totals"]["usage"]["input_tokens"]["status"],"PARTIAL")
+        self.assertEqual(r["totals"]["usage"]["output_tokens"]["reported_sum"],"0")
+        self.assertIsNone(r["totals"]["usage"]["total_tokens"]["reported_sum"])
+        self.assertEqual(sum(x["attempts"] for x in r["by_role"]),3)
+        self.assertEqual(sum(x["attempts"] for x in r["by_day"]),3)
+        self.assertIn("active_threads",r["unavailable"])
+        self.assertNotIn("synthetic-session",json.dumps(r))
+        self.assertNotIn("workspace",json.dumps(r))
+
+    def test_dashboard_legacy_settings_disabled_and_empty(self):
+        self.cfg["version"]="0.1.0"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg),encoding="utf-8")
+        r=obs.dashboard_report(self.root)
+        self.assertEqual(r["status"],"NO_OBSERVED_EVENTS")
+        self.assertFalse(r["collector_enabled"])
+        self.assertIsNone(r["totals"]["usage"]["input_tokens"]["reported_sum"])
+        with self.assertRaises(ValueError):
+            obs.dashboard_report(self.root,True)
+
     def test_locked_database_bounded(self):
         self.enable_fixture()
         import time

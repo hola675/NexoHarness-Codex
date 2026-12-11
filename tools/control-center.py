@@ -3,6 +3,7 @@
 import argparse
 import ast
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -12,7 +13,7 @@ import stat
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 MAX_FILE = 4 * 1024 * 1024
 MAX_NODES = 500
 MAX_EDGES = 1500
@@ -20,7 +21,7 @@ ID = re.compile(r"[a-z][a-z0-9-]{0,79}\Z")
 OWN_TOOLS = {
     "nexo-context-output": ("tools/context-output.py", ("inspect_output", "json_view", "serve")),
     "nexo-learning": ("tools/learning-ledger.py", ("add", "retrieve", "mine", "propose", "proposals", "proposal_event", "migrate", "mcp_serve")),
-    "observability": ("tools/observability-collector.py", ("normalize", "insert", "report")),
+    "observability": ("tools/observability-collector.py", ("normalize", "insert", "report", "dashboard_report")),
     "control-center": ("tools/control-center.py", ("build_graph", "render_html")),
     "control-review": ("tools/control-review.py", ("prepare_review", "make_server")),
 }
@@ -228,6 +229,54 @@ def build_graph(source_root, ledger_root=None):
             "warnings": sorted(set(warnings)), "nodes": list(nodes.values()), "edges": list(edges.values())}
 
 
+def metrics_snapshot(root, days=7):
+    if root is None:
+        return {"status": "NOT_REQUESTED", "notice": "No metrics directory was authorized for this view."}
+    # Load only the shipped sibling implementation, not code selected by the source argument.
+    spec = importlib.util.spec_from_file_location("nexo_observability", Path(__file__).with_name("observability-collector.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        return module.dashboard_report(safe(root), days)
+    except (ValueError, OSError, sqlite3.Error, TypeError, KeyError, OverflowError):
+        return {"status": "UNAVAILABLE", "notice": "Metrics database or settings missing, busy, unsupported or unsafe; no writes performed."}
+
+
+def database_health(root, filename, schemas):
+    if root is None:
+        return {"status": "NOT_REQUESTED"}
+    db = None
+    try:
+        path = safe(Path(root) / filename)
+        if not path.is_file():
+            return {"status": "MISSING"}
+        st = path.stat()
+        if st.st_nlink != 1 or st.st_size > 64 * 1024 * 1024:
+            return {"status": "UNSAFE_OR_OVERSIZED"}
+        db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.2)
+        db.execute("PRAGMA query_only=ON")
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("BEGIN")
+        schema = db.execute("PRAGMA user_version").fetchone()[0]
+        if schema not in schemas:
+            return {"status": "UNSUPPORTED_SCHEMA", "schema": schema}
+        # Bound expensive integrity operations; do not expose raw database errors.
+        import time
+        deadline = time.monotonic() + 1.0
+        db.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+        quick = db.execute("PRAGMA quick_check(1)").fetchone()
+        foreign = db.execute("PRAGMA foreign_key_check").fetchone()
+        return {"status": "CHECKED" if quick == ("ok",) and foreign is None else "ISSUES",
+                "schema": schema, "quick_check": "PASS" if quick == ("ok",) else "FAIL",
+                "foreign_key_check": "PASS" if foreign is None else "FAIL",
+                "notice": "Bounded SQLite checks only; not full integrity or runtime certification."}
+    except (ValueError, OSError, sqlite3.Error):
+        return {"status": "UNAVAILABLE_OR_TIMEOUT"}
+    finally:
+        if db is not None:
+            db.close()
+
+
 def render_html(graph, template):
     # JSON is data, not executable JS. Escape all characters that could close the script element.
     payload = json.dumps(graph, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -240,11 +289,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--ledger", type=Path, help="explicit existing curated ledger (optional)")
+    parser.add_argument("--observability", type=Path, help="explicit existing metrics directory (optional)")
+    parser.add_argument("--days", type=int, choices=range(1,31), default=7)
+    parser.add_argument("--check-databases", action="store_true", help="explicit bounded read-only SQLite checks")
     parser.add_argument("--format", choices=("json", "html"), default="json")
     parser.add_argument("--output", type=Path, help="new file only; required for HTML")
     args = parser.parse_args()
     try:
         graph = build_graph(args.source, args.ledger)
+        graph["metrics"] = metrics_snapshot(args.observability, args.days)
+        graph["health"] = {"status": "NOT_REQUESTED"} if not args.check_databases else {
+            "status": "BOUNDED_READ_ONLY",
+            "learning": database_health(args.ledger, "learning.sqlite3", (4,)),
+            "observability": database_health(args.observability, "metrics.sqlite3", (1,))}
         if args.format == "html":
             if args.output is None:
                 raise ValueError("HTML requires a new output path")

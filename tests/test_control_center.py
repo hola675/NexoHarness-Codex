@@ -45,6 +45,24 @@ class ControlCenterTests(unittest.TestCase):
         payload = page.split('id="data">', 1)[1].split("</script>", 1)[0]
         self.assertEqual(json.loads(payload), malicious)
 
+    def test_metrics_unavailable_and_bounded_health(self):
+        self.assertEqual(m.metrics_snapshot(None)["status"],"NOT_REQUESTED")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            self.assertEqual(m.metrics_snapshot(root)["status"],"UNAVAILABLE")
+            self.assertEqual(m.database_health(root,"learning.sqlite3",(4,))["status"],"MISSING")
+            p=root/"learning.sqlite3"
+            db=sqlite3.connect(p)
+            try:
+                db.execute("PRAGMA user_version=4")
+                db.commit()
+            finally:
+                db.close()
+            before=p.read_bytes()
+            self.assertEqual(m.database_health(root,"learning.sqlite3",(4,))["status"],"CHECKED")
+            self.assertEqual(m.database_health(root,"learning.sqlite3",(3,))["status"],"UNSUPPORTED_SCHEMA")
+            self.assertEqual(p.read_bytes(),before)
+
     def test_cli_exclusive_output(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d).resolve() / "center.html"
