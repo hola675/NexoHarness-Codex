@@ -3,15 +3,29 @@
   "policy": {
     "credentialsStored": false,
     "unknownCapabilitiesBundled": false,
-    "environmentEvidenceScope": "Scoped session observations, not authentication, permissions, invocation or universal availability. Current snapshot: user-reported VS Code 2026-12-10; historical observations preserved separately."
+    "environmentEvidenceScope": "Scoped session observations, not authentication, permissions, invocation or universal availability. Current snapshot: user-reported VS Code 2026-12-10; historical observations preserved separately.",
+    "resolutionOrder": [
+      "codex-native",
+      "installed-local",
+      "existing-mcp",
+      "authorized-remote",
+      "new-acquisition"
+    ],
+    "resolutionRules": {
+      "codex-native": "Select a sufficient Codex-native tool first; do not add a parallel capability.",
+      "installed-local": "Otherwise use a verified local tool already present and within the authorized project scope.",
+      "existing-mcp": "Otherwise use an existing MCP only after confirming it is configured, discovered, and suitable.",
+      "authorized-remote": "Otherwise use a remote provider only when its account, data flow, scope, and cost are authorized and understood.",
+      "new-acquisition": "Acquire a pinned component only for a demonstrated gap after source, version, license, dependencies, cost, isolation, and tests are reviewed."
+    }
   },
   "providers": [
     {
       "id": "codebase-memory",
-      "namespace": "mcp__codebase_memory_mcp",
+      "namespace": "mcp__nexo_codebase_memory",
       "category": "mcp",
-      "availability": "official-release-source-reviewed",
-      "integrationOwner": "optional-local-tool",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
       "capabilities": [
         "repository code graph",
         "symbol search",
@@ -31,15 +45,55 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "Full Windows MCP smoke CI PASS (48652624586); local candidate preparation, legacy replacement and native IDE discovery pending.",
-        "Allowed root and cache privacy, actual network behavior and binary provenance/attestation review pending; historical namespace identity not established",
-        "No automated indexing or source artifacts; user requested global indexer, not global scan"
+        "Only the read-only list_projects call was invoked in this session; it returned the existing synthetic fixture scope.",
+        "Repository graph search, cache isolation on a real authorized project, root exclusions, refresh behavior, and close behavior remain unverified.",
+        "No real project was indexed and no broader root was authorized."
       ],
       "evaluationPriority": "candidate-global-repository-indexer",
       "userApproval": {
         "date": "2026-12-10",
         "scope": "User requested installation of Codebase Memory or better equivalent as repository indexing MCP; controlled staged acceptance."
-      }
+      },
+      "lifecycle": {
+        "registered": "observed",
+        "discovered": "observed",
+        "invoked": "observed",
+        "validated": "partial",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "repository code graph; symbol search; dependency tracing",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "repository source and metadata access; exact indexed scope is project-dependent"
+      ],
+      "scopeRestrictions": [
+        "userApproval.scope: User requested installation of Codebase Memory or better equivalent as repository indexing MCP; controlled staged acceptance."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Installed 0.13.0 binary matched its local installed-manifest SHA; read-only list_projects returned only the pre-existing synthetic fixture; no real repository was indexed."
+      },
+      "responsibleSpecialists": [
+        "atlas",
+        "nexo",
+        "lumen",
+        "prisma",
+        "bastion",
+        "veritas"
+      ]
     },
     {
       "id": "playwright",
@@ -67,6 +121,44 @@
         "MCP not observed in C10.1 VS Code inventory; historical observation only",
         "compare existing local browser, Playwright CLI and test runner before introducing persistent MCP",
         "version, dependency integrity, runtime and cost remain unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "not-observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "browser automation and inspection",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "browser interaction and network requests to user-selected pages"
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "unknown",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "unknown"
+      },
+      "lastEvidence": {
+        "status": "observed-in-prior-session",
+        "date": "unknown",
+        "scope": "unknown"
+      },
+      "responsibleSpecialists": [
+        "lumen",
+        "veritas",
+        "forja",
+        "bastion"
       ]
     },
     {
@@ -94,14 +186,49 @@
       "reviewStatus": "pending",
       "decisionBlockers": [
         "not observed in the 2026-12-10 VS Code inventory; historical observation only"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "not-observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "local artifact inspection; reverse engineering",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "artifact reads; some exposed tools can execute commands or alter analysis state"
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "unknown",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "unknown"
+      },
+      "lastEvidence": {
+        "status": "observed-in-prior-session",
+        "date": "unknown",
+        "scope": "unknown"
+      },
+      "responsibleSpecialists": [
+        "faro"
       ]
     },
     {
       "id": "openai-developer-docs",
-      "namespace": "openaiDeveloperDocs",
+      "namespace": "mcp__nexo_openai_docs",
       "category": "mcp",
-      "availability": "official-public-service-documented",
-      "integrationOwner": "optional-remote-provider",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
       "capabilities": [
         "read-only search and retrieval of OpenAI developer documentation"
       ],
@@ -122,8 +249,46 @@
       "distribution": "not-included",
       "reviewStatus": "pending",
       "decisionBlockers": [
-        "official docs describe anonymous read-only access but do not state a service pricing commitment",
-        "VS Code discovery and invocation not verified"
+        "Official documentation describes anonymous read-only access, but a service pricing commitment has not been recorded.",
+        "Documentation retrieval was observed; broader IDE/CLI runtime compatibility and effective account grants remain unverified."
+      ],
+      "lifecycle": {
+        "registered": "observed",
+        "discovered": "observed",
+        "invoked": "observed",
+        "validated": "partial",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "read-only search and retrieval of OpenAI developer documentation",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "send documentation search queries to the public OpenAI docs MCP endpoint"
+      ],
+      "scopeRestrictions": [
+        "dataSent: search queries limited to OpenAI developer documentation questions; never include project source or credentials"
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "OpenAI hook documentation retrieval by this session; API/runtime behavior beyond the document was not tested."
+      },
+      "responsibleSpecialists": [
+        "atlas",
+        "forja",
+        "faro",
+        "bastion"
       ]
     },
     {
@@ -157,6 +322,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Consultar o actualizar automatizaciones; update tiene efectos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -234,7 +434,43 @@
         "status": "metadata-reviewed-functional-not-run",
         "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
         "costObservation": "Unknown from exposed metadata."
-      }
+      },
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Lectura, búsqueda y edición/creación de diseños; algunas operaciones modifican contenido remoto.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-agora",
+        "team-lumen"
+      ]
     },
     {
       "id": "chatgpt-space",
@@ -306,6 +542,41 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Buscar, leer, editar y compartir Pages/Spaces; también permite borrar páginas o espacios.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-agora"
       ]
     },
     {
@@ -342,6 +613,41 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Descubrimiento de sesiones y ejecución de comandos sobre documentos conectados; execute puede escribir.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-agora"
       ]
     },
     {
@@ -380,6 +686,42 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Búsqueda y recuperación web; agent_run ejecuta una investigación remota.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-faro",
+        "team-atlas"
       ]
     },
     {
@@ -478,7 +820,44 @@
         "status": "metadata-reviewed-functional-not-run",
         "limitations": "Tool descriptions inspected; no connector invoked, no account, file, operation, quota or tariff verified.",
         "costObservation": "AI generation described as consuming plan credits; amount and entitlement unverified."
-      }
+      },
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Diseño, lectura y edición en Figma/FigJam, Code Connect y workflows Weave; muchas operaciones tienen efectos remotos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-lumen",
+        "team-atlas",
+        "team-veritas"
+      ]
     },
     {
       "id": "github",
@@ -624,7 +1003,44 @@
         ],
         "limitations": "Combined status return not detailed; branch endpoint containing slash failed, commit list fallback succeeded. No writes or installations; cost and full permissions unknown.",
         "independentCorroboration": "GitHub Actions run 68 completed successfully; all three jobs success, independently checked in ChatGPT maintenance session."
-      }
+      },
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "observed",
+        "validated": "partial",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Lectura y escritura de repositorios, issues, PR, revisiones y workflows; incluye merge, commits y cambios remotos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Read access to hola675/NexoHarness-Codex observed in user-reported VS Code C10.2b; effective account grants and write permissions unverified. External effects require mission authorization."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "forja",
+        "atlas",
+        "veritas"
+      ]
     },
     {
       "id": "gmail",
@@ -678,6 +1094,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Búsqueda, lectura, organización y envío de correo; send y delete producen efectos externos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -724,6 +1175,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Consultar y cambiar eventos y calendarios.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -758,6 +1244,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Buscar y leer contactos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -842,6 +1363,43 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Buscar y leer archivos/documentos, hojas y presentaciones; también crear, editar, compartir y borrar.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-agora",
+        "team-prisma",
+        "team-faro"
       ]
     },
     {
@@ -874,6 +1432,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Consulta de líneas de ayuda locales.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -916,6 +1509,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Crear, leer, validar y gestionar mascotas animadas; algunas acciones cambian o comparten contenido.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -956,6 +1584,42 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Descubrir conectores y administrar permisos/desinstalación; estos cambios tienen efectos.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-forja",
+        "team-bastion"
       ]
     },
     {
@@ -992,6 +1656,41 @@
       "potentialSpecialists": [],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Leer y cambiar controles parentales y contacto de confianza.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "coordinator"
       ]
     },
     {
@@ -1052,6 +1751,42 @@
       ],
       "decisionBlockers": [
         "exposure only; account, permissions, service availability, quotas and cost unverified"
+      ],
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Consultar, publicar y administrar sitios y despliegues; incluye dominio, credenciales y variables de entorno.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-forja",
+        "team-lumen"
       ]
     },
     {
@@ -1127,7 +1862,43 @@
         "status": "metadata-reviewed-functional-not-run",
         "costObservation": "Web automation described as metered against wallet; deep research billed per execution; exact tariff and account unknown.",
         "limitations": "Not a local browser; no invocation performed."
-      }
+      },
+      "lifecycle": {
+        "registered": "not-applicable",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "modality": "MCP",
+      "function": "Búsqueda y automatización web, datasets, monitorización y deep research; esta última figura descrita como lenta y facturada por ejecución.",
+      "dependencyStatus": "Dependency inventory is host-managed or not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Account grants and effective operation permissions unknown; observed names only. Explicit authorization for external effects."
+      ],
+      "scopeRestrictions": [
+        "Use only for the declared capability and user-authorized scope; provider registration does not technically enforce project boundaries."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Current Codex session; discovery or invocation only, not certification."
+      },
+      "responsibleSpecialists": [
+        "team-faro",
+        "team-veritas"
+      ]
     },
     {
       "id": "playwright-cli",
@@ -1280,7 +2051,189 @@
             "limitations": "No independent local filesystem/process inspection; not a token benchmark or production certification."
           }
         }
-      }
+      },
+      "lifecycle": {
+        "registered": "not-observed",
+        "discovered": "unknown",
+        "invoked": "not-observed",
+        "validated": "source-reviewed",
+        "certified": "not-certified"
+      },
+      "modality": "CLI",
+      "function": "Interactive local browser automation via named sessions and concise snapshots; Viewport, tabs, screenshots, interaction and network inspection; not a substitute for project regression suite or manual accessibility testing",
+      "dependencyStatus": "Pinned production dependency inventory exists; runtime compatibility and transitive risk remain limited to recorded evidence.",
+      "dependencies": [
+        "playwright@1.66.0-alpha-2026-11-18",
+        "playwright-core@1.66.0-alpha-2026-11-18"
+      ],
+      "effects": [
+        "Launch dedicated browser process and write isolated session/artifact files",
+        "Browser navigation may access network or perform application actions; limit to authorized target",
+        "Do not attach to personal profiles or use global cleanup"
+      ],
+      "scopeRestrictions": [
+        "userApproval.scope: User approved optional local installation, configuration and controlled use; CI and local acceptance recorded, no mandatory bundling."
+      ],
+      "fallback": "Prefer the next sufficient route in policy.resolutionOrder; for repository navigation use local search and direct source reads before acquiring another indexer.",
+      "selectionRule": "Select only when it is sufficient for the current task and higher-priority native or installed-local routes are insufficient.",
+      "updateProcedure": "Re-check the official origin, pinned version, license, dependencies, hashes, runtime compatibility and cost; validate in isolation, then preview and apply only the managed delta.",
+      "retirementProcedure": "Disable through the owning Codex/provider layer only with applicable authorization; preview removal of harness-owned files and preserve user data, credentials and foreign configuration.",
+      "runtimeCompatibility": {
+        "windows": "unknown",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "unknown"
+      },
+      "lastEvidence": {
+        "status": "official-release-source-reviewed",
+        "date": "2026-12-10",
+        "scope": "unknown"
+      },
+      "responsibleSpecialists": [
+        "lumen",
+        "veritas",
+        "forja",
+        "bastion"
+      ]
+    },
+    {
+      "id": "context7",
+      "namespace": "mcp__nexo_context7",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        [
+          "Version-specific public library documentation lookup"
+        ]
+      ],
+      "permissions": [
+        "Tool namespace is exposed in this session; exact query data flow and permission enforcement have not been inspected."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "https://github.com/upstash/context7",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "authentication": "unknown",
+      "dataSent": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "Namespace was exposed in this session but was not invoked.",
+        "Version, license, cost, authentication, actual data flow, local/remote execution and runtime contract remain unverified."
+      ],
+      "modality": "MCP",
+      "function": "Version-specific library documentation lookup",
+      "dependencyStatus": "Host-managed runtime dependencies were not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Tool may retrieve external documentation; exact effects were not tested."
+      ],
+      "scopeRestrictions": [
+        "Do not send private source, secrets, private paths or sensitive logs; use public documentation questions only."
+      ],
+      "fallback": "Use official documentation pages or an already available native documentation/search tool for the same narrow question.",
+      "selectionRule": "Resolve the library/platform and effective version first; consult only task-relevant documentation and verify its behavior in the target runtime.",
+      "updateProcedure": "Re-check the provider official source, pin a version if published, review terms, license, authentication, data flow and cost, then validate the host-managed integration.",
+      "retirementProcedure": "Disable only through the owning Codex configuration after applicable authorization; preserve user data and unrelated provider configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Registered and discovered by tool namespace only; no request invoked."
+      },
+      "lifecycle": {
+        "registered": "observed",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "responsibleSpecialists": [
+        "faro",
+        "atlas",
+        "nexo",
+        "lumen",
+        "forja"
+      ]
+    },
+    {
+      "id": "microsoft-learn",
+      "namespace": "mcp__nexo_microsoft_learn",
+      "category": "mcp",
+      "availability": "observed-in-current-session",
+      "integrationOwner": "host-managed",
+      "capabilities": [
+        [
+          "Microsoft Learn documentation and code-sample retrieval"
+        ]
+      ],
+      "permissions": [
+        "Tool namespace is exposed in this session; exact query data flow and permission enforcement have not been inspected."
+      ],
+      "networkAccess": "unknown",
+      "source": {
+        "repository": "https://learn.microsoft.com/en-us/training/support/mcp-developer-reference",
+        "version": "unknown",
+        "license": "unknown",
+        "pricing": "unknown"
+      },
+      "accountRequirement": "unknown",
+      "authentication": "unknown",
+      "dataSent": "unknown",
+      "distribution": "not-included",
+      "reviewStatus": "pending",
+      "decisionBlockers": [
+        "Namespace was exposed in this session but was not invoked.",
+        "Version, license, cost, authentication, actual data flow, local/remote execution and runtime contract remain unverified."
+      ],
+      "modality": "MCP",
+      "function": "Microsoft platform documentation and code-sample lookup",
+      "dependencyStatus": "Host-managed runtime dependencies were not inspected; an empty direct list is not proof of zero transitive dependencies.",
+      "dependencies": [],
+      "effects": [
+        "Tool may retrieve external documentation; exact effects were not tested."
+      ],
+      "scopeRestrictions": [
+        "Do not send private source, secrets, private paths or sensitive logs; use public documentation questions only."
+      ],
+      "fallback": "Use official documentation pages or an already available native documentation/search tool for the same narrow question.",
+      "selectionRule": "Resolve the library/platform and effective version first; consult only task-relevant documentation and verify its behavior in the target runtime.",
+      "updateProcedure": "Re-check the provider official source, pin a version if published, review terms, license, authentication, data flow and cost, then validate the host-managed integration.",
+      "retirementProcedure": "Disable only through the owning Codex configuration after applicable authorization; preserve user data and unrelated provider configuration.",
+      "runtimeCompatibility": {
+        "windows": "observed-in-current-session",
+        "linux": "unknown",
+        "macos": "unknown",
+        "codexSurface": "observed-in-current-session"
+      },
+      "lastEvidence": {
+        "status": "observed-in-current-session",
+        "date": "2026-12-10",
+        "scope": "Registered and discovered by tool namespace only; no request invoked."
+      },
+      "lifecycle": {
+        "registered": "observed",
+        "discovered": "observed",
+        "invoked": "not-observed",
+        "validated": "not-run",
+        "certified": "not-certified"
+      },
+      "responsibleSpecialists": [
+        "forja",
+        "nexo",
+        "bastion",
+        "faro"
+      ]
     }
   ],
   "observedInventory": {
@@ -1364,6 +2317,85 @@
           "sha256": "6c0d867f6eb6d3732dcc2697c6736dfc8b68a6961c74e54c5b7e7964fc7ee0dd",
           "limitations": "Uploaded copy inspected locally in ChatGPT; exact tool invocation/model, original file before upload, quota, cost and timing not independently verified. Image not committed."
         }
+      }
+    },
+    "currentSessionSnapshot": {
+      "date": "2026-12-10",
+      "surface": "Codex session on Windows; scoped to tool discovery and explicitly recorded read-only calls.",
+      "registeredMcpServers": [
+        {
+          "name": "nexo-codebase-memory",
+          "enabled": true,
+          "namespace": "mcp__nexo_codebase_memory"
+        },
+        {
+          "name": "nexo-context7",
+          "enabled": true,
+          "namespace": "mcp__nexo_context7"
+        },
+        {
+          "name": "nexo-microsoft-learn",
+          "enabled": true,
+          "namespace": "mcp__nexo_microsoft_learn"
+        },
+        {
+          "name": "nexo-openai-docs",
+          "enabled": true,
+          "namespace": "mcp__nexo_openai_docs"
+        }
+      ],
+      "invocations": [
+        {
+          "provider": "codebase-memory",
+          "tool": "list_projects",
+          "status": "returned",
+          "scope": "pre-existing synthetic fixture only",
+          "validated": "read-only response; no project index/search was run"
+        },
+        {
+          "provider": "openai-developer-docs",
+          "tool": "fetch_openai_doc",
+          "status": "returned",
+          "scope": "public Codex hooks documentation",
+          "validated": "documentation retrieved; runtime event behavior not exercised"
+        },
+        {
+          "provider": "github",
+          "tool": "fetch_commit_workflow_runs",
+          "status": "returned",
+          "scope": "public CI metadata for cited commits",
+          "validated": "API response returned; GitHub write permissions not inspected"
+        }
+      ],
+      "notObserved": "Context7 and Microsoft Learn were registered and discovered, but not invoked; no certification is claimed.",
+      "limits": "Discovery and invocation evidence does not establish all account grants, universal availability, data-flow guarantees, or technical permission enforcement.",
+      "localCommandDiscovery": {
+        "availableOnPath": [
+          "adb",
+          "cloudflared",
+          "snyk"
+        ],
+        "notFoundOnPath": [
+          "ast-grep",
+          "markitdown",
+          "osv-scanner",
+          "semgrep",
+          "syft",
+          "grype",
+          "mcp-inspector",
+          "chrome",
+          "chromium",
+          "tauri",
+          "shadcn",
+          "postman",
+          "sentry",
+          "kubectl",
+          "ida64",
+          "mise",
+          "repomix",
+          "qmd"
+        ],
+        "method": "Get-Command only; does not establish absence outside PATH or justify acquisition."
       }
     }
   },

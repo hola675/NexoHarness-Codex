@@ -55,7 +55,26 @@ class CollectorTests(unittest.TestCase):
         self.enable_fixture()
         obs.insert(self.root,dict(self.event,token_usage=None))
         obs.insert(self.root,dict(self.event,token_usage={"input_tokens":True}))
-        self.assertEqual(obs.report(self.root)["usage"]["input_tokens"]["reported_attempts"],0)
+        report=obs.report(self.root)
+        self.assertEqual(report["usage"]["input_tokens"]["reported_attempts"],0)
+        self.assertEqual(report["usage"]["input_tokens"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(report["usage"]["input_tokens"]["not_available_attempts"],2)
+
+    def test_coverage_does_not_infer_unreported_metrics(self):
+        self.enable_fixture()
+        obs.insert(self.root,self.event)
+        report=obs.report(self.root)
+        coverage=report["metric_coverage"]
+        self.assertEqual(coverage["model_request_calls"]["status"],"OBSERVED")
+        self.assertEqual(coverage["retry_count"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["tool_calls"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["operation_durations"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["compactions"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["delegations"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["acceptance_results"]["status"],"NOT_AVAILABLE")
+        self.assertEqual(coverage["runtime_contract"]["status"],"DOCUMENTED_EVENT_NOT_RUNTIME_VERIFIED")
+        self.assertEqual(report["failed_attempts"],0)
+        self.assertNotIn("SENSITIVE_MARKER",json.dumps(report))
     def test_retention_and_cap(self):
         self.enable_fixture()
         import time

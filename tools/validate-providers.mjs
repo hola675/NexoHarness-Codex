@@ -9,6 +9,10 @@ const secretKey = /^(token|access_token|refresh_token|client_secret|api[_-]?key|
 const forbiddenSecretValue = /(?:\bBearer\s+[A-Za-z0-9._~+/-]{12,}|\bsk-[A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{20,})/i;
 const unverifiedMetadata = /\bunknown\b|\btbd\b|\bnot\s+(?:yet\s+)?(?:recorded|verified|reviewed|stated)\b|\bno\b.*\b(?:version|license|pricing|cost)\b/i;
 const resolutionOrder = ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"];
+const lifecycleStages = ["registered", "discovered", "invoked", "validated", "certified"];
+const observationStates = new Set(["observed", "not-observed", "unknown", "not-applicable"]);
+const validationStates = new Set(["not-run", "source-reviewed", "partial", "passed", "failed", "unknown"]);
+const certificationStates = new Set(["certified", "not-certified"]);
 const errors = [];
 
 if (process.argv.length > 3 || inputRelative === ".." || inputRelative.startsWith(`..${path.sep}`) || path.isAbsolute(inputRelative)) {
@@ -51,6 +55,10 @@ if (registry.policy?.resolutionOrder !== undefined) {
       errors.push(`policy.resolutionRules.${route} must describe the route`);
     }
   }
+}
+if (registry.policy?.resolutionOrder !== undefined &&
+    (typeof registry.policy.resolutionRules !== "object" || registry.policy.resolutionRules === null || Array.isArray(registry.policy.resolutionRules))) {
+  errors.push("policy.resolutionRules must be an object");
 }
 checkNoSecrets(registry);
 
@@ -132,6 +140,37 @@ for (const provider of Array.isArray(registry.providers) ? registry.providers : 
     }
     if (provider.runtimeCompatibility?.windows === "observed-in-current-session" && provider.availability !== "observed-in-current-session") {
       errors.push(`${provider.id}: Windows session observation must match current-session availability`);
+    }
+    if (!Array.isArray(provider.responsibleSpecialists) || provider.responsibleSpecialists.length === 0 ||
+        provider.responsibleSpecialists.some((role) => typeof role !== "string" || !role.trim())) {
+      errors.push(`${provider.id}: responsibleSpecialists must be a non-empty list`);
+    }
+    const lifecycle = provider.lifecycle;
+    if (!lifecycle || typeof lifecycle !== "object" || Array.isArray(lifecycle)) {
+      errors.push(`${provider.id}: lifecycle must distinguish registration, discovery, invocation, validation, and certification`);
+    } else {
+      for (const field of lifecycleStages) {
+        if (typeof lifecycle[field] !== "string" || !lifecycle[field].trim()) {
+          errors.push(`${provider.id}: lifecycle.${field} must be recorded`);
+        }
+      }
+      for (const field of lifecycleStages.slice(0, 3)) {
+        if (!observationStates.has(lifecycle[field])) errors.push(`${provider.id}: lifecycle.${field} has an invalid observation state`);
+      }
+      if (!validationStates.has(lifecycle.validated)) errors.push(`${provider.id}: lifecycle.validated has an invalid state`);
+      if (!certificationStates.has(lifecycle.certified)) errors.push(`${provider.id}: lifecycle.certified has an invalid state`);
+      if (lifecycle.invoked === "observed" && lifecycle.discovered !== "observed") {
+        errors.push(`${provider.id}: an observed invocation requires observed discovery`);
+      }
+      if (lifecycle.validated === "passed" && lifecycle.invoked !== "observed") {
+        errors.push(`${provider.id}: passed validation requires an observed invocation`);
+      }
+      if (lifecycle.certified === "certified" && lifecycle.validated !== "passed") {
+        errors.push(`${provider.id}: certification requires passed validation`);
+      }
+      if (provider.availability === "observed-in-current-session" && lifecycle.discovered !== "observed") {
+        errors.push(`${provider.id}: current-session availability requires observed discovery`);
+      }
     }
   }
 }

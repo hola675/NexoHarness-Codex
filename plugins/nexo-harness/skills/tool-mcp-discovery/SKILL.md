@@ -26,3 +26,10 @@ Respect AGENTS.md and effective permissions. Report evidence and limits; no rout
 5. If no suitable tool, use authorized equivalent within scope or mark concrete blocker; continue independent work. New MCP/plugin requires demonstrated gap versus existing capability, verified origin/license/version, maintenance, actual compatibility, permissions, destination, cost, user authorization and focused test. No auto-install or global config edit. Record durable admission decisions in existing capability catalog, not per-session inventory.
 
 Acceptance: selected tool meets actual need with confirmed schema/authority, data and effects bounded, observed outcome or explicit blocker, and no unnecessary external integration.
+
+## Prefer capabilities already exposed by Codex
+
+- For repository structure, use a connected code index only when it has the intended project and indexed scope; verify project identity and freshness before relying on results. Otherwise use bounded `rg`/file reads. Never index a real repository without explicit scope authorization.
+- For current library or platform APIs, use the available official documentation connector when its schema and target docs fit; keep queries narrow and verify version applicability. A resolved library identifier or returned snippet is not proof that the project uses that version.
+- Treat provider registries as evidence records, not permission switches. Keep `registered`, `discovered`, `invoked`, `validated` and `certified` distinct; record unknown version, license, cost, authentication, data flow and runtime compatibility as unknown.
+- Optional browser automation is selected only for a user-visible browser task that needs it. Prefer already available native browser/CDP workflows when sufficient; do not install or start a second browser engine for a task that can be verified through existing means.

@@ -27,13 +27,21 @@
     "version": "1.0.0",
     "cost": "none in synthetic fixture",
     "authentication": "none in synthetic fixture",
+    "dependencyStatus": "synthetic fixture only",
     "effects": ["read synthetic repository documentation"],
     "scopeRestrictions": ["synthetic fixture only"],
     "owner": "local Codex project in synthetic fixture",
     "fallback": "Codex native file reading in synthetic fixture",
     "lastEvidence": "synthetic fixture; not runtime evidence",
     "updateProcedure": "replace from a reviewed source in the synthetic fixture",
-    "retirementProcedure": "remove from the synthetic fixture after checking references"
+    "retirementProcedure": "remove from the synthetic fixture after checking references",
+    "lifecycle": {
+      "registered": "not-applicable",
+      "discovered": "observed",
+      "invoked": "not-observed",
+      "validated": "not-run",
+      "certified": "not-certified"
+    }
   },
   "resolution": {
     "order": ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"],

@@ -1,39 +1,168 @@
 import importlib.util
+import json
 from pathlib import Path
+import shutil
+import sqlite3
 import tempfile
 import unittest
 
-spec=importlib.util.spec_from_file_location("learning",Path(__file__).resolve().parents[1]/"tools/learning-ledger.py")
-m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+spec = importlib.util.spec_from_file_location("learning", Path(__file__).resolve().parents[1] / "tools/learning-ledger.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+V1 = """
+CREATE TABLE observations (
+ id TEXT PRIMARY KEY, created INTEGER NOT NULL, role TEXT NOT NULL, kind TEXT NOT NULL,
+ target TEXT NOT NULL, lesson TEXT NOT NULL, evidence TEXT NOT NULL,
+ state TEXT NOT NULL DEFAULT 'open'
+);
+CREATE TABLE reviews (
+ id INTEGER PRIMARY KEY, observation_id TEXT NOT NULL REFERENCES observations(id),
+ created INTEGER NOT NULL, previous TEXT NOT NULL, next TEXT NOT NULL, evidence TEXT NOT NULL
+);
+PRAGMA user_version=1;
+"""
+
 
 class LearningTests(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-        self.root=Path(self.tmp.name).resolve()/"learning"
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve() / "learning"
         m.init(self.root)
-        self.obj={"role":"veritas","kind":"failure","target":"mcp-verification",
-                  "lesson":"Interpret exit codes using the pinned native command contract.",
-                  "evidence":"fixture:daemon-status"}
-    def test_add_duplicate(self):
-        a=m.add(self.root,self.obj)
-        self.assertEqual(a["status"],"ADDED")
-        self.assertEqual(m.add(self.root,self.obj)["status"],"DUPLICATE")
-        self.assertEqual(m.report(self.root)["counts"],{"open":1})
-    def test_transitions(self):
-        i=m.add(self.root,self.obj)["id"]
-        with self.assertRaises(ValueError):m.review(self.root,i,"resolved","test:skip")
-        for state in ("validated","proposed","resolved"):
-            m.review(self.root,i,state,"test:review")
-        self.assertEqual(m.report(self.root,"resolved")["counts"],{"resolved":1})
-        with self.assertRaises(ValueError):m.review(self.root,i,"open","test:reopen")
-    def test_privacy_contract(self):
-        for obj in (dict(self.obj,raw_prompt="private"),dict(self.obj,lesson="This is a path C:\\Users\\example"),dict(self.obj,evidence="https://example.com"),dict(self.obj,lesson="first line\nsecond line")):
-            with self.assertRaises(ValueError):m.add(self.root,obj)
-        self.assertEqual(m.report(self.root)["counts"],{})
-    def test_exclusive_init(self):
-        with self.assertRaises(FileExistsError):m.init(self.root)
-    def test_report_limit(self):
-        for i in range(3):m.add(self.root,dict(self.obj,evidence=f"fixture:case-{i}"))
-        self.assertEqual(len(m.report(self.root,limit=2)["observations"]),2)
-        self.assertEqual(m.report(self.root)["counts"],{"open":3})
-if __name__=="__main__":unittest.main()
+        self.obj = {"role": "veritas", "kind": "failure", "target": "mcp-verification",
+                    "lesson": "Interpret exit codes using the pinned native command contract.",
+                    "evidence": "fixture:daemon-status"}
+
+    def test_observation_identity_is_independent_from_evidence_and_recurrence_is_distinct(self):
+        first = m.add(self.root, self.obj, now=1000)
+        repeated = dict(self.obj, lesson="  INTERPRET exit codes using the pinned native command contract! ")
+        same_evidence = m.add(self.root, repeated, now=2000)
+        self.assertEqual(first["id"], same_evidence["id"])
+        self.assertEqual(same_evidence["status"], "DUPLICATE_EVIDENCE")
+        self.assertEqual(same_evidence["independent_evidence_count"], 1)
+        second = m.add(self.root, dict(self.obj, evidence="test:daemon-regression", outcome="negative",
+                                       affected_roles=["veritas", "forja"], skills=["focused-testing"]), now=3000)
+        self.assertEqual(first["id"], second["id"])
+        self.assertEqual(second["status"], "RECURRENT")
+        self.assertEqual(second["independent_evidence_count"], 2)
+        row = m.report(self.root, now=3000)["observations"][0]
+        self.assertEqual(row["created"], 1000)
+        self.assertEqual(row["expires_at"], 1000 + m.DEFAULT_VALIDITY_DAYS * 86400)
+        self.assertEqual(row["affected_roles"], ["forja", "veritas"])
+        self.assertEqual(row["skills"], ["focused-testing"])
+        self.assertEqual(row["evidence_counts"], {"negative": 1, "positive": 0, "unknown": 1})
+        self.assertEqual(row["evidence_balance"], "negative-only")
+
+    def test_evidence_outcomes_are_not_overwritten_by_duplicate_reference(self):
+        m.add(self.root, dict(self.obj, outcome="positive"), now=1000)
+        result = m.add(self.root, dict(self.obj, outcome="negative"), now=2000)
+        self.assertEqual(result["status"], "DUPLICATE_EVIDENCE")
+        row = m.report(self.root, now=2000)["observations"][0]
+        self.assertEqual(row["evidence_counts"], {"negative": 0, "positive": 1, "unknown": 0})
+        self.assertEqual(row["evidence_balance"], "positive-only")
+
+    def test_conflicting_independent_outcomes_are_mixed(self):
+        m.add(self.root, dict(self.obj, outcome="positive"), now=1000)
+        m.add(self.root, dict(self.obj, evidence="test:second-run", outcome="negative"), now=2000)
+        row = m.report(self.root, now=2000)["observations"][0]
+        self.assertEqual(row["evidence_balance"], "mixed")
+        self.assertEqual(row["evidence_counts"]["positive"], 1)
+        self.assertEqual(row["evidence_counts"]["negative"], 1)
+
+    def test_near_duplicate_is_surfaced_without_auto_merging(self):
+        a = m.add(self.root, self.obj)
+        b = m.add(self.root, dict(self.obj, lesson="Interpret exit codes according to the pinned native command contract.", evidence="test:near"))
+        self.assertNotEqual(a["id"], b["id"])
+        self.assertEqual(b["status"], "ADDED")
+        self.assertEqual(len(b["possible_duplicates"]), 1)
+
+    def test_transitions_are_evidence_backed_and_terminal(self):
+        key = m.add(self.root, self.obj)["id"]
+        with self.assertRaises(ValueError):
+            m.review(self.root, key, "resolved", "test:skip")
+        for state in ("validated", "proposed", "resolved"):
+            m.review(self.root, key, state, "test:review-" + state)
+        with self.assertRaises(ValueError):
+            m.review(self.root, key, "open", "test:reopen")
+        with self.assertRaises(ValueError):
+            m.review(self.root, key, "resolved", "test:review-resolved")
+
+    def test_expiry_is_visible_but_excluded_by_default_after_deadline(self):
+        key = m.add(self.root, dict(self.obj, validity_days=1), now=1000)["id"]
+        self.assertEqual(m.report(self.root, now=1000 + 86400)["observations"], [])
+        expired = m.report(self.root, now=1000 + 86400, include_expired=True)["observations"][0]
+        self.assertEqual(expired["id"], key)
+        self.assertTrue(expired["expired"])
+
+    def test_privacy_and_input_validation(self):
+        for obj in (
+            dict(self.obj, raw_prompt="private"),
+            dict(self.obj, lesson="This contains C:\\Users\\example"),
+            dict(self.obj, evidence="https://example.com"),
+            dict(self.obj, lesson="first line\nsecond line"),
+            dict(self.obj, skills=["Bad Skill"]),
+            dict(self.obj, outcome="maybe"),
+            dict(self.obj, validity_days=0),
+        ):
+            with self.assertRaises(ValueError):
+                m.add(self.root, obj)
+        self.assertEqual(m.report(self.root)["counts"], {})
+
+    def test_exclusive_init_and_report_bound(self):
+        with self.assertRaises(FileExistsError):
+            m.init(self.root)
+        with self.assertRaises(ValueError):
+            m.report(self.root, limit=31)
+
+    def make_v1(self):
+        shutil.rmtree(self.root)
+        self.root.mkdir(mode=0o700)
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        db.executescript(V1)
+        one = ("old-a", 1000, "veritas", "failure", "mcp-verification", self.obj["lesson"], "fixture:daemon-status", "validated")
+        two = ("old-b", 2000, "veritas", "failure", "mcp-verification", "  " + self.obj["lesson"].upper() + " ", "test:daemon-second", "proposed")
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?)", one)
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?)", two)
+        db.execute("INSERT INTO reviews(observation_id,created,previous,next,evidence) VALUES(?,?,?,?,?)",
+                   ("old-a", 1500, "open", "validated", "test:review"))
+        db.commit()
+        db.close()
+
+    def test_v1_requires_explicit_migration(self):
+        self.make_v1()
+        with self.assertRaisesRegex(ValueError, "explicit `migrate`"):
+            m.report(self.root)
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        try:
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+        finally:
+            db.close()
+        self.assertEqual(version, 1)
+
+    def test_v1_migration_is_backed_up_transactional_and_preserves_history(self):
+        self.make_v1()
+        result = m.migrate(self.root)
+        self.assertEqual(result["status"], "MIGRATED")
+        self.assertTrue((self.root / result["backup"]).is_file())
+        backup = sqlite3.connect(self.root / result["backup"])
+        self.assertEqual(backup.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+        self.assertEqual(backup.execute("PRAGMA user_version").fetchone()[0], 1)
+        self.assertEqual(backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 2)
+        backup.close()
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 2)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM legacy_v1_observations").fetchone()[0], 2)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM observations").fetchone()[0], 1)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM observation_evidence").fetchone()[0], 2)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM reviews").fetchone()[0], 1)
+        self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        db.close()
+        row = m.report(self.root, state="proposed", include_expired=True)["observations"][0]
+        self.assertEqual(row["evidence_counts"]["unknown"], 2)
+        self.assertEqual(row["evidence_balance"], "undetermined")
+        self.assertEqual(m.migrate(self.root)["status"], "CURRENT")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, lstatSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, lstatSync, realpathSync, openSync, readSync, closeSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -70,6 +70,149 @@ function managedPath(key, home, codex) {
   throw new Error("manifest contains an unrecognized managed path");
 }
 
+function pathEntryExists(file) {
+  try {
+    lstatSync(file);
+    return true;
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return false;
+    throw error;
+  }
+}
+
+function readBoundedJson(file, maxBytes = 1024 * 1024) {
+  const stat = localStat(file);
+  if (!stat?.isFile() || stat.size > maxBytes) return null;
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+function sqliteHeader(file) {
+  const stat = localStat(file);
+  if (!stat?.isFile() || stat.size < 16) return "MISSING_OR_UNSAFE";
+  let fd;
+  try {
+    fd = openSync(file, "r");
+    const bytes = Buffer.alloc(16);
+    if (readSync(fd, bytes, 0, bytes.length, 0) !== bytes.length) return "INVALID_HEADER";
+    return bytes.toString("binary") === "SQLite format 3\0" ? "HEADER_VALID" : "INVALID_HEADER";
+  } catch {
+    return "UNREADABLE";
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
+}
+
+function inspectMcpConfig(codex) {
+  const file = path.join(codex, "config.toml");
+  const stat = localStat(file);
+  if (!stat?.isFile()) return { status: pathEntryExists(file) ? "UNKNOWN_UNSAFE_PATH" : "NOT_FOUND",
+    mcpServerNames: [], syntaxValidated: false };
+  if (stat.size > 1024 * 1024) return { status: "UNKNOWN_OVERSIZED", mcpServerNames: [], syntaxValidated: false };
+  try {
+    // Inventory table headers only. Never emit commands, args, env values or other TOML values.
+    const source = readFileSync(file, "utf8");
+    const names = [];
+    for (const line of source.split(/\r?\n/)) {
+      const match = line.match(/^\s*\[mcp_servers\.(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_-]+))\]\s*(?:#.*)?$/);
+      const name = match?.[1] || match?.[2] || match?.[3];
+      if (name) names.push(name);
+    }
+    const unique = [...new Set(names)].sort();
+    return { status: "PARTIAL_STATIC", mcpServerNames: unique,
+      duplicateNames: names.length - unique.length, syntaxValidated: false,
+      limitation: "bounded TOML header scan only; values and effective runtime registration are not inspected" };
+  } catch {
+    return { status: "UNKNOWN_UNREADABLE", mcpServerNames: [], syntaxValidated: false };
+  }
+}
+
+function inspectHooksAndAddons(codex) {
+  const addonRoot = path.join(codex, "nexo-harness", "addons");
+  const hooksPath = path.join(codex, "hooks.json");
+  let hooks = { status: "NOT_FOUND", eventNames: [], postModelRequest: "UNKNOWN" };
+  try {
+    if (!localStat(hooksPath)?.isFile()) {
+      if (pathEntryExists(hooksPath)) hooks = { status: "UNKNOWN_UNSAFE_PATH", eventNames: [], postModelRequest: "UNKNOWN" };
+    } else {
+      const record = readBoundedJson(hooksPath);
+      if (!record || !record.hooks || typeof record.hooks !== "object" || Array.isArray(record.hooks)) {
+        hooks = { status: "UNKNOWN_SCHEMA", eventNames: [], postModelRequest: "UNKNOWN" };
+      } else {
+        const post = record.hooks.PostModelRequest;
+        const handlers = Array.isArray(post) ? post : post ? [post] : [];
+        const referencesCollector = value => {
+          if (typeof value === "string") return false;
+          if (Array.isArray(value)) return value.some(referencesCollector);
+          if (!value || typeof value !== "object") return false;
+          return Object.entries(value).some(([key, child]) =>
+            key === "command" && typeof child === "string" && child.toLowerCase().includes("observability-collector.py")
+              ? true : referencesCollector(child));
+        };
+        hooks = { status: "READ_ONLY_STATIC", eventNames: Object.keys(record.hooks).sort(),
+          postModelRequestHandlers: handlers.length, collectorHandlerRegistered: referencesCollector(handlers) };
+      }
+    }
+  } catch {
+    hooks = { status: "UNKNOWN_UNREADABLE", eventNames: [], postModelRequest: "UNKNOWN" };
+  }
+
+  const addons = {};
+  for (const [id, dbName] of [["learning", "learning.sqlite3"], ["observability", "metrics.sqlite3"]]) {
+    const root = path.join(addonRoot, id);
+    let manifest = null;
+    let settings = null;
+    try { manifest = readBoundedJson(path.join(root, "installed.json")); } catch { /* report unknown below */ }
+    if (id === "observability") {
+      try { settings = readBoundedJson(path.join(root, "settings.json")); } catch { /* no values are emitted */ }
+    }
+    const database = path.join(root, dbName);
+    addons[id] = { status: manifest ? "MANIFEST_PRESENT" : (pathEntryExists(root) ? "UNKNOWN" : "NOT_INSTALLED"),
+      version: typeof manifest?.version === "string" ? manifest.version : null,
+      schema: Number.isSafeInteger(manifest?.schema) ? manifest.schema : null,
+      automaticCapture: typeof manifest?.automatic_capture === "boolean" ? manifest.automatic_capture : null,
+      automaticAdoption: typeof manifest?.automatic_adoption === "boolean" ? manifest.automatic_adoption : null,
+      enabled: typeof settings?.enabled === "boolean" ? settings.enabled : null,
+      databaseHeader: sqliteHeader(database), databaseIntegrity: "NOT_CHECKED" };
+  }
+
+  const obsScript = ["observability-collector.py", "collector.py"]
+    .some(name => localStat(path.join(addonRoot, "observability", name))?.isFile());
+  const obs = addons.observability;
+  const hookStatus = !hooks.collectorHandlerRegistered ? "NO_MANAGED_COLLECTOR_HANDLER_DETECTED"
+    : !obsScript ? "HANDLER_REGISTERED_SOURCE_UNRESOLVED"
+    : obs.enabled === false ? "HANDLER_REGISTERED_COLLECTOR_DISABLED"
+    : obs.enabled === true ? "HANDLER_REGISTERED_NOT_RUNTIME_VERIFIED"
+    : "HANDLER_REGISTERED_STATE_UNKNOWN";
+
+  const codebaseRoot = path.join(addonRoot, "codebase-memory");
+  let codebaseManifest = null;
+  try { codebaseManifest = readBoundedJson(path.join(codebaseRoot, "installed.json")); } catch { /* summarize only */ }
+  const codebaseBinary = localStat(path.join(codebaseRoot, "codebase-memory-mcp.exe"));
+  addons["codebase-memory"] = { status: codebaseManifest ? "MANIFEST_PRESENT" : "NOT_INSTALLED",
+    version: typeof codebaseManifest?.version === "string" ? codebaseManifest.version : null,
+    binaryPresent: Boolean(codebaseBinary?.isFile()),
+    binarySizeMatches: Boolean(codebaseBinary?.isFile() && codebaseBinary.size === codebaseManifest?.binary_bytes),
+    recordedHashPresent: typeof codebaseManifest?.binary_sha256 === "string" && /^[a-f0-9]{64}$/.test(codebaseManifest.binary_sha256),
+    binaryHashVerified: false,
+    licensePresent: Boolean(localStat(path.join(codebaseRoot, "LICENSE"))?.isFile()) };
+
+  const pluginCache = path.join(codex, "plugins", "cache");
+  let duplicatePluginCandidates = [];
+  try {
+    if (localStat(pluginCache)?.isDirectory()) {
+      duplicatePluginCandidates = readdirSync(pluginCache, { withFileTypes: true })
+        .filter(entry => entry.isDirectory() && /nexo[-_]?harness/i.test(entry.name))
+        .map(entry => entry.name).sort();
+    }
+  } catch { duplicatePluginCandidates = []; }
+
+  return { configToml: inspectMcpConfig(codex), hooks,
+    observabilityHookStatus: hookStatus, addons, duplicatePluginCandidates,
+    cacheRoot: { status: localStat(path.join(codex, "nexo-harness", "cache"))?.isDirectory() ? "PRESENT" : "ABSENT_OR_UNSAFE" },
+    runtimeCertified: false,
+    limitations: "Read-only metadata only; config TOML is header-scanned, hook commands are not emitted or executed, SQLite contents/integrity and executable authenticity are not verified." };
+}
+
 function inspectManagedInstall() {
   const home = path.resolve(homedir());
   const codex = path.resolve(process.env.CODEX_HOME || path.join(home, ".codex"));
@@ -96,11 +239,16 @@ function inspectManagedInstall() {
       missingFiles: [], skippedProtectedFiles: 0, pendingJournal: true,
       limitation: "pending journal detected by file presence only; contents were not read" };
   }
+  if (pathEntryExists(journalPath)) {
+    return { status: "UNKNOWN", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
+      missingFiles: [], skippedProtectedFiles: 0, pendingJournal: "UNKNOWN",
+      limitation: "journal path exists but is not a safe regular local file; contents were not read" };
+  }
   const stat = localStat(manifestPath);
   if (!stat) {
-    return { status: "NOT_MANAGED", trackedFiles: 0, verifiedFiles: 0, driftedFiles: [],
+    return { status: pathEntryExists(manifestPath) ? "UNKNOWN" : "NOT_MANAGED", trackedFiles: 0, verifiedFiles: 0, driftedFiles: [],
       missingFiles: [], skippedProtectedFiles: 0, pendingJournal: false,
-      limitation: "managed installation manifest is absent or is not a regular local file" };
+      limitation: "managed installation manifest is absent or is not a safe regular local file" };
   }
   if (!stat.isFile() || stat.size > 1024 * 1024) {
     return { status: "UNKNOWN", trackedFiles: null, verifiedFiles: 0, driftedFiles: [],
@@ -167,16 +315,19 @@ function inspectUserCatalog(skills, agents) {
   const duplicates = [...wanted].filter(id => (user.get(id) || 0) + (local.get(id) || 0) > 1).sort();
   const missingProfiles = agents.map(a => a.id).filter(id =>
     !localStat(path.join(codex, "agents", id + ".toml"))?.isFile()).sort();
+  const runtimeInspection = inspectHooksAndAddons(codex);
   return {
     scope: "direct user and optional project-root skill folders; profile filenames only",
     userSkillCount: user.size, projectSkillCount: local.size,
     missingUserSkills: missing, missingProfileFiles: missingProfiles, duplicateCandidates: duplicates,
     projectInspected: Boolean(project), runtimeCertified: false,
     managedInstall: inspectManagedInstall(),
-    runtimeBoundaries: { effectiveConfig: "NOT_INSPECTED", mcpDiscovery: "NOT_DISCOVERED",
-      hooks: "NOT_INSPECTED", sqlite: "NOT_INSPECTED", executables: "NOT_PROBED",
+    runtimeInspection,
+    runtimeBoundaries: { effectiveConfig: runtimeInspection.configToml.status,
+      mcpDiscovery: "NOT_DISCOVERED", hooks: runtimeInspection.hooks.status,
+      sqlite: "HEADER_ONLY", executables: "PRESENCE_METADATA_ONLY",
       runtime: "NOT_CERTIFIED" },
-    limitations: "Inspects direct user and optional project skill folders plus hashes in the managed install manifest. Does not inspect protected config, hooks, plugin caches, SQLite contents, admin/system scopes, nested folders, enabled skills or agent invocation. Linked/oversized files are not inspected."
+    limitations: "Inspects direct user and optional project skill folders, managed-file hashes, bounded MCP table headers, hook event names, and add-on metadata. Does not emit config values or hook commands, parse full TOML, discover or invoke MCPs, scan plugin caches beyond direct duplicate candidates, inspect SQLite contents, hash large executables, inspect admin/system scopes, nested folders, enabled skills or agent invocation. Linked/oversized files are not inspected."
   };
 }
 
@@ -263,6 +414,23 @@ try {
       : "PENDING";
     add(integrityStatus, "managed-install-integrity",
       `${integrity.status}; ${integrity.verifiedFiles} manifest-listed files verified; ${integrity.skippedProtectedFiles} protected files skipped. ${integrity.limitation}`);
+    const runtime = globalDiscovery.runtimeInspection;
+    add(runtime.configToml.status === "PARTIAL_STATIC" ? "PENDING" : "WARN", "global-config-toml",
+      `${runtime.configToml.status}; ${runtime.configToml.mcpServerNames.length} MCP table name(s) recognized; full syntax and effective config are not verified.`);
+    add(runtime.hooks.status === "READ_ONLY_STATIC" ? "PASS" : "PENDING", "managed-hook-registry",
+      `${runtime.hooks.status}; ${runtime.hooks.eventNames.length} event type(s) recognized; handler values were not emitted or executed.`);
+    add(runtime.observabilityHookStatus === "NO_MANAGED_COLLECTOR_HANDLER_DETECTED" ? "PASS" : "WARN",
+      "observability-hook-linkage", runtime.observabilityHookStatus);
+    for (const id of ["learning", "observability"]) {
+      const addon = runtime.addons[id];
+      add(addon.databaseHeader === "HEADER_VALID" ? "PENDING" : "WARN", `${id}-addon-static-integrity`,
+        `version=${addon.version || "UNKNOWN"}; SQLite header=${addon.databaseHeader}; database content and integrity were not checked.`);
+    }
+    add(runtime.addons["codebase-memory"].binaryPresent && runtime.addons["codebase-memory"].binarySizeMatches
+      ? "PENDING" : "WARN", "codebase-memory-artifact-metadata",
+      `version=${runtime.addons["codebase-memory"].version || "UNKNOWN"}; binary presence/size checked; recorded hash not verified by Doctor.`);
+    add(runtime.duplicatePluginCandidates.length ? "WARN" : "PASS", "duplicate-plugin-cache",
+      `${runtime.duplicatePluginCandidates.length} direct cache candidate(s); plugin activation is not established.`);
   }
 
   const agentConfigPath = path.join(repositoryRoot, ".codex", "config.toml");
@@ -303,8 +471,9 @@ add("N/A", "desktop-runtime", "outside the supported target scope; not certified
 add("PENDING", "effective-skill-catalog", "source catalog does not establish visible or enabled skills, duplicates, truncation or model usage");
 
 const failed = results.some((result) => result.status === "FAIL");
+const incomplete = results.some((result) => result.status === "WARN" || result.status === "PENDING");
 if (jsonOutput) {
-  console.log(JSON.stringify({ status: failed ? "FAIL" : "PASS",
+  console.log(JSON.stringify({ status: failed ? "FAIL" : incomplete ? "INCOMPLETE" : "PASS",
     scope: inspectGlobal ? "repository and explicit read-only user-global inspection" : "repository checks only",
     staticOnly, runtimeCertified: false, skillMetadata, globalDiscovery, results }, null, 2));
 } else {

@@ -322,5 +322,77 @@ class AgentProfileContractTests(unittest.TestCase):
                     self.assertIn("Read-only" if row["id"] == "nexo-scout" else "read-only",
                                   profile["description"])
 
+class ProviderRegistryContractTests(unittest.TestCase):
+    order = ["codex-native", "installed-local", "existing-mcp", "authorized-remote", "new-acquisition"]
+
+    def validate(self, source_path=None):
+        args = ["node", str(ROOT / "tools/validate-providers.mjs")]
+        if source_path:
+            args.append(source_path)
+        return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=15)
+
+    def test_resolution_order_and_session_lifecycle_are_distinct(self):
+        registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["policy"]["resolutionOrder"], self.order)
+        self.assertEqual(set(registry["policy"]["resolutionRules"]), set(self.order))
+        snapshot = registry["observedInventory"]["currentSessionSnapshot"]
+        self.assertEqual({item["name"] for item in snapshot["registeredMcpServers"]}, {
+            "nexo-codebase-memory", "nexo-context7", "nexo-microsoft-learn", "nexo-openai-docs"})
+        self.assertIn("synthetic fixture", snapshot["invocations"][0]["scope"])
+        self.assertIn("not invoked", snapshot["notObserved"])
+
+        providers = {provider["id"]: provider for provider in registry["providers"]}
+        codebase = providers["codebase-memory"]
+        self.assertEqual(codebase["namespace"], "mcp__nexo_codebase_memory")
+        self.assertEqual(codebase["lifecycle"], {
+            "registered": "observed", "discovered": "observed", "invoked": "observed",
+            "validated": "partial", "certified": "not-certified"})
+        for provider_id, namespace in (("context7", "mcp__nexo_context7"),
+                                       ("microsoft-learn", "mcp__nexo_microsoft_learn")):
+            provider = providers[provider_id]
+            self.assertEqual(provider["namespace"], namespace)
+            self.assertEqual(provider["source"]["version"], "unknown")
+            self.assertEqual(provider["source"]["license"], "unknown")
+            self.assertEqual(provider["lifecycle"]["invoked"], "not-observed")
+            self.assertEqual(provider["lifecycle"]["certified"], "not-certified")
+        for provider in registry["providers"]:
+            with self.subTest(provider=provider["id"]):
+                self.assertTrue(provider["function"].strip())
+                self.assertTrue(provider["effects"])
+                self.assertTrue(provider["scopeRestrictions"])
+                self.assertTrue(provider["responsibleSpecialists"])
+                self.assertIn(provider["lifecycle"]["certified"], ("certified", "not-certified"))
+        self.assertEqual(self.validate().returncode, 0)
+
+    def test_lifecycle_validator_rejects_invocation_without_discovery(self):
+        registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
+        registry["providers"][0]["lifecycle"]["discovered"] = "not-observed"
+        registry["providers"][0]["lifecycle"]["invoked"] = "observed"
+        with tempfile.TemporaryDirectory(dir=ROOT / "catalog") as temp:
+            fixture = Path(temp) / "invalid-lifecycle.json"
+            fixture.write_text(json.dumps(registry), encoding="utf-8")
+            relative = fixture.relative_to(ROOT).as_posix()
+            result = self.validate(relative)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("observed discovery", result.stderr)
+
+    def test_legacy_schema_v1_without_extended_contract_remains_valid(self):
+        registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
+        registry["policy"].pop("resolutionOrder", None)
+        registry["policy"].pop("resolutionRules", None)
+        extended = {"function", "modality", "dependencyStatus", "dependencies", "effects",
+                    "scopeRestrictions", "fallback", "updateProcedure", "retirementProcedure",
+                    "selectionRule", "runtimeCompatibility", "lastEvidence", "lifecycle",
+                    "responsibleSpecialists"}
+        for provider in registry["providers"]:
+            for field in extended:
+                provider.pop(field, None)
+        with tempfile.TemporaryDirectory(dir=ROOT / "catalog") as temp:
+            fixture = Path(temp) / "legacy-v1.json"
+            fixture.write_text(json.dumps(registry), encoding="utf-8")
+            relative = fixture.relative_to(ROOT).as_posix()
+            result = self.validate(relative)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

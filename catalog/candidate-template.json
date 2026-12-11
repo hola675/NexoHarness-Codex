@@ -27,13 +27,21 @@
     "version": "unknown",
     "cost": "unknown",
     "authentication": "unknown",
+    "dependencyStatus": "unknown",
     "effects": ["unknown"],
     "scopeRestrictions": ["unknown"],
     "owner": "unknown",
     "fallback": "Check an available native or local capability before selecting this candidate",
     "lastEvidence": "unknown",
     "updateProcedure": "unknown",
-    "retirementProcedure": "unknown"
+    "retirementProcedure": "unknown",
+    "lifecycle": {
+      "registered": "unknown",
+      "discovered": "unknown",
+      "invoked": "unknown",
+      "validated": "not-run",
+      "certified": "not-certified"
+    }
   },
   "runtime": {
     "dependencies": [],

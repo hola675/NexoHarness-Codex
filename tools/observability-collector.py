@@ -21,6 +21,10 @@ RETENTION_SECONDS = 30 * 86400
 MAX_PAGES = 8192  # 32 MiB at 4096-byte pages, main DB only
 FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens")
 ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora"}
+# The public hook contract documents token_usage as nullable token counts, but
+# does not define its member names or expose tool/duration/acceptance metrics.
+# These names are a conservative adapter allowlist, not runtime certification.
+HOOK_CONTRACT = "https://learn.chatgpt.com/docs/hooks"
 SCHEMA = """
 CREATE TABLE attempts (
     id INTEGER PRIMARY KEY,
@@ -216,13 +220,38 @@ def report(root, days=7):
             output = {}
             for field in FIELDS:
                 n, total = db.execute(f"SELECT COUNT({field}),SUM({field}) FROM attempts WHERE received>=? "+where, (since,*params)).fetchone()
-                output[field] = {"reported_attempts": n, "reported_sum": total}
+                attempts = db.execute("SELECT COUNT(*) FROM attempts WHERE received>=? "+where, (since,*params)).fetchone()[0]
+                unavailable = attempts - n
+                output[field] = {
+                    "reported_attempts": n,
+                    "not_available_attempts": unavailable,
+                    "reported_sum": total,
+                    "status": "NOT_AVAILABLE" if n == 0 else ("PARTIAL" if unavailable else "REPORTED"),
+                }
             return output
         groups = db.execute("SELECT workspace,role,COUNT(*) FROM attempts WHERE received>=? GROUP BY workspace,role ORDER BY COUNT(*) DESC LIMIT 30", (since,)).fetchall()
-        return {"status":"REPORT", "days":days, "observed_attempts":totals[0], "failed":totals[1] or 0,
-                "cancelled":totals[2] or 0, "recognized_usage_attempts":totals[3] or 0, "usage":usage(),
+        failed = totals[1] or 0
+        cancelled = totals[2] or 0
+        return {"status":"REPORT", "days":days, "observed_attempts":totals[0],
+                # Keep the original names while adding the explicit attempt semantics.
+                "failed":failed, "cancelled":cancelled,
+                "failed_attempts":failed, "cancelled_attempts":cancelled,
+                "recognized_usage_attempts":totals[3] or 0, "usage":usage(),
                 "workspace_role_groups":[{"workspace":w,"role":r,"attempts":n,"usage":usage("AND workspace=? AND role IS ?",(w,r))} for w,r,n in groups],
-                "limitations":"Observed attempts only; no deduplication or retry inference; missing usage not zero; no billing or automatic learning. Group list limited to 30."}
+                "metric_coverage": {
+                    "model_request_calls": {"status":"OBSERVED", "basis":"one row per PostModelRequest event"},
+                    "input_output_cached_tokens": {"status":"REPORTED_OR_NOT_AVAILABLE", "basis":"allowlisted token_usage fields only; member names are not specified by the public hook contract"},
+                    "failed_attempts": {"status":"OBSERVED_FROM_STATUS", "basis":"status=failed; error text is discarded"},
+                    "retry_count": {"status":"NOT_AVAILABLE", "reason":"the event runs per request attempt but has no documented retry/attempt ordinal; repeated turn_id is ambiguous"},
+                    "tool_calls": {"status":"NOT_AVAILABLE", "reason":"not part of the PostModelRequest contract"},
+                    "operation_durations": {"status":"NOT_AVAILABLE", "reason":"not part of the PostModelRequest contract"},
+                    "compactions": {"status":"NOT_AVAILABLE", "reason":"requires a separate compact lifecycle event"},
+                    "delegations": {"status":"NOT_AVAILABLE", "reason":"requires separate subagent lifecycle events"},
+                    "acceptance_results": {"status":"NOT_AVAILABLE", "reason":"requires an external acceptance result not present in this event"},
+                    "agent_attribution": {"status":"REPORTED_WHEN_AVAILABLE", "basis":"allowlisted agent_type role; absent/unrecognized values remain null"},
+                    "runtime_contract": {"status":"DOCUMENTED_EVENT_NOT_RUNTIME_VERIFIED", "source":HOOK_CONTRACT},
+                },
+                "limitations":"Observed model request attempts only; each attempt is counted but retries are not inferred; missing usage is not zero; no raw errors, prompts, transcripts, tool inputs, billing or automatic learning. Group list limited to 30."}
     finally:
         db.close()
 

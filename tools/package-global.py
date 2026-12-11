@@ -89,7 +89,7 @@ def build(output, smoke):
     if files.keys() != entries.keys():
         raise ValueError("archive source inventory mismatch")
     version = json.loads(files["plugins/nexo-harness/plugin.json"])["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", version):
         raise ValueError("unexpected version")
     catalog = json.loads(files["catalog/components.json"])["components"]
     for row in catalog:

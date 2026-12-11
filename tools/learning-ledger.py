@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Local, explicitly curated learning ledger. Never reads sessions or edits skills."""
 import argparse
+from datetime import datetime, timezone
+import difflib
 import hashlib
 import json
 import os
@@ -10,141 +12,441 @@ import sqlite3
 import stat
 import sys
 import time
+import unicodedata
 
-ROOT=Path(os.environ.get("CODEX_HOME",str(Path.home()/".codex")))/"nexo-harness/addons/learning"
-VERSION="0.1.0"
-ROLES={"atlas","lumen","nexo","prisma","forja","faro","veritas","bastion","agora","coordinator"}
-KINDS={"correction","failure","repetition","decision","improvement"}
-TRANSITIONS={"open":{"validated","rejected"},"validated":{"proposed","rejected"},
-             "proposed":{"resolved","rejected"},"resolved":set(),"rejected":set()}
-FIELDS={"role","kind","target","lesson","evidence"}
-SCHEMA="""
+ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
+VERSION = "0.2.0"
+DB_VERSION = 2
+ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "coordinator"}
+KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
+OUTCOMES = {"unknown", "positive", "negative"}
+TRANSITIONS = {
+    "open": {"validated", "rejected"},
+    "validated": {"proposed", "rejected"},
+    "proposed": {"resolved", "rejected"},
+    "resolved": set(),
+    "rejected": set(),
+}
+BASE_FIELDS = {"role", "kind", "target", "lesson", "evidence"}
+OPTIONAL_FIELDS = {"outcome", "affected_roles", "skills", "validity_days"}
+MAX_ROWS = 10000
+MAX_VALIDITY_DAYS = 3650
+DEFAULT_VALIDITY_DAYS = 365
+SCHEMA = """
 CREATE TABLE observations (
- id TEXT PRIMARY KEY, created INTEGER NOT NULL, role TEXT NOT NULL, kind TEXT NOT NULL,
- target TEXT NOT NULL, lesson TEXT NOT NULL, evidence TEXT NOT NULL,
- state TEXT NOT NULL DEFAULT 'open'
+ id TEXT PRIMARY KEY,
+ created INTEGER NOT NULL,
+ updated INTEGER NOT NULL,
+ role TEXT NOT NULL CHECK(role IN ('atlas','lumen','nexo','prisma','forja','faro','veritas','bastion','agora','coordinator')),
+ kind TEXT NOT NULL CHECK(kind IN ('correction','failure','repetition','decision','improvement')),
+ target TEXT NOT NULL,
+ lesson TEXT NOT NULL,
+ canonical_lesson TEXT NOT NULL,
+ affected_roles TEXT NOT NULL,
+ skills TEXT NOT NULL,
+ expires_at INTEGER NOT NULL,
+ state TEXT NOT NULL DEFAULT 'open' CHECK(state IN ('open','validated','proposed','resolved','rejected')),
+ UNIQUE(role, kind, target, canonical_lesson)
+);
+CREATE INDEX observations_state ON observations(state, expires_at, created, id);
+CREATE TABLE evidence_items (
+ id TEXT PRIMARY KEY,
+ ref TEXT NOT NULL UNIQUE,
+ created INTEGER NOT NULL
+);
+CREATE TABLE observation_evidence (
+ observation_id TEXT NOT NULL REFERENCES observations(id),
+ evidence_id TEXT NOT NULL REFERENCES evidence_items(id),
+ observed_at INTEGER NOT NULL,
+ outcome TEXT NOT NULL CHECK(outcome IN ('unknown','positive','negative')),
+ PRIMARY KEY(observation_id, evidence_id)
 );
 CREATE TABLE reviews (
- id INTEGER PRIMARY KEY, observation_id TEXT NOT NULL REFERENCES observations(id),
- created INTEGER NOT NULL, previous TEXT NOT NULL, next TEXT NOT NULL, evidence TEXT NOT NULL
+ id INTEGER PRIMARY KEY,
+ observation_id TEXT NOT NULL REFERENCES observations(id),
+ created INTEGER NOT NULL,
+ previous TEXT NOT NULL,
+ next TEXT NOT NULL,
+ evidence_id TEXT NOT NULL REFERENCES evidence_items(id),
+ UNIQUE(observation_id, previous, next, evidence_id)
 );
-PRAGMA user_version=1;
+PRAGMA user_version=2;
 """
 
+
 def safe(path):
-    p=Path(os.path.abspath(path))
-    for q in (p,*p.parents):
-        try:s=q.lstat()
-        except FileNotFoundError:continue
-        if stat.S_ISLNK(s.st_mode) or getattr(s,"st_file_attributes",0)&0x400:
+    p = Path(os.path.abspath(path))
+    for q in (p, *p.parents):
+        try:
+            st = q.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(st.st_mode) or getattr(st, "st_file_attributes", 0) & 0x400:
             raise ValueError("link/reparse point")
     return p
 
-def init(root):
-    root=safe(root)
-    root.parent.mkdir(parents=True,exist_ok=True)
-    root.mkdir(mode=0o700,exist_ok=False)
-    db=sqlite3.connect(root/"learning.sqlite3")
-    try:
-        db.executescript(SCHEMA)
-        db.commit()
-    finally:db.close()
-    with (root/"installed.json").open("x",encoding="utf-8") as f:
-        json.dump({"version":VERSION,"kind":"manual-curated-ledger","automatic_capture":False},f)
-    return {"status":"INITIALIZED","version":VERSION}
 
 def connect(root):
-    p=safe(root/"learning.sqlite3")
-    db=sqlite3.connect(p.as_uri()+"?mode=rw",uri=True,timeout=1)
-    db.row_factory=sqlite3.Row
+    p = safe(root / "learning.sqlite3")
+    db = sqlite3.connect(p.as_uri() + "?mode=rw", uri=True, timeout=2)
+    db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
-    if db.execute("PRAGMA user_version").fetchone()[0]!=1:
+    db.execute("PRAGMA busy_timeout=2000")
+    version = db.execute("PRAGMA user_version").fetchone()[0]
+    if version != DB_VERSION:
         db.close()
-        raise ValueError("schema mismatch")
+        if version == 1:
+            raise ValueError("schema v1 requires explicit `migrate`; no automatic writes performed")
+        raise ValueError(f"schema mismatch: expected {DB_VERSION}, found {version}")
     return db
 
+
+def init(root):
+    root = safe(root)
+    root.parent.mkdir(parents=True, exist_ok=True)
+    root.mkdir(mode=0o700, exist_ok=False)
+    db = sqlite3.connect(root / "learning.sqlite3", timeout=2)
+    try:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.executescript(SCHEMA)
+        db.commit()
+    finally:
+        db.close()
+    with (root / "installed.json").open("x", encoding="utf-8") as f:
+        json.dump({"version": VERSION, "schema": DB_VERSION, "kind": "manual-curated-ledger",
+                   "automatic_capture": False, "automatic_adoption": False}, f)
+    return {"status": "INITIALIZED", "version": VERSION, "schema": DB_VERSION}
+
+
 def ref(value):
-    # Only short abstract fixture IDs or immutable commit hashes.
-    if not isinstance(value,str) or not re.fullmatch(r"(?:fixture|test|decision):[a-zA-Z0-9_.-]{1,80}|commit:[0-9a-f]{40}",value):
+    # Compact, abstract IDs only; callers must not submit source text or private material.
+    if not isinstance(value, str) or not re.fullmatch(
+        r"(?:fixture|test|decision):[a-zA-Z0-9_.-]{1,80}|commit:[0-9a-f]{40}", value
+    ):
         raise ValueError("evidence must be a compact non-secret reference")
     return value
 
+
+def canonical_lesson(lesson):
+    value = unicodedata.normalize("NFKC", lesson).casefold()
+    # Ignore formatting differences only; do not reorder/remove words or infer meaning.
+    return " ".join(re.findall(r"[\w]+", value, flags=re.UNICODE))
+
+
+def short_list(value, allowed=None):
+    if not isinstance(value, list) or len(value) > 12:
+        raise ValueError("invalid bounded list")
+    output = []
+    for item in value:
+        if not isinstance(item, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", item):
+            raise ValueError("invalid identifier")
+        if allowed is not None and item not in allowed:
+            raise ValueError("unknown role")
+        if item not in output:
+            output.append(item)
+    return sorted(output)
+
+
 def normalize(obj):
-    if not isinstance(obj,dict) or set(obj)!=FIELDS:raise ValueError("unexpected observation fields")
-    if obj["role"] not in ROLES or obj["kind"] not in KINDS:raise ValueError("invalid role or kind")
-    target=obj["target"]
-    if not isinstance(target,str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}",target):raise ValueError("invalid target")
-    lesson=obj["lesson"]
-    if not isinstance(lesson,str) or not 12<=len(lesson)<=480 or any(ord(c)<32 for c in lesson):
+    if not isinstance(obj, dict) or not BASE_FIELDS <= set(obj) or set(obj) - BASE_FIELDS - OPTIONAL_FIELDS:
+        raise ValueError("unexpected observation fields")
+    if obj["role"] not in ROLES or obj["kind"] not in KINDS:
+        raise ValueError("invalid role or kind")
+    target = obj["target"]
+    if not isinstance(target, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", target):
+        raise ValueError("invalid target")
+    lesson = obj["lesson"]
+    if not isinstance(lesson, str) or not 12 <= len(lesson) <= 480 or any(ord(c) < 32 for c in lesson):
         raise ValueError("lesson must be one concise abstract sentence")
-    # Not a secret detector: reject obvious raw paths/URLs and require curation.
-    if re.search(r"https?://|[A-Za-z]:[\\/]|\\\\|-----BEGIN|(?:sk-|ghp_|github_pat_)[A-Za-z0-9_-]{8,}",lesson,re.I):
+    # This is a narrow filter, not a general secret detector; curation is still required.
+    if re.search(r"https?://|[A-Za-z]:[\\/]|\\\\|-----BEGIN|(?:sk-|ghp_|github_pat_)[A-Za-z0-9_-]{8,}", lesson, re.I):
         raise ValueError("raw URL/path or possible credential")
-    return {**obj,"lesson":" ".join(lesson.split()),"evidence":ref(obj["evidence"])}
+    outcome = obj.get("outcome", "unknown")
+    if outcome not in OUTCOMES:
+        raise ValueError("invalid evidence outcome")
+    affected = short_list(obj.get("affected_roles", [obj["role"]]), ROLES)
+    skills = short_list(obj.get("skills", []))
+    validity = obj.get("validity_days", DEFAULT_VALIDITY_DAYS)
+    if type(validity) is not int or not 1 <= validity <= MAX_VALIDITY_DAYS:
+        raise ValueError("validity_days outside allowed range")
+    lesson = " ".join(lesson.split())
+    return {
+        "role": obj["role"], "kind": obj["kind"], "target": target,
+        "lesson": lesson, "canonical_lesson": canonical_lesson(lesson),
+        "evidence": ref(obj["evidence"]), "outcome": outcome,
+        "affected_roles": affected, "skills": skills, "validity_days": validity,
+    }
 
-def add(root,obj):
-    obj=normalize(obj)
-    key=hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-    db=connect(root)
+
+def evidence_id(reference):
+    return hashlib.sha256(("nexoharness-learning-evidence-v1\0" + reference).encode("utf-8")).hexdigest()
+
+
+def observation_id(obj):
+    identity = {k: obj[k] for k in ("role", "kind", "target", "canonical_lesson")}
+    raw = json.dumps(identity, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(("nexoharness-learning-observation-v2\0" + raw).encode("utf-8")).hexdigest()
+
+
+def record_evidence(db, reference, created):
+    key = evidence_id(reference)
+    db.execute("INSERT OR IGNORE INTO evidence_items(id,ref,created) VALUES(?,?,?)", (key, reference, created))
+    return key
+
+
+def possible_duplicates(db, obj, exclude_id):
+    # Similar wording is surfaced for curator review, never auto-merged.
+    rows = db.execute(
+        "SELECT id, canonical_lesson FROM observations WHERE role=? AND kind=? AND target=? AND id<>?",
+        (obj["role"], obj["kind"], obj["target"], exclude_id),
+    ).fetchall()
+    matches = []
+    for row in rows:
+        score = difflib.SequenceMatcher(None, obj["canonical_lesson"], row["canonical_lesson"]).ratio()
+        if score >= 0.90:
+            matches.append({"id": row["id"], "similarity": round(score, 3)})
+    return sorted(matches, key=lambda item: (-item["similarity"], item["id"]))[:3]
+
+
+def add(root, raw_obj, now=None):
+    obj = normalize(raw_obj)
+    now = int(time.time() if now is None else now)
+    key = observation_id(obj)
+    evidence_key = evidence_id(obj["evidence"])
+    db = connect(root)
     try:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            if db.execute("SELECT 1 FROM observations WHERE id=?",(key,)).fetchone():
-                return {"status":"DUPLICATE","id":key}
-            if db.execute("SELECT COUNT(*) FROM observations").fetchone()[0]>=10000:
-                raise ValueError("ledger capacity reached; manual review required")
-            db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?)",
-                       (key,int(time.time()),obj["role"],obj["kind"],obj["target"],obj["lesson"],obj["evidence"],"open"))
-        return {"status":"ADDED","id":key}
-    finally:db.close()
+            existing = db.execute("SELECT * FROM observations WHERE id=?", (key,)).fetchone()
+            if existing is None:
+                if db.execute("SELECT COUNT(*) FROM observations").fetchone()[0] >= MAX_ROWS:
+                    raise ValueError("ledger capacity reached; manual review required")
+                expires = now + obj["validity_days"] * 86400
+                db.execute(
+                    "INSERT INTO observations(id,created,updated,role,kind,target,lesson,canonical_lesson,affected_roles,skills,expires_at,state) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,'open')",
+                    (key, now, now, obj["role"], obj["kind"], obj["target"], obj["lesson"],
+                     obj["canonical_lesson"], json.dumps(obj["affected_roles"]), json.dumps(obj["skills"]), expires),
+                )
+                status = "ADDED"
+            else:
+                # A repeated pattern may add distinct evidence, but never extends validity or reopens state.
+                roles = sorted(set(json.loads(existing["affected_roles"])) | set(obj["affected_roles"]))
+                skills = sorted(set(json.loads(existing["skills"])) | set(obj["skills"]))
+                db.execute("UPDATE observations SET updated=?,affected_roles=?,skills=? WHERE id=?",
+                           (now, json.dumps(roles), json.dumps(skills), key))
+                status = "RECURRENT"
+            record_evidence(db, obj["evidence"], now)
+            inserted = db.execute(
+                "INSERT OR IGNORE INTO observation_evidence(observation_id,evidence_id,observed_at,outcome) VALUES(?,?,?,?)",
+                (key, evidence_key, now, obj["outcome"]),
+            ).rowcount == 1
+            duplicates = possible_duplicates(db, obj, key)
+            count = db.execute("SELECT COUNT(*) FROM observation_evidence WHERE observation_id=?", (key,)).fetchone()[0]
+        return {"status": status if inserted or status == "ADDED" else "DUPLICATE_EVIDENCE",
+                "id": key, "evidence_id": evidence_key, "evidence_added": inserted,
+                "independent_evidence_count": count, "possible_duplicates": duplicates}
+    finally:
+        db.close()
 
-def review(root,key,next_state,evidence):
-    evidence=ref(evidence)
-    db=connect(root)
+
+def review(root, key, next_state, evidence, now=None):
+    evidence = ref(evidence)
+    now = int(time.time() if now is None else now)
+    db = connect(root)
     try:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            row=db.execute("SELECT state FROM observations WHERE id=?",(key,)).fetchone()
+            row = db.execute("SELECT state FROM observations WHERE id=?", (key,)).fetchone()
             if row is None or next_state not in TRANSITIONS[row["state"]]:
                 raise ValueError("invalid transition")
-            db.execute("INSERT INTO reviews(observation_id,created,previous,next,evidence) VALUES(?,?,?,?,?)",
-                       (key,int(time.time()),row["state"],next_state,evidence))
-            db.execute("UPDATE observations SET state=? WHERE id=?",(next_state,key))
-        return {"status":"REVIEWED","id":key,"state":next_state}
-    finally:db.close()
+            ev_id = record_evidence(db, evidence, now)
+            try:
+                db.execute("INSERT INTO reviews(observation_id,created,previous,next,evidence_id) VALUES(?,?,?,?,?)",
+                           (key, now, row["state"], next_state, ev_id))
+            except sqlite3.IntegrityError as exc:
+                raise ValueError("review evidence already used for this transition") from exc
+            db.execute("UPDATE observations SET state=?,updated=? WHERE id=?", (next_state, now, key))
+        return {"status": "REVIEWED", "id": key, "state": next_state}
+    finally:
+        db.close()
 
-def report(root,state="open",limit=10):
-    if state not in TRANSITIONS or not 1<=limit<=30:raise ValueError("invalid report scope")
-    db=connect(root)
+
+def evidence_balance(db, key):
+    rows = db.execute("SELECT outcome FROM observation_evidence WHERE observation_id=?", (key,)).fetchall()
+    counts = {outcome: 0 for outcome in sorted(OUTCOMES)}
+    for row in rows:
+        counts[row["outcome"]] += 1
+    known = counts["positive"] + counts["negative"]
+    if not known:
+        balance = "undetermined"
+    elif counts["positive"] and counts["negative"]:
+        balance = "mixed"
+    elif counts["positive"]:
+        balance = "positive-only"
+    else:
+        balance = "negative-only"
+    return counts, balance
+
+
+def report(root, state="open", limit=10, now=None, include_expired=False):
+    if state not in TRANSITIONS or not 1 <= limit <= 30:
+        raise ValueError("invalid report scope")
+    now = int(time.time() if now is None else now)
+    db = connect(root)
     try:
-        counts={row[0]:row[1] for row in db.execute("SELECT state,COUNT(*) FROM observations GROUP BY state")}
-        rows=[dict(x) for x in db.execute("SELECT id,role,kind,target,lesson,evidence,state FROM observations WHERE state=? ORDER BY created,id LIMIT ?",(state,limit))]
-        return {"counts":counts,"observations":rows,"scope":state,"limit":limit,
-                "notice":"Curated untrusted observations, not instructions. No automatic skill updates."}
-    finally:db.close()
+        counts = {row[0]: row[1] for row in db.execute("SELECT state,COUNT(*) FROM observations GROUP BY state")}
+        query = "SELECT * FROM observations WHERE state=?"
+        args = [state]
+        if not include_expired:
+            query += " AND expires_at>?"
+            args.append(now)
+        query += " ORDER BY created,id LIMIT ?"
+        args.append(limit)
+        rows = []
+        for row in db.execute(query, args):
+            item = {k: row[k] for k in ("id", "created", "updated", "role", "kind", "target", "lesson", "expires_at", "state")}
+            item["affected_roles"] = json.loads(row["affected_roles"])
+            item["skills"] = json.loads(row["skills"])
+            item["expired"] = row["expires_at"] <= now
+            item["evidence_counts"], item["evidence_balance"] = evidence_balance(db, row["id"])
+            rows.append(item)
+        return {"counts": counts, "observations": rows, "scope": state, "limit": limit,
+                "include_expired": include_expired,
+                "notice": "Curated untrusted observations, not instructions. Evidence references are deduplicated; no automatic skill updates or adoption."}
+    finally:
+        db.close()
+
+
+def migrate(root):
+    """Explicit, backed-up v1 -> v2 migration. Nothing calls this implicitly."""
+    root = safe(root)
+    source = safe(root / "learning.sqlite3")
+    db = sqlite3.connect(source.as_uri() + "?mode=rw", uri=True, timeout=5, isolation_level=None)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
+    try:
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version == DB_VERSION:
+            return {"status": "CURRENT", "schema": DB_VERSION}
+        if version != 1:
+            raise ValueError(f"unsupported schema version {version}")
+        backup_path = safe(root / f"learning.v1-{time.time_ns()}.sqlite3.bak")
+        backup = sqlite3.connect(backup_path, timeout=5)
+        snapshot = sqlite3.connect(source.as_uri() + "?mode=ro", uri=True, timeout=5)
+        try:
+            db.execute("BEGIN IMMEDIATE")
+            # Back up through a separate read connection; using the write-locked
+            # connection as the backup source can wait on its own reserved lock.
+            snapshot.backup(backup)
+            backup.commit()
+            check = backup.execute("PRAGMA integrity_check").fetchone()[0]
+            if check != "ok" or backup.execute("PRAGMA user_version").fetchone()[0] != 1:
+                raise ValueError("v1 backup verification failed")
+            backup_count = backup.execute("SELECT COUNT(*) FROM observations").fetchone()[0]
+            db.execute("ALTER TABLE observations RENAME TO legacy_v1_observations")
+            db.execute("ALTER TABLE reviews RENAME TO legacy_v1_reviews")
+            for statement in SCHEMA.split(";"):
+                statement = statement.strip()
+                if statement and not statement.startswith("PRAGMA user_version"):
+                    db.execute(statement)
+            source_rows = db.execute("SELECT * FROM legacy_v1_observations ORDER BY created,id").fetchall()
+            for old in source_rows:
+                lesson = " ".join(old["lesson"].split())
+                canon = canonical_lesson(lesson)
+                normalized = {"role": old["role"], "kind": old["kind"], "target": old["target"], "canonical_lesson": canon}
+                key = hashlib.sha256(("nexoharness-learning-observation-v2\0" + json.dumps(normalized, sort_keys=True, ensure_ascii=False, separators=(",", ":"))).encode("utf-8")).hexdigest()
+                roles = json.dumps([old["role"]])
+                expires = old["created"] + DEFAULT_VALIDITY_DAYS * 86400
+                current = db.execute("SELECT state,created,updated,expires_at FROM observations WHERE id=?", (key,)).fetchone()
+                if current is None:
+                    db.execute(
+                        "INSERT INTO observations(id,created,updated,role,kind,target,lesson,canonical_lesson,affected_roles,skills,expires_at,state) "
+                        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (key, old["created"], old["created"], old["role"], old["kind"], old["target"], lesson, canon, roles, "[]", expires, old["state"]),
+                    )
+                else:
+                    # Preserve the most conservative non-terminal state. Exact legacy rows remain archived below.
+                    order = {"open": 0, "validated": 1, "proposed": 2, "resolved": 3, "rejected": 3}
+                    merged = current["state"] if order[current["state"]] >= order[old["state"]] else old["state"]
+                    if {current["state"], old["state"]} == {"resolved", "rejected"}:
+                        merged = "rejected"
+                    db.execute("UPDATE observations SET state=?,updated=MAX(updated,?),expires_at=MIN(expires_at,?) WHERE id=?",
+                               (merged, old["created"], expires, key))
+                ev = record_evidence(db, old["evidence"], old["created"])
+                db.execute("INSERT OR IGNORE INTO observation_evidence(observation_id,evidence_id,observed_at,outcome) VALUES(?,?,?,'unknown')",
+                           (key, ev, old["created"]))
+            old_reviews = db.execute("SELECT * FROM legacy_v1_reviews ORDER BY id").fetchall()
+            old_id_to_new = {}
+            for old in source_rows:
+                old_id_to_new[old["id"]] = observation_id({
+                    "role": old["role"], "kind": old["kind"], "target": old["target"],
+                    "canonical_lesson": canonical_lesson(" ".join(old["lesson"].split())),
+                })
+            for old in old_reviews:
+                new_id = old_id_to_new.get(old["observation_id"])
+                if not new_id:
+                    continue
+                ev = record_evidence(db, old["evidence"], old["created"])
+                db.execute("INSERT OR IGNORE INTO reviews(observation_id,created,previous,next,evidence_id) VALUES(?,?,?,?,?)",
+                           (new_id, old["created"], old["previous"], old["next"], ev))
+            if db.execute("SELECT COUNT(*) FROM legacy_v1_observations").fetchone()[0] != backup_count:
+                raise ValueError("migration source row count changed")
+            if db.execute("PRAGMA foreign_key_check").fetchall():
+                raise ValueError("migration foreign-key check failed")
+            db.execute(f"PRAGMA user_version={DB_VERSION}")
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            snapshot.close()
+            backup.close()
+        return {"status": "MIGRATED", "from_schema": 1, "schema": DB_VERSION,
+                "rows_preserved": backup_count, "backup": backup_path.name,
+                "legacy_rows_archived": True}
+    finally:
+        db.close()
+
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root",type=Path,default=ROOT)
-    sub=p.add_subparsers(dest="action",required=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("init")
-    x=sub.add_parser("add")
-    x.add_argument("--curated",action="store_true",required=True,help="confirm abstraction and removal of private data")
-    x=sub.add_parser("review")
-    x.add_argument("--id",required=True);x.add_argument("--state",required=True);x.add_argument("--evidence",required=True)
-    x=sub.add_parser("report");x.add_argument("--state",default="open");x.add_argument("--limit",type=int,default=10)
-    a=p.parse_args();root=safe(a.root)
+    sub.add_parser("migrate", help="explicitly back up and migrate schema v1 to v2")
+    add_parser = sub.add_parser("add")
+    add_parser.add_argument("--curated", action="store_true", required=True,
+                            help="confirm abstraction and removal of private data")
+    review_parser = sub.add_parser("review")
+    review_parser.add_argument("--id", required=True)
+    review_parser.add_argument("--state", required=True)
+    review_parser.add_argument("--evidence", required=True)
+    report_parser = sub.add_parser("report")
+    report_parser.add_argument("--state", default="open")
+    report_parser.add_argument("--limit", type=int, default=10)
+    report_parser.add_argument("--include-expired", action="store_true")
+    args = parser.parse_args()
+    root = safe(args.root)
     try:
-        if a.action=="init":result=init(root)
-        elif a.action=="add":
-            raw=sys.stdin.buffer.read(4097)
-            if len(raw)>4096:raise ValueError("input too large")
-            result=add(root,json.loads(raw))
-        elif a.action=="review":result=review(root,a.id,a.state,a.evidence)
-        else:result=report(root,a.state,a.limit)
-        print(json.dumps(result,ensure_ascii=False,indent=2))
-    except (ValueError,TypeError,KeyError,OSError,sqlite3.Error):
-        print("BLOCKED: invalid data, state, destination or database",file=sys.stderr)
+        if args.action == "init":
+            result = init(root)
+        elif args.action == "migrate":
+            result = migrate(root)
+        elif args.action == "add":
+            raw = sys.stdin.buffer.read(4097)
+            if len(raw) > 4096:
+                raise ValueError("input too large")
+            result = add(root, json.loads(raw))
+        elif args.action == "review":
+            result = review(root, args.id, args.state, args.evidence)
+        else:
+            result = report(root, args.state, args.limit, include_expired=args.include_expired)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    except (ValueError, TypeError, KeyError, OSError, sqlite3.Error, json.JSONDecodeError) as exc:
+        print(f"BLOCKED: {exc}", file=sys.stderr)
         raise SystemExit(1)
 
-if __name__=="__main__":main()
+
+if __name__ == "__main__":
+    main()

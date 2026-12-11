@@ -17,4 +17,6 @@ description: "Verify version, API and technology compatibility when implementati
 
 Acceptance: capability is supported by version-applicable evidence and an observed representative test or explicit limit; fallback preserves required behavior or blocks safely. Return compatibility, evidence, adaptation and unknown targets.
 
+For library or service API questions, prefer the connected official documentation source when exposed and suitable. Capture the target library/version in the lookup, then compare it with the repository's resolved dependency and actual runtime. Documentation access does not establish service permission, local/remote execution, authentication, cost or compatibility; verify those independently and leave them unknown when evidence is absent.
+
 Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.
