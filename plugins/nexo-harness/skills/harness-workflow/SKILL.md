@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Coordinate multistep engineering work through implementation and verification; not simple edits."
 ---
 
-<!-- Version 0.11.0 | 2026-12-09 -->
+<!-- Version 0.12.0 | 2026-12-09 -->
 
 # Engineering workflow
 
@@ -16,6 +16,10 @@ description: "Coordinate multistep engineering work through implementation and v
 7. At most ten active canonical project docs. Use canonical-project-documentation for material organization, consolidation or updates. Update existing sources, state and quality record at material checkpoints only; minimal history. No per-phase docs, suites or certificates; no transcripts/secrets. Continue authorized increments until objective met or real blocker; isolate local blockers.
 
 Do not expand scope, permissions, costs or external actions. Global configuration changes and publication require user authorization. No automatic promotion of harness proposals. For catalog maintenance, consult docs/skills-migration.md if present; not a runtime dependency.
+
+## Git integration boundary
+
+For an implementation increment in Git, use git-workflow: start from synchronized MAIN, reconcile prior branches and use one temporary branch normally (maximum two active beyond MAIN). Lead owns refs and PRs; after verified authorized acceptance, merge promptly, verify remote MAIN, sync and retire verified integrated branches/worktrees safely before the next cycle. Do not leave completed work scattered or create a third active branch; preserve unresolved/unowned work and report blockers. Read-only work needs no branch.
 
 ## Choose and execute the next increment
 

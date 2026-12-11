@@ -18,7 +18,7 @@ on:
       - 'evals/skills/**'
       - '.github/workflows/vscode-pilot-checks.yml'
   push:
-    branches: ['research/c09-language-benchmark']
+    branches: ['main', 'research/c09-language-benchmark']
   workflow_dispatch:
 permissions:
   contents: read

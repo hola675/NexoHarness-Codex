@@ -19,6 +19,14 @@
 - La observación puede proponer cambios y generar evaluaciones. Nunca se autoaprueban cambios canónicos, permisos o reglas de seguridad.
 - No declares que algo está instalado, integrado, validado o listo para usar sin evidencia de Codex en la superficie objetivo.
 
+## Política Git — MAIN limpio
+
+- MAIN (o la rama principal autorizada) es la única rama permanente. Antes de implementar, actualiza desde el remoto, inventaría ramas/PR/worktrees y concilia trabajo previo; objetivo en reposo: solo MAIN.
+- Crea una rama temporal desde MAIN actualizado por incremento; máximo dos ramas de trabajo activas adicionales, solo si son independientes y tienen dueño. No abras otra si se alcanza el límite; resuelve o integra primero. Las excepciones de un proyecto requieren autorización expresa.
+- El coordinador controla refs y PR; los especialistas no crean ramas por defecto. Verifica cambios, pruebas y CI aplicables en la revisión candidata; integra en MAIN inmediatamente cuando estén conformes y autorizados, verifica el resultado remoto y sincroniza el checkout local sin perder trabajo.
+- Retira ramas temporales locales y remotas integradas y worktrees propios limpios; poda refs obsoletas. Comprueba integración real (ancestría o equivalencia demostrada tras squash/rebase), PR, consumidores, escritores y trabajo no integrado antes de borrar. No borres ramas ajenas/protegidas, cambios locales ni commits exclusivos; no fuerces. Si hay incertidumbre, conserva y reporta el bloqueo. Usa git-workflow para el procedimiento.
+- La autorización del usuario para un ciclo que incluye merge y limpieza cubre las acciones ordinarias de ese ciclo, no publicaciones ajenas ni ampliaciones de permisos. Nunca omitas gates ni protecciones.
+
 ## Estado actual
 
 Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.md); las pruebas vigentes viven en docs/context-evaluations.md. No duplicar versiones, inventario o evidencias en estas instrucciones.
@@ -26,7 +34,7 @@ Consultar [mapa canónico](README.md) y [estado/roadmap](docs/vscode-migration.m
 ## Equipo coordinado en Codex IDE — v0.1.0 (2026-12-09)
 
 - La extensión Codex de VS Code y Codex CLI en Windows son las superficies objetivo. Desktop queda fuera de alcance. Codex principal es el único coordinador; no crear un orquestador externo.
-- Para tareas con partes independientes y beneficio claro, delega proactivamente mediante los subagentes nativos: team-atlas, team-lumen, team-nexo, team-prisma, team-forja, team-faro, team-veritas, team-bastion, team-agora. Elige solo los pertinentes; usa los perfiles nexo-scout/reviewer/worker como alternativas si corresponde. No obligues a que intervenga todo el equipo.
+- Para tareas con partes independientes y beneficio claro, delega proactivamente mediante los subagentes nativos: team-atlas, team-lumen, team-nexo, team-prisma, team-forja, team-faro, team-veritas, team-bastion, team-agora y team-kronos. Elige solo los pertinentes; usa los perfiles nexo-scout/reviewer/worker como alternativas si corresponde. No obligues a que intervenga todo el equipo.
 - Cada asignación incluye objetivo, archivos o módulo exclusivo, dependencias, criterios de aceptación y retorno. Un escritor por archivo; las tareas que comparten archivos van en secuencia. El principal integra, comprueba los resultados y sigue con el siguiente incremento desbloqueado sin pedir permiso para acciones rutinarias ya autorizadas.
 - Los perfiles nuevos heredan los permisos de la sesión; pueden implementar y probar dentro del alcance. La separación de responsabilidades es operativa, no aislamiento técnico. Cuando un revisor corrija el mismo objeto, el coordinador verifica después o delega una revisión distinta.
 - Respeta los límites de la sesión, secretos, cambios externos y trabajo ajeno. No ampliar permisos por cuenta propia. Si un agente o modelo no está disponible, informar y usar la alternativa nativa o ejecución directa.
