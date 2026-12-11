@@ -1,4 +1,7 @@
 import importlib.util
+import io
+import subprocess
+import sys
 import json
 from pathlib import Path
 import shutil
@@ -251,6 +254,71 @@ class LearningTests(unittest.TestCase):
             self.assertEqual(backup.execute("PRAGMA integrity_check").fetchone()[0], "ok")
         finally:
             backup.close()
+
+    def test_mcp_stdio_query_and_default_write_denial(self):
+        m.add(self.root, self.obj)
+        script = Path(m.__file__)
+        messages = [
+            {"id": 1, "method": "initialize", "params": {"protocolVersion": m.MCP_PROTOCOL}},
+            {"method": "notifications/initialized"},
+            {"id": 2, "method": "tools/list"},
+            {"id": 3, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine"}}},
+            {"id": 4, "method": "tools/call", "params": {"name": "learning_record", "arguments": {
+                "action": "observe", "curated": True, "data": dict(self.obj, evidence="test:blocked")}}},
+            {"id": 5, "method": "tools/call", "params": {"name": "learning_query", "arguments": {"action": "mine", "limit": True}}},
+        ]
+        payload = b"".join((json.dumps({"jsonrpc": "2.0", **q}) + "\n").encode() for q in messages)
+        proc = subprocess.run([sys.executable, "-B", str(script), "--root", str(self.root), "mcp"],
+                              input=payload, capture_output=True, timeout=15)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stderr, b"")
+        replies = {v["id"]: v["result"] for v in map(json.loads, proc.stdout.splitlines())}
+        self.assertEqual(replies[1]["protocolVersion"], m.MCP_PROTOCOL)
+        self.assertEqual([t["name"] for t in replies[2]["tools"]], ["learning_query"])
+        self.assertFalse(replies[3]["isError"])
+        self.assertEqual(json.loads(replies[3]["content"][0]["text"])["component_count"], 1)
+        self.assertTrue(replies[4]["isError"])
+        self.assertTrue(replies[5]["isError"])
+        self.assertEqual(m.mine(self.root)["candidates"][0]["references_count"], 1)
+
+    def test_mcp_draft_opt_in_and_no_review_or_migration(self):
+        raw = self.proposal_fixture()
+        # Fixture timestamp is historical, so create a current observation for the live MCP clock.
+        obs = m.add(self.root, dict(self.obj, target="installer"))["id"]
+        m.review(self.root, obs, "validated", "test:installer-review")
+        raw = dict(raw, target="installer", affected_components=["installer"], observations=[obs])
+        args = {"action": "propose", "curated": True, "data": raw}
+        with self.assertRaises(ValueError):
+            m.mcp_call(self.root, "learning_record", args)
+        result = m.mcp_call(self.root, "learning_record", args, True)
+        self.assertEqual(result["state"], "draft")
+        self.assertEqual(m.mcp_call(self.root, "learning_record", args, True)["status"], "EXISTS")
+        for invalid in (dict(args, curated=False), dict(args, action="approve"), dict(args, action="migrate")):
+            with self.assertRaises(ValueError):
+                m.mcp_call(self.root, "learning_record", invalid, True)
+        query = m.mcp_call(self.root, "learning_query", {"action": "proposals", "target": "installer"})
+        self.assertEqual(query["proposals"][0]["state"], "draft")
+        with self.assertRaises(ValueError):
+            m.mcp_call(self.root, "learning_query", {"action": "mine", "query": "ignored"})
+        record = {"action": "observe", "curated": True, "data": dict(self.obj, target="doctor")}
+        self.assertEqual(m.mcp_call(self.root, "learning_record", record, True)["status"], "ADDED")
+        self.assertEqual(m.mcp_call(self.root, "learning_record", record, True)["status"], "DUPLICATE_EVIDENCE")
+
+    def test_mcp_bounds_and_requires_existing_schema(self):
+        result = {"observations": [{"lesson": "漢" * 480}] * 10, "omitted": 0}
+        view = m.bounded_query_result(result)
+        self.assertLessEqual(len(m.compact_json(view).encode("ascii")), m.MCP_MAX_RESULT)
+        self.assertEqual(len(view["observations"]) + view["omitted"], 10)
+        for row in view["observations"]:
+            self.assertEqual(row["lesson"], "漢" * 480)
+        self.make_v1()
+        with self.assertRaisesRegex(ValueError, "explicit"):
+            m.mcp_serve(self.root, source=io.BytesIO(), sink=io.BytesIO())
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        try:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 1)
+        finally:
+            db.close()
 
     def make_v1(self):
         shutil.rmtree(self.root)

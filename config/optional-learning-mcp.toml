@@ -1,0 +1,5 @@
+# Disabled proposal. Replace both absolute paths; authorize before enabling.
+[mcp_servers.nexo-learning]
+command = "C:/REPLACE/python.exe"
+args = ["-B", "C:/REPLACE/learning-ledger.py", "--root", "C:/REPLACE/learning", "mcp"]
+enabled = false

@@ -3,7 +3,7 @@ name: harness-workflow
 description: "Coordinate multistep engineering work through implementation and verification; not simple edits."
 ---
 
-<!-- Version 0.16.0 | 2026-12-09 -->
+<!-- Version 0.17.0 | 2026-12-09 -->
 
 # Engineering workflow
 
@@ -41,3 +41,5 @@ Acceptance: requested change exists in actual files/artifacts or observed effect
 - Honor pause, cancellation, edit and closure. Never resume autonomously against them. Pause does not prove effects stopped. Use team-context-recovery for uncertainty. If Goal unavailable, use normal turns with same contract; no simulated persistence.
 
 For material harness-wide improvement, use available curated learning evidence and propose a bounded change against the exact baseline, with affected components, acceptance and rollback. Reconcile stale evidence before review/implementation. Recorded proposal state, actor labels and references are not authority or authenticated CI/review; verify actual permission, independent review and regression evidence through existing Git/quality gates. Never modify evaluator to pass a proposal or self-approve changes. Record regression and corrective follow-up; no autonomous deployment.
+
+When exposed, query nexo-learning for material relevant curated lessons or proposal triage; use bounded queries, do not load the whole ledger. Record only authorized abstract observations/drafts if the write tool is explicitly available. Never invoke or infer approval from a learning record; use actual human decisions, independent evidence and existing Git gates. No implicit migration or tool installation.
