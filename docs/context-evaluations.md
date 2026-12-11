@@ -1,5 +1,11 @@
 # Calidad y evaluación vigente
 
+## E08-A — RC6 Control Center (2026-12-11)
+
+En MAIN `54b2084` se reprodujo la regresión RC5: faltaba `;` entre la validación del filtro de estado y el bloque del explorador en `setView()`. Corregido en el candidato `work/rc6-e08a`. `tools/check_control_center_js.py` extrae los scripts inline ejecutables (omite JSON/importmap) y usa `node --check`; la CI Windows/Ubuntu y el test de Control Center ejecutan el gate. La regresión elimina el separador en una copia temporal y confirma que el parser la rechaza. `python -B tools/check_control_center_js.py` PASS; `python -B tests/test_control_center.py -v` 10/10 PASS.
+
+Chromium gestionado existente (`@playwright/cli` 0.1.25, SMOKE_PASS) abrió la sesión loopback real: título/inventario y estado vacío de métricas renderizados; nueve vistas navegables; topología con grafo y relaciones; búsqueda, filtros, selección y paginación operativos; consola 0 errores/avisos; botón de cierre produjo `SESSION_CLOSED` (sin escrituras). No se adjuntó base Observability, por lo que métricas son `no disponibles`. CSP se mantuvo. El aviso externo sobre script `blob:` no se reprodujo y su iniciador sigue sin identificar; el Chromium temporal no cargó extensiones del perfil habitual, por lo que este resultado no determina un iniciador en ese navegador. CI remota/PR y otras puertas RC6 pendientes.
+
 ## Ciclo
 Durante cada incremento, identificar garantías y suite existentes, ejecutar selección focalizada, corregir y conservar regresiones únicas. Al integrar, incorporar casos útiles en la suite mantenida, consolidar equivalentes solo con evidencia, ejecutar vecinos y gates obligatorios. Un registro vigente aquí; no crear certificados por fase. Conservar evidencias de CI/release/auditoría necesarias y enlazarlas. No confundir ejecución estática, instalación, invocación y efecto.
 
