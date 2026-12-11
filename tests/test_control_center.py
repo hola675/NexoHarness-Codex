@@ -15,9 +15,24 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("control", ROOT / "tools/control-center.py")
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
+js_spec = importlib.util.spec_from_file_location("control_center_js", ROOT / "tools/check_control_center_js.py")
+js_check = importlib.util.module_from_spec(js_spec)
+js_spec.loader.exec_module(js_check)
 
 
 class ControlCenterTests(unittest.TestCase):
+    def test_inline_javascript_syntax_and_original_set_view_regression(self):
+        template = (ROOT / "tools/control-center.html").read_text(encoding="utf-8")
+        self.assertEqual(js_check.check_html(ROOT / "tools/control-center.html"), 1)
+        self.assertIn('$("status").value="";if(explorerViews.has(next))', template)
+        original_bug = template.replace('$("status").value="";if(explorerViews.has(next))',
+                                        '$("status").value=""if(explorerViews.has(next))')
+        with tempfile.TemporaryDirectory() as d:
+            broken = Path(d) / "broken.html"
+            broken.write_text(original_bug, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid JavaScript"):
+                js_check.check_html(broken)
+
     def test_graph_catalog_relationships_and_provenance(self):
         graph = m.build_graph(ROOT)
         self.assertFalse(graph["runtime_certified"])

@@ -30,7 +30,7 @@ FILES = {
     "tools/learning-ledger.py", "tests/test_learning_ledger.py", "config/optional-learning-mcp.toml", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
     "tools/context-output.py", "tests/test_context_output.py", "config/optional-context-output.toml",
-    "tools/control-center.py", "tools/control-center.html", "tools/control-review.py", "tools/control-live.py", "tests/test_control_center.py",
+    "tools/control-center.py", "tools/control-center.html", "tools/control-review.py", "tools/control-live.py", "tools/check_control_center_js.py", "tests/test_control_center.py",
     ".github/workflows/vscode-pilot-checks.yml",
     ".github/workflows/learning-addon-checks.yml",
     ".github/workflows/global-addon-candidates.yml",
@@ -167,6 +167,8 @@ def build(output, smoke):
                     raise ValueError("tampered package was not rejected for digest mismatch")
             finally:
                 probe.write_bytes(original)
+            subprocess.run([sys.executable, "-B", "tests/test_control_center.py", "-v"],
+                           cwd=unpacked, check=True, timeout=60)
             # Exercise the actual extracted package, using the existing suite.
             subprocess.run([sys.executable, "-B", "tests/test_vscode_pilot.py",
                             "GlobalInstallTests.test_global_preview_install_status_remove",
