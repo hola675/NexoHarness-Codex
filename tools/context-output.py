@@ -9,12 +9,12 @@ import re
 import stat
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_FILE = 4 * 1024 * 1024
 MAX_LINES = 200_000
 MAX_REQUEST = 32 * 1024
 PROTOCOL = "2025-11-25"
-NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:log|txt|out|jsonl)\Z", re.I)
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\.(?:log|txt|out|jsonl|json|diff|patch)\Z", re.I)
 MARKER = re.compile(r"\b(?:error|fail(?:ed|ure|ures)?|fatal|panic|traceback|exception|warning|denied|timeout|assertion)\b", re.I)
 
 
@@ -42,6 +42,8 @@ def root_path(raw):
 def read_file(root, name):
     if not isinstance(name, str) or not NAME.fullmatch(name) or ".." in name:
         raise ValueError("use a simple log artifact filename, not a path")
+    if name.casefold() in {"auth.json", "credentials.json", "secrets.json", "config.json", "settings.json", "mcp.json", "hooks.json"}:
+        raise ValueError("sensitive artifact filename refused")
     # Windows reserved names and ADS, hidden files, nested paths and links are refused.
     if name.split(".")[0].upper() in {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}:
         raise ValueError("reserved filename")
@@ -92,11 +94,115 @@ def integer(value, low, high, name):
     return value
 
 
+class NumberLexeme(str):
+    """Preserve JSON number spelling instead of rounding through binary floats."""
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("ambiguous duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError("non-standard JSON constant")
+
+
+def json_kind(value):
+    if isinstance(value, NumberLexeme):
+        return "number"
+    if value is None:
+        return "null"
+    if type(value) is bool:
+        return "boolean"
+    if isinstance(value, dict):
+        return "object"
+    if isinstance(value, list):
+        return "array"
+    return "string"
+
+
+def pointer_value(value, pointer):
+    if pointer == "":
+        return value
+    if not pointer.startswith("/"):
+        raise ValueError("invalid JSON Pointer")
+    for raw in pointer[1:].split("/"):
+        if re.search(r"~(?![01])", raw):
+            raise ValueError("invalid JSON Pointer escape")
+        token = raw.replace("~1", "/").replace("~0", "~")
+        if isinstance(value, dict) and token in value:
+            value = value[token]
+        elif isinstance(value, list) and re.fullmatch(r"0|[1-9][0-9]*", token) and len(token) <= 9 and int(token) < len(value):
+            value = value[int(token)]
+        else:
+            raise ValueError("JSON Pointer not found")
+    return value
+
+
+def json_view(raw, pointer, start, limit, budget, result):
+    # Strict parsing; duplicate keys, NaN, excessive nesting and invalid pointers fail.
+    try:
+        obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_object,
+                         parse_int=NumberLexeme, parse_float=NumberLexeme,
+                         parse_constant=reject_constant)
+        value = pointer_value(obj, pointer)
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds supported depth") from exc
+    kind = json_kind(value)
+    is_container = kind in ("object", "array")
+    result.update(pointer=pointer, kind=kind, rows=[], next=None,
+                  total_items=len(value) if is_container else 1,
+                  note="Structural view only; number values are exact JSON lexeme strings. Recover selected children by JSON Pointer or original raw range with SHA-256.")
+    def descriptor(v):
+        k = json_kind(v)
+        if k in ("object", "array"):
+            return {"kind": k, "items": len(v), "complete": False}
+        return {"kind": k, "value": v, "complete": True}
+    if kind == "object":
+        entries = list(value.items())
+    elif kind == "array":
+        entries = list(enumerate(value))
+    else:
+        entries = [(None, value)]
+    full = 0
+    for index in range(start - 1, min(len(entries), start - 1 + limit)):
+        key, child = entries[index]
+        suffix = "" if key is None else "/" + str(key).replace("~", "~0").replace("/", "~1")
+        child_pointer = pointer + suffix
+        row = {"index": index + 1, "pointer": child_pointer, **descriptor(child)}
+        result["rows"].append(row)
+        if len(encoded(result)) + 120 > budget:
+            result["rows"].pop()
+            row = {"index": index + 1, "kind": json_kind(child), "complete": False,
+                   "reason": "omitted by budget; use raw range"}
+            if len(child_pointer) <= 512:
+                row["pointer"] = child_pointer
+            result["rows"].append(row)
+            if len(encoded(result)) + 120 > budget:
+                result["rows"].pop()
+                if not result["rows"]:
+                    raise ValueError("budget too small for JSON view; use raw range")
+                break
+        full += int(result["rows"][-1]["complete"])
+    consumed = len(result["rows"])
+    if start - 1 + consumed < len(entries):
+        result["next"] = {"start": start + consumed}
+    result["partial"] = full != len(entries)
+    result["omitted_items"] = len(entries) - full
+    if len(encoded(result)) > budget:
+        raise ValueError("output bound exceeded")
+    return result
+
+
 def inspect_output(root, args):
-    if not isinstance(args, dict) or set(args) - {"file", "mode", "needle", "start", "column", "limit", "budget", "sha256"}:
+    if not isinstance(args, dict) or set(args) - {"file", "mode", "needle", "start", "column", "limit", "budget", "sha256", "pointer"}:
         raise ValueError("unknown argument")
     mode = args.get("mode", "preview")
-    if mode not in ("preview", "match", "range"):
+    if mode not in ("preview", "match", "range", "json", "diff"):
         raise ValueError("invalid mode")
     start = integer(args.get("start", 1), 1, MAX_LINES + 1, "start")
     column = integer(args.get("column", 1), 1, MAX_FILE + 1, "column")
@@ -109,13 +215,31 @@ def inspect_output(root, args):
         raise ValueError("column is for range only")
     if mode == "preview" and start != 1:
         raise ValueError("preview always starts at line 1; use range or match for continuation")
+    pointer = args.get("pointer", "")
+    if not isinstance(pointer, str) or len(pointer) > 512 or (pointer and mode != "json"):
+        raise ValueError("invalid pointer")
     raw, lines = read_file(root, args.get("file"))
     digest = hashlib.sha256(raw).hexdigest()
     expected = args.get("sha256")
     if expected is not None and expected != digest:
         raise ValueError("artifact SHA-256 changed; do not reuse stale evidence")
     total = len(lines)
-    if mode == "range":
+    if mode == "json":
+        if not args["file"].lower().endswith(".json"):
+            raise ValueError("JSON mode requires a .json artifact")
+        return json_view(raw, pointer, start, limit, budget,
+                         {"file": args["file"], "sha256": digest, "source_bytes": len(raw), "mode": mode})
+    if mode == "diff":
+        if not args["file"].lower().endswith((".diff", ".patch")):
+            raise ValueError("diff mode requires a .diff or .patch artifact")
+        # Header navigation only, not a patch parser or validation of Git semantics.
+        prefixes = ("diff --git ", "diff --cc ", "diff --combined ", "@@ ", "@@@ ",
+                    "rename from ", "rename to ", "copy from ", "copy to ",
+                    "new file mode ", "deleted file mode ", "old mode ", "new mode ",
+                    "Binary files ", "GIT binary patch", "index ", "--- ", "+++ ")
+        matches = [i for i in range(start, total + 1) if lines[i - 1].startswith(prefixes)]
+        selected, count = matches[:limit], len(matches)
+    elif mode == "range":
         selected = list(range(start, min(total + 1, start + limit)))
         count = max(0, total - start + 1)
     elif mode == "match":
@@ -169,7 +293,7 @@ def inspect_output(root, args):
             result["rows"].append(marker)
             if len(encoded(result)) + 96 > budget:
                 result["rows"].pop()
-                if mode == "match":
+                if mode in ("match", "diff"):
                     result["next"] = {"start": i, "column": 1}
                 break
         else:
@@ -178,15 +302,17 @@ def inspect_output(root, args):
         result["next"] = {"start": selected[-1] + 1, "column": 1}
     result["omitted_lines"] = total - full
     result["partial"] = full != total
+    if mode == "diff":
+        result["note"] = "Patch header navigation only; not a complete diff, counts, review or apply. Recover exact patch lines with range and SHA-256; combined/binary changes require native Git review."
     if len(encoded(result)) > budget:
         raise ValueError("output bound exceeded")
     return result
 
 
-TOOL = {"name": "inspect_output", "description": "Read a bounded exact-line view of a named UTF-8 log in an explicitly approved artifact directory. No commands or writes. Recover omitted lines by SHA-256 and range; never infer test success from preview.",
+TOOL = {"name": "inspect_output", "description": "Read bounded exact lines, JSON Pointer views or diff header navigation of a named UTF-8 artifact in an explicitly approved artifact directory. No commands or writes. Recover omitted lines by SHA-256 and range; never infer test success from preview.",
         "inputSchema": {"type": "object", "additionalProperties": False, "required": ["file"],
-                        "properties": {"file": {"type": "string"}, "mode": {"enum": ["preview", "match", "range"]},
-                                       "needle": {"type": "string", "maxLength": 256},
+                        "properties": {"file": {"type": "string"}, "mode": {"enum": ["preview", "match", "range", "json", "diff"]},
+                                       "needle": {"type": "string", "maxLength": 256}, "pointer": {"type": "string", "maxLength": 512},
                                        "start": {"type": "integer", "minimum": 1}, "column": {"type": "integer", "minimum": 1},
                                        "limit": {"type": "integer", "minimum": 1, "maximum": 100},
                                        "budget": {"type": "integer", "minimum": 1024, "maximum": 12000},
@@ -254,8 +380,9 @@ def main():
     sub.add_parser("mcp")
     view = sub.add_parser("view")
     view.add_argument("file")
-    view.add_argument("--mode", choices=("preview", "match", "range"), default="preview")
+    view.add_argument("--mode", choices=("preview", "match", "range", "json", "diff"), default="preview")
     view.add_argument("--needle", default="")
+    view.add_argument("--pointer", default="")
     view.add_argument("--start", type=int, default=1)
     view.add_argument("--column", type=int, default=1)
     view.add_argument("--limit", type=int, default=30)

@@ -2872,9 +2872,9 @@
         "kind": "first-party-local-cli-optional-mcp",
         "priority": "targeted-acceptance",
         "source": "tools/context-output.py",
-        "version": "0.1.0",
-        "role": "Bounded recoverable log views before model ingestion; one stdio tool",
-        "limit": "Explicit flat approved non-sensitive UTF-8 artifacts only, 4 MiB/200k lines, output byte cap; no execution, hooks, capture, index or proxy; classic MCP 2025-11-25 fixture, IDE not tested",
+        "version": "0.2.0",
+        "role": "Bounded recoverable log, JSON Pointer and diff header views, one stdio tool",
+        "limit": "Explicit flat authorized non-sensitive UTF-8 artifacts, 4 MiB, bounded output; no command execution, proxy, index or automatic capture. JSON duplicate keys refused; patch navigation not review. IDE not tested.",
         "decision": "Package source and tests; disabled TOML proposal, not installed or registered. Native concise output first; compare actual usage and fidelity before activation."
       },
       {
