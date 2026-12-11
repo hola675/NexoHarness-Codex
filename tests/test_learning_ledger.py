@@ -184,6 +184,60 @@ class LearningTests(unittest.TestCase):
                                  "references_count": 2, "negative_refs": 2, "positive_refs": 1}])
         self.assertEqual(m.mine(self.root, target="installer", now=90000)["candidates"], [])
 
+    def test_learning_query_actions_over_stdio(self):
+        observation = m.add(self.root, dict(self.obj, outcome="negative",
+                                           affected_roles=["forja"], skills=["focused-testing"]))["id"]
+        m.review(self.root, observation, "validated", "test:validate-query")
+        proposal_observation = m.add(self.root, dict(
+            self.obj, target="installer", lesson="Keep installer previews reversible and bounded.",
+            evidence="test:installer-observation"))["id"]
+        m.review(self.root, proposal_observation, "validated", "test:validate-installer")
+        proposal = m.propose(self.root, {
+            "target": "installer", "author": "coordinator", "baseline": "a" * 40,
+            "observations": [proposal_observation], "affected_components": ["installer"],
+            "risk": "medium", "change": "Keep installer previews reversible and bounded.",
+            "acceptance": "Verify the temporary preview preserves its source files.",
+            "rollback": "Discard the temporary preview and retain the original files."})
+
+        calls = [
+            (3, {"action": "retrieve", "target": "mcp-verification", "query": "exit code",
+                "role": "Team-Forja", "skill": "focused-testing", "limit": 5}),
+            (4, {"action": "mine", "target": "mcp-verification", "limit": 5}),
+            (5, {"action": "proposals", "state": "draft", "target": "installer", "limit": 5}),
+            (6, {"action": "retrieve", "target": "missing-component"}),
+            (7, {"action": "mine", "target": "missing-component"}),
+            (8, {"action": "proposals", "state": "draft", "target": "missing-component"}),
+        ]
+        messages = [
+            {"id": 1, "method": "initialize", "params": {"protocolVersion": m.MCP_PROTOCOL}},
+            {"method": "notifications/initialized"},
+            {"id": 2, "method": "tools/list"},
+        ]
+        messages.extend({"id": request_id, "method": "tools/call",
+                         "params": {"name": "learning_query", "arguments": args}}
+                        for request_id, args in calls)
+        payload = b"".join((json.dumps({"jsonrpc": "2.0", **request}) + "\n").encode()
+                           for request in messages)
+        proc = subprocess.run([sys.executable, "-B", str(Path(m.__file__)), "--root", str(self.root), "mcp"],
+                              input=payload, capture_output=True, timeout=15)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stderr, b"")
+        replies = {value["id"]: value["result"] for value in map(json.loads, proc.stdout.splitlines())}
+        self.assertEqual([tool["name"] for tool in replies[2]["tools"]], ["learning_query"])
+        self.assertTrue(all(not replies[request_id]["isError"] for request_id, _ in calls))
+        retrieve = json.loads(replies[3]["content"][0]["text"])
+        self.assertEqual(retrieve["matches"], 1)
+        self.assertEqual(retrieve["observations"][0]["id"], observation)
+        self.assertEqual(retrieve["observations"][0]["evidence_balance"], "negative-only")
+        mine = json.loads(replies[4]["content"][0]["text"])
+        self.assertEqual(mine["candidates"][0]["target"], "mcp-verification")
+        proposals = json.loads(replies[5]["content"][0]["text"])
+        self.assertEqual(proposals["proposals"][0]["id"], proposal["id"])
+        self.assertEqual(proposals["proposals"][0]["state"], "draft")
+        self.assertEqual(json.loads(replies[6]["content"][0]["text"])["matches"], 0)
+        self.assertEqual(json.loads(replies[7]["content"][0]["text"])["component_count"], 0)
+        self.assertEqual(json.loads(replies[8]["content"][0]["text"])["proposals"], [])
+
     def test_read_only_queries_refuse_invalid_scope(self):
         for fn, kwargs in ((m.mine, {"limit": True}), (m.retrieve, {"target": "../secret"}),
                            (m.retrieve, {"target": "installer", "role": "unknown"})):
@@ -316,6 +370,28 @@ class LearningTests(unittest.TestCase):
         record = {"action": "observe", "curated": True, "data": dict(self.obj, target="doctor")}
         self.assertEqual(m.mcp_call(self.root, "learning_record", record, True)["status"], "ADDED")
         self.assertEqual(m.mcp_call(self.root, "learning_record", record, True)["status"], "DUPLICATE_EVIDENCE")
+
+        cli_record = {"action": "observe", "curated": True,
+                      "data": dict(self.obj, target="cli-opt-in", evidence="test:cli-opt-in")}
+        cli_messages = [
+            {"id": 1, "method": "initialize", "params": {"protocolVersion": m.MCP_PROTOCOL}},
+            {"method": "notifications/initialized"},
+            {"id": 2, "method": "tools/list"},
+            {"id": 3, "method": "tools/call", "params": {"name": "learning_record", "arguments": cli_record}},
+        ]
+        cli_payload = b"".join((json.dumps({"jsonrpc": "2.0", **item}) + "\n").encode()
+                               for item in cli_messages)
+        proc = subprocess.run([sys.executable, "-B", str(Path(m.__file__)), "--root", str(self.root),
+                               "mcp", "--allow-drafts"], input=cli_payload,
+                              capture_output=True, timeout=15)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stderr, b"")
+        cli_replies = {value["id"]: value["result"] for value in map(json.loads, proc.stdout.splitlines())}
+        self.assertEqual([tool["name"] for tool in cli_replies[2]["tools"]],
+                         ["learning_query", "learning_record"])
+        self.assertFalse(cli_replies[3]["isError"])
+        self.assertEqual(json.loads(cli_replies[3]["content"][0]["text"])["status"], "ADDED")
+        self.assertIn("cli-opt-in", [row["target"] for row in m.report(self.root, now=10000)["observations"]])
 
     def test_mcp_bounds_and_requires_existing_schema(self):
         result = {"observations": [{"lesson": "漢" * 480}] * 10, "omitted": 0}

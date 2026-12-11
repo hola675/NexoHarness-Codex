@@ -1,0 +1,150 @@
+"""End-to-end review-session checks over isolated Git and SQLite fixtures."""
+import http.client
+import importlib.util
+import sqlite3
+import subprocess
+import tempfile
+import threading
+import time
+from pathlib import Path
+from urllib.parse import urlencode
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("control_review", ROOT / "tools/control-review.py")
+review = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(review)
+
+
+class ControlReviewIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.temp_root = Path(self.temp.name).resolve()
+        self.source = self.temp_root / "source"
+        self.source.mkdir()
+        self.git("init", "--quiet")
+        self.git("config", "user.name", "Synthetic Reviewer Test")
+        self.git("config", "user.email", "review-test@example.invalid")
+        (self.source / "fixture.txt").write_text("baseline\n", encoding="utf-8")
+        self.git("add", "fixture.txt")
+        self.git("commit", "--quiet", "-m", "synthetic baseline")
+        self.baseline = self.git("rev-parse", "HEAD")
+        self.ledger_root = self.temp_root / "ledger"
+        review.ledger.init(self.ledger_root)
+        observation = review.ledger.add(self.ledger_root, {
+            "role": "veritas", "kind": "failure", "target": "review-fixture",
+            "lesson": "Keep human decisions bound to the reviewed revision.",
+            "evidence": "fixture:review-session"})["id"]
+        review.ledger.review(self.ledger_root, observation, "validated", "fixture:verified")
+        self.proposal = review.ledger.propose(self.ledger_root, {
+            "target": "review-fixture", "author": "coordinator", "baseline": self.baseline,
+            "observations": [observation],
+            "affected_components": ["review-fixture", "control-review"],
+            "risk": "low", "change": "Bind the explicit review decision to its current evidence.",
+            "acceptance": "Changed evidence prevents stale approval and leaves no decision row.",
+            "rollback": "Restore the temporary fixture revision and rerun its focused check."})["id"]
+
+    def git(self, *args):
+        result = subprocess.run(["git", "-C", str(self.source), *args], check=True,
+                                capture_output=True, text=True, timeout=15)
+        return result.stdout.strip()
+
+    def advance_to_candidate(self):
+        review.ledger.proposal_event(self.ledger_root, self.proposal, "draft", "reviewed",
+                                     "veritas", self.baseline, "fixture:reviewed")
+        (self.source / "fixture.txt").write_text("candidate\n", encoding="utf-8")
+        self.git("add", "fixture.txt")
+        self.git("commit", "--quiet", "-m", "synthetic candidate")
+        candidate = self.git("rev-parse", "HEAD")
+        review.ledger.proposal_event(self.ledger_root, self.proposal, "reviewed", "implemented",
+                                     "forja", candidate, "commit:" + candidate)
+        return candidate
+
+    def decision_count(self):
+        uri = (self.ledger_root / "learning.sqlite3").as_uri() + "?mode=ro"
+        db = sqlite3.connect(uri, uri=True, timeout=2)
+        try:
+            return db.execute("SELECT COUNT(*) FROM human_decisions").fetchone()[0]
+        finally:
+            db.close()
+
+    def post(self, server, decision="approve"):
+        thread = threading.Thread(target=server.handle_request)
+        thread.start()
+        connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+        try:
+            connection.request("POST", server.review_path,
+                               body=urlencode({"operator": "Synthetic operator", "decision": decision,
+                                               "confirm": "yes"}),
+                               headers={"Content-Type": "application/x-www-form-urlencoded",
+                                        "Origin": "http://" + server.host})
+            response = connection.getresponse()
+            body = response.read().decode("utf-8")
+            return response.status, body
+        finally:
+            connection.close()
+            thread.join(5)
+            self.assertFalse(thread.is_alive(), "review request handler did not close")
+
+    def get(self, server):
+        thread = threading.Thread(target=server.handle_request)
+        thread.start()
+        connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+        try:
+            connection.request("GET", server.review_path)
+            response = connection.getresponse()
+            body = response.read().decode("utf-8")
+            return response.status, body
+        finally:
+            connection.close()
+            thread.join(5)
+            self.assertFalse(thread.is_alive(), "review request handler did not close")
+
+    def test_candidate_decision_is_bound_persisted_once_and_does_not_apply_code(self):
+        candidate = self.advance_to_candidate()
+        with review.make_server(self.source, self.ledger_root, self.proposal) as server:
+            view = server.view
+            self.assertEqual(view["subject"]["stage"], "candidate")
+            self.assertFalse(view["approval_blocked"])
+            self.assertEqual(view["subject"]["revision"], candidate)
+            self.assertEqual(self.get(server)[0], 200)
+            self.assertIn(view["diff_sha256"], review.review_html(view, server.review_path))
+
+            status, body = self.post(server)
+            self.assertEqual(status, 200, body)
+            self.assertIn("No se aplicó ningún cambio", body)
+            self.assertEqual(server.outcome["status"], "RECORDED")
+            self.assertEqual(server.outcome["identity"], "local-operator-declaration")
+            self.assertFalse(server.outcome["automatic_application"])
+            self.assertEqual(self.decision_count(), 1)
+
+            self.assertEqual(self.post(server)[0], 409)
+            self.assertEqual(self.get(server)[0], 409)
+            self.assertEqual(self.decision_count(), 1)
+            self.assertEqual(self.git("rev-parse", "HEAD"), candidate)
+        self.assertEqual(review.ledger.proposals(self.ledger_root, state="implemented")["proposals"][0]["state"], "implemented")
+
+    def test_changed_subject_after_review_page_refuses_without_decision(self):
+        with review.make_server(self.source, self.ledger_root, self.proposal) as server:
+            self.assertEqual(server.view["subject"]["stage"], "plan")
+            self.assertEqual(self.get(server)[0], 200)
+            review.ledger.proposal_event(self.ledger_root, self.proposal, "draft", "reviewed",
+                                         "veritas", self.baseline, "fixture:reviewed-after-page")
+            status, body = self.post(server)
+            self.assertEqual(status, 409, body)
+            self.assertIsNone(server.outcome)
+            self.assertEqual(self.decision_count(), 0)
+
+    def test_expired_session_refuses_without_decision(self):
+        with review.make_server(self.source, self.ledger_root, self.proposal) as server:
+            server.deadline = time.monotonic() - 1
+            status, body = self.post(server)
+            self.assertEqual(status, 403, body)
+            self.assertIsNone(server.outcome)
+            self.assertEqual(self.decision_count(), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
