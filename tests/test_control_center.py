@@ -5,6 +5,7 @@ import http.client
 import threading
 import json
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -32,6 +33,17 @@ class ControlCenterTests(unittest.TestCase):
             broken.write_text(original_bug, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "invalid JavaScript"):
                 js_check.check_html(broken)
+
+    def test_inline_javascript_literal_dom_references_exist(self):
+        template = (ROOT / "tools/control-center.html").read_text(encoding="utf-8")
+        ids = re.findall(r'\bid="([^"]+)"', template)
+        self.assertEqual(len(ids), len(set(ids)), "HTML IDs must be unique")
+        html_ids = set(ids)
+        scripts = "\n".join(js_check.executable_inline_scripts(template))
+        html_ids.update(re.findall(r'\bid\s*:\s*["\']([^"\']+)["\']', scripts))
+        selectors = set(re.findall(r'\$\("([A-Za-z][A-Za-z0-9_-]*)"\)', scripts))
+        self.assertTrue(selectors, "expected literal DOM references")
+        self.assertLessEqual(selectors, html_ids, "JavaScript references missing HTML IDs")
 
     def test_graph_catalog_relationships_and_provenance(self):
         graph = m.build_graph(ROOT)

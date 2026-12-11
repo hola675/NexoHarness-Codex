@@ -14,28 +14,104 @@ main{max-width:1800px;padding:24px}.shell{display:grid;grid-template-columns:220
 @media(max-width:1000px){.shell{grid-template-columns:180px minmax(0,1fr);gap:12px}.layout{grid-template-columns:1fr}.results{max-height:300px}}
 @media(max-width:700px){main{padding:12px}.shell{display:block}.sidebar{position:static;max-height:none;margin-bottom:16px}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{display:block}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.summary-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Shared Crystal World tokens: one cool light source, stable opaque reading areas. */
+:root{--bg:#081321;--surface:#112137;--surface-raised:#192c43;--surface-reading:#0d1b2c;--line:#3c5872;--line-soft:#2b435a;--text:#eff6fc;--muted:#bdcddd;--accent:#75e2fb;--accent-strong:#a1efff;--focus:#ffd17b;--ok:#8ce0bf;--warning:#ffd17b;--radius:16px;--shadow-contact:0 14px 34px #02091480}
+body{background:radial-gradient(ellipse at 10% -8%,#204b64 0,transparent 36%),radial-gradient(ellipse at 100% 0,#222c4a55 0,transparent 32%),var(--bg)}
+main{max-width:1840px;padding:20px clamp(12px,2vw,30px)}
+.shell{grid-template-columns:232px minmax(0,1fr);gap:18px}
+.sidebar,.panel{background:linear-gradient(148deg,#172b40f5 0%,#112136f5 70%,#0d1a2bf5 100%);border:1px solid var(--line);border-radius:var(--radius);box-shadow:inset 0 1px 0 #d5f0ff1a,inset 1px 0 0 #d5f0ff08,var(--shadow-contact)}
+.sidebar{padding:14px;transition:width .18s ease,padding .18s ease;position:sticky;top:12px}
+.brand{color:var(--accent-strong);letter-spacing:.16em;text-shadow:0 0 18px #71d5fa35}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px;border-bottom:1px solid var(--line-soft)}
+#sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 9px;background:#0c1a2b;border-color:var(--line);color:var(--muted)}
+#sidebar-toggle:hover{color:var(--text);border-color:var(--accent)}
+#sidebar-toggle-icon{font-size:1.3rem;line-height:1;color:var(--accent)}
+.sidebar nav{margin-top:10px}
+.sidebar nav button{position:relative;display:flex;align-items:center;gap:10px;min-height:42px;margin:4px 0;padding:9px 11px;border:1px solid transparent;border-radius:10px;color:#d7e4ef}
+.sidebar nav button::before{content:attr(data-short);display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border:1px solid #607b95;border-radius:7px;color:var(--accent);font-size:.72rem;font-weight:750}
+.sidebar nav button[aria-current="page"]{background:linear-gradient(105deg,#1a4256,#173148);border-color:#5484a1;color:var(--text);box-shadow:inset 3px 0 0 var(--accent),0 5px 14px #02091455}
+.sidebar nav button[aria-current="page"]::before{border-color:var(--accent);background:#75e2fb18;color:var(--accent-strong)}
+.sidebar[data-collapsed="true"]{padding:12px 8px}
+.shell[data-sidebar-collapsed="true"]{grid-template-columns:72px minmax(0,1fr);gap:12px}
+.sidebar[data-collapsed="true"] .sidebar-head{justify-content:center;flex-wrap:wrap}
+.sidebar[data-collapsed="true"] .brand{font-size:.9rem}
+.sidebar[data-collapsed="true"] .sidebar-copy,.sidebar[data-collapsed="true"] .sidebar-toggle-label{display:none}
+.sidebar[data-collapsed="true"] nav button{justify-content:center;padding:8px 5px;font-size:0}
+.sidebar[data-collapsed="true"] nav button::before{width:32px;height:32px;flex-basis:32px;font-size:.84rem}
+.workspace>header{padding:5px 2px 12px}
+.workspace>header h1{font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.035em}
+.workspace>header .notice{max-width:1000px;color:#d3e3f1;background:#0c1a2bcc;border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:8px;padding:10px 13px}
+.page-heading{padding:0 2px}.eyebrow{font-weight:700;letter-spacing:.13em}
+.panel{padding:clamp(13px,1.5vw,20px);overflow:hidden}
+.panel h2,.page-heading h2{letter-spacing:-.018em}
+.stats{margin:14px 0}.stat{position:relative;overflow:hidden;min-height:98px;padding:15px 14px;background:linear-gradient(142deg,#1b3047,#122237)!important}
+.stat::before{content:"";position:absolute;inset:0 auto auto 0;width:68%;height:1px;background:linear-gradient(90deg,#9ceeff8c,transparent)}
+.stat strong{font-size:1.65rem;font-variant-numeric:tabular-nums;color:var(--accent-strong)}
+.summary-grid>div{background:var(--surface-reading)!important;border-color:var(--line-soft);box-shadow:inset 0 1px 0 #d5f0ff0c}
+input,select,button{border-color:#496782;background:#0c1a2b;color:var(--text);border-radius:9px}
+input::placeholder{color:#9cb3c8}
+button{min-height:38px;transition:background-color .14s ease,border-color .14s ease,transform .14s ease}
+button:hover{border-color:var(--accent);background:#17354b}
+button:disabled{opacity:.58;cursor:not-allowed;transform:none}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#graph:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.results,.tablewrap{background:var(--surface-reading);border:1px solid var(--line-soft);border-radius:10px}
+.results{padding:6px}.results button{background:#12243a;border-color:#304961}.results button[aria-pressed="true"]{background:linear-gradient(100deg,#1a455b,#163149);border-color:#76cde7;box-shadow:inset 3px 0 0 var(--accent)}
+.results small{color:#c1d1df}
+thead th{background:#172b40;color:#dbe9f4}
+th,td{border-color:#31495f}
+#graph{display:block;max-height:470px;background:#0a1727;border:1px solid #405a73;border-radius:12px;touch-action:pan-y;cursor:grab}
+#graph.is-panning{cursor:grabbing;touch-action:none}
+#graph .graph-node{cursor:pointer}
+#graph .graph-node circle{stroke:#8ea9c1;stroke-width:1.2}
+#graph .graph-node:focus circle,#graph .graph-node:hover circle{stroke:var(--focus);stroke-width:3}
+#graph .graph-link{stroke:#607a92;stroke-width:1.5}
+#graph .graph-node-label{paint-order:stroke;stroke:#0a1727;stroke-width:3px;stroke-linejoin:round}
+.graph-tools,.chart-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.graph-tools button{min-width:42px}.graph-tools output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted)}
+.graph-filters{margin:8px 0 12px;padding:9px 11px;border:1px solid var(--line-soft);border-radius:10px;background:#0c1a2b}
+.graph-filters legend{padding:0 5px;color:var(--muted);font-size:.86rem}
+.graph-filter-list{display:flex;flex-wrap:wrap;gap:6px}
+.graph-filter-list label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 8px;border:1px solid #38536c;border-radius:999px;background:#13263a;font-size:.85rem}
+.graph-filter-list input{width:auto;accent-color:#75e2fb}
+.graph-note{min-height:1.5em}
+#activity-chart{max-width:100%;border:1px solid var(--line-soft);border-radius:10px;background:#0b192a}
+#activity-chart text{font-family:system-ui,sans-serif;fill:#d7e4ef}
+#metric-series{width:auto;min-width:210px}
+.chart-tools label{margin:0;color:var(--muted)}
+table{font-variant-numeric:tabular-nums}
+td button{min-height:34px;padding:5px 8px}
+.notice{border-color:var(--accent);background:#0d1b2bcc}
+.muted{color:var(--muted)}
+.skip:focus{border:1px solid var(--focus);border-radius:8px}
+@media(max-width:900px){.shell{grid-template-columns:200px minmax(0,1fr);gap:12px}}
+@media(max-width:700px){.shell{display:block}.sidebar{position:static;max-height:none;margin-bottom:14px}.sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar[data-collapsed="true"] nav{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}.sidebar[data-collapsed="true"] .sidebar-head{flex-direction:row;justify-content:space-between}.sidebar[data-collapsed="true"] .brand{font-size:.9rem}.workspace>header .notice{padding:9px 10px}.graph-tools button{min-width:40px}}
+@media(max-width:420px){.sidebar nav{grid-template-columns:1fr}.sidebar[data-collapsed="true"] nav{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-grid{grid-template-columns:1fr}.graph-tools{gap:5px}.graph-tools button{padding:7px 8px}}
+@media(forced-colors:active){.panel,.sidebar,.results,.tablewrap,.graph-filters{border:1px solid CanvasText;box-shadow:none}button:focus-visible,input:focus-visible,select:focus-visible,#graph:focus-visible{outline:2px solid Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}button:active{transform:none}}
 </style>
 </head>
 <body><a href="#workspace" class="skip">Ir al contenido</a><main class="shell">
-<aside class="sidebar"><div class="brand">NEXO</div><p class="muted">Intelligence · Mundo Cristal</p><nav aria-label="Secciones">
-<button type="button" data-view="summary" aria-current="page">Resumen</button>
-<button type="button" data-view="agents">Agentes</button>
-<button type="button" data-view="skills">Habilidades</button>
-<button type="button" data-view="context">Context y herramientas</button>
-<button type="button" data-view="learning">Learning</button>
-<button type="button" data-view="metrics">Observabilidad</button>
-<button type="button" data-view="topology">Topología</button>
-<button type="button" data-view="health">Diagnóstico</button>
-<button type="button" data-view="sources">Procedencia</button>
-</nav><p class="muted">Local · solo lectura</p></aside><div class="workspace" id="workspace" tabindex="-1">
+<aside class="sidebar" data-collapsed="false"><div class="sidebar-head"><div class="brand">NEXO</div><button type="button" id="sidebar-toggle" aria-controls="section-nav" aria-expanded="true" aria-label="Contraer navegación"><span id="sidebar-toggle-icon" aria-hidden="true">‹</span><span id="sidebar-toggle-label" class="sidebar-toggle-label">Contraer</span></button></div><p class="muted sidebar-copy">Intelligence · Mundo Cristal</p><nav id="section-nav" aria-label="Secciones">
+<button type="button" data-view="summary" data-short="R" aria-label="Resumen" aria-current="page">Resumen</button>
+<button type="button" data-view="agents" data-short="A" aria-label="Agentes">Agentes</button>
+<button type="button" data-view="skills" data-short="H" aria-label="Habilidades">Habilidades</button>
+<button type="button" data-view="context" data-short="C" aria-label="Contexto y herramientas">Context y herramientas</button>
+<button type="button" data-view="learning" data-short="L" aria-label="Learning">Learning</button>
+<button type="button" data-view="metrics" data-short="O" aria-label="Observabilidad">Observabilidad</button>
+<button type="button" data-view="topology" data-short="T" aria-label="Topología">Topología</button>
+<button type="button" data-view="health" data-short="D" aria-label="Diagnóstico">Diagnóstico</button>
+<button type="button" data-view="sources" data-short="P" aria-label="Procedencia">Procedencia</button>
+</nav><p class="muted sidebar-copy">Local · solo lectura</p></aside><div class="workspace" id="workspace" tabindex="-1">
 <header><h1>Nexo Control Center</h1><p class="muted">Biblioteca estructural · instantánea local de solo lectura</p><p class="notice">Las relaciones declaradas y los registros históricos no certifican el runtime. No se ejecutan ni aprueban cambios desde esta vista.</p></header>
 <div class="page-heading"><div><span class="eyebrow">Espacio de administración</span><h2 id="view-title" tabindex="-1">Resumen</h2></div></div>
 <div id="summary-view"><div id="stats" class="stats"></div><section class="panel"><h2>Actividad registrada</h2><div id="summary-metrics" class="summary-grid"></div><p class="muted">Instantánea de intentos observados; no representa hilos activos, coste ni cuota.</p><button type="button" data-view="metrics">Ver observabilidad</button></section></div>
-<section id="metrics-view" class="panel" hidden><h2>Observatory · actividad registrada</h2><div id="metrics"></div><svg id="activity-chart" viewBox="0 0 640 220" role="img" aria-label="Intentos registrados por día UTC"></svg><div id="metric-tables" class="tablewrap"></div></section>
+<section id="metrics-view" class="panel" hidden><h2>Observabilidad · actividad registrada</h2><div id="metrics"></div><div class="chart-tools"><label for="metric-series">Serie diaria</label><select id="metric-series" aria-describedby="metric-chart-note"><option value="attempts">Intentos</option><option value="failures">Fallidos</option><option value="tokens">Tokens totales reportados</option></select></div><p id="metric-chart-note" class="muted" aria-live="polite"></p><svg id="activity-chart" viewBox="0 0 760 270" role="img" aria-label="Intentos registrados por día UTC" aria-describedby="metric-chart-note"></svg><div id="metric-tables" class="tablewrap"></div></section>
 <section id="health-view" class="panel" hidden><h2>Doctor · bases locales</h2><div id="health"></div></section>
 <section id="explorer-view" class="layout" hidden>
 <div class="panel"><h2>Explorador</h2><label for="search">Buscar componente, función o versión</label><input id="search" type="search" placeholder="Ej. context, Veritas, 0.5.0"><label for="kind">Tipo</label><select id="kind"><option value="">Todos</option></select><label for="status">Estado de origen</label><select id="status"><option value="">Todos</option></select><p id="count" role="status" class="muted"></p><div id="results" class="results" aria-label="Componentes"></div><div class="pager"><button id="prev-page" type="button">Anterior</button><span id="page-number" aria-live="polite"></span><button id="next-page" type="button">Siguiente</button></div></div>
-<div class="panel"><h2 id="selected-title">Detalle</h2><svg id="graph" viewBox="0 0 640 370" role="group" aria-labelledby="graph-title"><title id="graph-title">Relaciones del componente seleccionado</title></svg><p id="graph-note" class="muted"></p><dl id="detail"></dl><h3>Relaciones y procedencia</h3><div class="tablewrap"><table><thead><tr><th>Dirección</th><th>Relación</th><th>Componente</th><th>Fuente / evidencia</th></tr></thead><tbody id="relations"></tbody></table></div></div>
+<div class="panel"><div class="page-heading"><h2 id="selected-title">Detalle</h2><span class="eyebrow">Vista de relaciones</span></div><div class="graph-tools" role="group" aria-label="Controles del grafo"><button type="button" id="graph-zoom-out" aria-label="Alejar grafo">−</button><output id="graph-zoom-level" aria-live="polite">100%</output><button type="button" id="graph-zoom-in" aria-label="Acercar grafo">+</button><button type="button" id="graph-center">Centrar</button><button type="button" id="graph-filters-reset">Mostrar todos los tipos</button><button type="button" id="graph-more" hidden>Mostrar más</button></div><fieldset id="graph-filters" class="graph-filters"><legend>Tipos visibles en el grafo</legend><div id="graph-filter-list" class="graph-filter-list"></div></fieldset><svg id="graph" viewBox="0 0 760 440" role="group" aria-labelledby="graph-title" aria-describedby="graph-note" tabindex="0"><title id="graph-title">Relaciones del componente seleccionado</title></svg><p id="graph-note" class="muted graph-note" aria-live="polite"></p><p class="muted graph-legend">Flecha: dirección de la relación. Línea continua: observada estáticamente; discontinua: declarada; punteada: registro del Ledger.</p><dl id="detail"></dl><h3>Relaciones y procedencia · tabla completa</h3><p class="muted">El filtro de categorías afecta al dibujo; esta tabla conserva todas las relaciones del componente y su evidencia de origen.</p><div class="tablewrap"><table><thead><tr><th>Dirección</th><th>Relación</th><th>Componente</th><th>Fuente / evidencia</th></tr></thead><tbody id="relations"></tbody></table></div></div>
 </section>
 <footer id="sources-view" class="panel" hidden><h2>Procedencia y límites</h2><div id="provenance"></div><details><summary>Archivos utilizados y huellas SHA-256</summary><div id="files" class="tablewrap"></div></details><div id="warnings"></div></footer>
 </div></main>
@@ -47,25 +123,93 @@ const $=id=>document.getElementById(id), byId=new Map(data.nodes.map(n=>[n.id,n]
 const names={core:"CORE",agent:"Agente",skill:"Skill",tool:"Tool",provider:"Proveedor",dependency:"Dependencia","own-tool":"Herramienta propia",function:"Función",workflow:"Workflow",proposal:"Propuesta"};
 const relations={catalogs:"Cataloga",contains:"Contiene",declares:"Declara","depends-on":"Depende de","responsible-for":"Responsable de",records:"Registra",affects:"Afecta"};
 const colors={core:"#71d5fa",agent:"#bb9cf6",skill:"#65c7d4",tool:"#a1b9dd",provider:"#83a7f7","own-tool":"#62d2b4",function:"#b4d4eb",proposal:"#f1c080",workflow:"#a2cb9e",dependency:"#ad9cb9"};
-let selected="core",view="summary",page=0;
+let selected="core",view="summary",page=0,sidebarCollapsed=false;
+let graphKinds=null,graphVisibleLimit=12,graphScale=1,graphOffsetX=0,graphOffsetY=0,metricsSeries="attempts";
 const pageSize=12,viewLabels={summary:"Resumen",agents:"Agentes",skills:"Habilidades",context:"Context y herramientas",learning:"Learning",metrics:"Observabilidad",topology:"Topología",health:"Diagnóstico",sources:"Procedencia"};
 const explorerViews=new Set(["agents","skills","context","learning","topology"]);
 const stateKey="nexo-control-ui-v1";
-function saveView(){try{if(location.protocol==="http:")sessionStorage.setItem(stateKey,JSON.stringify({view,selected,page,q:$("search").value.slice(0,200),kind:$("kind").value,status:$("status").value}))}catch{}}
+function saveView(){try{if(location.protocol==="http:")sessionStorage.setItem(stateKey,JSON.stringify({view,selected,page,q:$("search").value.slice(0,200),kind:$("kind").value,status:$("status").value,sidebarCollapsed,graphKinds:graphKinds===null?null:[...graphKinds],graphVisibleLimit,graphScale,graphOffsetX,graphOffsetY,metricsSeries}))}catch{}}
 function matchesView(n){if(view==="agents")return n.kind==="agent";if(view==="skills")return n.kind==="skill";if(view==="context")return ["own-tool","function","tool","provider","dependency"].includes(n.kind);if(view==="learning")return n.kind==="proposal"||n.id==="own:nexo-learning"||n.id.startsWith("own:nexo-learning:");return true}
-function setView(next,reset=true){if(!Object.hasOwn(viewLabels,next))return;view=next;for(const name of ["summary","metrics","health","sources"])$(name+"-view").hidden=name!==next;$("explorer-view").hidden=!explorerViews.has(next);$("view-title").textContent=viewLabels[next];for(const b of document.querySelectorAll("nav [data-view]")){if(b.dataset.view===next)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}if(reset){page=0;$("search").value="";$("kind").value="";$("status").value=""}if($("kind").selectedIndex<0)$("kind").value="";if($("status").selectedIndex<0)$("status").value="";if(explorerViews.has(next)){if(!matchesView(byId.get(selected))){const n=data.nodes.find(matchesView);if(n)selected=n.id}renderList();renderDetail()}saveView()}
-function restoreView(){try{if(location.protocol==="http:"){const v=JSON.parse(sessionStorage.getItem(stateKey)||"null");if(v&&Object.hasOwn(viewLabels,v.view)){if(byId.has(v.selected))selected=v.selected;page=Number.isSafeInteger(v.page)&&v.page>=0?v.page:0;$("search").value=typeof v.q==="string"?v.q.slice(0,200):"";$("kind").value=typeof v.kind==="string"?v.kind:"";$("status").value=typeof v.status==="string"?v.status:"";setView(v.view,false);return}}}catch{}setView("summary",false)}
+function setView(next,reset=true){if(!Object.hasOwn(viewLabels,next))return;view=next;for(const name of ["summary","metrics","health","sources"])$(name+"-view").hidden=name!==next;$("explorer-view").hidden=!explorerViews.has(next);$("view-title").textContent=viewLabels[next];for(const b of document.querySelectorAll("nav [data-view]")){if(b.dataset.view===next)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}if(reset){page=0;$("search").value="";$("kind").value="";$("status").value=""}if($("kind").selectedIndex<0)$("kind").value="";if($("status").selectedIndex<0)$("status").value="";if(explorerViews.has(next)){if(!matchesView(byId.get(selected))){const n=data.nodes.find(matchesView);if(n&&n.id!==selected){selected=n.id;resetGraphNavigation()}}renderList();renderDetail()}saveView()}
+function setSidebarCollapsed(collapsed){sidebarCollapsed=Boolean(collapsed);const side=document.querySelector(".sidebar"),toggle=$("sidebar-toggle");side.dataset.collapsed=String(sidebarCollapsed);document.querySelector("main.shell").dataset.sidebarCollapsed=String(sidebarCollapsed);toggle.setAttribute("aria-expanded",String(!sidebarCollapsed));toggle.setAttribute("aria-label",sidebarCollapsed?"Expandir navegación":"Contraer navegación");$("sidebar-toggle-label").textContent=sidebarCollapsed?"Expandir":"Contraer";$("sidebar-toggle-icon").textContent=sidebarCollapsed?"›":"‹";saveView()}
+function restoreView(){let v=null;try{if(location.protocol==="http:")v=JSON.parse(sessionStorage.getItem(stateKey)||"null")}catch{}if(v&&Object.hasOwn(viewLabels,v.view)){if(byId.has(v.selected))selected=v.selected;page=Number.isSafeInteger(v.page)&&v.page>=0?v.page:0;$("search").value=typeof v.q==="string"?v.q.slice(0,200):"";$("kind").value=typeof v.kind==="string"?v.kind:"";$("status").value=typeof v.status==="string"?v.status:"";sidebarCollapsed=v.sidebarCollapsed===true;graphKinds=Array.isArray(v.graphKinds)?new Set(v.graphKinds.filter(x=>typeof x==="string")):null;graphVisibleLimit=Number.isSafeInteger(v.graphVisibleLimit)?Math.max(12,Math.min(v.graphVisibleLimit,120)):12;graphScale=typeof v.graphScale==="number"?Math.max(.65,Math.min(v.graphScale,2.4)):1;graphOffsetX=typeof v.graphOffsetX==="number"?Math.max(-260,Math.min(v.graphOffsetX,260)):0;graphOffsetY=typeof v.graphOffsetY==="number"?Math.max(-160,Math.min(v.graphOffsetY,160)):0;if(["attempts","failures","tokens"].includes(v.metricsSeries))metricsSeries=v.metricsSeries;setSidebarCollapsed(sidebarCollapsed);setView(v.view,false);return}setSidebarCollapsed(false);setView("summary",false)}
 for(const b of document.querySelectorAll("[data-view]"))b.addEventListener("click",()=>{setView(b.dataset.view);$("view-title").focus()});
+$("sidebar-toggle").addEventListener("click",()=>setSidebarCollapsed(!sidebarCollapsed));
 
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function fillOptions(select,values,labels={}){for(const v of values){const o=el("option",labels[v]||v);o.value=v;select.append(o)}}
 fillOptions($("kind"),[...new Set(data.nodes.map(n=>n.kind))].sort(),names);
 fillOptions($("status"),[...new Set(data.nodes.map(n=>n.status).filter(Boolean))].sort());
 for(const [label,value] of [["Componentes",data.nodes.length],["Relaciones",data.edges.length],["Perfiles",data.nodes.filter(n=>n.kind==="agent").length],["Skills",data.nodes.filter(n=>n.kind==="skill").length],["Propuestas visibles",data.nodes.filter(n=>n.kind==="proposal").length]]){const s=el("div",undefined,"panel stat");s.append(el("strong",String(value)),el("span",label,"muted"));$("stats").append(s)}
-function select(id){if(!byId.has(id))return;if(!matchesView(byId.get(id))){selected=id;setView("topology");return}selected=id;renderList();renderDetail();saveView()}
+function select(id){if(!byId.has(id))return;if(!matchesView(byId.get(id))){selected=id;resetGraphNavigation();setView("topology");return}if(selected!==id){selected=id;resetGraphNavigation()}renderList();renderDetail();saveView()}
 function renderList(){const q=$("search").value.toLowerCase().trim(),kind=$("kind").value,status=$("status").value;const visible=data.nodes.filter(n=>matchesView(n)&&(!kind||kind===n.kind)&&(!status||status===n.status)&&[n.id,n.label,n.version,n.source,n.status].join(" ").toLowerCase().includes(q));$("count").textContent=visible.length+" de "+data.nodes.length+" elementos";$("results").replaceChildren();const pages=Math.max(1,Math.ceil(visible.length/pageSize));page=Math.min(page,pages-1);$("page-number").textContent=(page+1)+" / "+pages;$("prev-page").disabled=page===0;$("next-page").disabled=page>=pages-1;if(!visible.length)$("results").append(el("p","Sin coincidencias.","muted"));for(const n of visible.slice(page*pageSize,(page+1)*pageSize)){const b=el("button",n.label);b.type="button";b.setAttribute("aria-pressed",String(n.id===selected));b.append(el("small",(names[n.kind]||n.kind)+" · "+(n.version||"Sin versión")+" · "+n.status));b.addEventListener("click",()=>{select(n.id);const next=[...$("results").children].find(x=>x.getAttribute("aria-pressed")==="true");if(next)next.focus()});$("results").append(b)}}
 function svgEl(tag,attrs,text){const x=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!==undefined)x.textContent=text;return x}
-function renderDetail(){const n=byId.get(selected);$("selected-title").textContent=n.label;const adjacent=data.edges.filter(e=>e.from===selected||e.to===selected);const neighbors=[...new Set(adjacent.map(e=>e.from===selected?e.to:e.from))];const g=$("graph");g.replaceChildren(svgEl("title",{id:"graph-title"},"Relaciones de "+n.label));const shown=neighbors.slice(0,12),cx=320,cy=185;shown.forEach((id,i)=>{const a=2*Math.PI*i/Math.max(shown.length,1)-Math.PI/2,x=cx+224*Math.cos(a),y=cy+130*Math.sin(a),other=byId.get(id);g.append(svgEl("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:"#56718d","stroke-width":"1.2"}));const node=svgEl("g",{role:"button",tabindex:"0","aria-label":"Abrir "+other.label});node.append(svgEl("circle",{cx:x,cy:y,r:10,fill:colors[other.kind]||"#9bb0c7"}));const activate=()=>{select(id);$("selected-title").setAttribute("tabindex","-1");$("selected-title").focus()};node.addEventListener("click",activate);node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});const label=other.label.length>22?other.label.slice(0,21)+"…":other.label;node.append(svgEl("text",{x,y:y+25,"text-anchor":"middle"},label));g.append(node)});g.append(svgEl("circle",{cx,cy,r:30,fill:colors[n.kind]||"#9bb0c7",opacity:".24"}),svgEl("circle",{cx,cy,r:15,fill:colors[n.kind]||"#9bb0c7"}),svgEl("text",{x:cx,y:cy+45,"text-anchor":"middle"},n.label.length>40?n.label.slice(0,39)+"…":n.label));$("graph-note").textContent="Vista de "+shown.length+" de "+neighbors.length+" vecinos. La tabla contiene todas las relaciones del nodo.";const dl=$("detail");dl.replaceChildren();for(const [k,v] of Object.entries({"Tipo":names[n.kind]||n.kind,"Versión / revisión":n.version||"No declarada","Estado":n.status,"Fuente":n.source,...n.details})){dl.append(el("dt",k),el("dd",typeof v==="object"?JSON.stringify(v,null,2):String(v)))}const tbody=$("relations");tbody.replaceChildren();for(const e of adjacent){const id=e.from===selected?e.to:e.from,row=el("tr"),cell=el("td"),b=el("button",byId.get(id).label);b.type="button";b.addEventListener("click",()=>{select(id);$("selected-title").setAttribute("tabindex","-1");$("selected-title").focus()});cell.append(b);row.append(el("td",e.from===selected?"Salida":"Entrada"),el("td",relations[e.relation]||e.relation),cell,el("td",e.source+" · "+e.evidence));tbody.append(row)}}
+function graphTransform(){
+const viewport=$("graph-viewport");if(!viewport)return;
+viewport.setAttribute("transform",`translate(${graphOffsetX} ${graphOffsetY}) translate(380 220) scale(${graphScale}) translate(-380 -220)`);
+$("graph-zoom-level").textContent=Math.round(graphScale*100)+"%";
+}
+function zoomGraph(factor){graphScale=Math.max(.65,Math.min(2.4,graphScale*factor));graphTransform();saveView()}
+function centerGraph(){graphScale=1;graphOffsetX=0;graphOffsetY=0;graphTransform();saveView()}
+function resetGraphNavigation(){graphKinds=null;graphVisibleLimit=12;centerGraph()}
+function renderDetail(){
+const n=byId.get(selected);if(!n)return;
+$("selected-title").textContent=n.label;
+const adjacent=data.edges.filter(e=>e.from===selected||e.to===selected);
+const neighbors=[...new Set(adjacent.map(e=>e.from===selected?e.to:e.from))].filter(id=>byId.has(id));
+const availableKinds=[...new Set(neighbors.map(id=>byId.get(id).kind))].sort();
+const filterList=$("graph-filter-list");filterList.replaceChildren();
+for(const kind of availableKinds){const label=el("label"),input=el("input"),text=el("span",names[kind]||kind);input.type="checkbox";input.value=kind;input.checked=graphKinds===null||graphKinds.has(kind);input.addEventListener("change",()=>{const focusKind=input.value;if(graphKinds===null)graphKinds=new Set(availableKinds);if(input.checked)graphKinds.add(kind);else graphKinds.delete(kind);if(graphKinds.size===availableKinds.length)graphKinds=null;renderDetail();const replacement=[...$("graph-filter-list").querySelectorAll('input[type="checkbox"]')].find(candidate=>candidate.value===focusKind);if(replacement)replacement.focus();saveView()});label.append(input,text);filterList.append(label)}
+$("graph-filters").hidden=availableKinds.length===0;
+const visibleNeighbors=neighbors.filter(id=>graphKinds===null||graphKinds.has(byId.get(id).kind));
+const shown=visibleNeighbors.slice(0,graphVisibleLimit),g=$("graph");
+$("graph-zoom-in").disabled=neighbors.length===0;$("graph-zoom-out").disabled=neighbors.length===0;$("graph-more").hidden=visibleNeighbors.length<=shown.length||graphVisibleLimit>=120;$("graph-more").textContent=`Mostrar más (${shown.length} de ${visibleNeighbors.length})`;$("graph-filters-reset").disabled=graphKinds===null;
+const title=svgEl("title",{id:"graph-title"},"Relaciones de "+n.label);
+const desc=svgEl("desc",{},"Grafo local de solo lectura. La flecha indica dirección. Usa Tab y Enter para recorrer nodos, rueda o controles para acercar, y arrastra el fondo para desplazar.");
+const defs=svgEl("defs",{}),marker=svgEl("marker",{id:"graph-arrow",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse",markerUnits:"strokeWidth"});
+marker.append(svgEl("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:"#9eb8ce"}));defs.append(marker);
+const viewport=svgEl("g",{id:"graph-viewport"});g.replaceChildren(title,desc,defs,viewport);
+const cx=380,cy=220,availableEdges=new Map();
+for(const id of shown){const edges=adjacent.filter(e=>(e.from===selected&&e.to===id)||(e.to===selected&&e.from===id));availableEdges.set(id,edges)}
+for(const [i,id] of shown.entries()){
+const angle=2*Math.PI*i/Math.max(shown.length,1)-Math.PI/2,x=cx+266*Math.cos(angle),y=cy+158*Math.sin(angle),edges=availableEdges.get(id)||[];
+const dx=x-cx,dy=y-cy,length=Math.hypot(dx,dy)||1,px=-dy/length,py=dx/length;
+for(const [edgeIndex,e] of edges.entries()){
+const offset=(edgeIndex-(edges.length-1)/2)*5,attrs={x1:cx+px*offset,y1:cy+py*offset,x2:x+px*offset,y2:y+py*offset,class:"graph-link"};
+if(e.from===selected)attrs["marker-end"]="url(#graph-arrow)";if(e.to===selected)attrs["marker-start"]="url(#graph-arrow)";
+if(e.evidence==="declared")attrs["stroke-dasharray"]="6 4";else if(e.evidence==="ledger-record")attrs["stroke-dasharray"]="2 4";
+const line=svgEl("line",attrs);line.append(svgEl("title",{},(e.from===selected?"Salida":"Entrada")+" · "+(relations[e.relation]||e.relation)+" · "+e.evidence+" · "+e.source));viewport.append(line)
+}
+const other=byId.get(id),outgoing=edges.filter(e=>e.from===selected).length,incoming=edges.filter(e=>e.to===selected).length;
+const node=svgEl("g",{class:"graph-node",role:"button",tabindex:"0","aria-label":"Abrir "+other.label+". "+outgoing+" relaciones salientes y "+incoming+" entrantes"});
+node.append(svgEl("circle",{cx:x,cy:y,r:13,fill:colors[other.kind]||"#aebed0"}));
+const activate=()=>{select(id);$("selected-title").setAttribute("tabindex","-1");$("selected-title").focus()};
+node.addEventListener("click",activate);node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
+const label=other.label.length>26?other.label.slice(0,25)+"…":other.label;
+node.append(svgEl("text",{x,y:y+31,"text-anchor":"middle",class:"graph-node-label"},label));viewport.append(node)
+}
+const selectedNode=svgEl("g",{class:"graph-center-node","aria-label":"Seleccionado: "+n.label});
+selectedNode.append(svgEl("circle",{cx,cy,r:34,fill:colors[n.kind]||"#aebed0",opacity:".24"}),svgEl("circle",{cx,cy,r:18,fill:colors[n.kind]||"#aebed0"}),svgEl("text",{x:cx,y:cy+52,"text-anchor":"middle",class:"graph-node-label"},n.label.length>42?n.label.slice(0,41)+"…":n.label));viewport.append(selectedNode);
+graphTransform();
+if(neighbors.length===0)$("graph-note").textContent="Este componente no tiene relaciones en la instantánea disponible.";
+else if(visibleNeighbors.length===0)$("graph-note").textContent="No hay vecinos visibles con estos tipos. Activa un tipo o restablece los filtros.";
+else $("graph-note").textContent=`Mostrando ${shown.length} de ${visibleNeighbors.length} vecinos visibles (${neighbors.length} relacionados). Flechas: dirección. Rueda: zoom. Arrastra el espacio vacío: desplazar. La tabla inferior conserva todas las relaciones.`;
+const dl=$("detail");dl.replaceChildren();for(const [k,v] of Object.entries({"Tipo":names[n.kind]||n.kind,"Versión / revisión":n.version||"No declarada","Estado":n.status,"Fuente":n.source,...n.details})){dl.append(el("dt",k),el("dd",typeof v==="object"?JSON.stringify(v,null,2):String(v)))}
+const tbody=$("relations");tbody.replaceChildren();for(const e of adjacent){const id=e.from===selected?e.to:e.from,row=el("tr"),cell=el("td"),b=el("button",byId.get(id).label);b.type="button";b.addEventListener("click",()=>{select(id);$("selected-title").setAttribute("tabindex","-1");$("selected-title").focus()});cell.append(b);row.append(el("td",e.from===selected?"Salida":"Entrada"),el("td",relations[e.relation]||e.relation),cell,el("td",(e.source||"Fuente no declarada")+" · "+(e.evidence||"evidencia no indicada")));tbody.append(row)}
+}
+$("graph-zoom-in").addEventListener("click",()=>zoomGraph(1.2));
+$("graph-zoom-out").addEventListener("click",()=>zoomGraph(1/1.2));
+$("graph-center").addEventListener("click",centerGraph);
+$("graph-filters-reset").addEventListener("click",()=>{graphKinds=null;renderDetail();saveView()});
+$("graph-more").addEventListener("click",()=>{graphVisibleLimit=Math.min(120,graphVisibleLimit+12);renderDetail();saveView()});
+const graphSurface=$("graph");
+graphSurface.addEventListener("wheel",e=>{if(!e.deltaY)return;e.preventDefault();zoomGraph(e.deltaY<0?1.1:1/1.1)},{passive:false});
+let panPointer=null;
+graphSurface.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest?.(".graph-node,.graph-center-node"))return;panPointer={id:e.pointerId,x:e.clientX,y:e.clientY};graphSurface.setPointerCapture(e.pointerId);graphSurface.classList.add("is-panning")});
+graphSurface.addEventListener("pointermove",e=>{if(!panPointer||panPointer.id!==e.pointerId)return;const rect=graphSurface.getBoundingClientRect();if(!rect.width||!rect.height)return;graphOffsetX+=(e.clientX-panPointer.x)*760/rect.width;graphOffsetY+=(e.clientY-panPointer.y)*440/rect.height;panPointer.x=e.clientX;panPointer.y=e.clientY;graphOffsetX=Math.max(-280,Math.min(graphOffsetX,280));graphOffsetY=Math.max(-180,Math.min(graphOffsetY,180));graphTransform()});
+function endGraphPan(e){if(!panPointer||panPointer.id!==e.pointerId)return;panPointer=null;graphSurface.classList.remove("is-panning");saveView()}
+graphSurface.addEventListener("pointerup",endGraphPan);graphSurface.addEventListener("pointercancel",endGraphPan);
+
 for(const id of ["search","kind","status"])$(id).addEventListener(id==="search"?"input":"change",()=>{page=0;renderList();saveView()});
 for(const [id,step] of [["prev-page",-1],["next-page",1]])$(id).addEventListener("click",()=>{page=Math.max(0,page+step);renderList();saveView()});
 
@@ -73,14 +217,39 @@ $("provenance").append(el("p","Captura: "+data.created_utc),el("p","Huella de fu
 for(const [path,hash] of Object.entries(data.source_files))$("files").append(el("p",path+" · "+hash,"muted"));
 for(const w of data.warnings)$("warnings").append(el("p",w,"notice"));
 function tableInto(parent, headers, rows){const t=el("table"),head=el("thead"),tr=el("tr"),body=el("tbody");for(const h of headers){const th=el("th",h);th.scope="col";tr.append(th)}head.append(tr);for(const row of rows){const r=el("tr");for(const v of row)r.append(el("td",String(v)));body.append(r)}t.append(head,body);parent.append(t)}
-function renderMetrics(){const m=data.metrics||{status:"NOT_REQUESTED"},p=$("metrics"),t=$("metric-tables"),g=$("activity-chart");p.append(el("p","Estado: "+m.status));if(!m.totals){p.append(el("p",m.notice||"Sin datos disponibles.","muted"));g.hidden=true;return}p.append(el("p","Ventana UTC: "+new Date(m.window_start*1000).toISOString()+" — "+new Date(m.window_end*1000).toISOString()),el("p","Intentos registrados: "+m.totals.attempts+" · fallidos: "+m.totals.failed+" · cancelados: "+m.totals.cancelled),el("p","Colector configurado: "+(m.collector_enabled?"habilitado":"deshabilitado")+"; no prueba recepción efectiva.","muted"),el("p",m.limitations,"muted"));
-const names={input_tokens:"Entrada",cached_input_tokens:"Entrada en caché (subconjunto)",output_tokens:"Salida",reasoning_output_tokens:"Razonamiento (subconjunto)",total_tokens:"Total reportado"};
-tableInto(t,["Tokens","Suma reportada","Con dato / intentos","Cobertura"],Object.entries(m.totals.usage).map(([k,v])=>[names[k],v.reported_sum??"No disponible",v.reported_attempts+" / "+m.totals.attempts,v.status]));
+function renderActivityChart(rows){
+const g=$("activity-chart"),note=$("metric-chart-note"),selector=$("metric-series"),labels={attempts:"Intentos registrados",failures:"Intentos fallidos",tokens:"Tokens totales reportados"};
+selector.value=metricsSeries;g.replaceChildren();
+const axisTickLabel=value=>{const exact=value.toString();if(exact.length<10)return value.toLocaleString("es-ES");const exponent=exact.length-1,mantissa=exact[0]+","+(exact.slice(1,3)||"00").padEnd(2,"0");return "~"+mantissa+"e"+exponent};
+const valueFor=row=>metricsSeries==="attempts"?row.attempts:metricsSeries==="failures"?row.failed:row.usage?.total_tokens?.reported_sum;
+const points=rows.map((row,index)=>{const raw=valueFor(row);if(metricsSeries==="tokens"){if(typeof raw==="string"&&/^\d+$/.test(raw))return{row,index,plotValue:BigInt(raw),labelValue:raw};if(typeof raw==="number"&&Number.isSafeInteger(raw)&&raw>=0)return{row,index,plotValue:BigInt(raw),labelValue:raw.toLocaleString("es-ES")};return null}if(typeof raw!=="number"||!Number.isSafeInteger(raw)||raw<0)return null;return{row,index,plotValue:BigInt(raw),labelValue:raw.toLocaleString("es-ES")}}).filter(Boolean);
+if(!rows.length||!points.length){g.hidden=true;g.setAttribute("aria-label",labels[metricsSeries]+" por día UTC; datos no disponibles");note.textContent=rows.length?"No hay valores reportados para esta serie; los datos ausentes no se representan como cero.":"No hay actividad diaria disponible para graficar.";return}
+g.hidden=false;g.setAttribute("aria-label",labels[metricsSeries]+" por día UTC. La tabla siguiente conserva los valores reportados.");
+const x0=70,x1=738,y0=32,y1=224,height=y1-y0,step=(x1-x0)/rows.length,maxValue=points.reduce((max,point)=>point.plotValue>max?point.plotValue:max,0n),axisMax=maxValue||1n,geometryRatio=value=>maxValue===0n?0:Number(value*1000000n/axisMax)/1000000;
+g.append(svgEl("title",{},labels[metricsSeries]+" por día UTC"),svgEl("desc",{},"Barras solo para valores disponibles. Los días sin valor quedan vacíos y no se convierten en cero."));
+const ticks=maxValue>0n?[...new Set([maxValue,maxValue/2n,0n])]:[0n];
+for(const tick of ticks){const y=y1-height*geometryRatio(tick);g.append(svgEl("line",{x1:x0,y1:y,x2:x1,y2:y,stroke:"#334b61","stroke-width":"1"}),svgEl("text",{x:x0-9,y:y+4,"text-anchor":"end","font-size":"11"},axisTickLabel(tick)))}
+g.append(svgEl("text",{x:x0,y:17,"font-size":"12"},labels[metricsSeries]+" · máximo "+maxValue.toLocaleString("es-ES")));
+const barWidth=Math.min(34,Math.max(5,step*.58)),color=metricsSeries==="failures"?"#ff9b85":metricsSeries==="tokens"?"#9ce2c4":"#75e2fb";
+for(const point of points){const x=x0+point.index*step+(step-barWidth)/2,zero=point.plotValue===0n,barHeight=zero?1:Math.max(1,height*geometryRatio(point.plotValue)),y=y1-barHeight,exactDay=String(point.row.day_utc||"Día sin etiqueta"),rect=svgEl("rect",{x,y,width:barWidth,height:barHeight,rx:3,fill:color,"aria-label":exactDay+": "+point.labelValue});rect.append(svgEl("title",{},exactDay+" · "+point.labelValue));g.append(rect)}
+const labelEvery=Math.max(1,Math.ceil(rows.length/9));
+for(const [index,row] of rows.entries())if(index%labelEvery===0||index===rows.length-1)g.append(svgEl("text",{x:x0+index*step+step/2,y:249,"text-anchor":"middle","font-size":"10"},row.day_utc.slice(5)));
+note.textContent=labels[metricsSeries]+" por día UTC. "+points.length+" de "+rows.length+" días tienen valores; no se imputan los ausentes. Eje abreviado: ~1,23e15 indica aproximación y e15 equivale a ×10^15. Las barras y tablas conservan los enteros exactos. Fuente: actividad registrada, no hilos activos ni coste.";
+}
+function renderMetrics(){
+const m=data.metrics||{status:"NOT_REQUESTED"},p=$("metrics"),t=$("metric-tables"),series=$("metric-series");p.replaceChildren();t.replaceChildren();p.append(el("p","Estado: "+m.status));
+if(!m.totals){p.append(el("p",m.notice||"Sin datos disponibles.","muted"));series.disabled=true;renderActivityChart([]);return}
+series.disabled=false;p.append(el("p","Ventana UTC: "+new Date(m.window_start*1000).toISOString()+" — "+new Date(m.window_end*1000).toISOString()),el("p","Intentos registrados: "+m.totals.attempts+" · fallidos: "+m.totals.failed+" · cancelados: "+m.totals.cancelled),el("p","Colector configurado: "+(m.collector_enabled?"habilitado":"deshabilitado")+"; no prueba recepción efectiva.","muted"),el("p",m.limitations,"muted"));
+const tokenNames={input_tokens:"Entrada",cached_input_tokens:"Entrada en caché (subconjunto)",output_tokens:"Salida",reasoning_output_tokens:"Razonamiento (subconjunto)",total_tokens:"Total reportado"};
+tableInto(t,["Tokens","Suma reportada","Con dato / intentos","Cobertura"],Object.entries(m.totals.usage).map(([k,v])=>[tokenNames[k],v.reported_sum??"No disponible",v.reported_attempts+" / "+m.totals.attempts,v.status]));
 t.append(el("h3","Por especialista (intentos, no tareas)"));tableInto(t,["Rol","Intentos","Fallidos","Entrada reportada","Salida reportada","Cobertura entrada/salida"],m.by_role.map(r=>[r.role,r.attempts,r.failed,r.usage.input_tokens.reported_sum??"No disponible",r.usage.output_tokens.reported_sum??"No disponible",r.usage.input_tokens.reported_attempts+"/"+r.attempts+" · "+r.usage.output_tokens.reported_attempts+"/"+r.attempts]));
 t.append(el("h3","Serie diaria UTC"));tableInto(t,["Día","Intentos","Fallidos","Entrada reportada","Salida reportada"],m.by_day.map(r=>[r.day_utc,r.attempts,r.failed,r.usage.input_tokens.reported_sum??"No disponible",r.usage.output_tokens.reported_sum??"No disponible"]));p.append(el("p","No medido: "+m.unavailable.join(", "),"muted"));
-if(!m.by_day.length){g.hidden=true;return}g.append(svgEl("title",{},"Intentos observados por día; días sin registros no equivalen a cero actividad"));const max=Math.max(1,...m.by_day.map(d=>d.attempts)),width=560/m.by_day.length;for(const [i,d] of m.by_day.entries()){const x=40+i*width,h=150*d.attempts/max,bar=Math.min(54,Math.max(2,width-4));g.append(svgEl("rect",{x:x+(width-bar)/2,y:175-h,width:bar,height:h,rx:3,fill:"#71d5fa"}));if(m.by_day.length<=12||i===0||i===m.by_day.length-1)g.append(svgEl("text",{x:x+width/2,y:194,"text-anchor":"middle",fill:"#e5edf7","font-size":"10"},d.day_utc.slice(5)));}g.append(svgEl("text",{x:40,y:15,fill:"#e5edf7","font-size":"12"},"Intentos registrados · máximo diario "+max))}
+series.disabled=!Array.isArray(m.by_day)||m.by_day.length===0;renderActivityChart(Array.isArray(m.by_day)?m.by_day:[]);
+}
+$("metric-series").addEventListener("change",()=>{if(!["attempts","failures","tokens"].includes($("metric-series").value))return;metricsSeries=$("metric-series").value;renderActivityChart(data.metrics?.by_day||[]);saveView()});
+
 function renderHealth(){const h=data.health||{status:"NOT_REQUESTED"},p=$("health");p.append(el("p","Estado: "+h.status));for(const k of ["learning","observability"])if(h[k]){const v=h[k];p.append(el("p",k+" · "+v.status+" · esquema "+(v.schema??"no comprobado")+" · quick_check "+(v.quick_check??"no comprobado")+" · claves externas "+(v.foreign_key_check??"no comprobado")));}p.append(el("p","Comprobación local acotada; no certifica el runtime ni la configuración efectiva.","muted"))}
 function renderSummary(){const target=$("summary-metrics"),m=data.metrics;if(!m||!m.totals){target.append(el("p","Métricas no disponibles.","muted"));return}const u=m.totals.usage;const fmt=v=>typeof v==="number"?v.toLocaleString("es-ES"):"No disponible";for(const [label,value] of [["Intentos observados",m.totals.attempts],["Fallidos",m.totals.failed],["Total tokens reportados",u.total_tokens.reported_sum],["Entrada en caché",u.cached_input_tokens.reported_sum]]){const c=el("div",undefined,"panel");c.append(el("strong",fmt(value)),el("span",label,"muted"));target.append(c)}}
-renderSummary();renderMetrics();renderHealth();restoreView();
+renderSummary();restoreView();renderMetrics();renderHealth();
 </script>
 </body></html>
