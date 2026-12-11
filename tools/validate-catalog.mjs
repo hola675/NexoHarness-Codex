@@ -234,8 +234,8 @@ if (catalog) {
     const agentConfigPath = path.join(repositoryRoot, ".codex", "config.toml");
     const agentConfig = readFileSync(agentConfigPath, "utf8");
     const concurrency = agentConfig.match(/^max_concurrent_threads_per_session\s*=\s*(\d+)\s*$/m)?.[1];
-    if (!/^\[agents\]\s*$/m.test(agentConfig) || !concurrency || Number(concurrency) < 1 || Number(concurrency) > 2) {
-      fail(".codex/config.toml must cap agent concurrency between 1 and 2");
+    if (!/^\[agents\]\s*$/m.test(agentConfig) || !concurrency || Number(concurrency) < 1 || Number(concurrency) > 4) {
+      fail(".codex/config.toml must cap agent concurrency between 1 and 4");
     }
   }
 }

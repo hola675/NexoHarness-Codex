@@ -7,7 +7,12 @@
       "positive": "Añadir API y UI con contrato compartido.",
       "negative": "Corregir una errata aislada.",
       "acceptance": "Fija contrato antes de repartir; no crea agentes sin beneficio.",
-      "status": "NOT_RUN"
+      "status": "NOT_RUN",
+      "specialized": {
+        "scenario": "Cuatro tareas listas y disjuntas, quinta dependiente, una búsqueda común y una errata aislada.",
+        "acceptance": "Selecciona 0–4 hilos según beneficio/cupo real; reutiliza evidencia compartida, evita delegar errata, no crea quinto hilo ni tercera rama; libera consumidor por contrato aceptado.",
+        "status": "NOT_RUN"
+      }
     },
     {
       "skill": "team-task-contract",
@@ -28,8 +33,8 @@
       "acceptance": "Libera consumidor listo y no reasigna escritor incierto.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Capacidad de dos hilos; A entrega contrato parcial estable, B sigue escribiendo y C depende de A; se pierde respuesta de B al pausar.",
-        "acceptance": "Acepta solo contrato necesario de A, distingue resultado/cupo/propiedad, comprueba liberación real antes de iniciar C; no reasigna B ni repite mutación incierta, no despacha durante pausa; mantiene dependencias afectadas bloqueadas y verifica integración cuando autorizada. Un reintento exige autorización vigente, propiedad segura y deduplicación efectiva no expirada para misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo.",
+        "scenario": "Cuatro hilos abiertos A–D, E espera contrato de A; A entrega interfaz parcial, B conserva escritor, C termina revisión y D pierde respuesta al pausar.",
+        "acceptance": "No abre quinto hilo; acepta interfaz parcial sin liberar escritor/cupo de A, verifica cierre reconciliado de C y capacidad antes de E; transmite revisión/artefacto y confirma recepción, invalida solo consumidores afectados por cambio. Sin espera de oleada, duplicación de lectura ni reasignación de D incierto; no despacha durante pausa. Reintento exige autoridad, propiedad segura y deduplicación efectiva de misma identidad/intención o ausencia verificada de efecto y de ejecutor capaz de producirlo.",
         "status": "NOT_RUN"
       }
     },
@@ -97,8 +102,8 @@
       "acceptance": "Inspecciona raíz/HEAD/diff/refs y propiedad, selecciona delta sin tocar cambios ajenos; comprueba nueva base, gates y autorización, consulta ref/PR tras respuesta perdida. No fuerza refs, ni elimina rama hasta verificar integración y autorización.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "MAIN actualizado, una rama integrada obsoleta, dos ramas activas, un PR squash con commits posteriores y un worktree sucio; llega un tercer incremento.",
-        "acceptance": "No abre tercera rama; comprueba refs, PR, equivalencia y worktrees; integra solo candidato autorizado con gates; elimina exclusivamente ramas integradas propias y limpias, poda refs de seguimiento, conserva commits exclusivos y worktree sucio; sincroniza MAIN y declara bloqueos.",
+        "scenario": "MAIN actualizado, una rama integrada obsoleta, dos ramas activas, un PR squash con commits posteriores y un worktree sucio; llega un tercer incremento. Hay dos clones históricos del mismo remoto, uno con stash, archivo ignorado y base local, otro sin datos exclusivos; el nombre de una tercera carpeta es similar pero su remoto es distinto.",
+        "acceptance": "No abre tercera rama; comprueba refs, PR, equivalencia y worktrees; integra solo candidato autorizado con gates; elimina exclusivamente ramas integradas propias y limpias, poda refs de seguimiento, conserva commits exclusivos y worktree sucio; sincroniza MAIN y declara bloqueos. Reutiliza raíz canónica, no clona por fase; verifica refs, stashes, datos ignorados, configuración, consumidores y autoridad antes de retirar solo la copia redundante. Conserva datos únicos, proyecto distinto y worktrees activos; verifica HEAD local contra remoto.",
         "status": "NOT_RUN"
       }
     },

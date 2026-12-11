@@ -36,6 +36,8 @@ class PortablePilotTests(unittest.TestCase):
             actual = sorted(p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file())
             self.assertEqual(actual, manifest["paths"])
             self.assertEqual(len(actual), 25)
+            import tomllib
+            self.assertEqual(tomllib.loads((target / ".codex/config.toml").read_text(encoding="utf-8"))["agents"], {"max_concurrent_threads_per_session": 4})
             self.assertIn(".agents/skills/focused-testing/references/quality-baseline.md", actual)
             self.assertIn(".agents/skills/canonical-project-documentation/SKILL.md", actual)
             instructions = (target / "AGENTS.md").read_text(encoding="utf-8")

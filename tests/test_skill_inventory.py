@@ -69,6 +69,42 @@ class MainLifecycleContractTests(unittest.TestCase):
                 self.assertNotIn("observedResult", case)
                 self.assertNotIn("searchResults", case)
 
+class SingleWorkspaceContractTests(unittest.TestCase):
+    def test_canonical_checkout_and_safe_retirement_contract(self):
+        root = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        git = (ROOT / "plugins/nexo-harness/skills/git-workflow/SKILL.md").read_text(encoding="utf-8")
+        for token in ("Una sola carpeta canónica", "D:/Proyectos", "datos únicos"):
+            self.assertIn(token, root)
+        for token in ("one canonical checkout per project", "stashes", "No broad recursive cleanup"):
+            self.assertIn(token, global_policy)
+        for token in ("Single Workspace lifecycle", "Equal HEAD or clean Git status alone",
+                      "git worktree remove", "Never clone per agent", "Never delete the canonical root"):
+            self.assertIn(token, git)
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        case = next(row for row in matrix["cases"] if row["skill"] == "git-workflow")
+        self.assertIn("datos únicos", case["specialized"]["acceptance"])
+        self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+
+class ParallelCoordinationContractTests(unittest.TestCase):
+    def test_four_thread_source_policy_and_handoffs(self):
+        import tomllib
+        config = tomllib.loads((ROOT / ".codex/config.toml").read_text(encoding="utf-8"))
+        self.assertEqual(config["agents"], {"max_concurrent_threads_per_session": 4})
+        root = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        coordination = (ROOT / "plugins/nexo-harness/skills/team-coordination/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("cuatro subagentes abiertos", root)
+        self.assertIn("máximo dos ramas temporales", root)
+        for token in ("four open native subagent threads", "max two active work branches", "One writer/resource"):
+            self.assertIn(token, global_policy)
+        for token in ("four open spawned threads", "observed release", "Receiver confirms", "No busy polling", "NOT_MEASURED"):
+            self.assertIn(token, coordination)
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        case = next(row for row in matrix["cases"] if row["skill"] == "team-coordination")
+        self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+        self.assertIn("No abre quinto hilo", case["specialized"]["acceptance"])
+
 class MigratedSkillContractTests(unittest.TestCase):
     def test_migrated_skill_metadata_and_support_links(self):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))

@@ -65,7 +65,7 @@ def make_plan():
         for item in sorted(allowed):
             plan[f".agents/skills/{name}/{item}"] = safe_source(prefix + item)
     config = safe_source(".codex/config.toml")
-    if tomllib.loads(config.decode("utf-8")) != {"agents": {"max_concurrent_threads_per_session": 2}}:
+    if tomllib.loads(config.decode("utf-8")) != {"agents": {"max_concurrent_threads_per_session": 4}}:
         raise ValueError("review changed project configuration before copying")
     plan[".codex/config.toml"] = config
     plan["AGENTS.md"] = safe_source("templates/vscode/AGENTS.md")

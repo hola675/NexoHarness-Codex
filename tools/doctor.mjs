@@ -439,10 +439,10 @@ try {
   } else {
     const agentConfig = readFileSync(agentConfigPath, "utf8");
     const concurrency = agentConfig.match(/^max_concurrent_threads_per_session\s*=\s*(\d+)\s*$/m)?.[1];
-    if (concurrency) {
-      add("PASS", "project-agent-settings", `project concurrency cap is ${concurrency}`);
+    if (concurrency === "4") {
+      add("PASS", "project-agent-settings", "source concurrency cap is 4 spawned threads plus lead; effective runtime not verified");
     } else {
-      add("WARN", "project-agent-settings", "no concurrency cap was found");
+      add("WARN", "project-agent-settings", "source concurrency cap must be 4; effective user settings not verified");
     }
   }
 } catch (error) {

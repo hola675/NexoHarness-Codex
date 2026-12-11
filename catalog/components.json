@@ -8,7 +8,7 @@
       "source": {
         "type": "first-party",
         "repository": "NexoHarnnes-Codex",
-        "version": "0.12.0",
+        "version": "0.14.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -29,7 +29,9 @@
         "C08.2: Optional native Goal contract, completion and pause boundaries.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
         "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
-        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work."
+        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work.",
+        "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
+        "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending."
       ],
       "evidence": {
         "catalogValidation": "pending",
@@ -784,7 +786,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -800,7 +802,8 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
         "C09.6a: concrete procedure, activation gap, observable result and actual capabilities.",
-        "C15.1: adds Kronos SEO/GEO/AEO selection, ownership boundaries and coordinated handoffs."
+        "C15.1: adds Kronos SEO/GEO/AEO selection, ownership boundaries and coordinated handoffs.",
+        "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -826,7 +829,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -842,7 +845,8 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Bounded child assignment under parent Goal, without second Goal.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
-        "C09.6a: concrete procedure, activation gap, observable result and actual capabilities."
+        "C09.6a: concrete procedure, activation gap, observable result and actual capabilities.",
+        "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -869,7 +873,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.6.1",
+        "version": "0.7.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -886,7 +890,9 @@
         "C08.2: Native thread lifecycle, capacity reconciliation and Goal stop semantics.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
         "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
-        "C09.7: Align abbreviated uncertain retry with full identity, expiry and writer gate."
+        "C09.7: Align abbreviated uncertain retry with full identity, expiry and writer gate.",
+        "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
+        "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -913,7 +919,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.6.0",
+        "version": "0.7.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -929,7 +935,9 @@
         "C08.1: concise discovery description; procedure and supporting references unchanged.",
         "C08.2: Same-session native resume, compact recovery, canonical checkpoint and goal status.",
         "C09.1: original compact technical English / structured rules; retain semantics, native identity and effective permissions. Runtime equivalence not tested.",
-        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions."
+        "C09.6b.6: actionable workflow and acceptance for native execution, continuity or bounded discovery; preserve existing rules and permissions.",
+        "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
+        "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",
@@ -1174,7 +1182,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -1189,7 +1197,8 @@
         "C07.6: Git como historial, sin duplicar registros.",
         "C09.4a: compact technical English; preserve scope, authority, evidence, exceptions and canonical engineering policy.",
         "C09.6b.7: actionable procedure, discriminating decisions and observable acceptance; preserve existing authority and scope.",
-        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work."
+        "MAIN-only lifecycle: at most two active temporary branches; verified prompt merge and safe local/remote retirement, with no loss of unintegrated work.",
+        "Single Workspace: reuse canonical checkout, scope exceptional worktrees, verify integration and local-only data before safe retirement; runtime evaluation pending."
       ],
       "evidence": {
         "sourceHeaderAndStructureReviewed": "passed",
