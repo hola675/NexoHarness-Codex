@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sqlite3
 import stat
+import subprocess
 import sys
 import tomllib
 import uuid
@@ -166,18 +167,83 @@ def desired_table(home, codex, owned, name, enabled, allow_drafts=False):
     return {"command": str(executable), "args": args, "enabled": enabled}
 
 
-def publish(path, before, after, operation):
-    """Atomic replacement of one file. Pending lock is retained on uncertainty."""
-    stage = install.checked(path.parent / ("." + path.name + ".nexo-mcp-" + operation + ".tmp"))
-    mode = stat.S_IMODE(path.stat().st_mode) & 0o600
-    fd = os.open(stage, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), mode)
+def require_private_acl(path):
+    """Verify restricted access before writing sensitive bytes; fail closed."""
+    path = install.checked(path)
+    if os.name != "nt":
+        info = path.stat()
+        if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise ValueError("private path has broad permissions")
+        return
+    powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    script = r"""
+$ErrorActionPreference = 'Stop'
+$a = Get-Acl -LiteralPath $env:NEXO_PRIVATE_ACL_PATH
+$me = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$allowed = @($me, 'S-1-5-18', 'S-1-5-32-544', 'S-1-3-4')
+$owner = $a.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+if ($owner -notin $allowed) { exit 1 }
+$raw = [System.Security.AccessControl.RawSecurityDescriptor]::new($a.GetSecurityDescriptorBinaryForm(), 0)
+if ($null -eq $raw.DiscretionaryAcl -or $raw.DiscretionaryAcl.Count -eq 0) { exit 1 }
+foreach ($rule in $raw.DiscretionaryAcl) {
+    if ($rule -isnot [System.Security.AccessControl.CommonAce] -or $rule.IsCallback) { exit 1 }
+    if ($rule.AceQualifier -eq 'AccessAllowed' -and $rule.SecurityIdentifier.Value -notin $allowed) { exit 1 }
+}
+exit 0
+"""
+    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", script],
+                            env=dict(os.environ, NEXO_PRIVATE_ACL_PATH=str(path)),
+                            capture_output=True, timeout=15, check=False)
+    if result.returncode:
+        raise ValueError("private path ACL not verified")
+
+
+def private_config_dir(state):
+    root = install.checked(state / "recovery")
+    root.mkdir(mode=0o700, exist_ok=True)
+    require_private_acl(root)
+    directory = install.checked(root / "configuration")
+    directory.mkdir(mode=0o700, exist_ok=True)
+    require_private_acl(directory)
+    return directory
+
+
+def write_private_config(path, raw):
+    path = install.checked(path)
+    require_private_acl(path.parent)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     with os.fdopen(fd, "wb") as stream:
-        stream.write(after)
+        require_private_acl(path)
+        stream.write(raw)
         stream.flush()
         os.fsync(stream.fileno())
+    if read_private(path) != raw:
+        raise ValueError("private configuration verification failed")
+
+
+def replace_existing(path, stage):
+    if os.name == "nt":
+        # ReplaceFileW preserves the replaced file's DACL; do not ignore merge errors.
+        import ctypes
+        from ctypes import wintypes
+        replace = ctypes.WinDLL("kernel32", use_last_error=True).ReplaceFileW
+        replace.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.LPCWSTR,
+                            wintypes.DWORD, wintypes.LPVOID, wintypes.LPVOID]
+        replace.restype = wintypes.BOOL
+        if not replace(str(path), str(stage), None, 0, None, None):
+            raise ctypes.WinError(ctypes.get_last_error())
+    else:
+        os.chmod(stage, stat.S_IMODE(path.stat().st_mode))
+        os.replace(stage, path)
+
+
+def publish(path, before, after, operation, private_dir):
+    """Atomic replacement of one file. Pending lock is retained on uncertainty."""
+    stage = install.checked(private_dir / ("." + path.name + ".nexo-mcp-" + operation + ".tmp"))
+    write_private_config(stage, after)
     if read_private(path) != before:
         raise ValueError("file changed during operation; reconcile pending lock")
-    os.replace(stage, path)
+    replace_existing(path, stage)
     if read_private(path) != after:
         raise ValueError("replacement uncertain; reconcile pending lock")
 
@@ -241,30 +307,25 @@ def run(action, name=None, apply=False, expect_config=None, expect_manifest=None
     if expect_config != config_sha or expect_manifest != manifest_sha:
         raise ValueError("expected configuration or manifest changed; preview again")
     operation = uuid.uuid4().hex
-    backup = install.checked(state / ("mcp-" + operation + ".bak"))
+    private_dir = private_config_dir(state)
+    backup = install.checked(private_dir / ("mcp-" + operation + ".bak"))
     install.write_new(lock, (json.dumps({"schema":1,"operation":operation,"action":action,
-                                       "server":name,"backup":backup.name,"before_sha256":install.digest(before),
+                                       "server":name,"backup":backup.name,"backup_scope":"private-configuration","before_sha256":install.digest(before),
                                        "after_sha256":install.digest(after)})+"\n").encode("ascii"))
     started = False
     try:
         if core_lock.exists() or read_private(config_path) != raw or read_private(manifest_path) != manifest:
             raise ValueError("global state changed before publication")
-        fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os,"O_BINARY",0), 0o600)
-        with os.fdopen(fd,"wb") as stream:
-            stream.write(before)
-            stream.flush()
-            os.fsync(stream.fileno())
-        if read_private(backup) != before:
-            raise ValueError("backup verification failed")
+        write_private_config(backup, before)
         started = True
-        publish(target, before, after, operation)
+        publish(target, before, after, operation, private_dir)
         if action == "release-config" and read_private(config_path) != raw:
             raise ValueError("configuration changed during ownership release")
         started = False
     finally:
         if not started:
             lock.unlink()
-    return {"status": "UPDATED", "action": action, "server": name, "backup": backup.name,
+    return {"status": "UPDATED", "action": action, "server": name, "backup": backup.name, "backup_scope": "private-configuration",
             "config_sha256": install.digest(read_private(config_path)),
             "manifest_sha256": install.digest(read_private(manifest_path)),
             "runtime": "NOT_VERIFIED"}
@@ -285,7 +346,7 @@ def main():
         print(json.dumps(run(args.action,args.server,args.apply,args.expect_config_sha256,
                              args.expect_manifest_sha256,args.confirm_quiescent,args.confirm_private_acl,
                              args.allow_drafts),ensure_ascii=True,indent=2))
-    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError):
+    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error,RecursionError,subprocess.SubprocessError):
         print("BLOCKED: review ownership, exact hashes, private ACL, pending operation, data schema and MCP conflicts.",file=sys.stderr)
         return 1
     return 0
