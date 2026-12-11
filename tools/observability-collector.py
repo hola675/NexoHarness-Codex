@@ -20,7 +20,7 @@ MAX_ROWS = 50000
 RETENTION_SECONDS = 30 * 86400
 MAX_PAGES = 8192  # 32 MiB at 4096-byte pages, main DB only
 FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens")
-ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora"}
+ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos"}
 # The public hook contract documents token_usage as nullable token counts, but
 # does not define its member names or expose tool/duration/acceptance metrics.
 # These names are a conservative adapter allowlist, not runtime certification.

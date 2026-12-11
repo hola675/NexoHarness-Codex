@@ -54,6 +54,46 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(row["evidence_counts"], {"negative": 1, "positive": 0, "unknown": 1})
         self.assertEqual(row["evidence_balance"], "negative-only")
 
+    def test_kronos_role_and_team_alias_are_normalized_and_persisted(self):
+        obj = dict(self.obj, role="Team-Kronos", affected_roles=["TEAM-KRONOS", "Veritas"])
+        added = m.add(self.root, obj, now=1000)
+        self.assertEqual(added["status"], "ADDED")
+        row = m.report(self.root, now=1000)["observations"][0]
+        self.assertEqual(row["role"], "kronos")
+        self.assertEqual(row["affected_roles"], ["kronos", "veritas"])
+
+    def test_v1_migration_accepts_kronos_in_v2_role_constraint(self):
+        self.make_v1()
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?)",
+                   ("kronos-v1", 1000, "Team-Kronos", "decision", "seo-audit",
+                    "Use documented evidence for this local SEO review.", "test:kronos", "validated"))
+        db.execute("INSERT INTO observations VALUES(?,?,?,?,?,?,?,?)",
+                   ("kronos-v1-alias", 1100, "kronos", "decision", "seo-audit",
+                    "Use documented evidence for this local SEO review!", "test:kronos-alias", "proposed"))
+        db.execute("INSERT INTO reviews(observation_id,created,previous,next,evidence) VALUES(?,?,?,?,?)",
+                   ("kronos-v1", 1050, "open", "validated", "test:kronos-review"))
+        db.commit()
+        db.close()
+        self.assertEqual(m.migrate(self.root)["status"], "MIGRATED")
+        db = sqlite3.connect(self.root / "learning.sqlite3")
+        try:
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT role FROM observations WHERE target='seo-audit'").fetchall(), [("kronos",)])
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM observations WHERE role='kronos' AND target='seo-audit'").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT role FROM legacy_v1_observations WHERE id='kronos-v1'").fetchone()[0], "Team-Kronos")
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM observation_evidence oe JOIN observations o ON o.id=oe.observation_id WHERE o.role='kronos' AND o.target='seo-audit'").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM reviews r JOIN observations o ON o.id=r.observation_id WHERE o.role='kronos' AND o.target='seo-audit'").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM legacy_v1_reviews WHERE observation_id='kronos-v1'").fetchone()[0], 1)
+            db.execute("INSERT INTO observations(id,created,updated,role,kind,target,lesson,canonical_lesson,affected_roles,skills,expires_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                       ("new-kronos", 1001, 1001, "kronos", "decision", "seo-geo",
+                        "Keep synthetic search examples explicitly labeled.", "keep synthetic search examples explicitly labeled", '["kronos"]', "[]", 9999999999))
+            db.commit()
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        finally:
+            db.close()
+
     def test_evidence_outcomes_are_not_overwritten_by_duplicate_reference(self):
         m.add(self.root, dict(self.obj, outcome="positive"), now=1000)
         result = m.add(self.root, dict(self.obj, outcome="negative"), now=2000)
