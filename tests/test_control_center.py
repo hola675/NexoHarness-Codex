@@ -173,6 +173,8 @@ class LivePanelTests(unittest.TestCase):
                     if origin: headers["Origin"]=origin
                     conn.request(method,path,body="close=yes" if method=="POST" else None,headers=headers)
                     response=conn.getresponse()
+                    self.assertEqual(response.getheader("Referrer-Policy"),"same-origin")
+                    self.assertEqual(response.getheader("X-Frame-Options"),"DENY")
                     return response.status,response.read().decode("utf-8")
                 finally:
                     conn.close()
