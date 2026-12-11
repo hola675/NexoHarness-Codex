@@ -28,6 +28,26 @@ class SkillInventoryTests(unittest.TestCase):
                     self.assertTrue(case["specialized"][key].strip(), (case["skill"], key))
                 self.assertEqual(case["specialized"]["status"], "NOT_RUN")
 
+class MainLifecycleContractTests(unittest.TestCase):
+    def test_main_lifecycle_is_consistent_across_global_and_workflow(self):
+        root = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        git = (ROOT / "plugins/nexo-harness/skills/git-workflow/SKILL.md").read_text(encoding="utf-8")
+        flow = (ROOT / "plugins/nexo-harness/skills/harness-workflow/SKILL.md").read_text(encoding="utf-8")
+        for token in ("MAIN", "máximo dos", "poda", "no fuerces"):
+            self.assertIn(token, root)
+        for token in ("MAIN", "max two active", "prune stale refs", "no force"):
+            self.assertIn(token, global_policy)
+        for token in ("maximum two", "git merge-base --is-ancestor", "squash/rebase",
+                      "git branch -d", "fetch --prune", "No force delete"):
+            self.assertIn(token, git)
+        for token in ("maximum two active", "git-workflow", "verify remote MAIN"):
+            self.assertIn(token, flow)
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        case = next(row for row in matrix["cases"] if row["skill"] == "git-workflow")
+        self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+        self.assertIn("worktree sucio", case["specialized"]["acceptance"])
+
 class MigratedSkillContractTests(unittest.TestCase):
     def test_migrated_skill_metadata_and_support_links(self):
         catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
