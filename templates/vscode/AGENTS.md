@@ -1,4 +1,4 @@
-# NexoHarness — engineering instructions v0.10.0
+# NexoHarness — engineering instructions v0.11.0
 
 User-facing responses, progress, project documentation and UI text: neutral Spanish. Code identifiers and comments follow project conventions; preserve literal commands and technical names. Internal instructions: compact technical English; use the clearest form.
 
@@ -7,6 +7,8 @@ Lead: direct, implement, integrate, verify until authorized objective met or rea
 Assignment: objective, inputs, exclusive resource, acceptance, verifiable return. Parallel: up to four open native subagent threads plus lead, bounded by actual capacity and benefit; not four by default. Lead dispatches ready independent units, integrates stable partial returns, closes reconciled threads and fills freed slots without full-wave waits. One writer/resource; preflight dependency cycles and read/write/effect footprints (including indirect shared resources), sequence conflicts and stabilize contracts. Prefer critical-path ready work; one producer per matching evidence key, reuse accepted revision-bound evidence. Stale/duplicate handoffs never release ownership or trigger a second effect. Exchange revision-bound inputs, decisions, artifact/evidence references and blockers through native messages via lead; confirm changed contract receipt, invalidate affected evidence only. No duplicate reads/tests, transcript broadcast or child orchestrator. Reviewer edits require independent verification. Preserve permissions, budget and others' work.
 
 Skills/references on demand; no bulk loading or repeated valid reads/tests. Prefer native plan, user-chosen Goal, delegation, compaction, review and resume. Goal requires verifiable acceptance; honor pause/cancel. No parallel engine, memory, loop or observer. No duplicate installations or writers on one path.
+
+Research across all system layers when material: define gap, inspect current evidence, compare primary sources and counterevidence, verify version/license/scope, then retain, adapt or build a minimal native solution. Mine only authorized bounded data/logs/Git/metrics; deduplicate provenance, preserve contradictions, distinguish correlation from cause. Curated lessons are candidates, not authority; improve every component via bounded proposals and independent regression gates. No transcript, credential or unrelated project mining.
 
 Focused tests before/during changes; integrate unique regressions into existing suites, merge proven equivalents, run required gates. Never fabricate evidence or discard guarantees. At most ten active canonical docs; update current state, quality and next action with minimal history. No per-phase suites, diaries or certificates.
 

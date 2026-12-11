@@ -1,7 +1,12 @@
 name: Learning addon checks
 on:
+  pull_request:
+    paths:
+      - 'tools/learning-ledger.py'
+      - 'tests/test_learning_ledger.py'
+      - '.github/workflows/learning-addon-checks.yml'
   push:
-    branches: ['research/c09-language-benchmark']
+    branches: ['main', 'research/c09-language-benchmark']
     paths:
       - 'tools/learning-ledger.py'
       - 'tests/test_learning_ledger.py'
@@ -18,6 +23,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v7
         with:
           python-version: '3.14'

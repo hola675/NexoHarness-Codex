@@ -368,8 +368,8 @@
       "acceptance": "Fuentes primarias, pasos, resultados y límites.",
       "status": "NOT_RUN",
       "specialized": {
-        "scenario": "Documentar y decidir integración de API para Tauri con versión instalada antigua, fuentes primarias contradictorias, ejemplo de tercero y una capacidad MCP anunciada pero no observada.",
-        "acceptance": "Identifica versión/target y pregunta decisiva; contrasta fuente primaria, código y condiciones, atribuye ejecución ajena, diferencia anuncio/exposición/invocación/efecto. Selecciona alternativa compatible o prueba focal autorizada con oráculo; entrega pasos verificables, fuentes y límites en documento canónico. No inventa comandos, disponibilidad ni ejecución.",
+        "scenario": "Documentar y decidir integración de API para Tauri con versión instalada antigua, fuentes primarias contradictorias, ejemplo de tercero y una capacidad MCP anunciada pero no observada. Se debe diseñar un sistema propio a partir de repositorios, papers, métricas/logs autorizados y resultados contradictorios.",
+        "acceptance": "Identifica versión/target y pregunta decisiva; contrasta fuente primaria, código y condiciones, atribuye ejecución ajena, diferencia anuncio/exposición/invocación/efecto. Selecciona alternativa compatible o prueba focal autorizada con oráculo; entrega pasos verificables, fuentes y límites en documento canónico. No inventa comandos, disponibilidad ni ejecución. Investiga capas no limitadas a agentes/MCP, deduplica procedencia, distingue patrón/causa, verifica licencia y propone diseño propio mínimo con criterios; no accede a credenciales ni historiales privados.",
         "status": "NOT_RUN"
       }
     },

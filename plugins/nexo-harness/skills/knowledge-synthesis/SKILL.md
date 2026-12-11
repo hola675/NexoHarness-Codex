@@ -3,7 +3,7 @@ name: knowledge-synthesis
 description: "Integrate heterogeneous existing evidence affecting a decision; not routine summarization."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-09 -->
 
 # Knowledge synthesis
 
@@ -18,3 +18,5 @@ description: "Integrate heterogeneous existing evidence affecting a decision; no
 Acceptance: claims retain provenance and scope, unresolved contradictions are explicit, synthesis supports the decision and no unsupported outcome is promoted. Return conclusion, sources, limits and pending work.
 
 Respect AGENTS.md and effective permissions. Report evidence and limits; no routine loading of other skills.
+
+When mining recurring system behavior, group by component, environment and evidence identity; distinct references are not necessarily independent runs. Retain positive, negative and unknown outcomes, expiry, selection bias and competing causes. Prioritize repeated material gaps for bounded proposals without promoting unresolved patterns to facts. Use existing curated ledger retrieval/mining if available; no second memory or raw transcript archive.

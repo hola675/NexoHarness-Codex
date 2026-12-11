@@ -26,7 +26,7 @@ FILES = {
     "tools/evaluate-context.mjs", "tools/summarize-codex-events.py",
     "tools/package_plugin.py", "tools/playwright-addon.py",
     "tools/observability-collector.py", "tools/codebase-memory-addon.py",
-    "tools/learning-ledger.py", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
+    "tools/learning-ledger.py", "tests/test_learning_ledger.py", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
     "tools/context-output.py", "tests/test_context_output.py", "config/optional-context-output.toml",
 }

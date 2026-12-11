@@ -155,6 +155,44 @@ class LearningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.report(self.root, limit=31)
 
+    def test_retrieve_scope_state_expiry_and_role(self):
+        a = m.add(self.root, dict(self.obj, skills=["focused-testing"], affected_roles=["forja"]), now=1000)["id"]
+        m.review(self.root, a, "validated", "test:review-a", now=1001)
+        m.add(self.root, dict(self.obj, target="installer"), now=1000)
+        m.add(self.root, dict(self.obj, lesson="Another open exit code lesson.", evidence="test:open"), now=1000)
+        old = m.add(self.root, dict(self.obj, lesson="Old exit code lesson expires today.", evidence="test:old", validity_days=1), now=0)["id"]
+        m.review(self.root, old, "validated", "test:review-old", now=1)
+        result = m.retrieve(self.root, "mcp-verification", "exit code", role="Team-Forja", skill="focused-testing", now=90000)
+        self.assertEqual([x["id"] for x in result["observations"]], [a])
+        self.assertEqual(result["observations"][0]["evidence_refs"], ["fixture:daemon-status"])
+        self.assertEqual(m.retrieve(self.root, "installer", now=90000)["matches"], 0)
+        self.assertEqual(m.retrieve(self.root, "mcp-verification", now=90000)["matches"], 1)
+        self.assertEqual(m.retrieve(self.root, "mcp-verification", "unrelated", now=90000)["matches"], 0)
+
+    def test_mine_deduplicates_shared_provenance_across_roles(self):
+        m.add(self.root, dict(self.obj, outcome="negative"), now=1000)
+        m.add(self.root, dict(self.obj, role="forja", outcome="positive"), now=1000)
+        m.add(self.root, dict(self.obj, evidence="test:second", outcome="negative"), now=1000)
+        other = m.add(self.root, dict(self.obj, target="installer", evidence="test:installer"), now=1000)["id"]
+        m.review(self.root, other, "rejected", "test:reject", now=1001)
+        m.add(self.root, dict(self.obj, target="expired", validity_days=1), now=0)
+        rows = m.mine(self.root, now=90000)["candidates"]
+        self.assertEqual(rows, [{"target": "mcp-verification", "observations": 2,
+                                 "references_count": 2, "negative_refs": 2, "positive_refs": 1}])
+        self.assertEqual(m.mine(self.root, target="installer", now=90000)["candidates"], [])
+
+    def test_read_only_queries_refuse_invalid_scope(self):
+        for fn, kwargs in ((m.mine, {"limit": True}), (m.retrieve, {"target": "../secret"}),
+                           (m.retrieve, {"target": "installer", "role": "unknown"})):
+            with self.assertRaises(ValueError):
+                fn(self.root, **kwargs)
+        db = m.connect(self.root, read_only=True)
+        try:
+            with self.assertRaises(sqlite3.OperationalError):
+                db.execute("DELETE FROM observations")
+        finally:
+            db.close()
+
     def make_v1(self):
         shutil.rmtree(self.root)
         self.root.mkdir(mode=0o700)

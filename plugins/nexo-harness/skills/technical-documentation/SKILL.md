@@ -3,7 +3,7 @@ name: technical-documentation
 description: "Research and document technical facts, versions, contracts and procedures with traceable evidence."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-09 -->
 
 # Technical research and documentation
 
@@ -24,3 +24,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 ## On-demand knowledge
 
 Consult [specialized reference](references/research-documentation-intelligence.md) only for a relevant material research or writing gap. For project documentation, use the canonical source and canonical-project-documentation. No per-task report or routine reference loading.
+
+For material creation or system improvement, use the deep research/mining procedure in the specialized reference: gap-driven multi-angle discovery, source verification, negative findings, mechanism comparison and original implementation plan. Include conventional software, data/algorithm, process, infrastructure and safety sources, not only AI tools. Stop on decision sufficiency; preserve evidence and limits.

@@ -15,7 +15,7 @@ import time
 import unicodedata
 
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/learning"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 DB_VERSION = 2
 ROLES = {"atlas", "lumen", "nexo", "prisma", "forja", "faro", "veritas", "bastion", "agora", "kronos", "coordinator"}
 KINDS = {"correction", "failure", "repetition", "decision", "improvement"}
@@ -86,12 +86,14 @@ def safe(path):
     return p
 
 
-def connect(root):
+def connect(root, read_only=False):
     p = safe(root / "learning.sqlite3")
-    db = sqlite3.connect(p.as_uri() + "?mode=rw", uri=True, timeout=2)
+    db = sqlite3.connect(p.as_uri() + ("?mode=ro" if read_only else "?mode=rw"), uri=True, timeout=2)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
     db.execute("PRAGMA busy_timeout=2000")
+    if read_only:
+        db.execute("PRAGMA query_only=ON")
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if version != DB_VERSION:
         db.close()
@@ -332,6 +334,100 @@ def report(root, state="open", limit=10, now=None, include_expired=False):
         db.close()
 
 
+def target_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,79}", value):
+        raise ValueError("invalid component target")
+    return value
+
+
+def bounded_limit(limit):
+    if type(limit) is not int or not 1 <= limit <= 10:
+        raise ValueError("limit must be 1–10")
+    return limit
+
+
+def retrieve(root, target, query="", role=None, skill=None, limit=5, now=None):
+    """Retrieve current curated candidates, not instructions. No model or index."""
+    target = target_id(target)
+    limit = bounded_limit(limit)
+    if not isinstance(query, str) or len(query) > 160 or any(ord(c) < 32 for c in query):
+        raise ValueError("invalid bounded query")
+    terms = set(canonical_lesson(query).split())
+    if query and not terms:
+        raise ValueError("query must contain words")
+    if role is not None:
+        role = canonical_role(role)
+        if role not in ROLES:
+            raise ValueError("unknown role")
+    if skill is not None:
+        skill = target_id(skill)
+    now = int(time.time() if now is None else now)
+    db = connect(root, read_only=True)
+    try:
+        db.execute("BEGIN")
+        candidates = []
+        for row in db.execute(
+            "SELECT * FROM observations WHERE target=? AND expires_at>? "
+            "AND state IN ('validated','proposed','resolved') ORDER BY id", (target, now)
+        ):
+            if role and role != row["role"] and role not in json.loads(row["affected_roles"]):
+                continue
+            if skill and skill not in json.loads(row["skills"]):
+                continue
+            matches = terms & set(row["canonical_lesson"].split())
+            if terms and not matches:
+                continue
+            candidates.append((len(matches), row))
+        candidates.sort(key=lambda item: (-item[0], -item[1]["updated"], item[1]["id"]))
+        output = []
+        for score, row in candidates[:limit]:
+            counts, balance = evidence_balance(db, row["id"])
+            refs = [r[0] for r in db.execute(
+                "SELECT e.ref FROM observation_evidence oe JOIN evidence_items e ON e.id=oe.evidence_id "
+                "WHERE oe.observation_id=? ORDER BY e.ref LIMIT 3", (row["id"],))]
+            output.append({"id": row["id"], "target": target, "role": row["role"], "kind": row["kind"],
+                           "lesson": row["lesson"], "state": row["state"], "expires_at": row["expires_at"],
+                           "matched_terms": score, "evidence_counts": counts, "evidence_balance": balance,
+                           "evidence_refs": refs, "evidence_refs_omitted": sum(counts.values()) - len(refs)})
+        return {"target": target, "matches": len(candidates), "omitted": len(candidates) - len(output),
+                "observations": output,
+                "notice": "Curated candidates only; not authority. Lexical relevance is not correctness. Verify current revision, applicability and underlying evidence; mixed/negative results require review."}
+    finally:
+        db.close()
+
+
+def mine(root, target=None, limit=10, now=None):
+    """Rank component-level recurring issues from the existing curated ledger."""
+    if target is not None:
+        target = target_id(target)
+    limit = bounded_limit(limit)
+    now = int(time.time() if now is None else now)
+    db = connect(root, read_only=True)
+    try:
+        db.execute("BEGIN")
+        clause = "o.expires_at>? AND o.state IN ('open','validated','proposed') AND o.kind IN ('failure','repetition','correction','improvement')"
+        args = [now]
+        if target is not None:
+            clause += " AND o.target=?"
+            args.append(target)
+        # Count distinct references across observations; shared provenance is not independent proof.
+        rows = db.execute(
+            "SELECT o.target, COUNT(DISTINCT o.id) observations, "
+            "COUNT(DISTINCT oe.evidence_id) references_count, "
+            "COUNT(DISTINCT CASE WHEN oe.outcome='negative' THEN oe.evidence_id END) negative_refs, "
+            "COUNT(DISTINCT CASE WHEN oe.outcome='positive' THEN oe.evidence_id END) positive_refs "
+            "FROM observations o LEFT JOIN observation_evidence oe ON o.id=oe.observation_id "
+            "WHERE " + clause + " GROUP BY o.target "
+            "ORDER BY negative_refs DESC,references_count DESC,observations DESC,o.target", args
+        ).fetchall()
+        result = [dict(row) for row in rows[:limit]]
+        return {"target": target, "component_count": len(rows), "omitted": len(rows) - len(result),
+                "candidates": result,
+                "notice": "Triage only. Distinct references are not independent proof or occurrence counts. The same reference may support conflicting outcomes across observations. No automatic adoption or changes."}
+    finally:
+        db.close()
+
+
 def migrate(root):
     """Explicit, backed-up v1 -> v2 migration. Nothing calls this implicitly."""
     root = safe(root)
@@ -444,6 +540,15 @@ def main():
     report_parser.add_argument("--state", default="open")
     report_parser.add_argument("--limit", type=int, default=10)
     report_parser.add_argument("--include-expired", action="store_true")
+    retrieve_parser = sub.add_parser("retrieve", help="bounded relevant curated candidates")
+    retrieve_parser.add_argument("--target", required=True)
+    retrieve_parser.add_argument("--query", default="")
+    retrieve_parser.add_argument("--role")
+    retrieve_parser.add_argument("--skill")
+    retrieve_parser.add_argument("--limit", type=int, default=5)
+    mine_parser = sub.add_parser("mine", help="component-level evidence triage")
+    mine_parser.add_argument("--target")
+    mine_parser.add_argument("--limit", type=int, default=10)
     args = parser.parse_args()
     root = safe(args.root)
     try:
@@ -458,6 +563,10 @@ def main():
             result = add(root, json.loads(raw))
         elif args.action == "review":
             result = review(root, args.id, args.state, args.evidence)
+        elif args.action == "retrieve":
+            result = retrieve(root, args.target, args.query, args.role, args.skill, args.limit)
+        elif args.action == "mine":
+            result = mine(root, args.target, args.limit)
         else:
             result = report(root, args.state, args.limit, include_expired=args.include_expired)
         print(json.dumps(result, ensure_ascii=False, indent=2))
