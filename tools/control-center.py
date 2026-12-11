@@ -12,7 +12,7 @@ import stat
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_FILE = 4 * 1024 * 1024
 MAX_NODES = 500
 MAX_EDGES = 1500
@@ -22,6 +22,7 @@ OWN_TOOLS = {
     "nexo-learning": ("tools/learning-ledger.py", ("add", "retrieve", "mine", "propose", "proposals", "proposal_event", "migrate", "mcp_serve")),
     "observability": ("tools/observability-collector.py", ("normalize", "insert", "report")),
     "control-center": ("tools/control-center.py", ("build_graph", "render_html")),
+    "control-review": ("tools/control-review.py", ("prepare_review", "make_server")),
 }
 WORKFLOWS = ("vscode-pilot-checks", "learning-addon-checks", "global-addon-candidates", "playwright-addon-checks")
 
@@ -181,11 +182,11 @@ def build_graph(source_root, ledger_root=None):
             db.execute("PRAGMA query_only=ON")
             db.execute("BEGIN")
             schema = db.execute("PRAGMA user_version").fetchone()[0]
-            if schema != 3:
+            if schema not in (3, 4):
                 ledger_status = "unsupported-schema-" + str(schema)
                 warnings.append("Ledger requires explicit migration; no writes performed.")
             else:
-                ledger_status = "read-only-v3"
+                ledger_status = "read-only-v" + str(schema)
                 count = db.execute("SELECT COUNT(*) FROM proposals").fetchone()[0]
                 if count > 50:
                     warnings.append("Only 50 most recently updated proposal summaries shown; total " + str(count))
@@ -198,6 +199,11 @@ def build_graph(source_root, ledger_root=None):
                     # Export identifiers and state only, not lessons, prose, log contents or evidence references.
                     node(key, "Propuesta " + row["id"][:12], "proposal", row["baseline"], row["state"],
                          "learning.sqlite3/proposals", {"target": target, "risk": text_field(payload.get("risk", ""), 20)})
+                    if schema == 4:
+                        last = db.execute("SELECT stage,revision,decision,created FROM human_decisions WHERE proposal_id=? ORDER BY created DESC,rowid DESC LIMIT 1", (row["id"],)).fetchone()
+                        if last:
+                            nodes[key]["details"]["last_operator_declaration"] = dict(last)
+                            nodes[key]["details"]["decision_currency"] = "not-revalidated; use local review"
                     edge("own:nexo-learning", key, "records", "learning.sqlite3/proposals", "ledger-record")
                     for component in sorted(set(payload.get("affected_components", [])) | {target}):
                         identifier(component)
