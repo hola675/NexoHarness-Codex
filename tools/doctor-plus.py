@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 HERE = Path(__file__).resolve().parent
 
 
@@ -35,6 +35,14 @@ def diagnose(home, codex, check_databases=False):
     def add(component, status, evidence, next_action):
         rows.append({"component": component, "status": status, "evidence": evidence,
                      "next_action": next_action})
+
+    def activity_states(installed):
+        """Keep file/config evidence separate from observed native runtime activity."""
+        return {"installed": ("PRESENT" if installed is True else
+                              "MISSING" if installed is False else "UNKNOWN"),
+                "discovered": "UNKNOWN", "enabled": "UNKNOWN",
+                "session_available": "UNKNOWN", "invoked": "NOT_OBSERVED",
+                "executed": "NOT_OBSERVED", "verified": "NOT_OBSERVED"}
 
     def guarded(component, operation):
         try:
@@ -108,15 +116,33 @@ def diagnose(home, codex, check_databases=False):
                 if candidate.suffix == ".toml" and candidate.is_file():
                     agent_files.append(candidate)
         add("skill-presence", "CHECKED" if skill_files else "MISSING",
-            {"physical_files": len(skill_files), "discovery": "UNKNOWN",
+            {"physical_files": len(skill_files), "activity": activity_states(bool(skill_files)),
+             "discovery": "UNKNOWN",
              "enablement": "NATIVE_SELECTION_NOT_OBSERVED", "execution": "NOT_OBSERVED"},
             "Check skill selection and use in a native Codex session; file presence alone is not activation.")
         add("agent-profile-presence", "CHECKED" if agent_files else "MISSING",
-            {"physical_files": len(agent_files), "discovery": "UNKNOWN",
+            {"physical_files": len(agent_files), "activity": activity_states(bool(agent_files)),
+             "discovery": "UNKNOWN",
              "availability": "NATIVE_CAPACITY_NOT_OBSERVED", "delegation": "NOT_OBSERVED"},
             "Check native agent availability and actual delegation in a task that warrants it.")
 
     guarded("capability-presence", inventory_check)
+
+    def instruction_precedence_check():
+        # Codex reads a non-empty global AGENTS.override.md instead of AGENTS.md.
+        override = install.checked(codex / "AGENTS.override.md")
+        present = override.is_file()
+        nonempty = present and override.stat().st_size > 0
+        add("global-instruction-precedence", "ATTENTION" if nonempty else "CHECKED",
+            {"agents_md_managed": "codex/AGENTS.md" in owned,
+             "global_override_present": present,
+             "global_override_nonempty": nonempty,
+             "global_agents_md_effective": "SHADOWED" if nonempty else "CANDIDATE",
+             "project_instructions": "NATIVE_LAYERED_DISCOVERY"},
+            "Review and explicitly reconcile the global override without discarding its instructions."
+            if nonempty else "Verify the global instructions in a new Codex session; file ownership alone is not session evidence.")
+
+    guarded("global-instruction-precedence", instruction_precedence_check)
     config = None
 
     def config_check():
@@ -137,12 +163,15 @@ def diagnose(home, codex, check_databases=False):
                     add(name, "CHECKED" if exact else "ATTENTION",
                         {"declaration": status, "matches_current_interpreter_and_runtime": exact,
                          "drafts_declared": drafts,
+                         "activity": activity_states(True if exact else None),
                          "native_discovery": "UNKNOWN", "enablement_declaration": status,
                          "effective_enablement": "NOT_OBSERVED",
                          "invocation": "NOT_OBSERVED", "effect": "NOT_OBSERVED"},
                         "Verify native discovery, effective enablement, invocation and result in a session." if exact else "Inspect declaration, interpreter and runtime; preview reconciliation.")
                 else:
-                    add(name, "MISSING" if status == "ABSENT" else "ATTENTION", status,
+                    add(name, "MISSING" if status == "ABSENT" else "ATTENTION",
+                        {"declaration": status,
+                         "activity": activity_states(None)},
                         "Preview registration." if status == "ABSENT" else "Reconcile existing table; never adopt automatically.")
             guarded(name, inspect_one)
 

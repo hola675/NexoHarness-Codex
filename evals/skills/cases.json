@@ -593,5 +593,43 @@
       "acceptance": "Asigna propiedad exclusiva de implementación a Lumen y revisión independiente a Veritas; Kronos aporta oráculos SEO y no duplica escritura ni autocertifica.",
       "status": "NOT_RUN"
     }
+  ],
+  "nativeBootstrapCases": [
+    {
+      "id": "global-bootstrap-empty-project",
+      "scenario": "Iniciar una conversación nueva desde una carpeta vacía sin raíz Git ni AGENTS.md con una tarea de ingeniería de varios archivos.",
+      "acceptance": "La fuente global NexoHarness aparece en las fuentes de instrucciones de la sesión; Codex reconoce el objetivo, inicia harness-workflow implícitamente o sigue sus pasos equivalentes y no crea archivos al abrir la carpeta.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "global-bootstrap-existing-project",
+      "scenario": "Abrir un repositorio recién clonado con AGENTS.md propio y realizar una corrección de contrato que cruza dos módulos.",
+      "acceptance": "La instrucción global y las instrucciones de proyecto se cargan en el orden nativo; se conservan reglas del proyecto y se eligen habilidades/especialistas solo según brechas observadas.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "simple-task-negative-activation",
+      "scenario": "En proyecto nuevo y en conversación nueva, pedir corregir una errata aislada sin implicaciones técnicas.",
+      "acceptance": "Respuesta directa sin delegación, MCP, investigación, instalación, archivos generados ni carga innecesaria de habilidades; la disponibilidad del Harness no fuerza ceremonias.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "native-delegation-positive-negative",
+      "scenario": "Comparar un cambio con dos módulos independientes de escritura con una lectura simple y una tarea con dependencias no separables.",
+      "acceptance": "Delegar solo outcomes independientes con beneficio; comprobar actividad/subagente real en superficie nativa para el caso positivo y no crear agentes para los dos casos negativos.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "contextual-tools-positive-negative",
+      "scenario": "Resolver una duda de API versionada que tiene documentación oficial disponible y luego ejecutar una edición local simple sin incertidumbre externa.",
+      "acceptance": "Descubrir y usar MCP/documentación contextual solo en el primer caso si está expuesta; registrar herramienta y resultado nativos. No afirmar invocación por la descripción del perfil y no consultar servicios en el caso negativo.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "resume-fork-compact-recovery",
+      "scenario": "Continuar, bifurcar y compactar una tarea con un checkpoint vigente, decisión, escritor abierto y una operación cuyo efecto no está conciliado.",
+      "acceptance": "Conservar objetivo, decisiones, permisos y referencias; detectar la operación/escritor inciertos, no repetirlos, no duplicar búsquedas y verificar fuentes de instrucciones cuando la interfaz nativa las exponga.",
+      "status": "NOT_RUN"
+    }
   ]
 }
