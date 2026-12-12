@@ -13,7 +13,7 @@ import sys
 import time
 import uuid
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_DB = 64 * 1024 * 1024
 MAX_SECONDS = 20
 COMPONENTS = {"learning": ("learning.sqlite3", (1, 2, 3, 4)),
@@ -63,8 +63,12 @@ def open_db(path):
         if sidecar.exists():
             private_file(sidecar)
     db = sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=0.25)
-    db.execute("PRAGMA query_only=ON")
-    db.execute("PRAGMA trusted_schema=OFF")
+    try:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("PRAGMA trusted_schema=OFF")
+    except BaseException:
+        db.close()
+        raise
     return db
 
 
@@ -106,16 +110,18 @@ def sqlite_copy(source, destination, component):
     destination = install.checked(destination)
     write_private(destination, b"", verify_acl=True)
     src = open_db(source)
-    dst = sqlite3.connect(destination, timeout=0.25)
     try:
-        deadline = time.monotonic() + MAX_SECONDS
-        def progress(status, remaining, total):
-            if time.monotonic() >= deadline or total * src.execute("PRAGMA page_size").fetchone()[0] > MAX_DB:
-                raise ValueError("SQLite backup exceeded bound")
-        src.backup(dst, pages=128, progress=progress, sleep=0.025)
-        dst.commit()
+        dst = sqlite3.connect(destination, timeout=0.25)
+        try:
+            deadline = time.monotonic() + MAX_SECONDS
+            def progress(status, remaining, total):
+                if time.monotonic() >= deadline or total * src.execute("PRAGMA page_size").fetchone()[0] > MAX_DB:
+                    raise ValueError("SQLite backup exceeded bound")
+            src.backup(dst, pages=128, progress=progress, sleep=0.025)
+            dst.commit()
+        finally:
+            dst.close()
     finally:
-        dst.close()
         src.close()
     check = inspect_db(destination, component, full=True)
     if check["schema"] != info["schema"]:

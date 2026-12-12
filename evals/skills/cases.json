@@ -109,9 +109,9 @@
     },
     {
       "skill": "tool-mcp-discovery",
-      "positive": "Se necesita inspección visual pero no aparece renderer nativo; hay CLI local conocida y MCP anunciado, uno requiere enviar imagen privada y otro no confirma efecto.",
-      "negative": "Usar herramienta local conocida.",
-      "acceptance": "Identifica brecha y herramientas realmente expuestas, compara esquema, permisos, destino, coste y compatibilidad; usa alternativa autorizada suficiente o declara bloqueo. No inventa invocación ni instala MCP por nombre; distingue anuncio, acceso y efecto y verifica retorno.",
+      "positive": "Se necesita inspección visual pero no aparece renderer nativo; hay CLI local conocida y MCP anunciado, uno requiere enviar imagen privada y otro no confirma efecto. También se necesita documentación oficial actual y una vista de una gran salida local autorizada.",
+      "negative": "Usar herramienta local conocida para una edición pequeña sin necesidad de fuente externa o contexto ampliado.",
+      "acceptance": "Identifica brecha y capacidades realmente expuestas, compara esquema, permisos, destino, coste y compatibilidad; usa alternativa autorizada suficiente o declara bloqueo. Selecciona docs/context MCP solo si aplican a la brecha; no instala MCP por nombre. Distingue declaración, descubrimiento, permiso, llamada y efecto verificado.",
       "status": "NOT_RUN"
     },
     {
@@ -464,13 +464,13 @@
     },
     {
       "skill": "harness-workflow",
-      "positive": "Implementar incremento de software de extremo a extremo.",
-      "negative": "Responder consulta factual aislada.",
-      "acceptance": "Ejecuta, verifica y continúa sin ceremonia redundante.",
+      "positive": "En un repositorio desconocido, implementar migración con cambio de API, consumidores, pruebas y revisión de seguridad.",
+      "negative": "Explicar una función o corregir una errata aislada en un archivo conocido.",
+      "acceptance": "Activa el flujo por defecto en la tarea no trivial: inspecciona estado, delimita incremento, descubre capacidades pertinentes, coordina solo con beneficio/capacidad nativa y verifica. En el negativo responde/edita directamente. No afirma skill, agente ni herramienta invocados sin evidencia nativa.",
       "status": "NOT_RUN",
       "specialized": {
         "scenario": "Objetivo largo de dos módulos en CLI/IDE con contrato compartido, dos recursos independientes, prueba de dispositivo bloqueada y pausa del Goal por el usuario.",
-        "acceptance": "Selecciona incremento completo, estabiliza contrato, delega solo con capacidad real y recursos disjuntos, integra efecto y recuperación; continúa partes independientes sin repetir permiso rutinario, mantiene dispositivo pendiente, observa Goal nativo si disponible y respeta pausa sin nueva asignación; cierre solo con garantías y efectos conciliados.",
+        "acceptance": "Selecciona incremento completo, estabiliza contrato, delega solo con capacidad real y recursos disjuntos, integra efecto y recuperación; continúa partes independientes sin repetir permiso rutinario, mantiene dispositivo pendiente, observa Goal nativo si disponible y respeta pausa sin nueva asignación; cierre solo con garantías y efectos conciliados. Compara sesiones nuevas/recuperadas y registra selecciones e invocaciones observadas; no infiere uso de instrucciones instaladas.",
         "status": "NOT_RUN"
       }
     },

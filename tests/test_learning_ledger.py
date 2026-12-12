@@ -224,6 +224,11 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(proc.stderr, b"")
         replies = {value["id"]: value["result"] for value in map(json.loads, proc.stdout.splitlines())}
         self.assertEqual([tool["name"] for tool in replies[2]["tools"]], ["learning_query"])
+        input_schema = replies[2]["tools"][0]["inputSchema"]
+        variants = {option["properties"]["action"].get("const"): option
+                    for option in input_schema["oneOf"]}
+        self.assertEqual(variants["retrieve"]["required"], ["action", "target"])
+        self.assertEqual(variants["mine"]["required"], ["action"])
         self.assertTrue(all(not replies[request_id]["isError"] for request_id, _ in calls))
         retrieve = json.loads(replies[3]["content"][0]["text"])
         self.assertEqual(retrieve["matches"], 1)

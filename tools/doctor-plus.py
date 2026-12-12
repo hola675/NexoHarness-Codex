@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 HERE = Path(__file__).resolve().parent
 
 
@@ -47,7 +47,7 @@ def diagnose(home, codex, check_databases=False):
         return {"schema": 1, "version": VERSION, "status": "INCOMPLETE",
                 "runtime_certified": False, "scope": "explicit user-global local read-only",
                 "checks": rows,
-                "limitations": "No native discovery, hook trust, effective permissions, process activity or IDE certification. No commands or data contents emitted."}
+                "limitations": "Physical presence and declarations are inspected locally. Native discovery and enablement are not observable here; invocation/effect need native session evidence. No commands or data contents emitted."}
 
     pending = False
     for label, relative in (("core", "operation.lock"), ("configuration", "mcp-config.lock"),
@@ -90,6 +90,33 @@ def diagnose(home, codex, check_databases=False):
             else "Proceed to native acceptance; matching hashes are not execution evidence.")
 
     guarded("installation", manifest_check)
+
+    def inventory_check():
+        # Physical files establish presence only; Codex selection is session behavior.
+        skills_root = install.checked(home / ".agents" / "skills")
+        agents_root = install.checked(codex / "agents")
+        skill_files = []
+        if skills_root.is_dir():
+            for directory in skills_root.iterdir():
+                candidate = install.checked(directory / "SKILL.md")
+                if candidate.is_file():
+                    skill_files.append(candidate)
+        agent_files = []
+        if agents_root.is_dir():
+            for candidate in agents_root.iterdir():
+                candidate = install.checked(candidate)
+                if candidate.suffix == ".toml" and candidate.is_file():
+                    agent_files.append(candidate)
+        add("skill-presence", "CHECKED" if skill_files else "MISSING",
+            {"physical_files": len(skill_files), "discovery": "UNKNOWN",
+             "enablement": "NATIVE_SELECTION_NOT_OBSERVED", "execution": "NOT_OBSERVED"},
+            "Check skill selection and use in a native Codex session; file presence alone is not activation.")
+        add("agent-profile-presence", "CHECKED" if agent_files else "MISSING",
+            {"physical_files": len(agent_files), "discovery": "UNKNOWN",
+             "availability": "NATIVE_CAPACITY_NOT_OBSERVED", "delegation": "NOT_OBSERVED"},
+            "Check native agent availability and actual delegation in a task that warrants it.")
+
+    guarded("capability-presence", inventory_check)
     config = None
 
     def config_check():
@@ -109,8 +136,11 @@ def diagnose(home, codex, check_databases=False):
                     exact = table == expected and not (name != manager.NAMES[1] and drafts)
                     add(name, "CHECKED" if exact else "ATTENTION",
                         {"declaration": status, "matches_current_interpreter_and_runtime": exact,
-                         "drafts_declared": drafts},
-                        "Verify discovery in a fresh native session." if exact else "Inspect declaration, interpreter and runtime; preview reconciliation.")
+                         "drafts_declared": drafts,
+                         "native_discovery": "UNKNOWN", "enablement_declaration": status,
+                         "effective_enablement": "NOT_OBSERVED",
+                         "invocation": "NOT_OBSERVED", "effect": "NOT_OBSERVED"},
+                        "Verify native discovery, effective enablement, invocation and result in a session." if exact else "Inspect declaration, interpreter and runtime; preview reconciliation.")
                 else:
                     add(name, "MISSING" if status == "ABSENT" else "ATTENTION", status,
                         "Preview registration." if status == "ABSENT" else "Reconcile existing table; never adopt automatically.")

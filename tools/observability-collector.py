@@ -13,7 +13,7 @@ import stat
 import sys
 import time
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 SETTINGS_VERSIONS = {"0.1.0", "0.2.0", VERSION}
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
 MAX_EVENT = 262144
@@ -138,12 +138,15 @@ def connect(root, read_only=False):
         raise ValueError("database missing; never create during hook execution")
     uri = path.as_uri() + ("?mode=ro" if read_only else "?mode=rw")
     db = sqlite3.connect(uri, uri=True, timeout=0.15)
-    db.execute("PRAGMA busy_timeout=150")
-    if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+    try:
+        db.execute("PRAGMA busy_timeout=150")
+        if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+            raise ValueError("database schema mismatch")
+        if not read_only:
+            db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+    except BaseException:
         db.close()
-        raise ValueError("database schema mismatch")
-    if not read_only:
-        db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+        raise
     return db
 
 def init(root, allowed, excluded):
