@@ -14,7 +14,7 @@ import threading
 import time
 from urllib.parse import parse_qs
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 MAX_DIFF = 200_000
 MAX_FORM = 2048
 SPEC = importlib.util.spec_from_file_location("nexo_learning", Path(__file__).with_name("learning-ledger.py"))
@@ -117,7 +117,8 @@ class ReviewHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Referrer-Policy", "no-referrer")
+        # Same-origin form POSTs must retain Origin; the exact check remains in ReviewHandler.
+        self.send_header("Referrer-Policy", "same-origin")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")

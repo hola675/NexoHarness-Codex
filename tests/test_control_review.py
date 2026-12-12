@@ -2,7 +2,9 @@
 import http.client
 import importlib.util
 import sqlite3
+import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -70,16 +72,28 @@ class ControlReviewIntegrationTests(unittest.TestCase):
         finally:
             db.close()
 
-    def post(self, server, decision="approve"):
+    def post(self, server, decision="approve", *, origin="expected", host=None,
+             duplicate_origin=None, duplicate_host=None, confirm="yes"):
         thread = threading.Thread(target=server.handle_request)
         thread.start()
         connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=5)
         try:
-            connection.request("POST", server.review_path,
-                               body=urlencode({"operator": "Synthetic operator", "decision": decision,
-                                               "confirm": "yes"}),
-                               headers={"Content-Type": "application/x-www-form-urlencoded",
-                                        "Origin": "http://" + server.host})
+            fields = {"operator": "Synthetic operator", "decision": decision}
+            if confirm is not None:
+                fields["confirm"] = confirm
+            body = urlencode(fields).encode("ascii")
+            connection.putrequest("POST", server.review_path, skip_host=True, skip_accept_encoding=True)
+            if host != "missing":
+                connection.putheader("Host", server.host if host is None else host)
+            if duplicate_host is not None:
+                connection.putheader("Host", duplicate_host)
+            connection.putheader("Content-Type", "application/x-www-form-urlencoded")
+            connection.putheader("Content-Length", str(len(body)))
+            if origin != "missing":
+                connection.putheader("Origin", "http://" + server.host if origin == "expected" else origin)
+            if duplicate_origin is not None:
+                connection.putheader("Origin", duplicate_origin)
+            connection.endheaders(body)
             response = connection.getresponse()
             body = response.read().decode("utf-8")
             return response.status, body
@@ -96,7 +110,7 @@ class ControlReviewIntegrationTests(unittest.TestCase):
             connection.request("GET", server.review_path)
             response = connection.getresponse()
             body = response.read().decode("utf-8")
-            return response.status, body
+            return response.status, body, dict(response.getheaders())
         finally:
             connection.close()
             thread.join(5)
@@ -109,7 +123,11 @@ class ControlReviewIntegrationTests(unittest.TestCase):
             self.assertEqual(view["subject"]["stage"], "candidate")
             self.assertFalse(view["approval_blocked"])
             self.assertEqual(view["subject"]["revision"], candidate)
-            self.assertEqual(self.get(server)[0], 200)
+            status, _, headers = self.get(server)
+            self.assertEqual(status, 200)
+            self.assertEqual(headers.get("Referrer-Policy"), "same-origin")
+            self.assertEqual(headers.get("Content-Security-Policy"),
+                             "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
             self.assertIn(view["diff_sha256"], review.review_html(view, server.review_path))
 
             status, body = self.post(server)
@@ -145,6 +163,96 @@ class ControlReviewIntegrationTests(unittest.TestCase):
                 db.close()
             self.assertEqual(self.post(server)[0], 409)
             self.assertEqual(self.git("rev-parse", "HEAD"), candidate)
+
+    def test_review_request_decision_and_invalid_form_security_boundaries(self):
+        with review.make_server(self.source, self.ledger_root, self.proposal) as server:
+            status, _, headers = self.get(server)
+            self.assertEqual(status, 200)
+            self.assertEqual(headers.get("Referrer-Policy"), "same-origin")
+            cases = [
+                ({"origin": "missing"}, 403),
+                ({"origin": "null"}, 403),
+                ({"origin": "https://attacker.invalid"}, 403),
+                ({"origin": "expected", "duplicate_origin": "http://attacker.invalid"}, 403),
+                ({"origin": "expected", "host": "missing"}, 403),
+                ({"origin": "expected", "host": "attacker.invalid"}, 403),
+                ({"origin": "expected", "duplicate_host": "127.0.0.1"}, 403),
+                ({"origin": "expected", "confirm": None}, 409),
+                ({"origin": "expected", "confirm": "no"}, 409),
+            ]
+            for options, expected_status in cases:
+                with self.subTest(options=options):
+                    self.assertEqual(self.post(server, **options)[0], expected_status)
+                    self.assertIsNone(server.outcome)
+                    self.assertEqual(self.decision_count(), 0)
+            status, body = self.post(server, decision="revise")
+            self.assertEqual(status, 200, body)
+            self.assertEqual(server.outcome["status"], "RECORDED")
+            self.assertEqual(self.decision_count(), 1)
+            self.assertEqual(self.git("rev-parse", "HEAD"), self.baseline)
+
+    def test_cli_server_exits_and_closes_listener_after_review_decision(self):
+        output_path = self.temp_root / "review-server-output.txt"
+        with output_path.open("w", encoding="utf-8") as output:
+            process = subprocess.Popen([sys.executable, "-B", str(ROOT / "tools/control-review.py"),
+                                        "--source", str(self.source), "--ledger", str(self.ledger_root),
+                                        "--proposal", self.proposal],
+                                       stdout=output, stderr=subprocess.DEVNULL, text=True)
+        self.addCleanup(self._stop_process, process)
+        deadline = time.monotonic() + 10
+        url = None
+        while time.monotonic() < deadline and process.poll() is None:
+            text = output_path.read_text(encoding="utf-8")
+            marker = "http://127.0.0.1:"
+            line = next((line for line in text.splitlines() if marker in line), None)
+            if line:
+                url = line.rsplit(" ", 1)[-1]
+                break
+            time.sleep(0.02)
+        self.assertIsNotNone(url, "review server did not publish its local URL")
+        from urllib.parse import urlsplit
+        parsed = urlsplit(url)
+        self.assertEqual(parsed.hostname, "127.0.0.1")
+        connection = http.client.HTTPConnection(parsed.hostname, parsed.port, timeout=5)
+        try:
+            connection.request("GET", parsed.path)
+            response = connection.getresponse()
+            self.assertEqual(response.status, 200)
+            headers = dict(response.getheaders())
+            self.assertEqual(headers.get("Referrer-Policy"), "same-origin")
+        finally:
+            connection.close()
+        thread = threading.Thread(target=lambda: self._post_cli_review(parsed))
+        thread.start()
+        thread.join(10)
+        self.assertFalse(thread.is_alive(), "CLI review response timed out")
+        self.assertEqual(process.wait(timeout=5), 0)
+        self.assertIn('"status": "RECORDED"', output_path.read_text(encoding="utf-8"))
+        self.assertEqual(self.decision_count(), 1)
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.baseline)
+        with socket.socket() as listener_check:
+            listener_check.settimeout(1)
+            with self.assertRaises(OSError):
+                listener_check.connect((parsed.hostname, parsed.port))
+
+    @staticmethod
+    def _stop_process(process):
+        if process.poll() is None:
+            process.terminate()
+            process.wait(timeout=5)
+
+    def _post_cli_review(self, parsed):
+        connection = http.client.HTTPConnection(parsed.hostname, parsed.port, timeout=5)
+        try:
+            body = urlencode({"operator": "Synthetic operator", "decision": "approve", "confirm": "yes"})
+            connection.request("POST", parsed.path, body=body,
+                               headers={"Content-Type": "application/x-www-form-urlencoded",
+                                        "Origin": "http://127.0.0.1:" + str(parsed.port)})
+            response = connection.getresponse()
+            self.assertEqual(response.status, 200, response.read().decode("utf-8"))
+            response.read()
+        finally:
+            connection.close()
 
     def test_changed_subject_after_review_page_refuses_without_decision(self):
         with review.make_server(self.source, self.ledger_root, self.proposal) as server:
