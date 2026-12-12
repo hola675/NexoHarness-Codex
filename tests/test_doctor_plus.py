@@ -51,8 +51,13 @@ class DoctorPlusTests(unittest.TestCase):
             self.assertEqual(rows["skill-presence"]["evidence"]["physical_files"],49)
             self.assertEqual(rows["skill-presence"]["evidence"]["discovery"],"UNKNOWN")
             self.assertEqual(rows["skill-presence"]["evidence"]["execution"],"NOT_OBSERVED")
+            self.assertEqual(rows["skill-presence"]["evidence"]["activity"], {
+                "installed":"PRESENT", "discovered":"UNKNOWN", "enabled":"UNKNOWN",
+                "session_available":"UNKNOWN", "invoked":"NOT_OBSERVED",
+                "executed":"NOT_OBSERVED", "verified":"NOT_OBSERVED"})
             self.assertEqual(rows["agent-profile-presence"]["evidence"]["physical_files"],13)
             self.assertEqual(rows["agent-profile-presence"]["evidence"]["delegation"],"NOT_OBSERVED")
+            self.assertEqual(rows["global-instruction-precedence"]["evidence"]["global_agents_md_effective"],"CANDIDATE")
             self.assertEqual(rows["configuration"]["status"],"CHECKED")
             self.assertEqual(rows["control-center"]["status"],"CHECKED")
             self.assertEqual(rows["nexo-learning"]["status"],"MISSING")
@@ -68,6 +73,19 @@ class DoctorPlusTests(unittest.TestCase):
             rows={x["component"]:x for x in r["checks"]}
             self.assertEqual(rows["runtime-inventory"]["status"],"ATTENTION")
             self.assertEqual(rows["control-center"]["status"],"BLOCKED")
+
+    def test_global_override_shadowing_is_reported_without_reading_content(self):
+        with tempfile.TemporaryDirectory() as d:
+            home=Path(d).resolve(); codex=home/".codex"
+            codex.mkdir(parents=True)
+            override=codex/"AGENTS.override.md"
+            override.write_text("PRIVATE_OVERRIDE_SENTINEL",encoding="utf-8")
+            result=m.diagnose(home,codex)
+            row=next(x for x in result["checks"] if x["component"]=="global-instruction-precedence")
+            self.assertEqual(row["status"],"ATTENTION")
+            self.assertTrue(row["evidence"]["global_override_present"])
+            self.assertEqual(row["evidence"]["global_agents_md_effective"],"SHADOWED")
+            self.assertNotIn("PRIVATE_OVERRIDE_SENTINEL",json.dumps(result))
 
 
 if __name__=="__main__":

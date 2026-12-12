@@ -27,6 +27,17 @@ class SkillInventoryTests(unittest.TestCase):
                 for key in ("scenario", "acceptance"):
                     self.assertTrue(case["specialized"][key].strip(), (case["skill"], key))
                 self.assertEqual(case["specialized"]["status"], "NOT_RUN")
+        native = matrix["nativeBootstrapCases"]
+        self.assertEqual({case["id"] for case in native}, {
+            "global-bootstrap-empty-project", "global-bootstrap-existing-project",
+            "simple-task-negative-activation", "native-delegation-positive-negative",
+            "contextual-tools-positive-negative", "resume-fork-compact-recovery"})
+        for case in native:
+            with self.subTest(native_case=case["id"]):
+                self.assertEqual(case["status"], "NOT_RUN")
+                self.assertTrue(case["scenario"].strip())
+                self.assertTrue(case["acceptance"].strip())
+                self.assertNotIn("observedResult", case)
 
 class MainLifecycleContractTests(unittest.TestCase):
     def test_main_lifecycle_is_consistent_across_global_and_workflow(self):
@@ -405,12 +416,11 @@ class AgentProfileContractTests(unittest.TestCase):
                 self.assertGreaterEqual(len(routes), 2)
                 self.assertEqual(len(routes), len(set(routes)))
                 self.assertTrue(set(routes) <= known_skills, (row["id"], routes))
-                self.assertIn("independently spawn subagents", instructions)
                 self.assertFalse(row["networkAccess"])
                 if row["id"].startswith("team-"):
-                    self.assertIn("within effective session permissions", profile["developer_instructions"])
-                    self.assertIn("Never fabricate evidence", profile["developer_instructions"])
-                    self.assertIn("independently spawn subagents", profile["developer_instructions"])
+                    self.assertIn("within inherited permissions", profile["developer_instructions"])
+                    self.assertIn("do not spawn agents", profile["developer_instructions"])
+                    self.assertNotIn("Follow AGENTS.md and delegated objective; inspect work state", profile["developer_instructions"])
                 elif row["id"] in ("nexo-scout", "nexo-reviewer"):
                     self.assertIn("Read-only" if row["id"] == "nexo-scout" else "read-only",
                                   profile["description"])
@@ -421,7 +431,7 @@ class AgentProfileContractTests(unittest.TestCase):
         row = next(row for row in json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"] if row["id"] == "team-kronos")
         profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
         instructions = profile["developer_instructions"].casefold()
-        self.assertEqual(row["source"]["version"], "0.2.0")
+        self.assertEqual(row["source"]["version"], "0.2.1")
         self.assertIn("SEO", profile["description"])
         self.assertIn("GEO", profile["description"])
         for required in (
@@ -499,7 +509,7 @@ class ProviderRegistryContractTests(unittest.TestCase):
     def test_kronos_provider_assignments_use_existing_short_alias(self):
         components = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"]
         kronos = next(row for row in components if row["id"] == "team-kronos")
-        self.assertEqual(kronos["source"]["version"], "0.2.0")
+        self.assertEqual(kronos["source"]["version"], "0.2.1")
         alias = kronos["id"].removeprefix("team-")
         registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
         providers = {row["id"]: row for row in registry["providers"]}

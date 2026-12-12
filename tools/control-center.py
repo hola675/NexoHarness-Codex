@@ -14,7 +14,7 @@ import stat
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 MAX_FILE = 4 * 1024 * 1024
 MAX_NODES = 500
 MAX_EDGES = 1500
@@ -219,6 +219,41 @@ def learning_contract(tree):
     assignments = {target.id: item.value for item in tree.body if isinstance(item, ast.Assign)
                    for target in item.targets if isinstance(target, ast.Name)}
     version = _ast_string(assignments.get("VERSION")) or "UNKNOWN"
+
+    def schema_branches(schema):
+        """Return statically declared schema branches without evaluating source."""
+        branches = _ast_dict_value(schema, "oneOf")
+        if isinstance(branches, ast.List):
+            return [item for item in branches.elts if isinstance(item, ast.Dict)]
+        return [schema] if isinstance(schema, ast.Dict) else []
+
+    query_schema = _ast_dict_value(assignments.get("QUERY_TOOL"), "inputSchema")
+    query_branches = schema_branches(query_schema)
+
+    def property_nodes(branches, name):
+        result = []
+        for branch in branches:
+            properties = _ast_dict_value(branch, "properties")
+            node = _ast_dict_value(properties, name)
+            if isinstance(node, ast.Dict):
+                result.append(node)
+        return result
+
+    action_values = []
+    for action_node in property_nodes(query_branches, "action"):
+        value = _ast_string(_ast_dict_value(action_node, "const"))
+        enum_node = _ast_dict_value(action_node, "enum")
+        if value is not None:
+            action_values.append(value)
+        elif isinstance(enum_node, ast.List):
+            action_values.extend(value for item in enum_node.elts
+                                 if (value := _ast_string(item)) is not None)
+
+    def maximum_property(name, key):
+        values = [_ast_int(_ast_dict_value(node, key)) for node in property_nodes(query_branches, name)]
+        usable = [value for value in values if value is not None]
+        return max(usable) if usable else None
+
     def tool(name, exposure=None):
         declaration = assignments.get(name)
         name_value = _ast_string(_ast_dict_value(declaration, "name"))
@@ -229,6 +264,8 @@ def learning_contract(tree):
             parsed = [_ast_string(item) for item in actions_node.elts]
             if all(item is not None for item in parsed):
                 actions = parsed
+        if name == "QUERY_TOOL" and action_values:
+            actions = sorted(set(action_values))
         result = {"name": name_value or "NOT_DECLARED",
                   "readOnly": readonly if readonly is not None else "UNKNOWN",
                   "actions": actions if actions is not None else "NOT_DECLARED"}
@@ -236,12 +273,11 @@ def learning_contract(tree):
             result["exposure"] = exposure
         return result
     query, record = tool("QUERY_TOOL"), tool("DRAFT_TOOL", "ONLY_WITH_--allow-drafts")
-    get_limit = lambda *keys: _ast_int(_ast_path(assignments.get("QUERY_TOOL"), *keys))
     lesson_node = _ast_path(assignments.get("OBSERVATION_SCHEMA"), "properties", "lesson", "maxLength")
     limits = {"maxRequestBytes": _ast_int(assignments.get("MCP_MAX_REQUEST")) or "UNKNOWN",
               "maxResultBytes": _ast_int(assignments.get("MCP_MAX_RESULT")) or "UNKNOWN",
-              "maxQueryChars": get_limit("inputSchema", "properties", "query", "maxLength") or "UNKNOWN",
-              "maxRetrieveItems": get_limit("inputSchema", "properties", "limit", "maximum") or "UNKNOWN",
+              "maxQueryChars": maximum_property("query", "maxLength") or "UNKNOWN",
+              "maxRetrieveItems": maximum_property("limit", "maximum") or "UNKNOWN",
               "maxObservations": _ast_int(assignments.get("MAX_ROWS")) or "UNKNOWN",
               "maxLessonChars": _ast_int(lesson_node) or "UNKNOWN",
               "maxValidityDays": _ast_int(assignments.get("MAX_VALIDITY_DAYS")) or "UNKNOWN",

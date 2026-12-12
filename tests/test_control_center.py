@@ -1,4 +1,5 @@
 """Source graph and offline dashboard contract."""
+import ast
 import importlib.util
 from unittest.mock import patch
 import http.client
@@ -22,6 +23,14 @@ js_spec.loader.exec_module(js_check)
 
 
 class ControlCenterTests(unittest.TestCase):
+    def test_learning_contract_extracts_action_specific_oneof_schema(self):
+        tree = ast.parse((ROOT / "tools/learning-ledger.py").read_text(encoding="utf-8"))
+        contract = m.learning_contract(tree)
+        query = next(tool for tool in contract["tools"] if tool["name"] == "learning_query")
+        self.assertEqual(query["actions"], ["mine", "proposals", "retrieve"])
+        self.assertEqual(contract["limits"]["maxQueryChars"], 160)
+        self.assertEqual(contract["limits"]["maxRetrieveItems"], 10)
+
     def test_learning_expiry_boundary_matches_retrieval(self):
         self.assertTrue(m._learning_expired(100, 100))
         self.assertTrue(m._learning_expired(99, 100))
