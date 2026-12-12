@@ -7,6 +7,21 @@ Superficie operativa elegida por el usuario (2026-12-10): exclusivamente extensi
 Estado vigente (2026-12-12): MAIN local/remoto en `d141845a3c1854002cf2c94fdc65d48c9a859542`; PR #42 integrado mediante merge commit. PR portable CI Windows/Linux PASS ([48939680785](https://github.com/hola675/NexoHarness-Codex/actions/runs/48939680785)) y CI del merge MAIN PASS ([48939882505](https://github.com/hola675/NexoHarness-Codex/actions/runs/48939882505)). RC11 es el candidato integrado; paquete Windows smoke PASS, 174 archivos/523072 bytes, `runtimeCertified=false`, SHA-256 `701eeb8e6117bba72bf117be931256362f891300b86f12ce51d0dbb87af063fb`, fuente de código `750b050718c6517c61dee00abd178960c1013b20` (ancestro de MAIN). La instalación real sigue en RC9: 114/114 archivos administrados íntegros; `AGENTS.md` pertenece al manifiesto y conserva su hash. Preview real de RC11: 23 reemplazos, 0 altas/bajas, preserva `config.toml`; skill física 50 queda fuera del catálogo. No hay `AGENTS.override.md` global. La actualización no se ejecutó. No se observó una sesión nueva de VS Code; integración nativa sigue sin certificación.
 
 ## Roadmap vivo
+### V1-E — diagnóstico y descubrimiento de capacidades (2026-12-12)
+La instalación RC11 examinada tenía `settings.json` v0.3.0 con captura declarada habilitada; el recolector v0.3.1 solo aceptaba v0.1.0, v0.2.0 y v0.3.1. Ésa era la causa exacta de `BLOCKED`: rechazo de versión, no scope, destino ni SQLite. La base no se modificó: comprobación read-only `quick_check=ok`, `user_version=1`, tabla `attempts` y columnas esperadas. Se añadió compatibilidad v0.3.0 y diagnósticos acotados sin rutas ni payloads; Doctor distingue estados. La instalación real ahora devuelve `CONFIGURED_ENABLED`, pero hook trust=`NOT_CHECKED` y runtime=`NOT_VERIFIED`; no se cambió settings, config.toml, hook ni estado de captura. `salt.bin` no fue leído.
+
+Playwright existente: 0.1.25, 196 archivos, `SMOKE_PASS`, discovery declarada. Su skill administrada proporciona launcher, pero la revisión visual no tiene un requisito activador explícito para comprobar rutas nativas y CLI cuando el render sea necesario. Se reforzó `visual-ui-review`, `team-routing`, `harness-workflow` y el texto generado por el adaptador; no se reinstaló ni se ejecutó una navegación porque este cambio no requiere evidencia de navegador. MCP Context/Learning permanecen declarados MANAGED_ENABLED en config, sin descubrimiento/invocación observados en una sesión nueva de VS Code; esta superficie no se certifica desde la CLI actual. Catálogo existente y gestores se conservan como fuente; no se crea inventario paralelo.
+
+| Área | Estado candidato | Evidencia/bloqueo |
+|---|---|---|
+| Observability | Defecto funcional corregido localmente | Compatibilidad y códigos diferenciados; fixtures focalizadas PASS; no habilitación adicional ni confianza hooks |
+| Global Tools Intelligence | Procedimiento reforzado | Clasificación por procedencia/evidencia en skill existente; runtime Codex nuevo no observado |
+| Playwright | Ruta de descubrimiento mejorada | Instalación/smoke ya administrados; uso visual nuevo no ejecutado |
+| MCP Context/Learning | Declaración confirmada, sesión nueva pendiente | config existente inspeccionada; invocaciones MCP en esta sesión no observadas |
+| Publicación | Pendiente | Correr gates completos, revisión del diff y CI del candidato antes de integrar |
+
+Siguiente candidato global: V1-E fix sobre RC11, actualizar mediante flujo normal solo tras gates; no activar runtime de capture ni hooks. Sin nueva sesión de extensión VS Code, la aceptación MCP nativa sigue NOT_VERIFIED.
+
 | Fase | Entrega | Estado |
 |---|---|---|
 | C01–C04 | Arquitectura, equipo, skills comunes, continuidad y piloto | Implementado; checks previos PASS; runtime pendiente |

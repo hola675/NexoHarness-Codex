@@ -3,7 +3,7 @@ name: tool-mcp-discovery
 description: "For a concrete engineering need, discover and select actually exposed native, CLI or MCP tools when capability, overlap or integration is uncertain; do not load an inventory routinely."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-12 -->
 
 # Tool and MCP discovery
 
@@ -30,6 +30,8 @@ Respect AGENTS.md and effective permissions. Report evidence and limits; no rout
 Acceptance: selected tool meets actual need with confirmed schema/authority, data and effects bounded, observed outcome or explicit blocker, and no unnecessary external integration.
 
 ## Prefer capabilities already exposed by Codex
+
+For global capability discovery, classify only relevant candidates by source and evidence: native Codex tools, registered/enabled MCP declarations, MCP tools exposed in this session, installed CLIs, managed add-ons, repository-owned scripts, skills that grant a route to tools, and specialist profiles. Reuse the existing component catalog and managers; do not generate or persist a second inventory. A skill/profile is a discovery route, not proof the underlying tool is exposed. Check native and local alternatives before reporting absence, and distinguish installation, registration, session availability, invocation and verified effect.
 
 - For repository structure, use a connected code index only when it has the intended project and indexed scope; verify project identity and freshness before relying on results. Otherwise use bounded `rg`/file reads. Never index a real repository without explicit scope authorization.
 - For current library or platform APIs, use the available official documentation connector when its schema and target docs fit; keep queries narrow and verify version applicability. A resolved library identifier or returned snippet is not proof that the project uses that version.

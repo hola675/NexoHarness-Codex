@@ -31,7 +31,8 @@ class SkillInventoryTests(unittest.TestCase):
         self.assertEqual({case["id"] for case in native}, {
             "global-bootstrap-empty-project", "global-bootstrap-existing-project",
             "simple-task-negative-activation", "native-delegation-positive-negative",
-            "contextual-tools-positive-negative", "resume-fork-compact-recovery"})
+            "contextual-tools-positive-negative", "capability-discovery-positive-negative",
+            "resume-fork-compact-recovery"})
         for case in native:
             with self.subTest(native_case=case["id"]):
                 self.assertEqual(case["status"], "NOT_RUN")

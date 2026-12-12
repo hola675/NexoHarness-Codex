@@ -34,6 +34,37 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(obs.insert(self.root,self.event),"DISABLED")
         with self.assertRaises(FileExistsError):
             obs.init(self.root,[str(self.w)],[])
+
+    def test_settings_version_030_is_compatible_and_diagnosed(self):
+        self.cfg["version"] = "0.3.0"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        self.assertEqual(obs.capture_status(self.root)["status"], "CONFIGURED_DISABLED")
+
+    def test_capture_diagnostics_distinguish_missing_and_unsupported_schema(self):
+        settings = self.root / "settings.json"
+        original = settings.read_bytes()
+        settings.unlink()
+        with self.assertRaisesRegex(ValueError, "SETTINGS_MISSING"):
+            obs.capture_status(self.root)
+        settings.write_bytes(original)
+        db = sqlite3.connect(self.root / "metrics.sqlite3")
+        db.execute("PRAGMA user_version=9")
+        db.close()
+        with self.assertRaisesRegex(ValueError, "METRICS_SCHEMA_UNSUPPORTED"):
+            obs.capture_status(self.root)
+
+    def test_capture_diagnostics_distinguish_unsupported_settings_version(self):
+        self.cfg["version"] = "0.9.9"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED"):
+            obs.capture_status(self.root)
+
+    def test_settings_version_error_code_is_private_and_specific(self):
+        self.cfg["version"] = "private-version-marker"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED") as error:
+            obs.capture_status(self.root)
+        self.assertNotIn("private-version-marker", str(error.exception))
     def test_privacy_and_sums(self):
         self.enable_fixture()
         self.assertEqual(obs.insert(self.root,self.event),"RECORDED")
@@ -172,9 +203,7 @@ class CollectorTests(unittest.TestCase):
 
     def test_connect_closes_handle_when_pragma_setup_fails(self):
         connection = Mock()
-        version = Mock()
-        version.fetchone.return_value = (1,)
-        connection.execute.side_effect = [None, version, sqlite3.OperationalError("synthetic pragma failure")]
+        connection.execute.side_effect = sqlite3.OperationalError("synthetic pragma failure")
         with patch.object(obs.sqlite3, "connect", return_value=connection):
             with self.assertRaises(sqlite3.OperationalError):
                 obs.connect(self.root)

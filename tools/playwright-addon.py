@@ -474,6 +474,7 @@ def enable(root):
                "Choose one unique session per task. Temporary disk profile is owned by the session; no reuse, attach, external navigation, auto-install or global cleanup. "
                "The origin allowlist is a guardrail, not a network sandbox. Keep outputs focused; no screenshots or traces containing private data. "
                "Close the same session and verify evidence. Do not treat snapshots as complete accessibility certification.\n\n"
+               "For a visual review that needs a render, check exposed native browser/CDP tools first; if unavailable or insufficient, verify this managed CLI and launcher, then use an isolated session. Do not abandon browser automation solely because the native route is absent. Installed or discovered is not proof of invocation or visual acceptance.\n\n"
                "Launcher (PowerShell):\n\n"
                + 'python "' + launcher + '" run --session unique-task open http://127.0.0.1:PORT/\n'
                + 'python "' + launcher + '" run --session unique-task snapshot --depth=3\n'

@@ -14,7 +14,7 @@ import sys
 import time
 
 VERSION = "0.3.1"
-SETTINGS_VERSIONS = {"0.1.0", "0.2.0", VERSION}
+SETTINGS_VERSIONS = {"0.1.0", "0.2.0", "0.3.0", VERSION}
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
 MAX_EVENT = 262144
 MAX_ROWS = 50000
@@ -64,17 +64,29 @@ def dump_new(path, data):
         json.dump(data, f, indent=2)
 
 def read_settings(root):
-    cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
+    try:
+        cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise ValueError("SETTINGS_MISSING") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError("SETTINGS_INVALID_JSON") from exc
+    if not isinstance(cfg, dict):
+        raise ValueError("SETTINGS_INVALID_SHAPE")
     if cfg.get("version") not in SETTINGS_VERSIONS or type(cfg.get("enabled")) is not bool:
-        raise ValueError("settings schema mismatch")
+        raise ValueError("SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED")
     if not isinstance(cfg.get("allowed_roots"), list) or not isinstance(cfg.get("excluded_roots"), list):
-        raise ValueError("scope schema mismatch")
+        raise ValueError("SETTINGS_SCOPE_SCHEMA_INVALID")
     return cfg
 
 def canonical(p):
     if not isinstance(p, str) or not p or len(p) > 4096 or not Path(p).is_absolute():
         raise ValueError("invalid workspace")
-    return os.path.normcase(str(Path(p).resolve(strict=True)))
+    try:
+        return os.path.normcase(str(Path(p).resolve(strict=True)))
+    except FileNotFoundError as exc:
+        raise ValueError("SCOPE_ROOT_MISSING") from exc
+    except OSError as exc:
+        raise ValueError("SCOPE_ROOT_UNAVAILABLE") from exc
 
 def within(path, root):
     try:
@@ -133,19 +145,42 @@ def normalize(event, cfg, salt, now=None):
             role, model, status, *values, state)
 
 def connect(root, read_only=False):
-    path = safe(root / "metrics.sqlite3")
+    try:
+        path = safe(root / "metrics.sqlite3")
+    except ValueError as exc:
+        raise ValueError("DESTINATION_UNSAFE") from exc
     if not path.is_file():
-        raise ValueError("database missing; never create during hook execution")
-    uri = path.as_uri() + ("?mode=ro" if read_only else "?mode=rw")
-    db = sqlite3.connect(uri, uri=True, timeout=0.15)
+        raise ValueError("METRICS_DATABASE_MISSING")
+    # Inspect the existing file read-only before any writable open or pragma.
+    uri = path.as_uri() + "?mode=ro"
+    try:
+        db = sqlite3.connect(uri, uri=True, timeout=0.15)
+    except sqlite3.OperationalError as exc:
+        if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+            raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+        raise
     try:
         db.execute("PRAGMA busy_timeout=150")
-        if db.execute("PRAGMA user_version").fetchone()[0] != 1:
-            raise ValueError("database schema mismatch")
-        if not read_only:
-            db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version != 1:
+            raise ValueError("METRICS_SCHEMA_UNSUPPORTED")
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "attempts" not in tables:
+            raise ValueError("METRICS_SCHEMA_INVALID")
+        db.execute("PRAGMA quick_check").fetchone()
     except BaseException:
         db.close()
+        raise
+    db.close()
+    if read_only:
+        return sqlite3.connect(uri, uri=True, timeout=0.15)
+    try:
+        db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0.15)
+        db.execute("PRAGMA busy_timeout=150")
+        db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+    except sqlite3.OperationalError as exc:
+        if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+            raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
         raise
     return db
 
@@ -342,10 +377,27 @@ def settings_snapshot(root):
 
 def capture_status(root):
     """Configuration evidence only, never hook trust or actual runtime state."""
-    root = safe(root)
-    _, raw, cfg = settings_snapshot(root)
+    try:
+        root = safe(root)
+    except ValueError as exc:
+        raise ValueError("DESTINATION_UNSAFE") from exc
+    try:
+        _, raw, cfg = settings_snapshot(root)
+    except FileNotFoundError as exc:
+        raise ValueError("SETTINGS_MISSING") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError("SETTINGS_INVALID_JSON") from exc
+    except ValueError as exc:
+        if str(exc) == "unsupported settings":
+            raise ValueError("SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED") from exc
+        raise
     db = connect(root, True)
-    db.close()
+    try:
+        db.execute("PRAGMA quick_check").fetchone()
+    except sqlite3.DatabaseError as exc:
+        raise ValueError("METRICS_DATABASE_CORRUPT") from exc
+    finally:
+        db.close()
     return {"status": "CONFIGURED_ENABLED" if cfg["enabled"] else "CONFIGURED_DISABLED",
             "settings_version": cfg["version"], "collector_version": VERSION,
             "settings_sha256": hashlib.sha256(raw).hexdigest(),
@@ -453,8 +505,18 @@ def main():
         else:
             result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else (dashboard_report(a.root,a.days) if a.action=="dashboard" else report(a.root,a.days))
         print(json.dumps(result,indent=2))
-    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
-        print("BLOCKED: invalid scope, destination or metrics database",file=sys.stderr)
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
+        # Error codes are intentionally path- and payload-free for safe diagnostics.
+        code = str(exc).split(":", 1)[0]
+        known = {"SETTINGS_MISSING", "SETTINGS_INVALID_JSON", "SETTINGS_INVALID_SHAPE",
+                 "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED", "SETTINGS_SCOPE_SCHEMA_INVALID",
+                 "SCOPE_ROOT_MISSING", "SCOPE_ROOT_UNAVAILABLE", "DESTINATION_UNSAFE",
+                 "METRICS_DATABASE_MISSING", "METRICS_DATABASE_UNAVAILABLE",
+                 "METRICS_SCHEMA_UNSUPPORTED", "METRICS_SCHEMA_INVALID",
+                 "METRICS_DATABASE_CORRUPT"}
+        if code not in known:
+            code = "OBSERVABILITY_CHECK_FAILED"
+        print("BLOCKED: " + code, file=sys.stderr)
         raise SystemExit(1)
 
 if __name__=="__main__":
