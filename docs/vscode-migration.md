@@ -10,7 +10,7 @@ Estado vigente (2026-12-12): MAIN local/remoto en `d141845a3c1854002cf2c94fdc65d
 ### V1-E — diagnóstico y descubrimiento de capacidades (2026-12-12)
 La instalación RC11 examinada tenía `settings.json` v0.3.0 con captura declarada habilitada; el recolector v0.3.1 solo aceptaba v0.1.0, v0.2.0 y v0.3.1. Ésa era la causa exacta de `BLOCKED`: rechazo de versión, no scope, destino ni SQLite. La base no se modificó: comprobación read-only `quick_check=ok`, `user_version=1`, tabla `attempts` y columnas esperadas. Se añadió compatibilidad v0.3.0 y diagnósticos acotados sin rutas ni payloads; Doctor distingue estados. La instalación real ahora devuelve `CONFIGURED_ENABLED`, pero hook trust=`NOT_CHECKED` y runtime=`NOT_VERIFIED`; no se cambió settings, config.toml, hook ni estado de captura. `salt.bin` no fue leído.
 
-Playwright existente: 0.1.25, 196 archivos, `SMOKE_PASS`, discovery declarada. Su skill administrada proporciona launcher, pero la revisión visual no tiene un requisito activador explícito para comprobar rutas nativas y CLI cuando el render sea necesario. Se reforzó `visual-ui-review`, `team-routing`, `harness-workflow` y el texto generado por el adaptador; no se reinstaló ni se ejecutó una navegación porque este cambio no requiere evidencia de navegador. MCP Context/Learning permanecen declarados MANAGED_ENABLED en config, sin descubrimiento/invocación observados en una sesión nueva de VS Code; esta superficie no se certifica desde la CLI actual. Catálogo existente y gestores se conservan como fuente; no se crea inventario paralelo.
+Playwright existente: 0.1.25, 196 archivos, `SMOKE_PASS`, discovery declarada. Su skill administrada proporciona launcher, pero la revisión visual no tenía un requisito activador explícito para comprobar rutas nativas y CLI cuando el render sea necesario. Se reforzó `visual-ui-review`, `team-routing`, `harness-workflow` y el texto generado por el adaptador; no se reinstaló ni se ejecutó una navegación porque este cambio no requiere evidencia de navegador. MCP Context/Learning permanecen declarados MANAGED_ENABLED en config, sin descubrimiento/invocación observados en una sesión nueva de VS Code; esta superficie no se certifica desde la CLI actual. Los conectores MCP están expuestos en esta sesión, pero no se ejecutó Context Output porque el repo no está dentro de la raíz de artefactos autorizada; Learning requiere un scope objetivo existente/aprobado que no se pudo corroborar aquí. No se modificó configuración ni se amplió scope. Catálogo existente y gestores se conservan como fuente; no se crea inventario paralelo.
 
 | Área | Estado candidato | Evidencia/bloqueo |
 |---|---|---|
@@ -18,9 +18,9 @@ Playwright existente: 0.1.25, 196 archivos, `SMOKE_PASS`, discovery declarada. S
 | Global Tools Intelligence | Procedimiento reforzado | Clasificación por procedencia/evidencia en skill existente; runtime Codex nuevo no observado |
 | Playwright | Ruta de descubrimiento mejorada | Instalación/smoke ya administrados; uso visual nuevo no ejecutado |
 | MCP Context/Learning | Declaración confirmada, sesión nueva pendiente | config existente inspeccionada; invocaciones MCP en esta sesión no observadas |
-| Publicación | Pendiente | Correr gates completos, revisión del diff y CI del candidato antes de integrar |
+| Publicación | PR #44 abierto, `ef40565d2c1b62c6e936160d9c8d7ae7867b07f8` | CI portable Ubuntu/Windows PASS (run [48958417572](https://github.com/hola675/NexoHarness-Codex/actions/runs/48958417572)); revisión aprobatoria independiente pendiente, MAIN aún no actualizado |
 
-Siguiente candidato global: V1-E fix sobre RC11, actualizar mediante flujo normal solo tras gates; no activar runtime de capture ni hooks. Sin nueva sesión de extensión VS Code, la aceptación MCP nativa sigue NOT_VERIFIED.
+Siguiente candidato global: V1-E fix sobre RC11; smoke del paquete desde el head del PR pendiente de reconstruir. No activar runtime de captura ni hooks. Sin nueva sesión de extensión VS Code, la aceptación MCP nativa sigue NOT_VERIFIED. Integración en MAIN bloqueada hasta revisión aprobatoria independiente del PR #44.
 
 | Fase | Entrega | Estado |
 |---|---|---|
