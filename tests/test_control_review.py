@@ -182,7 +182,14 @@ class ControlReviewIntegrationTests(unittest.TestCase):
             ]
             for options, expected_status in cases:
                 with self.subTest(options=options):
-                    self.assertEqual(self.post(server, **options)[0], expected_status)
+                    try:
+                        status, _ = self.post(server, **options)
+                    except (ConnectionAbortedError, ConnectionResetError, http.client.RemoteDisconnected):
+                        # Some HTTP parsers reject a missing Host before the application handler
+                        # can emit its 403 response. A closed connection is still a safe rejection.
+                        self.assertEqual(options, {"origin": "expected", "host": "missing"})
+                    else:
+                        self.assertEqual(status, expected_status)
                     self.assertIsNone(server.outcome)
                     self.assertEqual(self.decision_count(), 0)
             status, body = self.post(server, decision="revise")
