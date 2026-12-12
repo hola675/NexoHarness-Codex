@@ -18,9 +18,9 @@ Playwright existente: 0.1.25, 196 archivos, `SMOKE_PASS`, discovery declarada. S
 | Global Tools Intelligence | Procedimiento reforzado | Clasificación por procedencia/evidencia en skill existente; runtime Codex nuevo no observado |
 | Playwright | Ruta de descubrimiento mejorada | Instalación/smoke ya administrados; uso visual nuevo no ejecutado |
 | MCP Context/Learning | Declaración confirmada, sesión nueva pendiente | config existente inspeccionada; invocaciones MCP en esta sesión no observadas |
-| Publicación | PR #44 abierto, head `e1142c8` | CI portable Ubuntu/Windows PASS (run [48958417572](https://github.com/hola675/NexoHarness-Codex/actions/runs/48958417572)); revisión aprobatoria independiente pendiente, MAIN aún no actualizado |
+| Publicación | PR #44 abierto, head `0b3a726` | CI portable Ubuntu/Windows PASS (run [48958800220](https://github.com/hola675/NexoHarness-Codex/actions/runs/48958800220)); revisión aprobatoria independiente pendiente, MAIN aún no actualizado |
 
-Siguiente candidato global: paquete RC11 desde `ef40565` verificado con smoke (174 archivos, `runtimeCertified=false`, SHA-256 `42206ed5e385cb0d7b4090041148c8e8969d1f6dc678aa1e10e02488e145ed72`). No activar runtime de captura ni hooks. Sin nueva sesión de extensión VS Code, la aceptación MCP nativa sigue NOT_VERIFIED. Integración en MAIN bloqueada hasta revisión aprobatoria independiente del PR #44; el commit documental `e1142c8` requiere CI asociada.
+Siguiente candidato global: RC11 smoke del head final. Paquete local: 174 archivos, `runtimeCertified=false`, SHA-256 `42206ed5e385cb0d7b4090041148c8e8969d1f6dc678aa1e10e02488e145ed72`; artefacto Windows de CI, también 174 archivos/smoke PASS: SHA-256 `cca38a191492bf834283b3033194c6382d9ef4e566fcd8ec8472adc2f1ad2d21` (hash de archivo puede variar por compresión entre entornos). No activar runtime de captura ni hooks. Sin nueva sesión de extensión VS Code, la aceptación MCP nativa sigue NOT_VERIFIED. Integración en MAIN bloqueada hasta revisión aprobatoria independiente del PR #44.
 
 | Fase | Entrega | Estado |
 |---|---|---|
