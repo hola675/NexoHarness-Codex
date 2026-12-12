@@ -84,6 +84,10 @@ jobs:
         run: python -B tests/test_control_review.py -v
       - name: Verify local observability and coverage
         run: python -B tests/test_observability_collector.py -v
+      - name: Verify conservative Playwright skill update recovery
+        run: python -B tests/test_playwright_addon.py -v
+      - name: Verify worktree package symlink rejection
+        run: python -B tests/test_package_global.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
       - name: Build and verify global Windows installation candidate

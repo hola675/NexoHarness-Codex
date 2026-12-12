@@ -25,7 +25,8 @@ FILES = {
     "tools/doctor.mjs", "tools/doctor-plus.py", "tests/test_doctor_plus.py", "tools/validate-catalog.mjs",
     "tools/validate-providers.mjs", "tools/check-candidate.mjs",
     "tools/evaluate-context.mjs", "tools/summarize-codex-events.py",
-    "tools/package_plugin.py", "tools/playwright-addon.py",
+    "tools/package_plugin.py", "tools/playwright-addon.py", "tests/test_playwright_addon.py",
+    "tests/test_package_global.py",
     "tools/observability-collector.py", "tests/test_observability_collector.py", "tools/codebase-memory-addon.py",
     "tools/learning-ledger.py", "tests/test_learning_ledger.py", "config/optional-learning-mcp.toml", "config/optional-docs-mcp.toml", "tests/test_vscode_pilot.py",
     "tests/test_skill_inventory.py",
@@ -46,6 +47,22 @@ def git(*args):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+def read_worktree_source(name):
+    path = ROOT / Path(*PurePosixPath(name).parts)
+    current = ROOT
+    for part in PurePosixPath(name).parts:
+        current = current / part
+        try:
+            info = current.lstat()
+        except FileNotFoundError as exc:
+            raise ValueError(f"tracked package source is missing: {name}") from exc
+        if (stat.S_ISLNK(info.st_mode)
+                or getattr(info, "st_file_attributes", 0) & 0x400):
+            raise ValueError(f"linked worktree package source rejected: {name}")
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError(f"non-regular worktree package source rejected: {name}")
+    return path.read_bytes()
 
 def select(commit):
     entries = {}
@@ -81,7 +98,7 @@ def build(output, smoke):
     if worktree_sources:
         # Smoke local edits in a disposable source snapshot; publication candidates
         # remain tied to a committed revision.
-        files = {name: (ROOT / Path(*PurePosixPath(name).parts)).read_bytes() for name in entries}
+        files = {name: read_worktree_source(name) for name in entries}
         commit_label = "WORKTREE " + commit
     else:
         files = {name: git("show", f"{commit}:{name}") for name in entries}

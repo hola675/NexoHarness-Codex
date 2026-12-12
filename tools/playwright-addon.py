@@ -49,8 +49,7 @@ def safe(path):
 
 
 def skill_path():
-    home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
-    return safe(home.parent / ".agents" / "skills" / SKILL_NAME)
+    return safe(Path.home() / ".agents" / "skills" / SKILL_NAME)
 
 
 def read(path):
@@ -157,10 +156,22 @@ def recover_skill_update(root, rollback=False):
             os.replace(temp, skill / "SKILL.md")
         receipt_data = {"skill": SKILL_NAME, "sha256": record["previousSha256"]}
     else:
+        if current != target:
+            target_bytes = managed_skill_content(root).encode("utf-8")
+            if hashlib.sha256(target_bytes).hexdigest() != target:
+                raise ValueError("recovery target fingerprint invalid; backup retained")
+            temp = skill / "SKILL.md.recovery-pending"
+            with temp.open("xb") as stream:
+                stream.write(target_bytes)
+            os.replace(temp, skill / "SKILL.md")
+        if sha(skill / "SKILL.md") != target:
+            raise ValueError("recovery target write failed; backup retained")
         receipt_data = {"skill": SKILL_NAME, "sha256": target}
     tmp_receipt = root / "discovery-recovery-pending.json"
     put(tmp_receipt, receipt_data)
     os.replace(tmp_receipt, receipt)
+    if read(receipt).get("sha256") != expected:
+        raise ValueError("recovery receipt verification failed; backup retained")
     backup.unlink()
     return {"status": "ROLLED_BACK" if rollback else "RESUMED", "sha256": expected}
 

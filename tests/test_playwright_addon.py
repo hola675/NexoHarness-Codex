@@ -25,7 +25,8 @@ class AddonTests(unittest.TestCase):
             import hashlib
             digest = hashlib.sha256(old.encode()).hexdigest()
             (root / "discovery.json").write_text(json.dumps({"skill": addon.SKILL_NAME, "sha256": digest}))
-            with patch.dict("os.environ", {"CODEX_HOME": str(home / ".codex")}):
+            with patch.dict("os.environ", {"CODEX_HOME": str(Path(d) / "custom-codex-home")}), \
+                    patch.object(Path, "home", return_value=home):
                 preview = addon.skill_update_preview(root)
                 self.assertTrue(preview["updateRequired"])
                 result = addon.update_skill(root)
@@ -37,6 +38,32 @@ class AddonTests(unittest.TestCase):
                 (skill / "SKILL.md").write_text("user changed it")
                 with self.assertRaisesRegex(ValueError, "drift"):
                     addon.skill_update_preview(root)
+
+    def test_interrupted_skill_update_resume_installs_target_before_receipt(self):
+        from unittest.mock import patch
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "addon"
+            root.mkdir()
+            home = Path(d) / "home"
+            skill = home / ".agents/skills" / addon.SKILL_NAME
+            skill.mkdir(parents=True)
+            (root / "nexo-playwright.py").write_text("# managed launcher")
+            old = "old owned skill"
+            (skill / "SKILL.md").write_text(old)
+            previous = hashlib.sha256(old.encode()).hexdigest()
+            (root / "discovery.json").write_text(json.dumps({"skill": addon.SKILL_NAME, "sha256": previous}))
+            with patch.object(Path, "home", return_value=home):
+                preview = addon.skill_update_preview(root)
+                (root / "discovery-update-backup.json").write_text(json.dumps({
+                    "skill": addon.SKILL_NAME, "previous": old, "previousSha256": previous,
+                    "targetSha256": preview["targetSha256"]}))
+                result = addon.recover_skill_update(root)
+                self.assertEqual(result["status"], "RESUMED")
+                self.assertEqual(addon.sha(skill / "SKILL.md"), preview["targetSha256"])
+                self.assertEqual(json.loads((root / "discovery.json").read_text())["sha256"], preview["targetSha256"])
+                self.assertFalse((root / "discovery-update-backup.json").exists())
 
     def test_origin_and_scope(self):
         self.assertEqual(addon.origin("http://127.0.0.1:8000/x"), "http://127.0.0.1:8000")
