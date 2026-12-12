@@ -9,6 +9,28 @@ spec.loader.exec_module(addon)
 
 
 class AddonTests(unittest.TestCase):
+    def test_disable_refuses_extra_skill_files_without_deleting_owned_files(self):
+        from unittest.mock import patch
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "addon"
+            root.mkdir()
+            skill = Path(d) / ".agents/skills" / addon.SKILL_NAME
+            skill.mkdir(parents=True)
+            content = "owned skill"
+            (skill / "SKILL.md").write_text(content)
+            pending = skill / "SKILL.md.update-pending"
+            pending.write_text("interrupted replacement")
+            digest = hashlib.sha256(content.encode()).hexdigest()
+            (root / "discovery.json").write_text(json.dumps({"skill": addon.SKILL_NAME, "sha256": digest}))
+            with patch.object(addon, "DEFAULT_ROOT", root), patch.object(addon, "skill_path", return_value=skill):
+                with self.assertRaisesRegex(ValueError, "discovery drift"):
+                    addon.disable(root)
+            self.assertEqual((skill / "SKILL.md").read_text(), content)
+            self.assertEqual(pending.read_text(), "interrupted replacement")
+            self.assertTrue((root / "discovery.json").is_file())
+
     def test_managed_skill_update_preview_and_drift_guard(self):
         from unittest.mock import patch
         import json

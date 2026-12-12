@@ -92,7 +92,7 @@ def skill_update_preview(root):
         raise ValueError("no managed global discovery receipt")
     record = read(receipt)
     if (record.get("skill") != SKILL_NAME or not skill.is_dir()
-            or not {"SKILL.md"} <= {x.name for x in skill.iterdir()}):
+            or {x.name for x in skill.iterdir()} != {"SKILL.md"}):
         raise ValueError("discovery ownership or skill shape drift")
     current = sha(skill / "SKILL.md")
     if current != record.get("sha256"):
@@ -600,7 +600,7 @@ def disable(root):
     skill = skill_path()
     if root != safe(DEFAULT_ROOT) or not receipt.is_file():
         raise ValueError("no managed global discovery receipt")
-    if not skill.is_dir() or not {"SKILL.md"} <= {x.name for x in skill.iterdir()} or sha(skill / "SKILL.md") != read(receipt)["sha256"]:
+    if not skill.is_dir() or {x.name for x in skill.iterdir()} != {"SKILL.md"} or sha(skill / "SKILL.md") != read(receipt)["sha256"]:
         raise ValueError("discovery drift; no deletion")
     (skill / "SKILL.md").unlink()
     skill.rmdir()
