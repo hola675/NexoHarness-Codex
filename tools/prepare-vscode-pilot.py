@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
-# Version 0.4.0 | 2026-12-09
+# Version 0.5.0 | 2026-12-12
 import argparse
 import json
 from pathlib import Path
@@ -74,7 +74,7 @@ def make_plan():
         plan[name] = safe_source(f"evals/vscode-pilot/{name}")
     return plan
 
-def prepare(target, preview, global_install=False):
+def prepare(target, preview, global_install=False, no_project_agents=False):
     # Only a new child of an existing parent, outside this checkout.
     target = target.absolute()
     parent = target.parent.resolve(strict=True)
@@ -92,11 +92,14 @@ def prepare(target, preview, global_install=False):
     if any(target.is_relative_to(p.resolve()) for p in protected):
         raise ValueError("refusing global Codex or agent directories")
     if global_install:
-        plan = {"AGENTS.md": safe_source("evals/vscode-pilot/AGENTS.md"),
-                "docs/PROJECT-STATE.md": safe_source("templates/vscode/PROJECT-STATE.md")}
+        plan = {"docs/PROJECT-STATE.md": safe_source("templates/vscode/PROJECT-STATE.md")}
+        if not no_project_agents:
+            plan["AGENTS.md"] = safe_source("evals/vscode-pilot/AGENTS.md")
         for name in ("price.py", "stock.py", "test_acceptance.py"):
             plan[name] = safe_source(f"evals/vscode-pilot/{name}")
     else:
+        if no_project_agents:
+            raise ValueError("--no-project-agents requires --global-install")
         plan = make_plan()
     if not preview:
         target.mkdir()
@@ -119,9 +122,10 @@ def main():
     parser.add_argument("--target", required=True, type=Path)
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--global-install", action="store_true", help="fixture only; rely on previously installed user-global capabilities")
+    parser.add_argument("--no-project-agents", action="store_true", help="global-install fixture only; exercise user-global instructions without project AGENTS.md")
     args = parser.parse_args()
     try:
-        print(json.dumps(prepare(args.target, args.preview, args.global_install), indent=2))
+        print(json.dumps(prepare(args.target, args.preview, args.global_install, args.no_project_agents), indent=2))
     except (OSError, ValueError, KeyError) as error:
         print(f"Pilot preparation failed: {error}", file=sys.stderr)
         return 1

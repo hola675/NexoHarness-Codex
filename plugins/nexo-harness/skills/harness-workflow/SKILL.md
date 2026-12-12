@@ -1,13 +1,13 @@
 ---
 name: harness-workflow
-description: "Default method for non-trivial Codex engineering tasks: inspect project state, plan bounded work, discover relevant capabilities, coordinate when useful, implement and verify. Not simple isolated edits."
+description: "Default for multi-step or cross-file engineering, uncertain diagnosis, state/security/integration changes, or material verification; stay direct for bounded, known, low-risk work."
 ---
 
-<!-- Version 0.18.0 | 2026-12-12 -->
+<!-- Version 0.19.0 | 2026-12-12 -->
 
 # Engineering workflow
 
-1. For non-trivial engineering tasks, apply this workflow without waiting for an explicit skill request. Confirm objective, acceptance, applicable AGENTS.md and actual project state. Resolve reversible assumptions; ask only about material blocking uncertainty. For simple isolated edits, act directly without workflow overhead.
+1. Apply without an explicit skill request when any trigger holds: (a) multiple files/components or several implementation steps; (b) unfamiliar repository, uncertain root cause/contract/acceptance; (c) persistence, security, integration, migration, runtime, build or CI behavior; (d) independent outcomes may justify separate owners. For a bounded lookup/explanation, typo or known-location low-risk edit with clear acceptance and no cross-boundary effect, act directly with a proportionate check. Avoid planning, tools, agents or skills that do not reduce a real gap. Confirm objective, acceptance, applicable AGENTS.md and actual project state; resolve reversible assumptions and ask only about material blocking uncertainty.
 2. Choose the smallest complete increment and identify the needed effect, evidence and constraints. Discover relevant native Codex capabilities before concluding a capability is unavailable. Handle cohesive edits directly; delegate independent outcomes only when native delegation is exposed, the task benefits, and capacity/resources permit. Lead owns integration and acceptance.
 3. Assign objective, inputs, exclusive write resource and verifiable return. Select available native specialists by competence; use up to four open subagent threads plus lead when independent ready work justifies it, bounded by actual capacity. Integrate stable partial returns and release ready consumers by native lead-mediated handoffs; never wait for a whole wave unnecessarily. No second orchestrator or simulated delegation.
 4. Load skills on demand by description and outcome: common for engineering procedures, specialist for technical guarantees, contextual for unknown facts, complementary for residual gaps. No bulk loading by agent, family or reference chain. Basic rules apply even if a skill is unavailable.
