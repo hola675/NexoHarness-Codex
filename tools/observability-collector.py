@@ -112,6 +112,12 @@ def pseudonym(salt, domain, value):
 def count(value):
     return value if type(value) is int and 0 <= value <= 2**53 - 1 else None
 
+_VALIDATED_DATABASES = set()
+
+def _database_identity(path):
+    st = path.stat()
+    return (str(path), getattr(st, "st_dev", 0), getattr(st, "st_ino", 0), st.st_size, st.st_mtime_ns)
+
 def normalize(event, cfg, salt, now=None):
     if not cfg["enabled"] or not isinstance(event, dict) or event.get("hook_event_name") != "PostModelRequest":
         return None
@@ -144,43 +150,84 @@ def normalize(event, cfg, salt, now=None):
             pseudonym(salt, "turn", event.get("turn_id")), pseudonym(salt, "agent", event.get("agent_id")),
             role, model, status, *values, state)
 
-def connect(root, read_only=False):
+def connect(root, read_only=False, deep_check=False):
     try:
         path = safe(root / "metrics.sqlite3")
     except ValueError as exc:
         raise ValueError("DESTINATION_UNSAFE") from exc
     if not path.is_file():
         raise ValueError("METRICS_DATABASE_MISSING")
-    # Inspect the existing file read-only before any writable open or pragma.
+    # Cache the successful integrity result for this process and exact file
+    # identity; explicit diagnostics always perform a fresh read-only check.
+    identity = _database_identity(path)
     uri = path.as_uri() + "?mode=ro"
-    try:
-        db = sqlite3.connect(uri, uri=True, timeout=0.15)
-    except sqlite3.OperationalError as exc:
-        if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
-            raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
-        raise
-    try:
-        db.execute("PRAGMA busy_timeout=150")
-        version = db.execute("PRAGMA user_version").fetchone()[0]
-        if version != 1:
-            raise ValueError("METRICS_SCHEMA_UNSUPPORTED")
-        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        if "attempts" not in tables:
-            raise ValueError("METRICS_SCHEMA_INVALID")
-        db.execute("PRAGMA quick_check").fetchone()
-    except BaseException:
-        db.close()
-        raise
-    db.close()
+    needs_check = deep_check or identity not in _VALIDATED_DATABASES
+    if needs_check:
+        preflight_started = time.perf_counter()
+        db = None
+        try:
+            db = sqlite3.connect(uri, uri=True, timeout=0.15)
+            db.execute("PRAGMA busy_timeout=150")
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version != 1:
+                raise ValueError("METRICS_SCHEMA_UNSUPPORTED")
+            tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "attempts" not in tables:
+                raise ValueError("METRICS_SCHEMA_INVALID")
+            result = db.execute("PRAGMA quick_check(1)").fetchone()
+            if result != ("ok",):
+                raise ValueError("METRICS_DATABASE_CORRUPT")
+        except sqlite3.Error as exc:
+            if db is not None:
+                try:
+                    db.close()
+                except sqlite3.Error:
+                    pass
+            if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ValueError("METRICS_DATABASE_BUSY") from exc
+            if "not a database" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_CORRUPT") from exc
+            raise
+        except BaseException:
+            if db is not None:
+                db.close()
+            raise
+        else:
+            db.close()
+            _VALIDATED_DATABASES.add(identity)
+        global _LAST_PREFLIGHT_SECONDS
+        _LAST_PREFLIGHT_SECONDS = time.perf_counter() - preflight_started
     if read_only:
-        return sqlite3.connect(uri, uri=True, timeout=0.15)
+        try:
+            db = sqlite3.connect(uri, uri=True, timeout=0.15)
+            db.execute("PRAGMA query_only=ON")
+            return db
+        except sqlite3.Error as exc:
+            if "db" in locals() and db is not None:
+                db.close()
+            if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ValueError("METRICS_DATABASE_BUSY") from exc
+            raise
+    db = None
     try:
         db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0.15)
         db.execute("PRAGMA busy_timeout=150")
         db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
     except sqlite3.OperationalError as exc:
+        if db is not None:
+            db.close()
         if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
             raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+        if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            raise ValueError("METRICS_DATABASE_BUSY") from exc
+        raise
+    except BaseException:
+        if db is not None:
+            db.close()
         raise
     return db
 
@@ -395,9 +442,12 @@ def capture_status(root):
         if str(exc) == "unsupported settings":
             raise ValueError("SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED") from exc
         raise
-    db = connect(root, True)
+    check_started = time.perf_counter()
+    db = connect(root, True, deep_check=True)
     try:
-        db.execute("PRAGMA quick_check").fetchone()
+        result = db.execute("PRAGMA quick_check(1)").fetchone()
+        if result != ("ok",):
+            raise ValueError("METRICS_DATABASE_CORRUPT")
     except sqlite3.DatabaseError as exc:
         raise ValueError("METRICS_DATABASE_CORRUPT") from exc
     finally:
@@ -406,6 +456,7 @@ def capture_status(root):
             "settings_version": cfg["version"], "collector_version": VERSION,
             "settings_sha256": hashlib.sha256(raw).hexdigest(),
             "allowed_root_count": len(cfg["allowed_roots"]), "excluded_root_count": len(cfg["excluded_roots"]),
+            "integrity_check": "PASS", "check_duration_ms": round((time.perf_counter() - check_started) * 1000, 3),
             "schema": 1, "hook_trust": "NOT_CHECKED", "runtime": "NOT_VERIFIED",
             "notice": "Settings only; no hook registration, active agent or receipt claim."}
 

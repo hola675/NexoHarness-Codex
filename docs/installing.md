@@ -1,6 +1,16 @@
 # Instalación, distribución y operación
 
-## Candidato 1.0.0-rc.11 — actualización global preparada (2026-12-12)
+## Candidato 1.0.0-rc.12 — estabilización final V1-E (2026-12-12)
+
+RC12 es el candidato del PR #44 sobre RC11; todavía no está integrado en MAIN. Corrige cierre de conexiones SQLite, resultado `quick_check`, contención entre diagnóstico profundo y capturas frecuentes, excluye bytecode del índice y del paquete, y añade actualización conservadora de la skill Playwright generada. La instalación Playwright observada es 0.1.25/196 archivos/SMOKE_PASS; su skill quedó desfasada y la actualización preparada requiere `skill-update-preview` seguido de `skill-update` explícitos. No reinstala CLI ni navegadores. No se han cambiado la instalación global, configuración, hooks ni bases reales.
+
+Artefactos locales del árbol de trabajo RC12 (no firmados, `runtimeCertified=false`): paquete global Windows, 174 archivos/531965 bytes, SHA-256 `d3bef42950e0913c3ac2a73a5ec6b42842b0dcdd551d1c221c7c7073c76f81ac`, sidecar coincidente; smoke del paquete extraído PASS (Control Center 16/16, piloto global 2/2, launcher preview, tamper reject y Doctor estático). Paquete plugin 78 archivos, SHA-256 `2cd44ca395e7ea1e3b02516e3593530eb9338f701b8f50870a9d6f4946df4a10`; verificación de contenido PASS. Para comparar hashes internos entre toolchains, no el hash ZIP comprimido.
+
+El paquete Windows RC12 y gates quedan pendientes hasta la ejecución CI del head final. La CI de e8215242 fue Windows/Ubuntu PASS, pero no acredita este candidato. RC11 permanece instalada en la referencia anterior; esta sesión no leyó configuración personal ni verificó la instalación global real, así que su versión instalada para este incremento es `NOT_OBSERVED`. V1-E runtime/aceptación Codex nativa sigue pendiente; no se habilitan hooks ni captura. K00–K15 queda como siguiente programa separado.
+
+PR #44 conserva la base MAIN observada `120fcbf`; no fusionar hasta CI requerida, revisión independiente aprobatoria y aprobación válida. La rama `work/rc6-e08a` conserva su trabajo exclusivo.
+
+### Referencia anterior: RC11
 
 RC10 está integrada en MAIN mediante PR #41; su paquete dejó de ser el candidato actual. RC11 incorpora la corrección del contrato Learning, estados de actividad explícitos en Doctor Plus y Control Center, detección de precedencia de `AGENTS.override.md`, metadatos de catálogo corregidos, perfiles de equipo con menos repetición y seis casos nativos `NOT_RUN`. Paquete Windows smoke PASS, 174 archivos/523072 bytes, fuente `750b050718c6517c61dee00abd178960c1013b20`, SHA-256 `701eeb8e6117bba72bf117be931256362f891300b86f12ce51d0dbb87af063fb`; CI portable Windows/Linux PASS ([48939680785](https://github.com/hola675/NexoHarness-Codex/actions/runs/48939680785)); CI de MAIN PASS ([48939882505](https://github.com/hola675/NexoHarness-Codex/actions/runs/48939882505)). PR #42 está integrado en MAIN (`d141845`). La instalación real continúa RC9 y no se ha actualizado. El `AGENTS.md` global está administrado: su hash conocido `937e7badc9b42475507a7e8d0d8218e3c766d5e1da688146d0fe3c06545d3f23` coincide con el manifiesto. El preview de RC11 observó 0 altas, 23 reemplazos y 0 retiros, preservando `config.toml`; repetir el preview vigente antes de actualizar. La skill física 50 queda fuera del catálogo y no se adopta ni se retira.
 

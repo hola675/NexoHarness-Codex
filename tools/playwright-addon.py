@@ -48,6 +48,11 @@ def safe(path):
     return path
 
 
+def skill_path():
+    home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
+    return safe(home.parent / ".agents" / "skills" / SKILL_NAME)
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -60,6 +65,104 @@ def put(path, data):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def managed_skill_content(root):
+    launcher = (root / "nexo-playwright.py").as_posix()
+    return ("---\nname: " + SKILL_NAME + "\ndescription: \"Use the optional managed Playwright CLI adapter for local browser UI checks.\"\n---\n\n"
+            "# NexoHarness local browser adapter\n"
+            "Use only for an authorized local UI check; prefer existing project tests for regression. "
+            "Choose one unique session per task. Temporary disk profile is owned by the session; no reuse, attach, external navigation, auto-install or global cleanup. "
+            "The origin allowlist is a guardrail, not a network sandbox. Keep outputs focused; no screenshots or traces containing private data. "
+            "Close the same session and verify evidence. Do not treat snapshots as complete accessibility certification.\n\n"
+            "For a visual review that needs a render, check exposed native browser/CDP tools first; if unavailable or insufficient, verify this managed CLI and launcher, then use an isolated session. Do not abandon browser automation solely because the native route is absent. Installed or discovered is not proof of invocation or visual acceptance.\n\n"
+            "Launcher (PowerShell):\n\n"
+            + 'python "' + launcher + '" run --session unique-task open http://127.0.0.1:PORT/\n'
+            + 'python "' + launcher + '" run --session unique-task snapshot --depth=3\n'
+            + 'python "' + launcher + '" run --session unique-task close\n\n'
+            "Replace PORT and session name with the authorized values. Other allowed commands: goto, resize, click, fill, press, "
+            "tab-new, tab-list, tab-select, tab-close, reload, screenshot, eval (page only). "
+            "Use the same session; do not retry an uncertain effect without reconciliation. Existing NexoHarness skills remain authoritative.\n")
+
+
+def skill_update_preview(root):
+    root = safe(root)
+    receipt = root / "discovery.json"
+    skill = skill_path()
+    if not receipt.is_file():
+        raise ValueError("no managed global discovery receipt")
+    record = read(receipt)
+    if (record.get("skill") != SKILL_NAME or not skill.is_dir()
+            or not {"SKILL.md"} <= {x.name for x in skill.iterdir()}):
+        raise ValueError("discovery ownership or skill shape drift")
+    current = sha(skill / "SKILL.md")
+    if current != record.get("sha256"):
+        raise ValueError("managed skill drift; no update")
+    desired = hashlib.sha256(managed_skill_content(root).encode("utf-8")).hexdigest()
+    return {"status": "PREVIEW", "skill": SKILL_NAME, "currentSha256": current,
+            "targetSha256": desired, "updateRequired": current != desired,
+            "owned": True, "rollback": "previous skill bytes will be retained by update receipt"}
+
+
+def update_skill(root):
+    preview = skill_update_preview(root)
+    if not preview["updateRequired"]:
+        return {"status": "CURRENT", "skill": SKILL_NAME, "sha256": preview["currentSha256"]}
+    root = safe(root)
+    receipt = root / "discovery.json"
+    skill = skill_path()
+    content = managed_skill_content(root).encode("utf-8")
+    backup = root / "discovery-update-backup.json"
+    if backup.exists():
+        raise ValueError("interrupted skill update; reconcile backup before retry")
+    old = (skill / "SKILL.md").read_bytes()
+    put(backup, {"skill": SKILL_NAME, "previous": old.decode("utf-8"),
+                 "previousSha256": preview["currentSha256"], "targetSha256": preview["targetSha256"]})
+    temporary = skill / "SKILL.md.update-pending"
+    with temporary.open("xb") as stream:
+        stream.write(content)
+    if sha(skill / "SKILL.md") != preview["currentSha256"]:
+        temporary.unlink()
+        raise ValueError("skill changed during update; backup retained for recovery")
+    os.replace(temporary, skill / "SKILL.md")
+    if sha(skill / "SKILL.md") != preview["targetSha256"]:
+        raise ValueError("updated skill hash mismatch; backup retained for recovery")
+    put(receipt.with_suffix(".json.update-pending"), {"skill": SKILL_NAME, "sha256": preview["targetSha256"]})
+    os.replace(receipt.with_suffix(".json.update-pending"), receipt)
+    return {"status": "UPDATED", "skill": SKILL_NAME, "sha256": preview["targetSha256"],
+            "backup": backup.name}
+
+
+def recover_skill_update(root, rollback=False):
+    root = safe(root)
+    backup = root / "discovery-update-backup.json"
+    if not backup.is_file():
+        raise ValueError("no interrupted skill update backup")
+    record = read(backup)
+    skill = skill_path()
+    target = record.get("targetSha256")
+    previous = record.get("previous")
+    if not isinstance(previous, str) or hashlib.sha256(previous.encode("utf-8")).hexdigest() != record.get("previousSha256"):
+        raise ValueError("skill backup fingerprint invalid")
+    current = sha(skill / "SKILL.md")
+    receipt = root / "discovery.json"
+    expected = record["previousSha256"] if rollback else target
+    if current not in (record["previousSha256"], target):
+        raise ValueError("skill drift during recovery; no write")
+    if rollback:
+        if current != record["previousSha256"]:
+            temp = skill / "SKILL.md.recovery-pending"
+            with temp.open("xb") as stream:
+                stream.write(previous.encode("utf-8"))
+            os.replace(temp, skill / "SKILL.md")
+        receipt_data = {"skill": SKILL_NAME, "sha256": record["previousSha256"]}
+    else:
+        receipt_data = {"skill": SKILL_NAME, "sha256": target}
+    tmp_receipt = root / "discovery-recovery-pending.json"
+    put(tmp_receipt, receipt_data)
+    os.replace(tmp_receipt, receipt)
+    backup.unlink()
+    return {"status": "ROLLED_BACK" if rollback else "RESUMED", "sha256": expected}
 
 
 def blob(path):
@@ -466,22 +569,8 @@ def enable(root):
         raise ValueError("global discovery requires the default root and a successful local smoke")
     if read(root / "smoke-pass.json").get("version") != VERSION:
         raise ValueError("smoke version mismatch")
-    skill = safe(Path.home() / ".agents/skills" / SKILL_NAME)
-    launcher = (root / "nexo-playwright.py").as_posix()
-    content = ("---\nname: " + SKILL_NAME + "\ndescription: \"Use the optional managed Playwright CLI adapter for local browser UI checks.\"\n---\n\n"
-               "# NexoHarness local browser adapter\n"
-               "Use only for an authorized local UI check; prefer existing project tests for regression. "
-               "Choose one unique session per task. Temporary disk profile is owned by the session; no reuse, attach, external navigation, auto-install or global cleanup. "
-               "The origin allowlist is a guardrail, not a network sandbox. Keep outputs focused; no screenshots or traces containing private data. "
-               "Close the same session and verify evidence. Do not treat snapshots as complete accessibility certification.\n\n"
-               "For a visual review that needs a render, check exposed native browser/CDP tools first; if unavailable or insufficient, verify this managed CLI and launcher, then use an isolated session. Do not abandon browser automation solely because the native route is absent. Installed or discovered is not proof of invocation or visual acceptance.\n\n"
-               "Launcher (PowerShell):\n\n"
-               + 'python "' + launcher + '" run --session unique-task open http://127.0.0.1:PORT/\n'
-               + 'python "' + launcher + '" run --session unique-task snapshot --depth=3\n'
-               + 'python "' + launcher + '" run --session unique-task close\n\n'
-               "Replace PORT and session name with the authorized values. Other allowed commands: goto, resize, click, fill, press, "
-               "tab-new, tab-list, tab-select, tab-close, reload, screenshot, eval (page only). "
-               "Use the same session; do not retry an uncertain effect without reconciliation. Existing NexoHarness skills remain authoritative.\n")
+    skill = skill_path()
+    content = managed_skill_content(root)
     receipt = root / "discovery.json"
     if receipt.exists():
         if skill.is_dir() and {x.name for x in skill.iterdir()} == {"SKILL.md"} and sha(skill / "SKILL.md") == read(receipt)["sha256"]:
@@ -497,10 +586,10 @@ def enable(root):
 
 def disable(root):
     receipt = root / "discovery.json"
-    skill = safe(Path.home() / ".agents/skills" / SKILL_NAME)
+    skill = skill_path()
     if root != safe(DEFAULT_ROOT) or not receipt.is_file():
         raise ValueError("no managed global discovery receipt")
-    if not skill.is_dir() or {x.name for x in skill.iterdir()} != {"SKILL.md"} or sha(skill / "SKILL.md") != read(receipt)["sha256"]:
+    if not skill.is_dir() or not {"SKILL.md"} <= {x.name for x in skill.iterdir()} or sha(skill / "SKILL.md") != read(receipt)["sha256"]:
         raise ValueError("discovery drift; no deletion")
     (skill / "SKILL.md").unlink()
     skill.rmdir()
@@ -514,6 +603,10 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     for action in ("preview", "install", "status", "smoke", "enable", "disable"):
         sub.add_parser(action)
+    sub.add_parser("skill-update-preview")
+    sub.add_parser("skill-update")
+    recover = sub.add_parser("skill-update-recover")
+    recover.add_argument("--rollback", action="store_true")
     run = sub.add_parser("run")
     run.add_argument("--session", required=True)
     run.add_argument("command", nargs=argparse.REMAINDER)
@@ -525,6 +618,12 @@ def main():
                   "targetExists": root.exists(), "target": str(root), "version": VERSION,
                   "existingPlaywrightCli": bool(shutil.which("playwright-cli")),
                   "network": "none during preview"}
+    elif a.action == "skill-update-preview":
+        result = skill_update_preview(root)
+    elif a.action == "skill-update":
+        result = update_skill(root)
+    elif a.action == "skill-update-recover":
+        result = recover_skill_update(root, a.rollback)
     elif a.action == "install":
         result = install(root)
     elif a.action == "status":

@@ -9,6 +9,35 @@ spec.loader.exec_module(addon)
 
 
 class AddonTests(unittest.TestCase):
+    def test_managed_skill_update_preview_and_drift_guard(self):
+        from unittest.mock import patch
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "addon"
+            root.mkdir()
+            home = Path(d) / "home"
+            (home / ".agents/skills").mkdir(parents=True)
+            skill = home / ".agents/skills" / addon.SKILL_NAME
+            skill.mkdir(parents=True)
+            (root / "nexo-playwright.py").write_text("# managed launcher")
+            old = "old owned skill"
+            (skill / "SKILL.md").write_text(old)
+            import hashlib
+            digest = hashlib.sha256(old.encode()).hexdigest()
+            (root / "discovery.json").write_text(json.dumps({"skill": addon.SKILL_NAME, "sha256": digest}))
+            with patch.dict("os.environ", {"CODEX_HOME": str(home / ".codex")}):
+                preview = addon.skill_update_preview(root)
+                self.assertTrue(preview["updateRequired"])
+                result = addon.update_skill(root)
+                self.assertEqual(result["status"], "UPDATED")
+                self.assertIn("check exposed native browser/CDP tools", (skill / "SKILL.md").read_text())
+                rolled_back = addon.recover_skill_update(root, rollback=True)
+                self.assertEqual(rolled_back["status"], "ROLLED_BACK")
+                self.assertEqual((skill / "SKILL.md").read_text(), old)
+                (skill / "SKILL.md").write_text("user changed it")
+                with self.assertRaisesRegex(ValueError, "drift"):
+                    addon.skill_update_preview(root)
+
     def test_origin_and_scope(self):
         self.assertEqual(addon.origin("http://127.0.0.1:8000/x"), "http://127.0.0.1:8000")
         for value in ("https://example.com:443", "file:///tmp/x", "http://localhost", "http://user@localhost:80"):

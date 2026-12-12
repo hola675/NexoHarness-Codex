@@ -23,6 +23,13 @@ jobs:
         with:
           python-version: '3.14'
       - run: python -B tests/test_observability_collector.py -v
+      - name: Reject Python bytecode in distributable inputs
+        shell: pwsh
+        run: |
+          $tracked = git ls-files
+          $bad = @($tracked | Where-Object { $_ -match '(^|/)__pycache__/|\.py[co]$' })
+          if ($bad.Count -gt 0) { throw "Python bytecode tracked for distribution: $($bad -join ', ')" }
+          python -B tools/package-global.py --help
   codebase-memory:
     runs-on: windows-latest
     timeout-minutes: 12

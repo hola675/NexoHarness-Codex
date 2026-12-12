@@ -12,6 +12,7 @@ import stat
 import sys
 import tempfile
 import zipfile
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_ROOT = ROOT / "plugins" / "nexo-harness"
@@ -54,6 +55,8 @@ def load_sources() -> dict[str, Path]:
 
     for path in walk_plugin_files():
         relative = path.relative_to(PLUGIN_ROOT).as_posix()
+        if path.suffix.lower() in {".pyc", ".pyo"} or "__pycache__" in path.parts:
+            fail(f"Python bytecode is not distributable: {relative}")
         sources[relative] = path
 
     if "plugin.json" not in sources:

@@ -208,9 +208,48 @@ class CollectorTests(unittest.TestCase):
     def test_connect_closes_handle_when_pragma_setup_fails(self):
         connection = Mock()
         connection.execute.side_effect = sqlite3.OperationalError("synthetic pragma failure")
+        obs._VALIDATED_DATABASES.clear()
         with patch.object(obs.sqlite3, "connect", return_value=connection):
             with self.assertRaises(sqlite3.OperationalError):
                 obs.connect(self.root)
         connection.close.assert_called_once_with()
+
+    def test_connect_closes_writable_handle_when_pragma_setup_fails(self):
+        read = Mock()
+        def read_execute(sql):
+            cursor = Mock()
+            if sql == "PRAGMA user_version": cursor.fetchone.return_value = (1,)
+            elif sql.startswith("PRAGMA quick_check"): cursor.fetchone.return_value = ("ok",)
+            elif "sqlite_master" in sql: cursor.__iter__ = Mock(return_value=iter([("attempts",)]))
+            return cursor
+        read.execute.side_effect = read_execute
+        write = Mock()
+        write.execute.side_effect = sqlite3.OperationalError("synthetic writable pragma failure")
+        obs._VALIDATED_DATABASES.clear()
+        with patch.object(obs.sqlite3, "connect", side_effect=[read, write]):
+            with self.assertRaises(sqlite3.OperationalError):
+                obs.connect(self.root)
+        read.close.assert_called_once_with()
+        write.close.assert_called_once_with()
+
+    def test_quick_check_non_ok_is_reported_as_corruption(self):
+        self.enable_fixture()
+        obs._VALIDATED_DATABASES.clear()
+        original = sqlite3.connect
+        class ConnectionProxy:
+            def __init__(self, db): self.db = db
+            def execute(self, sql, *params):
+                if sql.casefold().startswith("pragma quick_check"):
+                    cursor = Mock()
+                    cursor.fetchone.return_value = ("malformed synthetic page",)
+                    return cursor
+                return self.db.execute(sql, *params)
+            def close(self): self.db.close()
+        def connect(*args, **kwargs):
+            db = original(*args, **kwargs)
+            return ConnectionProxy(db) if "mode=ro" in str(args[0]) else db
+        with patch.object(obs.sqlite3, "connect", side_effect=connect):
+            with self.assertRaisesRegex(ValueError, "METRICS_DATABASE_CORRUPT"):
+                obs.connect(self.root)
 
 if __name__=="__main__":unittest.main()

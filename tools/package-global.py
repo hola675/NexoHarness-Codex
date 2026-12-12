@@ -65,6 +65,7 @@ def select(commit):
             raise ValueError(f"unsafe package member: {path}")
         if (pure.name.lower() in {"auth.json", "hooks.json", ".env", "mcp.json"}
                 or pure.suffix.lower() in {".pem", ".key", ".sqlite", ".db", ".exe", ".dll"}
+                or pure.suffix.lower() in {".pyc", ".pyo"}
                 or "node_modules" in pure.parts or "__pycache__" in pure.parts):
             raise ValueError(f"unexpected sensitive or executable package member: {path}")
         seen.add(path.casefold())
@@ -75,26 +76,16 @@ def select(commit):
 
 def build(output, smoke):
     commit = git("rev-parse", "HEAD").decode("ascii").strip()
-    if not re.fullmatch(r"[a-f0-9]{40}", commit):
-        raise ValueError("expected SHA-1 Git commit")
     entries = select(commit)
-    # Git archive reads committed bytes, not local edits or untracked data.
-    raw = git("archive", "--format=zip", commit, "--", *sorted(entries))
-    files = {}
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        for info in archive.infolist():
-            if info.is_dir():
-                continue
-            name = info.filename
-            if name not in entries or name in files:
-                raise ValueError(f"unexpected archive path: {name}")
-            data = archive.read(info)
-            git_oid = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-            if git_oid != entries[name]:
-                raise ValueError(f"archive differs from committed blob: {name}")
-            files[name] = data
-    if files.keys() != entries.keys():
-        raise ValueError("archive source inventory mismatch")
+    worktree_sources = bool(git("status", "--porcelain").strip())
+    if worktree_sources:
+        # Smoke local edits in a disposable source snapshot; publication candidates
+        # remain tied to a committed revision.
+        files = {name: (ROOT / Path(*PurePosixPath(name).parts)).read_bytes() for name in entries}
+        commit_label = "WORKTREE " + commit
+    else:
+        files = {name: git("show", f"{commit}:{name}") for name in entries}
+        commit_label = commit
     version = json.loads(files["plugins/nexo-harness/plugin.json"])["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", version):
         raise ValueError("unexpected version")
@@ -120,7 +111,8 @@ def build(output, smoke):
     if counts != {"skill": 49, "agent": 13}:
         raise ValueError("base candidate inventory changed; reconcile before packaging")
     manifest = {"schema": 1, "version": version, "channel": "installation-candidate",
-                "sourceCommit": commit, "counts": counts, "runtimeCertified": False,
+                "sourceCommit": commit, "sourceState": "WORKTREE_DIRTY" if worktree_sources else "COMMITTED",
+                "counts": counts, "runtimeCertified": False,
                 "sha256": {name: sha(data) for name, data in sorted(files.items())}}
     files["PACKAGE.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     output.mkdir(parents=True, exist_ok=True)
@@ -196,7 +188,7 @@ def build(output, smoke):
             target.write(candidate.read_bytes())
         with checksum.open("x", encoding="ascii", newline="\n") as target:
             target.write(f"{digest}  {name}\n")
-    print(json.dumps({"status": "PACKAGED", "sourceCommit": commit, "version": version,
+    print(json.dumps({"status": "PACKAGED", "sourceCommit": commit, "sourceState": manifest["sourceState"], "version": version,
                       "archive": name, "sha256": digest, "files": len(files),
                       "bytes": final.stat().st_size, "smoke": smoke,
                       "runtimeCertified": False}, indent=2))
