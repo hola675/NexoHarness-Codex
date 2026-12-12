@@ -62,6 +62,12 @@ class ControlCenterTests(unittest.TestCase):
     def test_graph_catalog_relationships_and_provenance(self):
         graph = m.build_graph(ROOT)
         self.assertFalse(graph["runtime_certified"])
+        self.assertEqual(graph["native_lifecycle"], {
+            "evidence_source":"NO_NATIVE_SESSION_EVENT_SOURCE",
+            "stages":{"installed":"UNKNOWN", "discovered":"UNKNOWN", "enabled":"UNKNOWN",
+                      "session_available":"UNKNOWN", "invoked":"NOT_OBSERVED",
+                      "executed":"NOT_OBSERVED", "verified":"NOT_OBSERVED"},
+            "runtime_certified":False})
         self.assertEqual(graph["ledger_status"], "not-requested")
         nodes = {n["id"]: n for n in graph["nodes"]}
         self.assertEqual(sum(n["kind"] == "agent" for n in nodes.values()), 13)
@@ -113,6 +119,8 @@ class ControlCenterTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", template)
         self.assertIn("connect-src 'none'", template)
         self.assertIn('role:"button",tabindex:"0"', template)
+        self.assertIn('id="native-lifecycle-stages"', template)
+        self.assertIn("NO_NATIVE_SESSION_EVENT_SOURCE", (ROOT / "tools/control-center.py").read_text(encoding="utf-8"))
 
     def test_learning_renderer_is_read_only_accessible_and_responsive(self):
         template = (ROOT / "tools/control-center.html").read_text(encoding="utf-8")

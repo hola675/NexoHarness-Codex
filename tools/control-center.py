@@ -486,6 +486,12 @@ def build_graph(source_root, ledger_root=None):
     return {"schema": 1, "version": VERSION, "created_utc": datetime.now(timezone.utc).isoformat(),
             "source_fingerprint": digest, "source_files": fingerprints,
             "ledger_status": ledger_status, "runtime_certified": False,
+            "native_lifecycle": {
+                "evidence_source": "NO_NATIVE_SESSION_EVENT_SOURCE",
+                "stages": {"installed": "UNKNOWN", "discovered": "UNKNOWN", "enabled": "UNKNOWN",
+                           "session_available": "UNKNOWN", "invoked": "NOT_OBSERVED",
+                           "executed": "NOT_OBSERVED", "verified": "NOT_OBSERVED"},
+                "runtime_certified": False},
             "context_intelligence": context_snapshot,
             "learning_intelligence": learning_intelligence,
             "notice": "Source snapshot and declared relations; not a live runtime, call graph or authenticated approval.",
