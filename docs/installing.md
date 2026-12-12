@@ -1,14 +1,14 @@
 # Instalación, distribución y operación
 
-## Candidato 1.0.0-rc.12 — estabilización final V1-E (2026-12-12)
+## Referencia histórica RC12 y candidato O02/O03 RC13 (2026-12-12)
 
-RC12 es el candidato del PR #44 sobre RC11; todavía no está integrado en MAIN. Corrige cierre de conexiones SQLite, resultado `quick_check`, contención entre diagnóstico profundo y capturas frecuentes, excluye bytecode del índice y del paquete, y añade actualización conservadora de la skill Playwright generada. La instalación Playwright observada es 0.1.25/196 archivos/SMOKE_PASS; su skill quedó desfasada y la actualización preparada requiere `skill-update-preview` seguido de `skill-update` explícitos. No reinstala CLI ni navegadores. No se han cambiado la instalación global, configuración, hooks ni bases reales.
+RC12 corresponde al trabajo histórico de PR #44, integrado en MAIN `63e52d8`; sus evidencias y artefactos abajo no describen RC13. El candidato O02/O03 actual es `1.0.0-rc.13`, rama `work/o02-o03-operational`. Mejora activación selectiva en instrucciones globales y skills, criterios mínimos para perfiles, evaluación natural positiva/negativa y fixture sin instrucciones locales. La actualización global aún no se declara instalada; requiere revisar preview y escritores activos. No se han cambiado permisos ni hooks.
 
 Paquete global Windows local, ligado al commit funcional `8b42111e46d275f205e7317e3a86522bbe32ab83` (no firmado, `runtimeCertified=false`): 176 archivos/536314 bytes, SHA-256 `8508b7416ea57a00146c515ff2d4c0669e1b593fd6dc46485150c061a986a7e8`, sidecar coincidente; smoke del paquete extraído PASS (incluye Control Center, piloto global, launcher preview y rechazo de tamper). Paquete plugin 78 archivos, SHA-256 `2cd44ca395e7ea1e3b02516e3593530eb9338f701b8f50870a9d6f4946df4a10`; verificación de contenido PASS.
 
-El head funcional `8b42111` pasó CI Windows/Ubuntu en el run 48977371689; el head documental `db7d334` también pasó en 48977946408. Artefactos CI: ID 16617019703, 520310 bytes, digest `sha256:0158a7ddea3bf1797c1a07f359427cc20e3751ac7e0da2faa972e542d4241b7a`; y ID 16618043883, 520393 bytes, digest `sha256:683407c41553f283deadc12d6eac035f12e8724685fa45f8a2f69016b173c3d4`. La CI de `e8215242` no acredita RC12. El último estado de instalación registrado antes de este trabajo era RC9; esta sesión no leyó configuración personal ni verificó la instalación global real, así que la versión instalada actual es `NOT_OBSERVED`. V1-E runtime/aceptación Codex nativa sigue pendiente; no se habilitaron hooks ni captura. K00–K15 queda como siguiente programa separado.
+El head funcional `8b42111` pasó CI Windows/Ubuntu en el run 48977371689; el head documental `db7d334` también pasó en 48977946408. Artefactos CI: ID 16617019703, 520310 bytes, digest `sha256:0158a7ddea3bf1797c1a07f359427cc20e3751ac7e0da2faa972e542d4241b7a`; y ID 16618043883, 520393 bytes, digest `sha256:683407c41553f283deadc12d6eac035f12e8724685fa45f8a2f69016b173c3d4`. La instalación de usuario se releyó: RC12 `MANAGED`, 114/114 archivos íntegros; preview RC13 = 18 reemplazos, 0 altas/retiros, `config.toml` preservado. No se aplicó la actualización porque VS Code seguía abierto. V1-E runtime/aceptación Codex nativa sigue pendiente; no se habilitaron hooks ni captura. K00–K15 continúa pausado.
 
-PR #44 conserva la base MAIN observada `120fcbf`; no fusionar hasta CI requerida, revisión independiente aprobatoria y aprobación válida. La rama `work/rc6-e08a` conserva su trabajo exclusivo.
+PR #44 se integró en MAIN `63e52d8`. La rama local `work/rc6-e08a` conserva cuatro commits propios con una corrección funcional/gate que no están en MAIN; se preserva hasta que esos cambios se integren y verifiquen por separado.
 
 ### Referencia anterior: RC11
 

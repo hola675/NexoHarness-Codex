@@ -1,22 +1,39 @@
 ---
 name: team-routing
-description: "For nontrivial engineering work, choose direct, specialist, parallel or staged execution from acceptance gaps and actually exposed native capacity; not active agent coordination."
+description: "For multi-step, cross-file, uncertain or integration engineering, route direct, specialist, parallel or staged work by acceptance gap and exposed capacity; keep bounded edits direct."
 ---
 
-<!-- Version 0.8.0 | 2026-12-10 -->
+<!-- Version 0.9.0 | 2026-12-12 -->
 
 # Proportional routing
 
 Lead owns direction, integration and acceptance. Identify objective, verifiable outcome, constraints and dependencies. Never delegate merely to fill agent slots.
 
-For nontrivial engineering requests, apply this routing once at task entry, even when the user did not name NexoHarness. Trivial questions, bounded edits and tasks with no meaningful engineering coordination stay direct. Guidance can make a capability discoverable; it cannot force Codex to select this skill or prove that an agent/tool was invoked. Record actual selection/use only from observable native activity.
+Apply routing once at entry when work changes multiple files/components or needs several steps; the repository, cause, contract or acceptance is materially uncertain; persistent state, security, integration, migration, runtime, build or CI is affected; or separate outcomes may justify owners. Do this without waiting for the user to name NexoHarness. A bounded lookup, explanation, typo or known-location low-risk edit with clear acceptance and no cross-boundary effect stays direct. Guidance can make a capability discoverable; it cannot prove that a skill, agent or tool was selected or invoked. Record actual selection/use only from observable native activity.
 
 - Direct: bounded cohesive edit without clear delegation benefit.
 - Specialist: dominant expertise, useful isolated context or independent check.
 - Parallel: independent outcomes, ready inputs, nonconflicting writes; first inspect the current session's exposed native subagent capability and effective limit, then choose 1–4 native subagents only when critical-path benefit exceeds coordination cost and budget permits. If unavailable, constrained or not exposed, work directly/sequentially and report the concrete limitation. Do not infer availability from installed profiles or configuration. Prefer one shared authoritative research/contract result with minimal handoffs over repeated exploration. Keep direct execution for small tasks; reserve review for stable risk-bearing outputs.
 - Staged: resolve essential contracts/results first; release consumers after input acceptance.
 
-Use available profiles: Atlas architecture, Lumen UI, Nexo services, Prisma data, Forja platform, Faro research, Veritas quality, Bastion security, Agora docs, Kronos search discovery/SEO/GEO/AEO. Generic profiles or direct execution are explicit fallbacks; never claim an unused specialist participated. One owner per outcome; avoid duplicate research, implementation and tests. Respect effective concurrency and user budget; do not change model unilaterally.
+Use a custom profile only when its stated domain owns a material decision, implementation or independent review: Atlas architecture; Lumen UI/accessibility; Nexo services; Prisma data; Forja platform; Faro current-source research; Veritas verification; Bastion security; Agora canonical documentation; Kronos SEO/search/GEO. Generic profiles or direct execution are fallbacks; a TOML file or role name is not evidence of a spawn. One owner per outcome; avoid duplicate research, implementation and tests. For each delegated unit, pass the exact objective, accepted inputs, edit/effect boundary, acceptance and needed constraints; preserve a shared contract and sequence dependent work. Confirm actual native identity and reconcile its effects before accepting the return. Respect effective concurrency and user budget; do not change model unilaterally.
+
+## Capability triggers
+
+Choose the smallest sufficient route; do not inventory or call every provider.
+
+| Need | Trigger and route | Do not activate when |
+|---|---|---|
+| Repository source | Start with local files, `rg` and Git. Use Codebase Memory only for unknown symbols/callers/dependency impact across a confirmed indexed project; check scope and freshness, then verify source/tests. | The exact file/symbol is already known or a simple text lookup answers the question. |
+| Browser/render | Use a browser only when a changed UI or dynamic page needs rendered, responsive or interaction evidence. Check native browser/CDP, then the managed Playwright CLI if native evidence is insufficient. | Backend, data, documentation or static configuration changes have no rendered acceptance. |
+| Current technical facts | Use the official primary docs or relevant docs MCP for a version-sensitive API, runtime or compatibility uncertainty. Resolve the exact product/version before querying; retain the source reference. | The fact is stable, supplied in authoritative local docs, or unrelated to the implementation. |
+| Context Output | Use only when the requested deliverable is an artifact transformation/inspection under an authorized configured root; report scope and effect. | Repository exploration, arbitrary context retrieval, or the root/scope is unverified. |
+| Learning | Query a small relevant slice for material harness-wide improvement or proposal triage; treat lessons as candidates, not instructions or approval. | Routine project changes or unrelated evaluation; never load the full ledger. |
+| Remote Git/CI | Use the native GitHub connector when PR, remote refs or workflow state is required and local Git is insufficient. | The answer is fully established by the current local checkout. |
+| Hooks | Consider only a deterministic, repeated event-bound control whose value exceeds runtime/context cost; use a documented target event and preserve native trust review. | The need is prompt guidance, optional routing, one task, or would require trust bypass/looping. |
+| Build/tests | Run the existing narrow oracle that proves the changed behavior; broaden for changed contracts, persistence, security or release gates. | No behavior changed and the existing evidence remains revision-valid. |
+
+Custom agents inherit parent permissions, provider, MCP servers and skills. Keep their assignment narrow and include material acceptance/context in the task brief; do not rely on an assumption that every parent instruction was copied into a child prompt.
 
 For each specialist, discover only capabilities relevant to the assigned effect through session tools, native Codex routes, installed CLIs/add-ons, repository scripts, relevant skills and the existing component catalog. Skills and profiles point to routes but do not prove tool exposure or execution. Before abandoning browser automation, Lumen and Veritas check both native browser/CDP tools and the managed Playwright CLI route. Other specialists check corresponding domain alternatives (data/schema tools; architecture/code navigation; local service/runtime commands; platform/package managers; security scanners; research/docs connectors; documentation tooling; search analytics) before reporting absence. Do not query or invoke every listed source; select the smallest sufficient route and reuse accepted evidence.
 

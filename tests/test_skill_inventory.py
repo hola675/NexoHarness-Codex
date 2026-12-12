@@ -31,6 +31,7 @@ class SkillInventoryTests(unittest.TestCase):
         self.assertEqual({case["id"] for case in native}, {
             "global-bootstrap-empty-project", "global-bootstrap-existing-project",
             "simple-task-negative-activation", "native-delegation-positive-negative",
+            "specialist-profile-identity-positive-negative",
             "contextual-tools-positive-negative", "capability-discovery-positive-negative",
             "resume-fork-compact-recovery"})
         for case in native:
@@ -39,6 +40,48 @@ class SkillInventoryTests(unittest.TestCase):
                 self.assertTrue(case["scenario"].strip())
                 self.assertTrue(case["acceptance"].strip())
                 self.assertNotIn("observedResult", case)
+
+class OperationalActivationContractTests(unittest.TestCase):
+    def test_default_workflow_has_concrete_positive_and_negative_triggers(self):
+        global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        workflow = (ROOT / "plugins/nexo-harness/skills/harness-workflow/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("## Automatic entry", global_policy)
+        for trigger in ("multiple files/components", "root cause", "persistent data, security, integration",
+                        "bounded lookup", "act directly", "without waiting for the user to name it"):
+            self.assertIn(trigger, global_policy)
+        self.assertIn("Version 0.19.0", workflow)
+        description = re.search(r'(?m)^description: "([^"]+)"$', workflow).group(1)
+        self.assertLessEqual(len(description), 200)
+        for trigger in ("multiple files/components", "uncertain root cause", "security", "act directly"):
+            self.assertIn(trigger, workflow)
+
+    def test_all_native_profiles_receive_compact_execution_contract(self):
+        import tomllib
+        catalog = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))
+        profiles = {row["id"]: row for row in catalog["components"] if row["kind"] == "agent"}
+        for agent_id, row in profiles.items():
+            with self.subTest(agent=agent_id):
+                profile_path = ROOT / ".codex/agents" / f"{agent_id}.toml"
+                text = profile_path.read_text(encoding="utf-8")
+                profile = tomllib.loads(text)
+                version = re.search(r"(?m)^# Version ([0-9]+\.[0-9]+\.[0-9]+)", text).group(1)
+                self.assertEqual(row["source"]["version"], version)
+                self.assertIn("Work mode:", profile["developer_instructions"])
+                self.assertIn("define acceptance", profile["developer_instructions"])
+                self.assertIn("do not create child agents", profile["developer_instructions"])
+
+    def test_activation_scenarios_are_natural_and_remain_unrun(self):
+        matrix = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        cases = {row["id"]: row for row in matrix["nativeBootstrapCases"]}
+        ids = ("global-bootstrap-empty-project", "simple-task-negative-activation",
+               "native-delegation-positive-negative", "specialist-profile-identity-positive-negative")
+        forbidden = ("NexoHarness", "harness-workflow", "team-", "MCP", "Codex", "skill")
+        for case_id in ids:
+            with self.subTest(case=case_id):
+                case = cases[case_id]
+                self.assertEqual(case["status"], "NOT_RUN")
+                for term in forbidden:
+                    self.assertNotIn(term.casefold(), case["scenario"].casefold())
 
 class MainLifecycleContractTests(unittest.TestCase):
     def test_main_lifecycle_is_consistent_across_global_and_workflow(self):
@@ -434,7 +477,7 @@ class AgentProfileContractTests(unittest.TestCase):
         row = next(row for row in json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"] if row["id"] == "team-kronos")
         profile = tomllib.loads((ROOT / row["destination"]).read_text(encoding="utf-8"))
         instructions = profile["developer_instructions"].casefold()
-        self.assertEqual(row["source"]["version"], "0.2.1")
+        self.assertEqual(row["source"]["version"], "0.2.2")
         self.assertIn("SEO", profile["description"])
         self.assertIn("GEO", profile["description"])
         for required in (
@@ -512,7 +555,7 @@ class ProviderRegistryContractTests(unittest.TestCase):
     def test_kronos_provider_assignments_use_existing_short_alias(self):
         components = json.loads((ROOT / "catalog/components.json").read_text(encoding="utf-8"))["components"]
         kronos = next(row for row in components if row["id"] == "team-kronos")
-        self.assertEqual(kronos["source"]["version"], "0.2.1")
+        self.assertEqual(kronos["source"]["version"], "0.2.2")
         alias = kronos["id"].removeprefix("team-")
         registry = json.loads((ROOT / "catalog/providers.json").read_text(encoding="utf-8"))
         providers = {row["id"]: row for row in registry["providers"]}

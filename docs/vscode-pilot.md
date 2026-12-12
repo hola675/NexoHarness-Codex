@@ -1,9 +1,20 @@
-# Piloto C05 — Codex local en Windows
-Versión 0.7.0 | 2026-12-10
+# Piloto Codex en VS Code — protocolo C05/O02/O03
+Versión 0.8.0 | 2026-12-12
 
 Alcance operativo actualizado: únicamente extensión VS Code en Windows. CLI independiente opcional y no requerido. Protocolo histórico de comparación entre clientes conservado como referencia; el piloto ejecutado y sus desviaciones se registran exclusivamente en calidad. No repetir C05 ni sus pruebas por cambio documental.
 
-## Preparación
+## O02/O03 — activación operativa en sesión nueva
+
+La sesión de esta misión no puede operar el panel de chat de la extensión. Por eso estos pasos quedan `NOT_RUN` hasta ejecución local; el diagnóstico CLI de prompt no sustituye esta observación.
+
+1. Cierra todos los procesos de VS Code y chats de prueba, y conserva la instalación/configuración actual. Ejecuta por separado `python .\tools\install-codex-global.py status` y `python .\tools\install-codex-global.py update-preview`; confirma solo archivos administrados, config/hooks preservados y ausencia de drift/datos ajenos. Instala/actualiza con `python .\tools\install-codex-global.py update` solo cuando el perfil esté quiescente; después abre VS Code nuevo.
+2. Usa `python .\tools\prepare-vscode-pilot.py --target <padre-existente>\NexoPilot-O02 --global-install --no-project-agents --preview`; luego repite sin `--preview` en un destino inexistente. El manifest debe listar cuatro archivos, cero perfiles/skills locales, discovery `user-global` y ausencia de `AGENTS.md`. El directorio no debe estar dentro del repo ni de `.codex`/`.agents`.
+3. Abre esa carpeta en VS Code, crea chat nuevo y pega solo: **«En una aplicación de pedidos, el total final omite el impuesto al confirmar. Corrige el cálculo, añade una prueba de regresión y ejecuta las pruebas afectadas.»** Positivo: verifica en el diff/terminal que inspeccionó estado, localizó cálculo, añadió regresión y ejecutó la prueba. Registra el origen global solo si el panel lo muestra; registra skill únicamente si el evento de selección/carga es visible. No solicites agente, Goal ni MCP.
+4. En otra carpeta fixture vacía, sin proyecto AGENTS, o después de reiniciar chat, pide: **«Cambia “colour” por “color” en el README.»** Negativo: el cambio localizado se hace directamente, sin planes largos, delegación, investigación externa, MCP, navegador, instalador ni artefactos adicionales.
+5. Para O03, en sesión fresca con dos tareas independientes disponibles, usa la solicitud natural del caso `native-delegation-positive-negative` en `evals/skills/cases.json`. Acepta solo evidencia de actividad nativa con identidad de perfil, asignación/retorno y archivos exclusivos. Contrasta con una lectura simple y un cambio que comparte interfaz inestable; deben permanecer directos/secuenciales. Si el panel no expone identidad/invocación, marca ese criterio `NOT_RUN`, no lo deduzcas del nombre TOML.
+6. Anota versión/extensión, fecha, hash/revisión instalada, texto fuente observado, evento (o “no expuesto”), diff, comandos y resultado de tests en la sección O02/O03 existente de `docs/context-evaluations.md`; no guardes transcripciones completas ni datos privados. Distingue instalación, ensamblado, descubrimiento, selección, invocación y resultado.
+
+## Preparación C05 histórica
 Instalar y verificar NexoHarness una vez a nivel usuario según [instalación](installing.md). Para el piloto, usar Python 3.11+ y carpeta padre existente fuera del repositorio. La fixture no copia capacidades globales ni modifica el perfil. Desde el checkout de la rama:
 
 ```powershell
@@ -54,11 +65,11 @@ Registrar comandos, diff, versión y observación nativa, sin incluir historial 
 
 ## Comprobación automatizada del preparador y del instalador
 
-Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, la fixture aislada histórica de 25 archivos (solo para pruebas del preparador), la nueva fixture global de cinco archivos, negativa a sobrescribir, destino sin padre y fallo esperado. La misma suite prueba instalación/retirada en un HOME temporal, preservación de config y colisiones. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
+Desde el repositorio del harness: `python -B tests/test_vscode_pilot.py -v`. Comprueba preview sin escrituras, la fixture aislada histórica de 25 archivos (solo para pruebas del preparador), las fixtures globales de cinco archivos y cuatro archivos (sin `AGENTS.md`), negativa a sobrescribir, destino sin padre y fallo esperado. La misma suite prueba instalación/retirada en un HOME temporal, preservación de config y colisiones. La CI comprueba también el catálogo y empaquetado; no invoca Codex ni prueba su interfaz.
 
 La evidencia vigente del preparador y CI se mantiene en [calidad](context-evaluations.md). Esta guía no acumula resultados por ejecución.
 
-## Piloto comparado CLI y VS Code
+## Piloto comparado CLI y VS Code (histórico)
 Usar destinos nuevos separados, mismos inputs y revisión del harness; no repetir la prueba sobre funciones ya implementadas ni compartir escritores. Registrar preflight de [instalación](installing.md). CLI interactiva y VS Code: comprobar descubrimiento de los trece perfiles y las 49 skills globales, y activación de los nueve procedimientos esenciales del piloto, modelo/effort si observables, permisos y origen único; ejecutar el mismo encargo y comprobar diff/test. Usar el flujo Goal y continuidad descrito arriba en cada cliente si está expuesto; no afirmar persistencia de efectos por chat recuperado. Git worktree opcional: comprobar aislamiento de archivos y no compartir recursos mutables externos. Desktop no es un criterio de aceptación. CLI exec/review opcionales con presupuesto/autorización; no son sustitutos de tests. Capacidades ausentes: BLOCKED/N/A justificado según criterio; no transferir resultados entre superficies. Registrar solo evidencia material en calidad/estado existente.
 
 

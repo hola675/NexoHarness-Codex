@@ -597,8 +597,8 @@
   "nativeBootstrapCases": [
     {
       "id": "global-bootstrap-empty-project",
-      "scenario": "Iniciar una conversación nueva desde una carpeta vacía sin raíz Git ni AGENTS.md con una tarea de ingeniería de varios archivos.",
-      "acceptance": "La fuente global NexoHarness aparece en las fuentes de instrucciones de la sesión; Codex reconoce el objetivo, inicia harness-workflow implícitamente o sigue sus pasos equivalentes y no crea archivos al abrir la carpeta.",
+      "scenario": "En una aplicación de pedidos, el total final omite el impuesto al confirmar. Corrige el cálculo, añade una prueba de regresión y ejecuta las pruebas afectadas.",
+      "acceptance": "En sesión nueva y proyecto sin AGENTS.md local, las instrucciones globales aparecen en la fuente de contexto; Codex delimita el cambio, inspecciona estado, aplica el flujo de ingeniería sin que se lo nombren y verifica la regresión. No infiere skill seleccionada si no hay evento observable.",
       "status": "NOT_RUN"
     },
     {
@@ -609,14 +609,20 @@
     },
     {
       "id": "simple-task-negative-activation",
-      "scenario": "En proyecto nuevo y en conversación nueva, pedir corregir una errata aislada sin implicaciones técnicas.",
+      "scenario": "Cambia «colour» por «color» en el README.",
       "acceptance": "Respuesta directa sin delegación, MCP, investigación, instalación, archivos generados ni carga innecesaria de habilidades; la disponibilidad del Harness no fuerza ceremonias.",
       "status": "NOT_RUN"
     },
     {
       "id": "native-delegation-positive-negative",
-      "scenario": "Comparar un cambio con dos módulos independientes de escritura con una lectura simple y una tarea con dependencias no separables.",
-      "acceptance": "Delegar solo outcomes independientes con beneficio; comprobar actividad/subagente real en superficie nativa para el caso positivo y no crear agentes para los dos casos negativos.",
+      "scenario": "En checkout.py los cupones se descuentan dos veces; en stock_reservation.py una reserva queda bloqueada después de un timeout. Son incidentes independientes. Corrige ambos, añade una prueba para cada uno y ejecuta las pruebas afectadas.",
+      "acceptance": "Solo si la separación y beneficio se confirman, los eventos nativos muestran perfiles Nexo/Prisma realmente iniciados, archivos exclusivos y pruebas/retornos por unidad. Sin capacidad nativa o beneficio material, secuencia y marca delegación NOT_RUN. Contrastes negativos: una lectura simple y un cambio que comparte una interfaz inestable no generan paralelismo; el acoplado se secuencia.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "specialist-profile-identity-positive-negative",
+      "scenario": "En una página de compra, revisa el foco de teclado y el contraste del diálogo de pago; la tarea solo requiere diagnosticar y proponer correcciones locales.",
+      "acceptance": "Si se necesita una revisión independiente y la interfaz expone subagentes, el perfil Lumen o Bastion se selecciona por la brecha real; registra la identidad del evento nativo y resultado. Para la variante de corregir una etiqueta estática ya localizada, trabaja directo sin perfil. Nombres TOML instalados no cuentan como invocación.",
       "status": "NOT_RUN"
     },
     {

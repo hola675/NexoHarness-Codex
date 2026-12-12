@@ -1,5 +1,5 @@
 """Exercise the actual portable preparer and its intentionally incomplete fixture."""
-# Version 0.3.0 | 2026-12-09
+# Version 0.4.0 | 2026-12-12
 import json
 import importlib.util
 from unittest.mock import patch
@@ -78,6 +78,20 @@ class PortablePilotTests(unittest.TestCase):
             self.assertFalse((target / ".agents").exists())
             self.assertFalse((target / ".codex").exists())
             self.assertTrue((target / "test_acceptance.py").is_file())
+
+    def test_global_fixture_can_isolate_global_instructions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp).resolve() / "global-only-pilot"
+            result = self.run_prepare(target, "--global-install", "--no-project-agents")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads(result.stdout)
+            self.assertEqual(manifest["files"], 4)
+            self.assertEqual(manifest["discovery"], "user-global")
+            self.assertNotIn("AGENTS.md", manifest["paths"])
+            self.assertFalse((target / "AGENTS.md").exists())
+            self.assertTrue((target / "docs/PROJECT-STATE.md").is_file())
+            refused = self.run_prepare(target.parent / "local-only", "--no-project-agents")
+            self.assertNotEqual(refused.returncode, 0)
 
     def test_missing_parent(self):
         with tempfile.TemporaryDirectory() as temp:
