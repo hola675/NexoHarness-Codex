@@ -205,6 +205,27 @@ class CollectorTests(unittest.TestCase):
             self.assertLess(time.monotonic()-start,2)
         finally:db.rollback();db.close()
 
+    def test_insert_retries_busy_preflight_until_lock_released(self):
+        self.enable_fixture()
+        import threading
+        import time
+        db = sqlite3.connect(self.root / "metrics.sqlite3", timeout=0.15, check_same_thread=False)
+        db.execute("BEGIN EXCLUSIVE")
+        def release():
+            time.sleep(0.20)
+            db.rollback()
+            db.close()
+        worker = threading.Thread(target=release)
+        worker.start()
+        try:
+            self.assertEqual(obs.insert(self.root, self.event), "RECORDED")
+        finally:
+            worker.join(timeout=2)
+            if worker.is_alive():
+                db.rollback()
+                db.close()
+                worker.join(timeout=1)
+
     def test_connect_closes_handle_when_pragma_setup_fails(self):
         connection = Mock()
         connection.execute.side_effect = sqlite3.OperationalError("synthetic pragma failure")

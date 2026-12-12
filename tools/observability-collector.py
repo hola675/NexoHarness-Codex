@@ -274,11 +274,13 @@ def insert(root, event, now=None):
         try:
             db = connect(root)
             db.execute("BEGIN IMMEDIATE")
-        except sqlite3.OperationalError as exc:
+        except (sqlite3.OperationalError, ValueError) as exc:
             if db is not None:
                 db.close()
             code = getattr(exc, "sqlite_errorcode", 0) & 255
-            if code not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            busy = (isinstance(exc, ValueError) and str(exc) == "METRICS_DATABASE_BUSY")
+            busy = busy or code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+            if not busy:
                 raise
             if attempt == 2:
                 return "DROPPED_BUSY"

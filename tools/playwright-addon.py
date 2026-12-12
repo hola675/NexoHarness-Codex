@@ -132,6 +132,30 @@ def update_skill(root):
             "backup": backup.name}
 
 
+def _recovery_stage(paths, allowed, desired, label):
+    existing = []
+    for path in paths:
+        if path.exists():
+            data = path.read_bytes()
+            if data not in allowed:
+                raise ValueError(f"{label} staging drift; backup retained")
+            existing.append((path, data))
+    chosen = next((path for path, data in existing if data == desired), None)
+    if chosen is None:
+        chosen = existing[0][0] if existing else paths[0]
+    for path, _ in existing:
+        if path != chosen:
+            path.unlink()
+    if chosen.exists() and chosen.read_bytes() != desired:
+        chosen.unlink()
+    if not chosen.exists():
+        with chosen.open("xb") as stream:
+            stream.write(desired)
+    if chosen.read_bytes() != desired:
+        raise ValueError(f"{label} staging fingerprint mismatch; backup retained")
+    return chosen
+
+
 def recover_skill_update(root, rollback=False):
     root = safe(root)
     backup = root / "discovery-update-backup.json"
@@ -148,27 +172,35 @@ def recover_skill_update(root, rollback=False):
     expected = record["previousSha256"] if rollback else target
     if current not in (record["previousSha256"], target):
         raise ValueError("skill drift during recovery; no write")
+    previous_bytes = previous.encode("utf-8")
+    target_bytes = managed_skill_content(root).encode("utf-8")
+    if hashlib.sha256(target_bytes).hexdigest() != target:
+        raise ValueError("recovery target fingerprint invalid; backup retained")
+    skill_stages = [skill / "SKILL.md.update-pending", skill / "SKILL.md.recovery-pending"]
     if rollback:
         if current != record["previousSha256"]:
-            temp = skill / "SKILL.md.recovery-pending"
-            with temp.open("xb") as stream:
-                stream.write(previous.encode("utf-8"))
+            temp = _recovery_stage(skill_stages, {previous_bytes, target_bytes}, previous_bytes, "skill")
             os.replace(temp, skill / "SKILL.md")
         receipt_data = {"skill": SKILL_NAME, "sha256": record["previousSha256"]}
     else:
         if current != target:
-            target_bytes = managed_skill_content(root).encode("utf-8")
-            if hashlib.sha256(target_bytes).hexdigest() != target:
-                raise ValueError("recovery target fingerprint invalid; backup retained")
-            temp = skill / "SKILL.md.recovery-pending"
-            with temp.open("xb") as stream:
-                stream.write(target_bytes)
+            temp = _recovery_stage(skill_stages, {previous_bytes, target_bytes}, target_bytes, "skill")
             os.replace(temp, skill / "SKILL.md")
         if sha(skill / "SKILL.md") != target:
             raise ValueError("recovery target write failed; backup retained")
         receipt_data = {"skill": SKILL_NAME, "sha256": target}
-    tmp_receipt = root / "discovery-recovery-pending.json"
-    put(tmp_receipt, receipt_data)
+    for stage in skill_stages:
+        if stage.exists():
+            if stage.read_bytes() not in {previous_bytes, target_bytes}:
+                raise ValueError("skill staging drift; backup retained")
+            stage.unlink()
+    receipt = root / "discovery.json"
+    previous_receipt = json.dumps({"skill": SKILL_NAME, "sha256": record["previousSha256"]}, indent=2).encode() + b"\n"
+    target_receipt = json.dumps({"skill": SKILL_NAME, "sha256": target}, indent=2).encode() + b"\n"
+    desired_receipt = json.dumps(receipt_data, indent=2).encode() + b"\n"
+    tmp_receipt = _recovery_stage(
+        [root / "discovery.json.update-pending", root / "discovery-recovery-pending.json"],
+        {previous_receipt, target_receipt}, desired_receipt, "receipt")
     os.replace(tmp_receipt, receipt)
     if read(receipt).get("sha256") != expected:
         raise ValueError("recovery receipt verification failed; backup retained")

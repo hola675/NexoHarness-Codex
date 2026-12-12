@@ -81,11 +81,16 @@ class AddonTests(unittest.TestCase):
                 (root / "discovery-update-backup.json").write_text(json.dumps({
                     "skill": addon.SKILL_NAME, "previous": old, "previousSha256": previous,
                     "targetSha256": preview["targetSha256"]}))
+                target_bytes = addon.managed_skill_content(root).encode("utf-8")
+                (skill / "SKILL.md.recovery-pending").write_bytes(target_bytes)
+                (root / "discovery-recovery-pending.json").write_bytes((json.dumps({
+                    "skill": addon.SKILL_NAME, "sha256": preview["targetSha256"]}, indent=2) + "\n").encode())
                 result = addon.recover_skill_update(root)
                 self.assertEqual(result["status"], "RESUMED")
                 self.assertEqual(addon.sha(skill / "SKILL.md"), preview["targetSha256"])
                 self.assertEqual(json.loads((root / "discovery.json").read_text())["sha256"], preview["targetSha256"])
                 self.assertFalse((root / "discovery-update-backup.json").exists())
+                self.assertFalse((root / "discovery-recovery-pending.json").exists())
 
     def test_origin_and_scope(self):
         self.assertEqual(addon.origin("http://127.0.0.1:8000/x"), "http://127.0.0.1:8000")
