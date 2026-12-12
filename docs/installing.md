@@ -6,6 +6,8 @@ RC10 está integrada en MAIN mediante PR #41; su paquete dejó de ser el candida
 
 La superficie seleccionada para el arranque global es `AGENTS.md`; `config.toml` no se altera. La referencia vigente marca `instructions` como reservado y recomienda `AGENTS.md`. No se añade ni se confía un hook: cualquier handler de ciclo de sesión debe permanecer sujeto a la revisión nativa de confianza del usuario. La disponibilidad de skills, perfiles y MCP no prueba su descubrimiento ni su uso en una sesión.
 
+Preview confirmado contra la instalación real RC9 desde el checkout del candidato (sin escritura): `MANAGED`, 114 archivos intactos, 49 skills/13 perfiles, `AGENTS.md` administrado con SHA coincidente, override global ausente; delta RC11 23 reemplazos/0 altas/0 retiros y `config.toml` preservado. El campo `packageManifestVerified=false` solo indica que se usó el checkout Git y no un directorio de distribución extraído; el ZIP CI de `750b050` verificó el sidecar y coincidió byte a byte con el local. No aplicar el update hasta el estado CI final aprobado, cierre de procesos escritores y revisión del preview vigente.
+
 Procedimiento después de aprobar candidato y verificar SHA-256 del paquete:
 
 1. Cerrar VS Code/Codex y otros escritores. Ejecutar `status` y `update-preview` desde la distribución extraída y revisar que `AGENTS.md` siga coincidiendo con el manifest, que el delta sea el esperado y que `config.toml` se preserve. No continuar ante `DRIFT`, `INTERRUPTED`, cambio inesperado de delta o falta de coincidencia.
