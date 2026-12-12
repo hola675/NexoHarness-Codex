@@ -66,6 +66,8 @@ Se corrigió además el contrato MCP de `learning_query`: `inputSchema.oneOf` ex
 
 Aceptación pendiente: ejecutar en Codex VS Code 26.1209.22210, Windows, tareas equivalentes en conversación nueva y recuperada, manteniendo modelo/esfuerzo; una tarea no trivial que requiera especialidad/MCP pertinente y una edición simple negativa. Registrar trazas nativas de selección, delegación y llamadas MCP observables; el texto del agente no basta. Completar revisión dinámica de navegador y accesibilidad. No afirmar uso efectivo, instalación o runtime hasta observarlo.
 
+PR #41 en `2fdf380a42cc756ef50efa1c4dc75873a57c9309`: CI portable Windows/Ubuntu PASS (`48933072801`) y Learning Windows/Ubuntu PASS (`48933072656`); lingüístico SKIPPED por filtro de rama. Revisión independiente sin bloqueos de código. `package-global.py --smoke` PASS, 174 archivos; artefacto CI Windows sidecar verificado contra SHA local `acec6e3331be6ecbfb079b0870e3dbe29efb2d75ab14a8e8d5b5b694a79d396a`, `runtimeCertified=false`. La actualización documental en la misma PR dispara CI nueva antes del merge.
+
 ## Ciclo
 Durante cada incremento, identificar garantías y suite existentes, ejecutar selección focalizada, corregir y conservar regresiones únicas. Al integrar, incorporar casos útiles en la suite mantenida, consolidar equivalentes solo con evidencia, ejecutar vecinos y gates obligatorios. Un registro vigente aquí; no crear certificados por fase. Conservar evidencias de CI/release/auditoría necesarias y enlazarlas. No confundir ejecución estática, instalación, invocación y efecto.
 
