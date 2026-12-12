@@ -381,6 +381,10 @@ def capture_status(root):
         root = safe(root)
     except ValueError as exc:
         raise ValueError("DESTINATION_UNSAFE") from exc
+    if not root.exists():
+        raise ValueError("DESTINATION_MISSING")
+    if not root.is_dir():
+        raise ValueError("DESTINATION_INVALID")
     try:
         _, raw, cfg = settings_snapshot(root)
     except FileNotFoundError as exc:
@@ -511,6 +515,7 @@ def main():
         known = {"SETTINGS_MISSING", "SETTINGS_INVALID_JSON", "SETTINGS_INVALID_SHAPE",
                  "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED", "SETTINGS_SCOPE_SCHEMA_INVALID",
                  "SCOPE_ROOT_MISSING", "SCOPE_ROOT_UNAVAILABLE", "DESTINATION_UNSAFE",
+                 "DESTINATION_MISSING", "DESTINATION_INVALID",
                  "METRICS_DATABASE_MISSING", "METRICS_DATABASE_UNAVAILABLE",
                  "METRICS_SCHEMA_UNSUPPORTED", "METRICS_SCHEMA_INVALID",
                  "METRICS_DATABASE_CORRUPT"}

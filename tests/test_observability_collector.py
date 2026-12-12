@@ -59,6 +59,10 @@ class CollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED"):
             obs.capture_status(self.root)
 
+    def test_capture_diagnostics_distinguish_missing_destination(self):
+        with self.assertRaisesRegex(ValueError, "DESTINATION_MISSING"):
+            obs.capture_status(self.p / "absent-addon")
+
     def test_settings_version_error_code_is_private_and_specific(self):
         self.cfg["version"] = "private-version-marker"
         (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")

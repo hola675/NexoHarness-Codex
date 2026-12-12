@@ -217,6 +217,7 @@ def diagnose(home, codex, check_databases=False):
             allowed = {"SETTINGS_MISSING", "SETTINGS_INVALID_JSON", "SETTINGS_INVALID_SHAPE",
                        "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED", "SETTINGS_SCOPE_SCHEMA_INVALID",
                        "SCOPE_ROOT_MISSING", "SCOPE_ROOT_UNAVAILABLE", "DESTINATION_UNSAFE",
+                       "DESTINATION_MISSING", "DESTINATION_INVALID",
                        "METRICS_DATABASE_MISSING", "METRICS_DATABASE_UNAVAILABLE", "METRICS_SCHEMA_UNSUPPORTED",
                        "METRICS_SCHEMA_INVALID", "METRICS_DATABASE_CORRUPT"}
             if code not in allowed:
