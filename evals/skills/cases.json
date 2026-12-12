@@ -626,6 +626,12 @@
       "status": "NOT_RUN"
     },
     {
+      "id": "capability-discovery-positive-negative",
+      "scenario": "En una sesión Codex nueva, una tarea visual requiere verificar render y otra tarea textual simple no necesita navegador ni MCP.",
+      "acceptance": "Lumen/Veritas comprueban herramientas nativas de navegador y, si insuficientes, el skill/CLI Playwright administrado; distinguen CLI instalada, skill descubierta, ejecución y evidencia renderizada. Para la tarea textual no cargan ni invocan capacidades irrelevantes. Registrar la invocación y el resultado observados; si la ruta no está expuesta, señalar la frontera exacta.",
+      "status": "NOT_RUN"
+    },
+    {
       "id": "resume-fork-compact-recovery",
       "scenario": "Continuar, bifurcar y compactar una tarea con un checkpoint vigente, decisión, escritor abierto y una operación cuyo efecto no está conciliado.",
       "acceptance": "Conservar objetivo, decisiones, permisos y referencias; detectar la operación/escritor inciertos, no repetirlos, no duplicar búsquedas y verificar fuentes de instrucciones cuando la interfaz nativa las exponga.",

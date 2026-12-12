@@ -535,7 +535,11 @@ def database_health(root, filename, schemas):
         db.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
         quick = db.execute("PRAGMA quick_check(1)").fetchone()
         foreign = db.execute("PRAGMA foreign_key_check").fetchone()
-        return {"status": "CHECKED" if quick == ("ok",) and foreign is None else "ISSUES",
+        if quick != ("ok",):
+            return {"status": "CORRUPT", "schema": schema, "quick_check": "FAIL",
+                    "foreign_key_check": "NOT_RUN",
+                    "notice": "Bounded SQLite checks only; not full integrity or runtime certification."}
+        return {"status": "CHECKED" if foreign is None else "ISSUES",
                 "schema": schema, "quick_check": "PASS" if quick == ("ok",) else "FAIL",
                 "foreign_key_check": "PASS" if foreign is None else "FAIL",
                 "notice": "Bounded SQLite checks only; not full integrity or runtime certification."}

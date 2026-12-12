@@ -4,3 +4,5 @@
 # Local JavaScript dependencies and generated package output.
 /node_modules/
 /dist/
+__pycache__/
+*.py[cod]

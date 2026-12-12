@@ -391,6 +391,7 @@ def verify_package_if_present():
     record = json.loads(regular(path))
     hashes = record["sha256"]
     if (record["schema"] != 1 or record["runtimeCertified"] is not False
+            or record.get("sourceState", "COMMITTED") not in ("COMMITTED", "WORKTREE_DIRTY")
             or not re.fullmatch(r"[0-9a-f]{40}", record["sourceCommit"])
             or not isinstance(hashes, dict) or not 1 <= len(hashes) <= 1000
             or record["counts"] != {"skill": 49, "agent": 13}):

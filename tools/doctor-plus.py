@@ -210,7 +210,21 @@ def diagnose(home, codex, check_databases=False):
         guarded(component + "-database", inspect_one)
 
     def capture_check():
-        info = collector.capture_status(state / "addons/observability")
+        try:
+            info = collector.capture_status(state / "addons/observability")
+        except ERRORS as exc:
+            code = str(exc).split(":", 1)[0]
+            allowed = {"SETTINGS_MISSING", "SETTINGS_INVALID_JSON", "SETTINGS_INVALID_SHAPE",
+                       "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED", "SETTINGS_SCOPE_SCHEMA_INVALID",
+                       "SCOPE_ROOT_MISSING", "SCOPE_ROOT_UNAVAILABLE", "DESTINATION_UNSAFE",
+                       "DESTINATION_MISSING", "DESTINATION_INVALID",
+                       "METRICS_DATABASE_MISSING", "METRICS_DATABASE_UNAVAILABLE", "METRICS_SCHEMA_UNSUPPORTED",
+                       "METRICS_SCHEMA_INVALID", "METRICS_DATABASE_CORRUPT"}
+            if code not in allowed:
+                code = "OBSERVABILITY_CHECK_FAILED"
+            add("capture-settings", "ATTENTION", {"diagnostic": code, "runtime": "NOT_VERIFIED"},
+                "Review the reported local declaration manually; no settings or hooks were changed.")
+            return
         add("capture-settings", "CHECKED", {"declaration": info["status"],
             "allowed_root_count": info["allowed_root_count"],
             "excluded_root_count": info["excluded_root_count"], "runtime": "NOT_VERIFIED"},

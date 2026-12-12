@@ -34,6 +34,41 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(obs.insert(self.root,self.event),"DISABLED")
         with self.assertRaises(FileExistsError):
             obs.init(self.root,[str(self.w)],[])
+
+    def test_settings_version_030_is_compatible_and_diagnosed(self):
+        self.cfg["version"] = "0.3.0"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        self.assertEqual(obs.capture_status(self.root)["status"], "CONFIGURED_DISABLED")
+
+    def test_capture_diagnostics_distinguish_missing_and_unsupported_schema(self):
+        settings = self.root / "settings.json"
+        original = settings.read_bytes()
+        settings.unlink()
+        with self.assertRaisesRegex(ValueError, "SETTINGS_MISSING"):
+            obs.capture_status(self.root)
+        settings.write_bytes(original)
+        db = sqlite3.connect(self.root / "metrics.sqlite3")
+        db.execute("PRAGMA user_version=9")
+        db.close()
+        with self.assertRaisesRegex(ValueError, "METRICS_SCHEMA_UNSUPPORTED"):
+            obs.capture_status(self.root)
+
+    def test_capture_diagnostics_distinguish_unsupported_settings_version(self):
+        self.cfg["version"] = "0.9.9"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED"):
+            obs.capture_status(self.root)
+
+    def test_capture_diagnostics_distinguish_missing_destination(self):
+        with self.assertRaisesRegex(ValueError, "DESTINATION_MISSING"):
+            obs.capture_status(self.p / "absent-addon")
+
+    def test_settings_version_error_code_is_private_and_specific(self):
+        self.cfg["version"] = "private-version-marker"
+        (self.root/"settings.json").write_text(json.dumps(self.cfg), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED") as error:
+            obs.capture_status(self.root)
+        self.assertNotIn("private-version-marker", str(error.exception))
     def test_privacy_and_sums(self):
         self.enable_fixture()
         self.assertEqual(obs.insert(self.root,self.event),"RECORDED")
@@ -170,14 +205,72 @@ class CollectorTests(unittest.TestCase):
             self.assertLess(time.monotonic()-start,2)
         finally:db.rollback();db.close()
 
+    def test_insert_retries_busy_preflight_until_lock_released(self):
+        self.enable_fixture()
+        import threading
+        import time
+        db = sqlite3.connect(self.root / "metrics.sqlite3", timeout=0.15, check_same_thread=False)
+        db.execute("BEGIN EXCLUSIVE")
+        def release():
+            time.sleep(0.20)
+            db.rollback()
+            db.close()
+        worker = threading.Thread(target=release)
+        worker.start()
+        try:
+            self.assertEqual(obs.insert(self.root, self.event), "RECORDED")
+        finally:
+            worker.join(timeout=2)
+            if worker.is_alive():
+                db.rollback()
+                db.close()
+                worker.join(timeout=1)
+
     def test_connect_closes_handle_when_pragma_setup_fails(self):
         connection = Mock()
-        version = Mock()
-        version.fetchone.return_value = (1,)
-        connection.execute.side_effect = [None, version, sqlite3.OperationalError("synthetic pragma failure")]
+        connection.execute.side_effect = sqlite3.OperationalError("synthetic pragma failure")
+        obs._VALIDATED_DATABASES.clear()
         with patch.object(obs.sqlite3, "connect", return_value=connection):
             with self.assertRaises(sqlite3.OperationalError):
                 obs.connect(self.root)
         connection.close.assert_called_once_with()
+
+    def test_connect_closes_writable_handle_when_pragma_setup_fails(self):
+        read = Mock()
+        def read_execute(sql):
+            cursor = Mock()
+            if sql == "PRAGMA user_version": cursor.fetchone.return_value = (1,)
+            elif sql.startswith("PRAGMA quick_check"): cursor.fetchone.return_value = ("ok",)
+            elif "sqlite_master" in sql: cursor.__iter__ = Mock(return_value=iter([("attempts",)]))
+            return cursor
+        read.execute.side_effect = read_execute
+        write = Mock()
+        write.execute.side_effect = sqlite3.OperationalError("synthetic writable pragma failure")
+        obs._VALIDATED_DATABASES.clear()
+        with patch.object(obs.sqlite3, "connect", side_effect=[read, write]):
+            with self.assertRaises(sqlite3.OperationalError):
+                obs.connect(self.root)
+        read.close.assert_called_once_with()
+        write.close.assert_called_once_with()
+
+    def test_quick_check_non_ok_is_reported_as_corruption(self):
+        self.enable_fixture()
+        obs._VALIDATED_DATABASES.clear()
+        original = sqlite3.connect
+        class ConnectionProxy:
+            def __init__(self, db): self.db = db
+            def execute(self, sql, *params):
+                if sql.casefold().startswith("pragma quick_check"):
+                    cursor = Mock()
+                    cursor.fetchone.return_value = ("malformed synthetic page",)
+                    return cursor
+                return self.db.execute(sql, *params)
+            def close(self): self.db.close()
+        def connect(*args, **kwargs):
+            db = original(*args, **kwargs)
+            return ConnectionProxy(db) if "mode=ro" in str(args[0]) else db
+        with patch.object(obs.sqlite3, "connect", side_effect=connect):
+            with self.assertRaisesRegex(ValueError, "METRICS_DATABASE_CORRUPT"):
+                obs.connect(self.root)
 
 if __name__=="__main__":unittest.main()

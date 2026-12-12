@@ -50,6 +50,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
+      - name: Reject tracked Python bytecode
+        shell: pwsh
+        run: |
+          $tracked = git ls-files
+          $bad = @($tracked | Where-Object { $_ -match '(^|/)__pycache__/|\.py[co]$' })
+          if ($bad.Count -gt 0) { throw "Python bytecode is tracked for distribution: $($bad -join ', ')" }
       - name: Validate component catalog
         run: node tools/validate-catalog.mjs
       - name: Verify portable preparation and negative fixture baseline
@@ -78,6 +84,10 @@ jobs:
         run: python -B tests/test_control_review.py -v
       - name: Verify local observability and coverage
         run: python -B tests/test_observability_collector.py -v
+      - name: Verify conservative Playwright skill update recovery
+        run: python -B tests/test_playwright_addon.py -v
+      - name: Verify worktree package symlink rejection
+        run: python -B tests/test_package_global.py -v
       - name: Package and verify plugin
         run: python tools/package_plugin.py --output ${{ runner.temp }}/nexo-harness-ci.zip
       - name: Build and verify global Windows installation candidate

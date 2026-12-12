@@ -1,9 +1,9 @@
 ---
 name: visual-ui-review
-description: "Review rendered UI and visual fidelity after interface changes; screenshots do not prove interaction."
+description: "Review rendered UI and visual fidelity after interface changes; discover available browser automation before concluding a render check is unavailable."
 ---
 
-<!-- Version 0.4.0 | 2026-12-09 -->
+<!-- Version 0.5.0 | 2026-12-12 -->
 
 # Visual review
 
@@ -29,3 +29,5 @@ Respect AGENTS.md, scope and effective permissions. Use necessary tools only; se
 Render inspection, fidelity, Crystal World finish and independent review. Consult [specialized reference](references/visual-evidence.md) only when relevant; read needed sections, not all references or routine-edit prerequisites. Mark unsupported criteria unverified.
 
 For rendered checks, prefer the existing managed Playwright CLI when available, using a temporary isolated profile and synthetic/local content. Capture viewport/state evidence and inspect responsive and interaction behavior; never use personal browser profiles.
+
+Before a review that needs a render, check the session's exposed native browser/CDP tools and the managed `nexo-playwright-local` skill/CLI route. If native tools are absent or insufficient, verify the managed CLI installation, launcher path and smoke state, then invoke its bounded help/status check before declaring automation unavailable. Installed or discovered alone does not mean executable; report the exact boundary and keep visual approval pending without render evidence.

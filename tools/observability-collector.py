@@ -14,7 +14,7 @@ import sys
 import time
 
 VERSION = "0.3.1"
-SETTINGS_VERSIONS = {"0.1.0", "0.2.0", VERSION}
+SETTINGS_VERSIONS = {"0.1.0", "0.2.0", "0.3.0", VERSION}
 ROOT = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex"))) / "nexo-harness/addons/observability"
 MAX_EVENT = 262144
 MAX_ROWS = 50000
@@ -64,17 +64,29 @@ def dump_new(path, data):
         json.dump(data, f, indent=2)
 
 def read_settings(root):
-    cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
+    try:
+        cfg = json.loads(safe(root / "settings.json").read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise ValueError("SETTINGS_MISSING") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError("SETTINGS_INVALID_JSON") from exc
+    if not isinstance(cfg, dict):
+        raise ValueError("SETTINGS_INVALID_SHAPE")
     if cfg.get("version") not in SETTINGS_VERSIONS or type(cfg.get("enabled")) is not bool:
-        raise ValueError("settings schema mismatch")
+        raise ValueError("SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED")
     if not isinstance(cfg.get("allowed_roots"), list) or not isinstance(cfg.get("excluded_roots"), list):
-        raise ValueError("scope schema mismatch")
+        raise ValueError("SETTINGS_SCOPE_SCHEMA_INVALID")
     return cfg
 
 def canonical(p):
     if not isinstance(p, str) or not p or len(p) > 4096 or not Path(p).is_absolute():
         raise ValueError("invalid workspace")
-    return os.path.normcase(str(Path(p).resolve(strict=True)))
+    try:
+        return os.path.normcase(str(Path(p).resolve(strict=True)))
+    except FileNotFoundError as exc:
+        raise ValueError("SCOPE_ROOT_MISSING") from exc
+    except OSError as exc:
+        raise ValueError("SCOPE_ROOT_UNAVAILABLE") from exc
 
 def within(path, root):
     try:
@@ -99,6 +111,12 @@ def pseudonym(salt, domain, value):
 
 def count(value):
     return value if type(value) is int and 0 <= value <= 2**53 - 1 else None
+
+_VALIDATED_DATABASES = set()
+
+def _database_identity(path):
+    st = path.stat()
+    return (str(path), getattr(st, "st_dev", 0), getattr(st, "st_ino", 0), st.st_size, st.st_mtime_ns)
 
 def normalize(event, cfg, salt, now=None):
     if not cfg["enabled"] or not isinstance(event, dict) or event.get("hook_event_name") != "PostModelRequest":
@@ -132,20 +150,84 @@ def normalize(event, cfg, salt, now=None):
             pseudonym(salt, "turn", event.get("turn_id")), pseudonym(salt, "agent", event.get("agent_id")),
             role, model, status, *values, state)
 
-def connect(root, read_only=False):
-    path = safe(root / "metrics.sqlite3")
-    if not path.is_file():
-        raise ValueError("database missing; never create during hook execution")
-    uri = path.as_uri() + ("?mode=ro" if read_only else "?mode=rw")
-    db = sqlite3.connect(uri, uri=True, timeout=0.15)
+def connect(root, read_only=False, deep_check=False):
     try:
+        path = safe(root / "metrics.sqlite3")
+    except ValueError as exc:
+        raise ValueError("DESTINATION_UNSAFE") from exc
+    if not path.is_file():
+        raise ValueError("METRICS_DATABASE_MISSING")
+    # Cache the successful integrity result for this process and exact file
+    # identity; explicit diagnostics always perform a fresh read-only check.
+    identity = _database_identity(path)
+    uri = path.as_uri() + "?mode=ro"
+    needs_check = deep_check or identity not in _VALIDATED_DATABASES
+    if needs_check:
+        preflight_started = time.perf_counter()
+        db = None
+        try:
+            db = sqlite3.connect(uri, uri=True, timeout=0.15)
+            db.execute("PRAGMA busy_timeout=150")
+            version = db.execute("PRAGMA user_version").fetchone()[0]
+            if version != 1:
+                raise ValueError("METRICS_SCHEMA_UNSUPPORTED")
+            tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "attempts" not in tables:
+                raise ValueError("METRICS_SCHEMA_INVALID")
+            result = db.execute("PRAGMA quick_check(1)").fetchone()
+            if result != ("ok",):
+                raise ValueError("METRICS_DATABASE_CORRUPT")
+        except sqlite3.Error as exc:
+            if db is not None:
+                try:
+                    db.close()
+                except sqlite3.Error:
+                    pass
+            if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ValueError("METRICS_DATABASE_BUSY") from exc
+            if "not a database" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_CORRUPT") from exc
+            raise
+        except BaseException:
+            if db is not None:
+                db.close()
+            raise
+        else:
+            db.close()
+            _VALIDATED_DATABASES.add(identity)
+        global _LAST_PREFLIGHT_SECONDS
+        _LAST_PREFLIGHT_SECONDS = time.perf_counter() - preflight_started
+    if read_only:
+        try:
+            db = sqlite3.connect(uri, uri=True, timeout=0.15)
+            db.execute("PRAGMA query_only=ON")
+            return db
+        except sqlite3.Error as exc:
+            if "db" in locals() and db is not None:
+                db.close()
+            if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+                raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+            if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise ValueError("METRICS_DATABASE_BUSY") from exc
+            raise
+    db = None
+    try:
+        db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=0.15)
         db.execute("PRAGMA busy_timeout=150")
-        if db.execute("PRAGMA user_version").fetchone()[0] != 1:
-            raise ValueError("database schema mismatch")
-        if not read_only:
-            db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+        db.execute(f"PRAGMA max_page_count={MAX_PAGES}")
+    except sqlite3.OperationalError as exc:
+        if db is not None:
+            db.close()
+        if "unable to open" in str(exc).casefold() or "permission" in str(exc).casefold():
+            raise ValueError("METRICS_DATABASE_UNAVAILABLE") from exc
+        if getattr(exc, "sqlite_errorcode", 0) & 255 in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            raise ValueError("METRICS_DATABASE_BUSY") from exc
+        raise
     except BaseException:
-        db.close()
+        if db is not None:
+            db.close()
         raise
     return db
 
@@ -192,11 +274,13 @@ def insert(root, event, now=None):
         try:
             db = connect(root)
             db.execute("BEGIN IMMEDIATE")
-        except sqlite3.OperationalError as exc:
+        except (sqlite3.OperationalError, ValueError) as exc:
             if db is not None:
                 db.close()
             code = getattr(exc, "sqlite_errorcode", 0) & 255
-            if code not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+            busy = (isinstance(exc, ValueError) and str(exc) == "METRICS_DATABASE_BUSY")
+            busy = busy or code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+            if not busy:
                 raise
             if attempt == 2:
                 return "DROPPED_BUSY"
@@ -342,14 +426,39 @@ def settings_snapshot(root):
 
 def capture_status(root):
     """Configuration evidence only, never hook trust or actual runtime state."""
-    root = safe(root)
-    _, raw, cfg = settings_snapshot(root)
-    db = connect(root, True)
-    db.close()
+    try:
+        root = safe(root)
+    except ValueError as exc:
+        raise ValueError("DESTINATION_UNSAFE") from exc
+    if not root.exists():
+        raise ValueError("DESTINATION_MISSING")
+    if not root.is_dir():
+        raise ValueError("DESTINATION_INVALID")
+    try:
+        _, raw, cfg = settings_snapshot(root)
+    except FileNotFoundError as exc:
+        raise ValueError("SETTINGS_MISSING") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError("SETTINGS_INVALID_JSON") from exc
+    except ValueError as exc:
+        if str(exc) == "unsupported settings":
+            raise ValueError("SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED") from exc
+        raise
+    check_started = time.perf_counter()
+    db = connect(root, True, deep_check=True)
+    try:
+        result = db.execute("PRAGMA quick_check(1)").fetchone()
+        if result != ("ok",):
+            raise ValueError("METRICS_DATABASE_CORRUPT")
+    except sqlite3.DatabaseError as exc:
+        raise ValueError("METRICS_DATABASE_CORRUPT") from exc
+    finally:
+        db.close()
     return {"status": "CONFIGURED_ENABLED" if cfg["enabled"] else "CONFIGURED_DISABLED",
             "settings_version": cfg["version"], "collector_version": VERSION,
             "settings_sha256": hashlib.sha256(raw).hexdigest(),
             "allowed_root_count": len(cfg["allowed_roots"]), "excluded_root_count": len(cfg["excluded_roots"]),
+            "integrity_check": "PASS", "check_duration_ms": round((time.perf_counter() - check_started) * 1000, 3),
             "schema": 1, "hook_trust": "NOT_CHECKED", "runtime": "NOT_VERIFIED",
             "notice": "Settings only; no hook registration, active agent or receipt claim."}
 
@@ -453,8 +562,19 @@ def main():
         else:
             result=init(a.root,a.allow_root,a.exclude_root) if a.action=="init" else (dashboard_report(a.root,a.days) if a.action=="dashboard" else report(a.root,a.days))
         print(json.dumps(result,indent=2))
-    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error):
-        print("BLOCKED: invalid scope, destination or metrics database",file=sys.stderr)
+    except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as exc:
+        # Error codes are intentionally path- and payload-free for safe diagnostics.
+        code = str(exc).split(":", 1)[0]
+        known = {"SETTINGS_MISSING", "SETTINGS_INVALID_JSON", "SETTINGS_INVALID_SHAPE",
+                 "SETTINGS_VERSION_OR_SCHEMA_UNSUPPORTED", "SETTINGS_SCOPE_SCHEMA_INVALID",
+                 "SCOPE_ROOT_MISSING", "SCOPE_ROOT_UNAVAILABLE", "DESTINATION_UNSAFE",
+                 "DESTINATION_MISSING", "DESTINATION_INVALID",
+                 "METRICS_DATABASE_MISSING", "METRICS_DATABASE_UNAVAILABLE",
+                 "METRICS_SCHEMA_UNSUPPORTED", "METRICS_SCHEMA_INVALID",
+                 "METRICS_DATABASE_CORRUPT"}
+        if code not in known:
+            code = "OBSERVABILITY_CHECK_FAILED"
+        print("BLOCKED: " + code, file=sys.stderr)
         raise SystemExit(1)
 
 if __name__=="__main__":
