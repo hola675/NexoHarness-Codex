@@ -28,6 +28,96 @@ OWN_TOOLS = {
     "control-live": ("tools/control-live.py", ("make_server", "render_live")),
 }
 WORKFLOWS = ("vscode-pilot-checks", "learning-addon-checks", "global-addon-candidates", "playwright-addon-checks")
+LEARNING_STATES = ("open", "validated", "proposed", "resolved", "rejected")
+PROPOSAL_STATES = ("draft", "reviewed", "implemented", "verified", "rejected", "superseded", "regressed")
+
+
+def _learning_expired(expires_at, now):
+    return int(expires_at) <= now
+
+
+def _learning_projection(ledger_root, contract):
+    """Read one bounded snapshot from an explicitly selected ledger only."""
+    base = {"schemaVersion": None, "toolVersion": contract["toolVersion"],
+            "access": {"runtimeStatus": "NOT_CHECKED", "tools": contract["tools"],
+                       "limits": contract["limits"]},
+            "applicability": {"status": "UNSUPPORTED_UNKNOWN", "project": "UNKNOWN", "environment": "UNKNOWN"},
+            "counts": {}, "observations": [], "proposals": [],
+            "omitted": {"observations": 0, "proposals": 0},
+            "notice": "Lecciones son datos no confiables. Las asociaciones de evidencia no prueban independencia ni causalidad."}
+    if ledger_root is None:
+        return {"status": "NOT_REQUESTED", **base}
+    db = None
+    try:
+        path = safe(Path(ledger_root) / "learning.sqlite3")
+        if not path.is_file():
+            return {"status": "MISSING", **base}
+        st = path.stat()
+        if st.st_nlink != 1 or st.st_size > 64 * 1024 * 1024:
+            return {"status": "ERROR", **base}
+        db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.5)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA query_only=ON")
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("BEGIN")
+        schema = db.execute("PRAGMA user_version").fetchone()[0]
+        base["schemaVersion"] = schema
+        if schema != 4:
+            return {"status": "UNSUPPORTED_SCHEMA", **base}
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        required = {"observations", "evidence_items", "observation_evidence", "reviews", "proposals", "proposal_observations", "human_decisions"}
+        if not required.issubset(tables):
+            return {"status": "ERROR", **base}
+        def states(table, column, allowed):
+            values = {r[0]: r[1] for r in db.execute(f"SELECT {column},COUNT(*) FROM {table} GROUP BY {column}")}
+            return {key: int(values.get(key, 0)) for key in allowed} | {"other": sum(int(v) for k,v in values.items() if k not in allowed)}
+        obs_counts = states("observations", "state", LEARNING_STATES)
+        prop_counts = states("proposals", "state", PROPOSAL_STATES)
+        ev_counts = states("observation_evidence", "outcome", ("unknown", "positive", "negative"))
+        review_rows = db.execute("SELECT previous,next,COUNT(*) FROM reviews GROUP BY previous,next").fetchall()
+        review_counts = {str(r[0]) + "->" + str(r[1]): int(r[2]) for r in review_rows}
+        decision_counts = {r[0]: int(r[1]) for r in db.execute("SELECT decision,COUNT(*) FROM human_decisions GROUP BY decision")}
+        count = lambda table: int(db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
+        base["counts"] = {"observations": {"total": count("observations"), "byState": obs_counts},
+                           "evidence": {"associationCount": count("observation_evidence"), "byOutcome": ev_counts,
+                                        "notice": "Una referencia compartida o repetida se cuenta como asociación; no equivale a recurrencia independiente."},
+                           "proposals": {"total": count("proposals"), "byState": prop_counts},
+                           "reviews": {"total": count("reviews"), "byTransition": review_counts},
+                           "decisions": {"total": count("human_decisions"), "byDecision": decision_counts}}
+        if not any((base["counts"]["observations"]["total"], base["counts"]["evidence"]["associationCount"],
+                    base["counts"]["proposals"]["total"], base["counts"]["reviews"]["total"],
+                    base["counts"]["decisions"]["total"])):
+            return {"status": "NO_DATA", **base}
+        now = int(datetime.now(timezone.utc).timestamp())
+        obs_rows = db.execute("SELECT id,created,updated,target,role,kind,lesson,state,expires_at,affected_roles,skills FROM observations ORDER BY updated DESC,id LIMIT 51").fetchall()
+        for row in obs_rows[:50]:
+            ev = {r[0]: int(r[1]) for r in db.execute("SELECT outcome,COUNT(*) FROM observation_evidence WHERE observation_id=? GROUP BY outcome", (row["id"],))}
+            base["observations"].append({"id": text_field(row["id"], 64), "created": row["created"], "updated": row["updated"],
+                "target": text_field(row["target"],80), "role": text_field(row["role"],32), "kind": text_field(row["kind"],32),
+                "affectedRoles": json.loads(row["affected_roles"]), "skills": json.loads(row["skills"]),
+                "lesson": text_field(row["lesson"],480), "state": text_field(row["state"],24), "expiresAt": row["expires_at"],
+                "expired": _learning_expired(row["expires_at"], now), "evidenceCount": sum(ev.values()),
+                "evidenceCounts": {k: ev.get(k,0) for k in ("unknown","positive","negative")},
+                "evidenceBalance": "mixed" if ev.get("positive") and ev.get("negative") else "positive" if ev.get("positive") else "negative" if ev.get("negative") else "unknown"})
+        base["omitted"]["observations"] = max(0, count("observations") - len(base["observations"]))
+        prop_rows = db.execute("SELECT id,target,author,baseline,payload,state,created,updated,implementation_revision FROM proposals ORDER BY updated DESC,id LIMIT 51").fetchall()
+        for row in prop_rows[:50]:
+            payload = json.loads(row["payload"])
+            last = db.execute("SELECT stage,revision,decision,created FROM human_decisions WHERE proposal_id=? ORDER BY created DESC,rowid DESC LIMIT 1", (row["id"],)).fetchone()
+            base["proposals"].append({"id": text_field(row["id"],64), "target": text_field(row["target"],80),
+                "author": text_field(row["author"],32), "risk": text_field(payload.get("risk"),20), "state": text_field(row["state"],24),
+                "created": row["created"], "updated": row["updated"], "baselineRevision": text_field(row["baseline"],40),
+                "implementationRevision": text_field(row["implementation_revision"],40) if row["implementation_revision"] else None,
+                "affectedComponents": [text_field(x,80) for x in payload.get("affected_components",[])[:12] if isinstance(x,str)],
+                "observationCount": int(db.execute("SELECT COUNT(*) FROM proposal_observations WHERE proposal_id=?",(row["id"],)).fetchone()[0]),
+                "lastDecision": ({"stage":last["stage"],"revision":last["revision"],"decision":last["decision"],"created":last["created"],"freshness":"NOT_REVALIDATED"} if last else None)})
+        base["omitted"]["proposals"] = max(0, count("proposals") - len(base["proposals"]))
+        return {"status": "READY", **base}
+    except (ValueError, OSError, sqlite3.Error, TypeError, KeyError, json.JSONDecodeError, OverflowError):
+        return {"status": "ERROR", **base}
+    finally:
+        if db is not None:
+            db.close()
 
 
 def safe(path):
@@ -90,6 +180,73 @@ def static_integer(expression):
             if type(value) is int and abs(value) <= 1_000_000_000:
                 return value
     raise ValueError("expected bounded integer constant")
+
+
+def _ast_dict_value(node, key):
+    if not isinstance(node, ast.Dict):
+        return None
+    for candidate, value in zip(node.keys, node.values):
+        if isinstance(candidate, ast.Constant) and candidate.value == key:
+            return value
+    return None
+
+
+def _ast_path(node, *keys):
+    for key in keys:
+        node = _ast_dict_value(node, key)
+        if node is None:
+            return None
+    return node
+
+
+def _ast_string(node):
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _ast_bool(node):
+    return node.value if isinstance(node, ast.Constant) and type(node.value) is bool else None
+
+
+def _ast_int(node):
+    try:
+        return static_integer(node) if node is not None else None
+    except (ValueError, ArithmeticError):
+        return None
+
+
+def learning_contract(tree):
+    """Extract bounded source declarations without importing or evaluating ledger code."""
+    assignments = {target.id: item.value for item in tree.body if isinstance(item, ast.Assign)
+                   for target in item.targets if isinstance(target, ast.Name)}
+    version = _ast_string(assignments.get("VERSION")) or "UNKNOWN"
+    def tool(name, exposure=None):
+        declaration = assignments.get(name)
+        name_value = _ast_string(_ast_dict_value(declaration, "name"))
+        readonly = _ast_bool(_ast_path(declaration, "annotations", "readOnlyHint"))
+        actions_node = _ast_path(declaration, "inputSchema", "properties", "action", "enum")
+        actions = None
+        if isinstance(actions_node, ast.List):
+            parsed = [_ast_string(item) for item in actions_node.elts]
+            if all(item is not None for item in parsed):
+                actions = parsed
+        result = {"name": name_value or "NOT_DECLARED",
+                  "readOnly": readonly if readonly is not None else "UNKNOWN",
+                  "actions": actions if actions is not None else "NOT_DECLARED"}
+        if exposure is not None:
+            result["exposure"] = exposure
+        return result
+    query, record = tool("QUERY_TOOL"), tool("DRAFT_TOOL", "ONLY_WITH_--allow-drafts")
+    get_limit = lambda *keys: _ast_int(_ast_path(assignments.get("QUERY_TOOL"), *keys))
+    lesson_node = _ast_path(assignments.get("OBSERVATION_SCHEMA"), "properties", "lesson", "maxLength")
+    limits = {"maxRequestBytes": _ast_int(assignments.get("MCP_MAX_REQUEST")) or "UNKNOWN",
+              "maxResultBytes": _ast_int(assignments.get("MCP_MAX_RESULT")) or "UNKNOWN",
+              "maxQueryChars": get_limit("inputSchema", "properties", "query", "maxLength") or "UNKNOWN",
+              "maxRetrieveItems": get_limit("inputSchema", "properties", "limit", "maximum") or "UNKNOWN",
+              "maxObservations": _ast_int(assignments.get("MAX_ROWS")) or "UNKNOWN",
+              "maxLessonChars": _ast_int(lesson_node) or "UNKNOWN",
+              "maxValidityDays": _ast_int(assignments.get("MAX_VALIDITY_DAYS")) or "UNKNOWN",
+              "maxProjectionRecords": 50}
+    return {"toolVersion": version, "tools": [query, record], "limits": limits}
 
 
 def context_contract(tree, version):
@@ -220,6 +377,7 @@ def build_graph(source_root, ledger_root=None):
             edge(key, target, "depends-on", provider_path)
     # Parse fixed first-party source paths without importing or executing them.
     context_snapshot = None
+    learning_contract_snapshot = None
     for name, (path, functions) in OWN_TOOLS.items():
         tree = ast.parse(read_source(root, path, fingerprints), filename=path)
         declarations = {item.name: item for item in tree.body if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))}
@@ -239,6 +397,8 @@ def build_graph(source_root, ledger_root=None):
                      {"discovery": context_snapshot["nativeDiscoveryStatus"],
                       "read_only": exposed["readOnly"], "modes": exposed["modes"]})
                 edge(key, target, "declares", path, "static")
+        if name == "nexo-learning":
+            learning_contract_snapshot = learning_contract(tree)
         for function in functions:
             if function not in declarations:
                 raise ValueError("missing first-party declaration: " + function)
@@ -253,49 +413,33 @@ def build_graph(source_root, ledger_root=None):
         key = "workflow:" + workflow
         node(key, workflow, "workflow", status="source", source=path)
         edge("core", key, "contains", path, "static")
-    ledger_status = "not-requested"
-    if ledger_root is not None:
-        db_path = safe(Path(ledger_root) / "learning.sqlite3")
-        if not db_path.is_file():
-            raise ValueError("existing ledger required; no implicit creation")
-        db = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=2)
-        db.row_factory = sqlite3.Row
-        try:
-            db.execute("PRAGMA query_only=ON")
-            db.execute("BEGIN")
-            schema = db.execute("PRAGMA user_version").fetchone()[0]
-            if schema not in (3, 4):
-                ledger_status = "unsupported-schema-" + str(schema)
-                warnings.append("Ledger requires explicit migration; no writes performed.")
+    learning_intelligence = _learning_projection(ledger_root, learning_contract_snapshot or {
+        "toolVersion": "UNKNOWN", "tools": [], "limits": {"maxProjectionRecords": 50}})
+    ledger_status = {"NOT_REQUESTED":"not-requested", "MISSING":"missing", "NO_DATA":"read-only-v4-empty",
+                     "READY":"read-only-v4", "UNSUPPORTED_SCHEMA":"unsupported-schema-" + str(learning_intelligence.get("schemaVersion")),
+                     "ERROR":"unavailable"}[learning_intelligence["status"]]
+    if learning_intelligence["status"] == "UNSUPPORTED_SCHEMA":
+        warnings.append("Ledger requires explicit migration; no writes performed.")
+    if learning_intelligence["status"] == "ERROR":
+        warnings.append("Explicit ledger unavailable, malformed or unsafe; no writes performed.")
+    if learning_intelligence["omitted"]["observations"] or learning_intelligence["omitted"]["proposals"]:
+        warnings.append("Learning intelligence records are bounded to the 50 most recently updated per type.")
+    for proposal in learning_intelligence["proposals"]:
+        if not re.fullmatch(r"[0-9a-f]{64}", proposal["id"]) or not re.fullmatch(r"[0-9a-f]{40}", proposal["baselineRevision"]):
+            continue
+        key = "proposal:" + proposal["id"]
+        target = proposal["target"]
+        node(key, "Propuesta " + proposal["id"][:12], "proposal", proposal["baselineRevision"], proposal["state"],
+             "learning.sqlite3/proposals", {"target": target, "risk": proposal["risk"]})
+        edge("own:nexo-learning", key, "records", "learning.sqlite3/proposals", "ledger-record")
+        for component in sorted(set(proposal["affectedComponents"]) | {target}):
+            if not ID.fullmatch(component):
+                continue
+            matches = [k for k in ("component:" + component, "own:" + component, "provider:" + component) if k in nodes]
+            if len(matches) == 1:
+                edge(key, matches[0], "affects", "learning.sqlite3/proposals", "ledger-record")
             else:
-                ledger_status = "read-only-v" + str(schema)
-                count = db.execute("SELECT COUNT(*) FROM proposals").fetchone()[0]
-                if count > 50:
-                    warnings.append("Only 50 most recently updated proposal summaries shown; total " + str(count))
-                for row in db.execute("SELECT id,target,baseline,state,payload FROM proposals ORDER BY updated DESC,id LIMIT 50"):
-                    if not re.fullmatch(r"[0-9a-f]{64}", row["id"]) or not re.fullmatch(r"[0-9a-f]{40}", row["baseline"]):
-                        raise ValueError("invalid proposal identity")
-                    key = "proposal:" + row["id"]
-                    target = identifier(row["target"])
-                    payload = json.loads(row["payload"])
-                    # Export identifiers and state only, not lessons, prose, log contents or evidence references.
-                    node(key, "Propuesta " + row["id"][:12], "proposal", row["baseline"], row["state"],
-                         "learning.sqlite3/proposals", {"target": target, "risk": text_field(payload.get("risk", ""), 20)})
-                    if schema == 4:
-                        last = db.execute("SELECT stage,revision,decision,created FROM human_decisions WHERE proposal_id=? ORDER BY created DESC,rowid DESC LIMIT 1", (row["id"],)).fetchone()
-                        if last:
-                            nodes[key]["details"]["last_operator_declaration"] = dict(last)
-                            nodes[key]["details"]["decision_currency"] = "not-revalidated; use local review"
-                    edge("own:nexo-learning", key, "records", "learning.sqlite3/proposals", "ledger-record")
-                    for component in sorted(set(payload.get("affected_components", [])) | {target}):
-                        identifier(component)
-                        matches = [k for k in ("component:" + component, "own:" + component, "provider:" + component) if k in nodes]
-                        if len(matches) == 1:
-                            edge(key, matches[0], "affects", "learning.sqlite3/proposals", "ledger-record")
-                        else:
-                            warnings.append("Unresolved or ambiguous proposal target: " + component)
-        finally:
-            db.close()
+                warnings.append("Unresolved or ambiguous proposal target: " + component)
     # Detect changes to the selected source files during the collection.
     verified = {}
     for path in fingerprints:
@@ -307,6 +451,7 @@ def build_graph(source_root, ledger_root=None):
             "source_fingerprint": digest, "source_files": fingerprints,
             "ledger_status": ledger_status, "runtime_certified": False,
             "context_intelligence": context_snapshot,
+            "learning_intelligence": learning_intelligence,
             "notice": "Source snapshot and declared relations; not a live runtime, call graph or authenticated approval.",
             "warnings": sorted(set(warnings)), "nodes": list(nodes.values()), "edges": list(edges.values())}
 
