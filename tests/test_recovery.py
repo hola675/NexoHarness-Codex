@@ -5,7 +5,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location("recovery",ROOT/"tools/manage-recovery.py")
@@ -14,6 +14,33 @@ spec.loader.exec_module(m)
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_open_db_closes_handle_when_initialization_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "metrics.sqlite3"
+            path.write_bytes(b"synthetic database placeholder")
+            connection = Mock()
+            connection.execute.side_effect = sqlite3.OperationalError("synthetic pragma failure")
+            with patch.object(m.sqlite3, "connect", return_value=connection):
+                with self.assertRaises(sqlite3.OperationalError):
+                    m.open_db(path)
+            connection.close.assert_called_once_with()
+
+    def test_sqlite_copy_closes_source_if_destination_open_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            source = root / "metrics.sqlite3"
+            destination = root / "backup.sqlite3"
+            source.write_bytes(b"synthetic source placeholder")
+            source_db = Mock()
+            write_placeholder = lambda path, data, verify_acl=False: Path(path).write_bytes(data)
+            with patch.object(m, "inspect_db", return_value={"schema": 1}), \
+                    patch.object(m, "write_private", side_effect=write_placeholder), \
+                    patch.object(m, "open_db", return_value=source_db), \
+                    patch.object(m.sqlite3, "connect", side_effect=sqlite3.OperationalError("synthetic destination failure")):
+                with self.assertRaises(sqlite3.OperationalError):
+                    m.sqlite_copy(source, destination, "observability")
+            source_db.close.assert_called_once_with()
+
     def test_wal_backup_and_verified_copy(self):
         with tempfile.TemporaryDirectory() as d:
             home=Path(d).resolve()

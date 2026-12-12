@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 spec=importlib.util.spec_from_file_location("obs",Path(__file__).resolve().parents[1]/"tools/observability-collector.py")
 obs=importlib.util.module_from_spec(spec)
@@ -99,6 +99,9 @@ class CollectorTests(unittest.TestCase):
         self.assertGreater(results.count("RECORDED"),0)
         self.assertEqual(obs.report(self.root)["observed_attempts"],results.count("RECORDED"))
         print("Concurrency fixture recorded/dropped:",results.count("RECORDED"),results.count("DROPPED_BUSY"))
+        fixture_path = self.p
+        self.tmp.cleanup()
+        self.assertFalse(fixture_path.exists(), "Windows fixture cleanup retained an open handle")
     def test_dashboard_coverage_exact_sums_and_no_identities(self):
         self.enable_fixture()
         import time
@@ -166,5 +169,15 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(obs.insert(self.root,self.event),"DROPPED_BUSY")
             self.assertLess(time.monotonic()-start,2)
         finally:db.rollback();db.close()
+
+    def test_connect_closes_handle_when_pragma_setup_fails(self):
+        connection = Mock()
+        version = Mock()
+        version.fetchone.return_value = (1,)
+        connection.execute.side_effect = [None, version, sqlite3.OperationalError("synthetic pragma failure")]
+        with patch.object(obs.sqlite3, "connect", return_value=connection):
+            with self.assertRaises(sqlite3.OperationalError):
+                obs.connect(self.root)
+        connection.close.assert_called_once_with()
 
 if __name__=="__main__":unittest.main()

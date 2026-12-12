@@ -1,5 +1,17 @@
 # Instalación, distribución y operación
 
+## Candidato 1.0.0-rc.10 — actualización global preparada (2026-12-12)
+
+El candidato no está publicado ni instalado; usar únicamente el artefacto de Windows de una CI candidata aprobada en PR. Inventario confirmado sin mutación: instalación RC9 con 114 archivos administrados; `AGENTS.md` es propiedad del manifiesto y su SHA-256 actual `937e7badc9b42475507a7e8d0d8218e3c766d5e1da688146d0fe3c06545d3f23` coincide. La plantilla RC10 tiene SHA-256 `093914469d10ee070f2a7ceb512d47e964c077b4b3867b92e4f1248879bad674`; preview propone actualizar AGENTS y nueve archivos administrados más. Resultado observado: 0 altas, 10 reemplazos, 0 retiros; `config.toml` aparece preservado y no es propiedad del instalador. Una skill física adicional (50ª) no está en el catálogo/manifiesto y no se adopta ni se retira. No se añadieron developer instructions ni hooks.
+
+Procedimiento después de aprobar candidato y verificar SHA-256 del paquete:
+
+1. Cerrar VS Code/Codex y otros escritores. Ejecutar `status` y `update-preview` desde la distribución extraída y revisar que `AGENTS.md` siga coincidiendo con el manifest, que el delta sea el esperado y que `config.toml` se preserve. No continuar ante `DRIFT`, `INTERRUPTED`, cambio inesperado de delta o falta de coincidencia.
+2. Guardar fuera del repositorio y de `CODEX_HOME` una copia protegida del `AGENTS.md` actual y el manifest anterior; registrar el SHA-256. El instalador crea `operation.lock` con snapshots exactos (archivos delta y manifests) antes de escribir, como respaldo transaccional. No incluir ni modificar configuración, credenciales, MCP, hooks, bases, permisos, la skill extra ni otros datos de usuario.
+3. Si `AGENTS.md` resulta no administrado en otra instalación, `update-preview` debe mostrarlo como preservado. No sustituirlo: preparar un diff explícito que inserte el párrafo de activación conservando sus reglas y solicitar revisión antes de cualquier escritura.
+4. Ejecutar `update` únicamente desde el candidato aprobado. Si se interrumpe, cerrar y conciliar escritores; ejecutar `status`, revisar el journal y elegir `rollback --confirm-quiescent` para restaurar bytes anteriores (o `resume` solo si se decide completar esa misma operación). No borrar journal ni copiar archivos administrados manualmente.
+5. Tras éxito, ejecutar `status`; verificar versión, manifest y hashes. Abrir una sesión nueva de VS Code para evaluación nativa. Instalación íntegra no certifica descubrimiento, selección, delegación ni uso de MCP.
+
 ## V1-E — 1.0.0-rc.4 (candidato de conciliación de hooks)
 
 RC3 instalada y aceptada en Windows VS Code: Context 8/8 (incluidos tres rechazos esperados); Learning tres consultas y ausencia de escritura PASS. El almacenamiento Context se corrigió localmente: propietario usuario habitual y DACL protegida explícita para usuario, SYSTEM y Administradores; hashes intactos y acceso sin elevación PASS. No repetir reparación ni migración. Preparar directorios privados desde la cuenta habitual no elevada y comprobar propietario y acceso antes de habilitar; prevención automática sigue pendiente.

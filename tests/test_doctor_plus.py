@@ -48,6 +48,11 @@ class DoctorPlusTests(unittest.TestCase):
             r=m.diagnose(home,codex)
             rows={x["component"]:x for x in r["checks"]}
             self.assertEqual(rows["runtime-inventory"]["status"],"CHECKED")
+            self.assertEqual(rows["skill-presence"]["evidence"]["physical_files"],49)
+            self.assertEqual(rows["skill-presence"]["evidence"]["discovery"],"UNKNOWN")
+            self.assertEqual(rows["skill-presence"]["evidence"]["execution"],"NOT_OBSERVED")
+            self.assertEqual(rows["agent-profile-presence"]["evidence"]["physical_files"],13)
+            self.assertEqual(rows["agent-profile-presence"]["evidence"]["delegation"],"NOT_OBSERVED")
             self.assertEqual(rows["configuration"]["status"],"CHECKED")
             self.assertEqual(rows["control-center"]["status"],"CHECKED")
             self.assertEqual(rows["nexo-learning"]["status"],"MISSING")

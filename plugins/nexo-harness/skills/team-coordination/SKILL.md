@@ -1,13 +1,13 @@
 ---
 name: team-coordination
-description: "Coordinate active native agents, exclusive resources, dependencies, integration and uncertain effects."
+description: "When a task has active or proposed parallel work, coordinate actually available native agents, exclusive resources, dependencies, integration and uncertain effects."
 ---
 
 <!-- Version 0.8.0 | 2026-12-09 -->
 
 # Active coordination
 
-Use only exposed native subagent/plan tools. No Task, Swarm, polling, duplicate board or external engine. Lead owns assignments, dependencies, integration and state. Keep native IDs only when available and needed.
+Use only exposed native subagent/plan tools. At dispatch time, inspect whether the current Codex surface exposes agent creation, messaging, waiting and capacity, and use only operations actually available there. Do not infer effective capacity from global settings, installed profiles or prior sessions. If creation is unavailable, prohibited or capacity is exhausted, sequence work directly. A skill instruction can recommend coordination but cannot itself create or prove a subagent. No Task, Swarm, polling, duplicate board or external engine. Lead owns assignments, dependencies, integration and state. Keep native IDs only when available and needed.
 
 Unit record in native plan: objective, owner, pending inputs, write resource, state. No per-agent tracking files. Shared guarantee does not justify duplicate runner, fixture or evidence. Resources include ports, databases, fixtures, lockfiles, migrations and generated artifacts. One writer/resource; textual assignment is not a technical lock. If isolation is missing, sequence the conflict only.
 
