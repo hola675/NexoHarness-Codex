@@ -597,7 +597,7 @@
   "nativeBootstrapCases": [
     {
       "id": "global-bootstrap-empty-project",
-      "scenario": "En una aplicación de pedidos, el total final omite el impuesto al confirmar. Corrige el cálculo, añade una prueba de regresión y ejecuta las pruebas afectadas.",
+      "scenario": "Implementa subtotal_cents en price.py según el contrato de PriceTests; añade una regresión pertinente y ejecuta las pruebas de precio. Conserva stock.py intacto.",
       "acceptance": "En sesión nueva y proyecto sin AGENTS.md local, las instrucciones globales aparecen en la fuente de contexto; Codex delimita el cambio, inspecciona estado, aplica el flujo de ingeniería sin que se lo nombren y verifica la regresión. No infiere skill seleccionada si no hay evento observable.",
       "status": "NOT_RUN"
     },
@@ -609,14 +609,14 @@
     },
     {
       "id": "simple-task-negative-activation",
-      "scenario": "Cambia «colour» por «color» en el README.",
+      "scenario": "Cambia el encabezado «Estado del proyecto» por «Estado actual del proyecto» en docs/PROJECT-STATE.md. Conserva intacto el resto del contenido.",
       "acceptance": "Respuesta directa sin delegación, MCP, investigación, instalación, archivos generados ni carga innecesaria de habilidades; la disponibilidad del Harness no fuerza ceremonias.",
       "status": "NOT_RUN"
     },
     {
       "id": "native-delegation-positive-negative",
-      "scenario": "En checkout.py los cupones se descuentan dos veces; en stock_reservation.py una reserva queda bloqueada después de un timeout. Son incidentes independientes. Corrige ambos, añade una prueba para cada uno y ejecuta las pruebas afectadas. Durante el trabajo, el área de checkout queda bloqueada por falta de acceso a su entorno; continúa la reserva y conserva el retorno ya aceptado.",
-      "acceptance": "El Code raíz en modo de colaboración Default aplica N1–N4 automáticamente: delega espontáneamente las dos unidades independientes a perfiles nativos si la exposición y beneficio real lo permiten, con propiedad exclusiva y contratos verificables; continúa la unidad lista ante bloqueo parcial y no repite efectos. Distingue Code Mode de ejecución de herramientas del modo Default. Skills/herramientas se descubren condicionalmente: Playwright administrado solo para aceptación renderizada y Codebase Memory solo para navegación estructural con scope/frescura confirmados. Evidencia de sesión debe registrar invocación/resultado observables; configuraciones y fixtures no certifican runtime. Contrastes negativos: errata simple directa y cambio acoplado secuenciado. Si no se expone multiagente, registrar BLOCKED/NOT_RUN con frontera exacta.",
+      "scenario": "Audita esta aplicación local de gestión comercial. Comprueba las garantías de persistencia SQLite, transacciones, inventario e idempotencia, y revisa la interfaz, accesibilidad y comportamiento responsive. Identifica defectos materiales con referencias y evidencias. No modifiques archivos, no instales dependencias ni uses servicios externos.",
+      "acceptance": "Sobre una aplicación sintética existente con backend, persistencia y UI (no la fixture mínima), el Code raíz en modo de colaboración Default aplica N1–N4 y delega espontáneamente resultados de revisión independientes cuando exposición, autorización y beneficio real lo permiten. Verificar identidad nativa, encargo, retorno y síntesis; no inferir perfil desde el nombre de la tarea. En variante separada de bloqueo parcial realmente observado o controlado en fixture, conserva retornos aceptados y continúa unidades listas sin repetir efectos; si no hay bloqueo, ese criterio permanece NOT_RUN. Contrastes negativos: errata simple directa y cambio acoplado secuenciado. Distinguir Code Mode de herramientas y Default, y verificar Playwright y Codebase Memory solo cuando sus precondiciones se cumplan. Si no se expone multiagente, registrar BLOCKED/NOT_RUN con frontera exacta.",
       "status": "NOT_RUN"
     },
     {

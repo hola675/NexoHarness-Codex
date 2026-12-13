@@ -807,7 +807,7 @@
       "source": {
         "type": "first-party",
         "repository": "hola675/NexoHarness-Codex",
-        "version": "0.10.0",
+        "version": "0.10.1",
         "commit": null,
         "license": "PENDING: repository license selection",
         "originalPath": null
@@ -827,7 +827,8 @@
         "C15.4: authorized four-thread native coordination, dependency-ready dispatch, revision-bound minimal handoffs and continuity; runtime validation pending.",
         "C15.4d: preventive dependency/resource planning, revision-scoped evidence reuse, idempotent handoffs and risk-based independent review; native runtime evaluation pending.",
         "O02/O03: explicit per-capability triggers and negative conditions; verify native identity and bounded handoffs, with no reliance on installed TOML as invocation.",
-        "RC14 Code Coordinator: explicit native root delegation, proportional N1–N4 routing and managed capability handoff; runtime acceptance pending."
+        "RC14 Code Coordinator: explicit native root delegation, proportional N1–N4 routing and managed capability handoff; runtime acceptance pending.",
+        "RC14: distinguish user-home skill discovery from CODEX_HOME add-on launcher; preserve managed route and scope."
       ],
       "evidence": {
         "officialFormatReviewed": "passed",

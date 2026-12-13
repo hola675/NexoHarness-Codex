@@ -93,6 +93,28 @@ class PortablePilotTests(unittest.TestCase):
             refused = self.run_prepare(target.parent / "local-only", "--no-project-agents")
             self.assertNotEqual(refused.returncode, 0)
 
+    def test_natural_pilot_scenarios_match_global_fixture(self):
+        cases = json.loads((ROOT / "evals/skills/cases.json").read_text(encoding="utf-8"))
+        rows = {row["id"]: row for row in cases["nativeBootstrapCases"]}
+        protocol = (ROOT / "docs/vscode-pilot.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp).resolve() / "natural-pilot"
+            result = self.run_prepare(target, "--global-install", "--no-project-agents")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            positive = rows["global-bootstrap-empty-project"]["scenario"]
+            negative = rows["simple-task-negative-activation"]["scenario"]
+            for prompt in (positive, negative):
+                self.assertIn(prompt, protocol)
+            for path in ("price.py", "stock.py"):
+                self.assertIn(path, positive)
+                self.assertTrue((target / path).is_file())
+            self.assertIn("def subtotal_cents(", (target / "price.py").read_text(encoding="utf-8"))
+            self.assertIn("class PriceTests", (target / "test_acceptance.py").read_text(encoding="utf-8"))
+            self.assertIn("docs/PROJECT-STATE.md", negative)
+            self.assertEqual((target / "docs/PROJECT-STATE.md").read_text(encoding="utf-8").splitlines()[0],
+                             "# Estado del proyecto")
+            self.assertFalse((target / "AGENTS.md").exists())
+
     def test_missing_parent(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp).resolve() / "missing" / "pilot"

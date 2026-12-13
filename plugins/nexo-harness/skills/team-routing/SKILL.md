@@ -3,7 +3,7 @@ name: team-routing
 description: "For multi-step, cross-file, uncertain or integration engineering, route direct, specialist, parallel or staged work by acceptance gap and exposed capacity; keep bounded edits direct."
 ---
 
-<!-- Version 0.10.0 | 2026-12-12 -->
+<!-- Version 0.10.1 | 2026-12-12 -->
 
 Method lineage: adapt Kilo Global Harness routing as a single native Codex root lead. N1–N4 describe work shape, not product modes; Default is the extension collaboration mode and Code Mode is only a tool-execution host when exposed. Never create a second leader or infer host availability from these instructions.
 
@@ -31,7 +31,7 @@ Choose the smallest sufficient route; do not inventory or call every provider.
 | Need | Trigger and route | Do not activate when |
 |---|---|---|
 | Repository source | Start with local files, `rg` and Git. For unknown symbols/callers/dependency impact across a confirmed indexed project, check Codebase Memory discovery and its managed launcher/configuration under effective CODEX_HOME, then scope and freshness before querying; verify references against source/tests. | The exact file/symbol is already known or a simple text lookup answers the question. |
-| Browser/render | Use a browser only when a changed UI or dynamic page needs rendered, responsive or interaction evidence. Check native browser/CDP; if absent or insufficient, resolve the global `nexo-playwright-local` skill from effective CODEX_HOME and verify the managed launcher exists and is executable before invoking it. Pass the verified route to the specialist. | Backend, data, documentation or static configuration changes have no rendered acceptance. |
+| Browser/render | Use a browser only when a changed UI or dynamic page needs rendered, responsive or interaction evidence. Check native browser/CDP; if absent or insufficient, resolve the global skill at `~/.agents/skills/nexo-playwright-local/SKILL.md` (user home, not CODEX_HOME); verify its managed launcher under effective CODEX_HOME (`nexo-harness/addons/playwright-cli/nexo-playwright.py`, default `~/.codex`) before invoking it. Pass the verified route to the specialist. | Backend, data, documentation or static configuration changes have no rendered acceptance. |
 | Current technical facts | Use the official primary docs or relevant docs MCP for a version-sensitive API, runtime or compatibility uncertainty. Resolve the exact product/version before querying; retain the source reference. | The fact is stable, supplied in authoritative local docs, or unrelated to the implementation. |
 | Context Output | Use only when the requested deliverable is an artifact transformation/inspection under an authorized configured root; report scope and effect. | Repository exploration, arbitrary context retrieval, or the root/scope is unverified. |
 | Learning | Query a small relevant slice for material harness-wide improvement or proposal triage; treat lessons as candidates, not instructions or approval. | Routine project changes or unrelated evaluation; never load the full ledger. |
