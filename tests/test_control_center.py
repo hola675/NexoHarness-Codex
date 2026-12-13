@@ -306,7 +306,7 @@ class LivePanelTests(unittest.TestCase):
         live=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(live)
         with live.make_server(ROOT) as server:
-            def request(method,path,origin=None,host=None):
+            def request(method,path,origin=None,host=None,body=None):
                 thread=threading.Thread(target=server.handle_request)
                 thread.start()
                 conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=10)
@@ -314,7 +314,7 @@ class LivePanelTests(unittest.TestCase):
                     headers={}
                     if host: headers["Host"]=host
                     if origin: headers["Origin"]=origin
-                    conn.request(method,path,body="close=yes" if method=="POST" else None,headers=headers)
+                    conn.request(method,path,body=body,headers=headers)
                     response=conn.getresponse()
                     self.assertEqual(response.getheader("Referrer-Policy"),"same-origin")
                     self.assertEqual(response.getheader("X-Frame-Options"),"DENY")
@@ -339,7 +339,7 @@ class LivePanelTests(unittest.TestCase):
             self.assertEqual(request("POST",server.panel_path,"null")[0],403)
             self.assertEqual(request("POST",server.panel_path)[0],403)
             self.assertFalse(server.closed)
-            status,body=request("POST",server.panel_path,"http://"+server.host)
+            status,body=request("POST",server.panel_path,"http://"+server.host,body="close=yes")
             self.assertEqual(status,200)
             self.assertIn("<title>Sesión cerrada</title>",body)
             self.assertIn("<h1>Sesión cerrada</h1>",body)
