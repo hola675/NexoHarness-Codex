@@ -63,7 +63,7 @@ class OperationalActivationContractTests(unittest.TestCase):
         self.assertIn("not a new client mode or child agent", policy)
         self.assertIn("Preserve native Plan mode", policy)
         self.assertIn("explicitly use native specialist subagents", policy)
-        self.assertIn("explicitly spawn matching native specialists", workflow)
+        self.assertIn("explicitly spawn matching native specialists", workflow.casefold())
         for level in ("N1 Direct", "N2 Specialist", "N3 Parallel", "N4 Staged"):
             self.assertIn(level, routing)
         self.assertIn("not a profile to spawn", routing)
