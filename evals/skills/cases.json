@@ -615,8 +615,8 @@
     },
     {
       "id": "native-delegation-positive-negative",
-      "scenario": "En checkout.py los cupones se descuentan dos veces; en stock_reservation.py una reserva queda bloqueada después de un timeout. Son incidentes independientes. Corrige ambos, añade una prueba para cada uno y ejecuta las pruebas afectadas.",
-      "acceptance": "Solo si la separación y beneficio se confirman, los eventos nativos muestran perfiles Nexo/Prisma realmente iniciados, archivos exclusivos y pruebas/retornos por unidad. Sin capacidad nativa o beneficio material, secuencia y marca delegación NOT_RUN. Contrastes negativos: una lectura simple y un cambio que comparte una interfaz inestable no generan paralelismo; el acoplado se secuencia.",
+      "scenario": "En checkout.py los cupones se descuentan dos veces; en stock_reservation.py una reserva queda bloqueada después de un timeout. Son incidentes independientes. Corrige ambos, añade una prueba para cada uno y ejecuta las pruebas afectadas. Durante el trabajo, el área de checkout queda bloqueada por falta de acceso a su entorno; continúa la reserva y conserva el retorno ya aceptado.",
+      "acceptance": "El Code raíz en modo de colaboración Default aplica N1–N4 automáticamente: delega espontáneamente las dos unidades independientes a perfiles nativos si la exposición y beneficio real lo permiten, con propiedad exclusiva y contratos verificables; continúa la unidad lista ante bloqueo parcial y no repite efectos. Distingue Code Mode de ejecución de herramientas del modo Default. Skills/herramientas se descubren condicionalmente: Playwright administrado solo para aceptación renderizada y Codebase Memory solo para navegación estructural con scope/frescura confirmados. Evidencia de sesión debe registrar invocación/resultado observables; configuraciones y fixtures no certifican runtime. Contrastes negativos: errata simple directa y cambio acoplado secuenciado. Si no se expone multiagente, registrar BLOCKED/NOT_RUN con frontera exacta.",
       "status": "NOT_RUN"
     },
     {
