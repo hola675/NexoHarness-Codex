@@ -1,8 +1,8 @@
 # Especificación vigente — NexoHarness Codex
-Revisión 0.4.0 | 2026-12-09
+Revisión 0.4.1 | 2026-12-13
 
 ## Producto y alcance
-Equipo nativo de ingeniería coordinada en Codex IDE para VS Code Stable y Codex CLI en Windows. Desktop queda fuera del alcance de soporte. Preferencia GPT-6 Luna si está disponible; no fijar modelos ni atribuir ejecución a uno no observado. Mantener paquete local portable, agentes globales de usuario, skills con referencias bajo demanda, catálogo con procedencia, herramientas de diagnóstico y evaluación. El checkout anterior y la especificación Desktop de 2026-10-26 son antecedentes, no dependencias. La experiencia base no requiere comprar API, SaaS, MCP comercial ni copiar credenciales.
+Equipo nativo de ingeniería coordinada en la extensión oficial Codex para VS Code Stable en Windows. CLI independiente opcional para diagnóstico; Desktop queda fuera del alcance de soporte. Configuración de referencia aprobada: GPT-6 Luna medium para raíz y por defecto para especialistas, hasta cuatro hilos hijos, política V2 compatible con el cliente; no sobrescribir configuración personal ni atribuir ejecución a un modelo no observado. Mantener paquete local portable, agentes globales de usuario, skills con referencias bajo demanda, catálogo con procedencia, herramientas de diagnóstico y evaluación. El checkout anterior y la especificación Desktop de 2026-10-26 son antecedentes, no dependencias. La experiencia base no requiere comprar API, SaaS, MCP comercial ni copiar credenciales.
 
 ## Requisitos
 | ID | Garantía |
@@ -19,7 +19,7 @@ Equipo nativo de ingeniería coordinada en Codex IDE para VS Code Stable y Codex
 
 ## Criterios de aceptación
 - Validación de catálogo, rutas, referencias, licencias y paquete en CI; instalación y retiro en HOME sintético, después instalación de usuario explícita y prueba real compartida.
-- VS Code y CLI Windows reales: descubrir skills/perfiles, ejecutar encargo de referencia con delegación y escritura independiente, integrar, probar y recuperar continuidad. Confirmar modelo y runtime efectivos; no sustituir evidencia de una superficie por la otra.
+- VS Code Windows real: descubrir skills/perfiles, ejecutar encargos representativos con delegación proporcional y escritura independiente, integrar, probar y recuperar continuidad. Confirmar modelo y runtime efectivos cuando sean observables; CLI opcional no sustituye evidencia de IDE.
 - Comparar baseline/candidato en tareas iguales antes de afirmar ahorro o calidad; conservar evidencia y garantías. Probar no-promoción si se añade observación automatizada.
 - Ningún componente externo es requisito de funcionamiento base; las integraciones aprobadas requieren pruebas propias y degradación explícita.
 
