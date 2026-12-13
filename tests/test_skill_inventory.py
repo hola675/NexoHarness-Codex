@@ -49,11 +49,28 @@ class OperationalActivationContractTests(unittest.TestCase):
         for trigger in ("multiple files/components", "root cause", "persistent data, security, integration",
                         "bounded lookup", "act directly", "without waiting for the user to name it"):
             self.assertIn(trigger, global_policy)
-        self.assertIn("Version 0.19.0", workflow)
+        self.assertIn("Version 0.20.0", workflow)
         description = re.search(r'(?m)^description: "([^"]+)"$', workflow).group(1)
         self.assertLessEqual(len(description), 200)
         for trigger in ("multiple files/components", "uncertain root cause", "security", "act directly"):
             self.assertIn(trigger, workflow)
+
+    def test_code_coordinator_is_root_and_routes_native_work(self):
+        policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
+        workflow = (ROOT / "plugins/nexo-harness/skills/harness-workflow/SKILL.md").read_text(encoding="utf-8")
+        routing = (ROOT / "plugins/nexo-harness/skills/team-routing/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("sole engineering lead in native Default mode", policy)
+        self.assertIn("not a new client mode or child agent", policy)
+        self.assertIn("Preserve native Plan mode", policy)
+        self.assertIn("explicitly use native specialist subagents", policy)
+        self.assertIn("explicitly spawn matching native specialists", workflow)
+        for level in ("N1 Direct", "N2 Specialist", "N3 Parallel", "N4 Staged"):
+            self.assertIn(level, routing)
+        self.assertIn("not a profile to spawn", routing)
+        for text in (policy, workflow, routing):
+            self.assertIn("nexo-playwright-local", text)
+            self.assertIn("before", text)
+        self.assertFalse((ROOT / ".codex/agents/team-code.toml").exists())
 
     def test_all_native_profiles_receive_compact_execution_contract(self):
         import tomllib

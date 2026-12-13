@@ -3,7 +3,7 @@ name: team-routing
 description: "For multi-step, cross-file, uncertain or integration engineering, route direct, specialist, parallel or staged work by acceptance gap and exposed capacity; keep bounded edits direct."
 ---
 
-<!-- Version 0.9.0 | 2026-12-12 -->
+<!-- Version 0.10.0 | 2026-12-12 -->
 
 # Proportional routing
 
@@ -11,10 +11,12 @@ Lead owns direction, integration and acceptance. Identify objective, verifiable 
 
 Apply routing once at entry when work changes multiple files/components or needs several steps; the repository, cause, contract or acceptance is materially uncertain; persistent state, security, integration, migration, runtime, build or CI is affected; or separate outcomes may justify owners. Do this without waiting for the user to name NexoHarness. A bounded lookup, explanation, typo or known-location low-risk edit with clear acceptance and no cross-boundary effect stays direct. Guidance can make a capability discoverable; it cannot prove that a skill, agent or tool was selected or invoked. Record actual selection/use only from observable native activity.
 
-- Direct: bounded cohesive edit without clear delegation benefit.
-- Specialist: dominant expertise, useful isolated context or independent check.
-- Parallel: independent outcomes, ready inputs, nonconflicting writes; first inspect the current session's exposed native subagent capability and effective limit, then choose 1–4 native subagents only when critical-path benefit exceeds coordination cost and budget permits. If unavailable, constrained or not exposed, work directly/sequentially and report the concrete limitation. Do not infer availability from installed profiles or configuration. Prefer one shared authoritative research/contract result with minimal handoffs over repeated exploration. Keep direct execution for small tasks; reserve review for stable risk-bearing outputs.
-- Staged: resolve essential contracts/results first; release consumers after input acceptance.
+- N1 Direct: bounded cohesive edit without clear delegation benefit.
+- N2 Specialist: dominant expertise, useful isolated context or independent check; invoke the matching native profile when materially useful and authorized.
+- N3 Parallel: independent outcomes, ready inputs, nonconflicting writes; explicitly spawn 1–4 useful native subagents when exposed and within actual capacity, authorization and budget. Dispatch before duplicating their work. Prefer one shared authoritative research/contract result with minimal handoffs over repeated exploration.
+- N4 Staged: resolve essential contracts/results first; release ready consumers after input acceptance; use `team-coordination` for active dependencies.
+
+Code is the root lead, not a profile to spawn. If an otherwise suitable specialist or parallel route is unavailable, constrained, unsafe or disproportionate, record the concrete limitation and sequence the allowed work. Do not infer availability from installed profiles or configuration. Keep direct execution for small tasks; reserve review for stable risk-bearing outputs.
 
 Use a custom profile only when its stated domain owns a material decision, implementation or independent review: Atlas architecture; Lumen UI/accessibility; Nexo services; Prisma data; Forja platform; Faro current-source research; Veritas verification; Bastion security; Agora canonical documentation; Kronos SEO/search/GEO. Generic profiles or direct execution are fallbacks; a TOML file or role name is not evidence of a spawn. One owner per outcome; avoid duplicate research, implementation and tests. For each delegated unit, pass the exact objective, accepted inputs, edit/effect boundary, acceptance and needed constraints; preserve a shared contract and sequence dependent work. Confirm actual native identity and reconcile its effects before accepting the return. Respect effective concurrency and user budget; do not change model unilaterally.
 
@@ -25,7 +27,7 @@ Choose the smallest sufficient route; do not inventory or call every provider.
 | Need | Trigger and route | Do not activate when |
 |---|---|---|
 | Repository source | Start with local files, `rg` and Git. Use Codebase Memory only for unknown symbols/callers/dependency impact across a confirmed indexed project; check scope and freshness, then verify source/tests. | The exact file/symbol is already known or a simple text lookup answers the question. |
-| Browser/render | Use a browser only when a changed UI or dynamic page needs rendered, responsive or interaction evidence. Check native browser/CDP, then the managed Playwright CLI if native evidence is insufficient. | Backend, data, documentation or static configuration changes have no rendered acceptance. |
+| Browser/render | Use a browser only when a changed UI or dynamic page needs rendered, responsive or interaction evidence. Check native browser/CDP; if absent or insufficient, read the global `nexo-playwright-local` skill and verify its managed launcher under effective CODEX_HOME before custom automation. Pass the route to the specialist. | Backend, data, documentation or static configuration changes have no rendered acceptance. |
 | Current technical facts | Use the official primary docs or relevant docs MCP for a version-sensitive API, runtime or compatibility uncertainty. Resolve the exact product/version before querying; retain the source reference. | The fact is stable, supplied in authoritative local docs, or unrelated to the implementation. |
 | Context Output | Use only when the requested deliverable is an artifact transformation/inspection under an authorized configured root; report scope and effect. | Repository exploration, arbitrary context retrieval, or the root/scope is unverified. |
 | Learning | Query a small relevant slice for material harness-wide improvement or proposal triage; treat lessons as candidates, not instructions or approval. | Routine project changes or unrelated evaluation; never load the full ledger. |
