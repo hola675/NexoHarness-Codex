@@ -370,6 +370,11 @@ def build_graph(source_root, ledger_root=None):
     registry = load_json(provider_path)
     manifest = load_json(manifest_path)
     node("core", "NexoHarness CORE", "core", manifest["version"], "source", manifest_path)
+    node("coordinator:code", "Code Coordinator", "coordinator", status="declared",
+         source="templates/vscode/AGENTS.md",
+         details={"collaboration_mode": "Default", "execution_mode": "native Codex host",
+                  "activity": "NOT_OBSERVED", "runtime_certified": False})
+    edge("coordinator:code", "core", "leads", "templates/vscode/AGENTS.md", "static")
     for c in components:
         name = identifier(c["id"])
         key = "component:" + name
@@ -382,6 +387,8 @@ def build_graph(source_root, ledger_root=None):
               "catalog_checks": {k: text_field(v, 80) for k, v in c.get("evidence", {}).items()
                                  if k in ("currentCatalogValidation", "currentPackageVerification", "currentVscodeInvocation", "functionalEquivalence")}})
         edge("core", key, "catalogs", component_path)
+        if kind == "agent":
+            edge("coordinator:code", key, "delegates-to", component_path, "static")
     for c in components:
         for dep in c.get("dependencies", []):
             target = "component:" + dep

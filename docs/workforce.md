@@ -1,6 +1,6 @@
 # Equipo de ingeniería Codex
 
-Codex principal conserva dirección, integración y aceptación. Perfiles fuente en .codex/agents del harness; instalación en CODEX_HOME/agents del usuario; roles auxiliares son alternativa, no una segunda jerarquía. Todos los especialistas pueden leer, implementar, probar y corregir dentro de asignación y permisos efectivos.
+**Code Coordinator** es el hilo raíz de Codex en modo nativo Default y conserva dirección, integración y aceptación. No es un perfil TOML adicional, un modo nuevo del selector ni otro orquestador; Plan nativo conserva sus restricciones. Recupera el patrón N1–N4 del líder Code de Kilo: directo, especialista, paralelo y multifase. El contrato global pide explícitamente delegación útil, autorizada y disponible y entrega rutas de capacidades administradas a especialistas. El comportamiento en sesiones nuevas de VS Code aún requiere aceptación. Referencia de diseño: [líder Code en Kilo](https://github.com/hola675/Kilo-Global-Harness/blob/main/docs/INVESTIGACION-LIDER-CODE.md), [protocolo Codex 0.177.1](https://github.com/openai/codex/blob/rust-v0.177.1/codex-rs/protocol/src/config_types.rs). Perfiles fuente en .codex/agents del harness; instalación en CODEX_HOME/agents del usuario; roles auxiliares son alternativa, no una segunda jerarquía. Todos los especialistas pueden leer, implementar, probar y corregir dentro de asignación y permisos efectivos.
 
 | Perfil | Responsabilidad |
 |---|---|

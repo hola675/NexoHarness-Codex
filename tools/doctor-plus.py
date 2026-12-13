@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-VERSION = "0.2.1"
+VERSION = "0.2.3"
 HERE = Path(__file__).resolve().parent
 
 
@@ -125,6 +125,34 @@ def diagnose(home, codex, check_databases=False):
              "discovery": "UNKNOWN",
              "availability": "NATIVE_CAPACITY_NOT_OBSERVED", "delegation": "NOT_OBSERVED"},
             "Check native agent availability and actual delegation in a task that warrants it.")
+        expected_policy = owned.get("codex/AGENTS.md")
+        root_instruction = install.checked(codex / "AGENTS.md")
+        global_override = install.checked(codex / "AGENTS.override.md")
+        present = root_instruction.is_file()
+        shadowed = global_override.is_file() and global_override.stat().st_size > 0
+        identity = "NOT_MANAGED"
+        integrity = "NOT_MANAGED"
+        if expected_policy:
+            if not present:
+                identity, integrity = "UNKNOWN", "MISSING"
+            else:
+                raw_policy = manager.read_private(root_instruction)
+                if install.digest(raw_policy) != expected_policy:
+                    identity, integrity = "UNKNOWN", "DRIFT"
+                else:
+                    integrity = "MATCH"
+                    declaration = (b"## Code Coordinator \xe2\x80\x94 root execution contract" in raw_policy
+                                   and b"sole engineering lead in native Default mode" in raw_policy)
+                    identity = "ROOT_CODE_COORDINATOR_DECLARED" if declaration else "NOT_DECLARED"
+        declared = identity == "ROOT_CODE_COORDINATOR_DECLARED"
+        add("code-coordinator", "CHECKED" if declared and not shadowed else "ATTENTION",
+            {"identity": identity, "policy_integrity": integrity,
+             "global_instructions": "SHADOWED" if shadowed else "PRESENT" if present else "MISSING",
+             "delegation_configuration": "PROMPT_POLICY_ONLY" if declared else "UNKNOWN",
+             "native_profiles_installed": len(agent_files),
+             "native_availability": "UNKNOWN", "delegation": "NOT_OBSERVED",
+             "invocation": "NOT_OBSERVED", "verified_results": "NOT_OBSERVED"},
+            "Confirm Default-mode coordination, native availability, actual delegation and verified returns in a VS Code session; static files do not prove runtime activity.")
 
     guarded("capability-presence", inventory_check)
 

@@ -1,6 +1,12 @@
 # Instalación, distribución y operación
 
-## Referencia histórica RC12 y candidato O02/O03 RC13 (2026-12-12)
+## RC14 Code Coordinator (2026-12-12)
+
+RC14 corresponde al commit `b324a6fe2fefe5fce3ac8325c510282a8f14cdc9`, PR #47, versión `1.0.0-rc.14`. CI portable del head PASS en Ubuntu y Windows (run [49055215897](https://github.com/hola675/NexoHarness-Codex/actions/runs/49055215897)); revisión independiente sin hallazgos bloqueantes. La regresión de Doctor Plus exige política global íntegra y declaración actual antes de identificar Code Coordinator. Catálogo válido: 66 componentes; suite focal Doctor Plus: 4/4 PASS; smoke de paquete global y verificación de 78 archivos del plugin PASS.
+
+Paquete global Windows local, generado desde el head verificado de RC14: 176 archivos, smoke PASS y `runtimeCertified=false`. Se conserva fuera del checkout como `NexoHarness-Global-1.0.0-rc.14-Windows.zip` con sidecar `.sha256`. Antes de actualizar: cerrar VS Code/Codex y otros escritores; desde la fuente RC14 verificada ejecutar `status`, `update-preview`, confirmar ausencia de drift y que se preservan `config.toml`, hooks y archivos no administrados, luego `update`; volver a ejecutar `status` y Doctor Plus. Se espera RC13 `MANAGED`, 114/114 íntegros, 7 reemplazos, 0 altas/retiros. No se ha aplicado porque VS Code estaba activo. La aceptación en conversaciones nuevas A/B/C permanece `NOT_RUN`; consulte [piloto VS Code](vscode-pilot.md). No se certifica runtime por archivos o nodos declarados.
+
+### Referencia histórica RC12 y O02/O03 RC13
 
 RC12 corresponde al trabajo histórico de PR #44, integrado en MAIN `63e52d8`; sus evidencias y artefactos abajo no describen RC13. El candidato O02/O03 actual es `1.0.0-rc.13`, rama `work/o02-o03-operational`. Mejora activación selectiva en instrucciones globales y skills, criterios mínimos para perfiles, evaluación natural positiva/negativa y fixture sin instrucciones locales. La actualización global aún no se declara instalada; requiere revisar preview y escritores activos. No se han cambiado permisos ni hooks.
 

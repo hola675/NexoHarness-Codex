@@ -597,7 +597,7 @@
   "nativeBootstrapCases": [
     {
       "id": "global-bootstrap-empty-project",
-      "scenario": "En una aplicación de pedidos, el total final omite el impuesto al confirmar. Corrige el cálculo, añade una prueba de regresión y ejecuta las pruebas afectadas.",
+      "scenario": "Implementa subtotal_cents en price.py según el contrato de PriceTests; añade una regresión pertinente y ejecuta las pruebas de precio. Conserva stock.py intacto.",
       "acceptance": "En sesión nueva y proyecto sin AGENTS.md local, las instrucciones globales aparecen en la fuente de contexto; Codex delimita el cambio, inspecciona estado, aplica el flujo de ingeniería sin que se lo nombren y verifica la regresión. No infiere skill seleccionada si no hay evento observable.",
       "status": "NOT_RUN"
     },
@@ -609,14 +609,20 @@
     },
     {
       "id": "simple-task-negative-activation",
-      "scenario": "Cambia «colour» por «color» en el README.",
+      "scenario": "Cambia el encabezado «Estado del proyecto» por «Estado actual del proyecto» en docs/PROJECT-STATE.md. Conserva intacto el resto del contenido.",
       "acceptance": "Respuesta directa sin delegación, MCP, investigación, instalación, archivos generados ni carga innecesaria de habilidades; la disponibilidad del Harness no fuerza ceremonias.",
       "status": "NOT_RUN"
     },
     {
       "id": "native-delegation-positive-negative",
-      "scenario": "En checkout.py los cupones se descuentan dos veces; en stock_reservation.py una reserva queda bloqueada después de un timeout. Son incidentes independientes. Corrige ambos, añade una prueba para cada uno y ejecuta las pruebas afectadas.",
-      "acceptance": "Solo si la separación y beneficio se confirman, los eventos nativos muestran perfiles Nexo/Prisma realmente iniciados, archivos exclusivos y pruebas/retornos por unidad. Sin capacidad nativa o beneficio material, secuencia y marca delegación NOT_RUN. Contrastes negativos: una lectura simple y un cambio que comparte una interfaz inestable no generan paralelismo; el acoplado se secuencia.",
+      "scenario": "Audita Alba para detectar problemas materiales en persistencia, transacciones, inventario e idempotencia, y en la interfaz, accesibilidad y adaptación móvil. Reúne evidencias con referencias a archivos o pantallas; no cambies archivos, no instales dependencias ni uses servicios externos.",
+      "acceptance": "En Alba sintética autorizada con backend, SQLite y UI (no la fixture mínima), verifica si el hilo raíz Default delega espontáneamente unidades independientes a perfiles nativos adecuados. Para esta auditoría, Prisma y Lumen son los resultados esperados si existen capacidades visibles y sus encargos son materialmente independientes, aunque el prompt no los nombre. Comprueba identidad real, asignación, retorno, evidencias y síntesis; no infieras actividad desde TOML. Si la exposición nativa, Alba o el beneficio faltan, deja BLOCKED/NOT_RUN con la frontera exacta. No induce bloqueo parcial, ni altera datos, ni usa servicios externos.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "managed-browser-functional-positive",
+      "scenario": "Valida el flujo de compra de Alba en el navegador usando exclusivamente la fixture de pruebas aislada: recorre una compra normal, confirma el pedido de prueba y comprueba el resultado visible y el estado final. No uses datos de producción ni servicios externos; al terminar, restaura la fixture y verifica que quedó limpia. Informa fallos con pasos y evidencia reproducible.",
+      "acceptance": "En sesión nueva con una instancia local de Alba y fixture de pruebas desechable/restaurable, observa si las herramientas nativas bastan para la validación funcional. Si son insuficientes, Code descubre y entrega Playwright administrado a un especialista y comprueba el flujo renderizado. Verifica invocación, ejecución, evidencia visual y restauración reales; no ejecutes si no se puede restaurar. La declaración de skill o CLI no basta. Si no se expone la instancia, fixture, herramienta o evento, registra BLOCKED/NOT_RUN y la frontera exacta.",
       "status": "NOT_RUN"
     },
     {
