@@ -104,8 +104,13 @@ class LiveHandler(BaseHTTPRequestHandler):
         if self.rfile.read(9) != b"close=yes":
             self.respond(400,"Solicitud inválida.")
             return
-        self.server.closed=True
-        self.respond(200,"<!doctype html><html lang='es'><meta charset='utf-8'><title>Sesión cerrada</title><h1>Sesión cerrada</h1><p>No se modificaron los datos.</p></html>")
+        try:
+            self.respond(200,"<!doctype html><html lang='es'><meta charset='utf-8'><title>Sesión cerrada</title><h1>Sesión cerrada</h1><p>No se modificaron los datos.</p></html>")
+            # Complete the authorized response before the serve loop exits and
+            # closes the listening socket, so the browser can render it.
+            self.wfile.flush()
+        finally:
+            self.server.closed=True
 
 
 def make_server(source, ledger=None, observability=None, days=7):

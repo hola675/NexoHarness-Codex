@@ -322,6 +322,7 @@ class LivePanelTests(unittest.TestCase):
                 finally:
                     conn.close()
                     thread.join(10)
+                    self.assertFalse(thread.is_alive(), "request handler did not finish after response")
             self.assertEqual(request("GET","/wrong")[0],403)
             self.assertEqual(request("GET",server.panel_path,host="example.invalid")[0],403)
             status,body=request("GET",server.panel_path)
@@ -338,9 +339,37 @@ class LivePanelTests(unittest.TestCase):
             self.assertEqual(request("POST",server.panel_path,"null")[0],403)
             self.assertEqual(request("POST",server.panel_path)[0],403)
             self.assertFalse(server.closed)
-            self.assertEqual(request("POST",server.panel_path,"http://"+server.host)[0],200)
+            status,body=request("POST",server.panel_path,"http://"+server.host)
+            self.assertEqual(status,200)
+            self.assertIn("<title>Sesión cerrada</title>",body)
+            self.assertIn("<h1>Sesión cerrada</h1>",body)
+            self.assertIn("No se modificaron los datos.",body)
             self.assertTrue(server.closed)
             self.assertEqual(request("GET",server.panel_path)[0],403)
+
+    def test_authorized_close_stops_session_when_acknowledgement_fails(self):
+        spec=importlib.util.spec_from_file_location("control_live_disconnect",ROOT/"tools/control-live.py")
+        live=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(live)
+        with live.make_server(ROOT) as server:
+            # A failed response write models a client disconnect after the
+            # authorized close request has been fully received.
+            server.handle_error=lambda request,client_address: None
+            thread=threading.Thread(target=server.handle_request)
+            thread.start()
+            conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=10)
+            try:
+                with patch.object(live.LiveHandler,"respond",side_effect=BrokenPipeError("simulated disconnect")):
+                    conn.request("POST",server.panel_path,body="close=yes",headers={
+                        "Origin":"http://"+server.host,
+                    })
+                    with self.assertRaises(http.client.RemoteDisconnected):
+                        conn.getresponse()
+            finally:
+                conn.close()
+                thread.join(10)
+            self.assertFalse(thread.is_alive(), "request handler did not finish after disconnect")
+            self.assertTrue(server.closed)
 
 
 if __name__ == "__main__":
