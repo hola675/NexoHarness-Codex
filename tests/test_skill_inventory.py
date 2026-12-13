@@ -163,7 +163,24 @@ class ParallelCoordinationContractTests(unittest.TestCase):
     def test_four_thread_source_policy_and_handoffs(self):
         import tomllib
         config = tomllib.loads((ROOT / ".codex/config.toml").read_text(encoding="utf-8"))
-        self.assertEqual(config["agents"], {"max_concurrent_threads_per_session": 4})
+        self.assertEqual(set(config), {"model", "model_reasoning_effort", "developer_instructions",
+                                       "agents", "skills", "features"})
+        self.assertEqual(config["model"], "gpt-6-luna")
+        self.assertEqual(config["model_reasoning_effort"], "medium")
+        self.assertEqual(config["agents"], {"enabled": True, "max_concurrent_threads_per_session": 4,
+                                            "default_subagent_model": "gpt-6-luna",
+                                            "default_subagent_reasoning_effort": "medium"})
+        self.assertEqual(config["skills"], {"include_instructions": True, "max_context_tokens": 6000})
+        self.assertEqual(set(config["features"]), {"multi_agent_v2"})
+        v2 = config["features"]["multi_agent_v2"]
+        self.assertEqual(set(v2), {"enabled", "multi_agent_mode_hint_text"})
+        self.assertIs(v2["enabled"], True)
+        for phrase in ("proactively use exposed native subagents", "keep low-risk bounded tasks direct",
+                       "no further delegation", "Honor user restrictions"):
+            self.assertIn(phrase, v2["multi_agent_mode_hint_text"])
+        for phrase in ("Code Coordinator", "classify N1-N4", "do not spawn children",
+                       "confirmed authorized indexed project"):
+            self.assertIn(phrase, config["developer_instructions"])
         root = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         global_policy = (ROOT / "templates/vscode/AGENTS.md").read_text(encoding="utf-8")
         coordination = (ROOT / "plugins/nexo-harness/skills/team-coordination/SKILL.md").read_text(encoding="utf-8")

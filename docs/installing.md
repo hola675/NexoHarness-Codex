@@ -1,5 +1,9 @@
 # Instalación, distribución y operación
 
+## Perfil nativo de coordinación — candidato posterior a RC14 (2026-12-13)
+
+Decisión del usuario tras una auditoría natural favorable de Alba: conservar como referencia portable `.codex/config.toml` los parámetros de coordinación nativa V2, Luna/medium para raíz y especialistas por defecto, hasta cuatro hilos hijos, instrucciones del coordinador y presupuesto de descubrimiento de skills de 6000 tokens. El presupuesto no limita el contexto total. No se incorporan rutas personales, MCP, memorias, confianza de proyectos/hooks, sandbox ni permisos. La fuente se utiliza en instalaciones nuevas cuando no existe configuración; **el instalador conserva configuraciones existentes byte a byte**. En una instalación existente, comparar e integrar únicamente los parámetros aprobados, con copia protegida y VS Code/Codex cerrados; no reemplazar todo el TOML por esta referencia. Respetar la versión efectiva del cliente; si rechaza V2, restaurar la configuración previa. No modificar perfiles individuales ni aumentar razonamiento sin evaluación. Esta revisión no redistribuye el ZIP RC14 anterior con contenido diferente ni certifica todo el runtime.
+
 ## RC14 Code Coordinator (2026-12-12)
 
 RC14 corresponde al commit `b324a6fe2fefe5fce3ac8325c510282a8f14cdc9`, PR #47, versión `1.0.0-rc.14`. CI portable del head PASS en Ubuntu y Windows (run [49055215897](https://github.com/hola675/NexoHarness-Codex/actions/runs/49055215897)); revisión independiente sin hallazgos bloqueantes. La regresión de Doctor Plus exige política global íntegra y declaración actual antes de identificar Code Coordinator. Catálogo válido: 66 componentes; suite focal Doctor Plus: 4/4 PASS; smoke de paquete global y verificación de 78 archivos del plugin PASS.

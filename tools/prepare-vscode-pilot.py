@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Create a disposable Codex IDE pilot outside the harness repository (Python 3.11+)."""
-# Version 0.5.0 | 2026-12-12
+# Version 0.5.1 | 2026-12-13
 import argparse
 import json
 from pathlib import Path
@@ -65,7 +65,25 @@ def make_plan():
         for item in sorted(allowed):
             plan[f".agents/skills/{name}/{item}"] = safe_source(prefix + item)
     config = safe_source(".codex/config.toml")
-    if tomllib.loads(config.decode("utf-8")) != {"agents": {"max_concurrent_threads_per_session": 4}}:
+    policy = tomllib.loads(config.decode("utf-8"))
+    # Only the reviewed portable coordination defaults; never copy user settings.
+    if (set(policy) != {"model", "model_reasoning_effort", "developer_instructions",
+                        "agents", "skills", "features"}
+            or policy["model"] != "gpt-6-luna"
+            or policy["model_reasoning_effort"] != "medium"
+            or not isinstance(policy["developer_instructions"], str)
+            or not policy["developer_instructions"].strip()
+            or policy["agents"] != {"enabled": True, "max_concurrent_threads_per_session": 4,
+                                    "default_subagent_model": "gpt-6-luna",
+                                    "default_subagent_reasoning_effort": "medium"}
+            or policy["skills"] != {"include_instructions": True, "max_context_tokens": 6000}
+            or not isinstance(policy["features"], dict)
+            or set(policy["features"]) != {"multi_agent_v2"}
+            or not isinstance(policy["features"]["multi_agent_v2"], dict)
+            or set(policy["features"]["multi_agent_v2"]) != {"enabled", "multi_agent_mode_hint_text"}
+            or policy["features"]["multi_agent_v2"]["enabled"] is not True
+            or not isinstance(policy["features"]["multi_agent_v2"]["multi_agent_mode_hint_text"], str)
+            or not policy["features"]["multi_agent_v2"]["multi_agent_mode_hint_text"].strip()):
         raise ValueError("review changed project configuration before copying")
     plan[".codex/config.toml"] = config
     plan["AGENTS.md"] = safe_source("templates/vscode/AGENTS.md")
