@@ -77,6 +77,43 @@ class DoctorPlusTests(unittest.TestCase):
             self.assertEqual(rows["runtime-inventory"]["status"],"ATTENTION")
             self.assertEqual(rows["control-center"]["status"],"BLOCKED")
 
+    def test_coordinator_requires_intact_current_declaration(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d).resolve()
+            codex = home / ".codex"
+            env = dict(os.environ, HOME=str(home), USERPROFILE=str(home), CODEX_HOME=str(codex))
+            p = subprocess.run([sys.executable, "-B", str(ROOT / "tools/install-codex-global.py"), "install"],
+                               env=env, capture_output=True, timeout=60)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            policy = codex / "AGENTS.md"
+            original = policy.read_bytes()
+            manifest = codex / "nexo-harness/installed.json"
+            def row():
+                report = m.diagnose(home, codex)
+                self.assertNotIn("PRIVATE_OLD_POLICY", json.dumps(report))
+                return next(x for x in report["checks"] if x["component"] == "code-coordinator")
+            self.assertEqual(row()["evidence"]["policy_integrity"], "MATCH")
+            policy.write_bytes(b"# PRIVATE_OLD_POLICY")
+            drift = row()
+            self.assertEqual(drift["status"], "ATTENTION")
+            self.assertEqual(drift["evidence"]["identity"], "UNKNOWN")
+            self.assertEqual(drift["evidence"]["policy_integrity"], "DRIFT")
+            record = json.loads(manifest.read_bytes())
+            record["files"]["codex/AGENTS.md"] = m.install.digest(policy.read_bytes())
+            manifest.write_text(json.dumps(record), encoding="utf-8")
+            old = row()
+            self.assertEqual(old["status"], "ATTENTION")
+            self.assertEqual(old["evidence"]["identity"], "NOT_DECLARED")
+            self.assertEqual(old["evidence"]["policy_integrity"], "MATCH")
+            policy.write_bytes(original)
+            record["files"]["codex/AGENTS.md"] = m.install.digest(original)
+            manifest.write_text(json.dumps(record), encoding="utf-8")
+            (codex / "AGENTS.override.md").write_text("override", encoding="utf-8")
+            shadowed = row()
+            self.assertEqual(shadowed["status"], "ATTENTION")
+            self.assertEqual(shadowed["evidence"]["global_instructions"], "SHADOWED")
+            self.assertEqual(shadowed["evidence"]["delegation"], "NOT_OBSERVED")
+
     def test_global_override_shadowing_is_reported_without_reading_content(self):
         with tempfile.TemporaryDirectory() as d:
             home=Path(d).resolve(); codex=home/".codex"
