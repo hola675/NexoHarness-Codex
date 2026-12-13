@@ -70,6 +70,10 @@ class ControlCenterTests(unittest.TestCase):
             "runtime_certified":False})
         self.assertEqual(graph["ledger_status"], "not-requested")
         nodes = {n["id"]: n for n in graph["nodes"]}
+        self.assertEqual(nodes["coordinator:code"]["kind"], "coordinator")
+        self.assertEqual(nodes["coordinator:code"]["status"], "declared")
+        self.assertEqual(nodes["coordinator:code"]["details"]["activity"], "NOT_OBSERVED")
+        self.assertTrue(any(e["from"] == "coordinator:code" and e["to"] == "component:team-atlas" and e["relation"] == "delegates-to" for e in graph["edges"]))
         self.assertEqual(sum(n["kind"] == "agent" for n in nodes.values()), 13)
         self.assertEqual(sum(n["kind"] == "skill" for n in nodes.values()), 49)
         self.assertEqual(nodes["own:nexo-context-output"]["version"], "0.2.1")

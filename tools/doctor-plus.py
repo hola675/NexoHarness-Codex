@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 HERE = Path(__file__).resolve().parent
 
 
@@ -125,6 +125,18 @@ def diagnose(home, codex, check_databases=False):
              "discovery": "UNKNOWN",
              "availability": "NATIVE_CAPACITY_NOT_OBSERVED", "delegation": "NOT_OBSERVED"},
             "Check native agent availability and actual delegation in a task that warrants it.")
+        coordinator = owned.get("codex/AGENTS.md")
+        root_instruction = install.checked(codex / "AGENTS.md")
+        global_override = install.checked(codex / "AGENTS.override.md")
+        effective = root_instruction.is_file() and not (global_override.is_file() and global_override.stat().st_size > 0)
+        add("code-coordinator", "CHECKED" if effective else "ATTENTION",
+            {"identity": "ROOT_CODE_COORDINATOR_DECLARED" if coordinator else "NOT_MANAGED",
+             "global_instructions": "PRESENT" if effective else "MISSING_OR_SHADOWED",
+             "delegation_configuration": "PROMPT_POLICY_ONLY",
+             "native_profiles_installed": len(agent_files),
+             "native_availability": "UNKNOWN", "delegation": "NOT_OBSERVED",
+             "invocation": "NOT_OBSERVED", "verified_results": "NOT_OBSERVED"},
+            "Confirm Default-mode coordination, native availability, actual delegation and verified returns in a VS Code session; static files do not prove runtime activity.")
 
     guarded("capability-presence", inventory_check)
 
