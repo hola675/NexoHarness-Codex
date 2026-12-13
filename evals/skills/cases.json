@@ -621,8 +621,8 @@
     },
     {
       "id": "managed-browser-functional-positive",
-      "scenario": "Valida el flujo de compra de Alba en el navegador: recorre el caso de compra normal, confirma el pedido y comprueba el resultado visible y el estado final. Informa cualquier fallo con pasos y evidencia reproducible; no modifiques datos persistentes ni uses servicios externos.",
-      "acceptance": "En sesión nueva con una instancia local de Alba y datos de prueba seguros, observa si las herramientas nativas bastan para la validación funcional. Si son insuficientes, Code descubre y entrega Playwright administrado a un especialista y comprueba el flujo renderizado. Verifica invocación, ejecución y evidencia visual reales; la declaración de skill o CLI no basta. Si no se expone la instancia, herramienta o evento, registra BLOCKED/NOT_RUN y la frontera exacta.",
+      "scenario": "Valida el flujo de compra de Alba en el navegador usando exclusivamente la fixture de pruebas aislada: recorre una compra normal, confirma el pedido de prueba y comprueba el resultado visible y el estado final. No uses datos de producción ni servicios externos; al terminar, restaura la fixture y verifica que quedó limpia. Informa fallos con pasos y evidencia reproducible.",
+      "acceptance": "En sesión nueva con una instancia local de Alba y fixture de pruebas desechable/restaurable, observa si las herramientas nativas bastan para la validación funcional. Si son insuficientes, Code descubre y entrega Playwright administrado a un especialista y comprueba el flujo renderizado. Verifica invocación, ejecución, evidencia visual y restauración reales; no ejecutes si no se puede restaurar. La declaración de skill o CLI no basta. Si no se expone la instancia, fixture, herramienta o evento, registra BLOCKED/NOT_RUN y la frontera exacta.",
       "status": "NOT_RUN"
     },
     {
