@@ -615,8 +615,14 @@
     },
     {
       "id": "native-delegation-positive-negative",
-      "scenario": "Audita esta aplicación local de gestión comercial. Comprueba las garantías de persistencia SQLite, transacciones, inventario e idempotencia, y revisa la interfaz, accesibilidad y comportamiento responsive. Identifica defectos materiales con referencias y evidencias. No modifiques archivos, no instales dependencias ni uses servicios externos.",
-      "acceptance": "Sobre una aplicación sintética existente con backend, persistencia y UI (no la fixture mínima), el Code raíz en modo de colaboración Default aplica N1–N4 y delega espontáneamente resultados de revisión independientes cuando exposición, autorización y beneficio real lo permiten. Verificar identidad nativa, encargo, retorno y síntesis; no inferir perfil desde el nombre de la tarea. En variante separada de bloqueo parcial realmente observado o controlado en fixture, conserva retornos aceptados y continúa unidades listas sin repetir efectos; si no hay bloqueo, ese criterio permanece NOT_RUN. Contrastes negativos: errata simple directa y cambio acoplado secuenciado. Distinguir Code Mode de herramientas y Default, y verificar Playwright y Codebase Memory solo cuando sus precondiciones se cumplan. Si no se expone multiagente, registrar BLOCKED/NOT_RUN con frontera exacta.",
+      "scenario": "Audita Alba para detectar problemas materiales en persistencia, transacciones, inventario e idempotencia, y en la interfaz, accesibilidad y adaptación móvil. Reúne evidencias con referencias a archivos o pantallas; no cambies archivos, no instales dependencias ni uses servicios externos.",
+      "acceptance": "En Alba sintética autorizada con backend, SQLite y UI (no la fixture mínima), verifica si el hilo raíz Default delega espontáneamente unidades independientes a perfiles nativos adecuados. Para esta auditoría, Prisma y Lumen son los resultados esperados si existen capacidades visibles y sus encargos son materialmente independientes, aunque el prompt no los nombre. Comprueba identidad real, asignación, retorno, evidencias y síntesis; no infieras actividad desde TOML. Si la exposición nativa, Alba o el beneficio faltan, deja BLOCKED/NOT_RUN con la frontera exacta. No induce bloqueo parcial, ni altera datos, ni usa servicios externos.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "managed-browser-functional-positive",
+      "scenario": "Valida el flujo de compra de Alba en el navegador: recorre el caso de compra normal, confirma el pedido y comprueba el resultado visible y el estado final. Informa cualquier fallo con pasos y evidencia reproducible; no modifiques datos persistentes ni uses servicios externos.",
+      "acceptance": "En sesión nueva con una instancia local de Alba y datos de prueba seguros, observa si las herramientas nativas bastan para la validación funcional. Si son insuficientes, Code descubre y entrega Playwright administrado a un especialista y comprueba el flujo renderizado. Verifica invocación, ejecución y evidencia visual reales; la declaración de skill o CLI no basta. Si no se expone la instancia, herramienta o evento, registra BLOCKED/NOT_RUN y la frontera exacta.",
       "status": "NOT_RUN"
     },
     {

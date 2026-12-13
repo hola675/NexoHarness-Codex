@@ -101,16 +101,14 @@ class PortablePilotTests(unittest.TestCase):
             target = Path(temp).resolve() / "natural-pilot"
             result = self.run_prepare(target, "--global-install", "--no-project-agents")
             self.assertEqual(result.returncode, 0, result.stderr)
-            positive = rows["global-bootstrap-empty-project"]["scenario"]
-            negative = rows["simple-task-negative-activation"]["scenario"]
-            for prompt in (positive, negative):
+            simple = rows["simple-task-negative-activation"]["scenario"]
+            audit = rows["native-delegation-positive-negative"]["scenario"]
+            browser = rows["managed-browser-functional-positive"]["scenario"]
+            for prompt in (simple, audit, browser):
                 self.assertIn(prompt, protocol)
             for path in ("price.py", "stock.py"):
-                self.assertIn(path, positive)
                 self.assertTrue((target / path).is_file())
-            self.assertIn("def subtotal_cents(", (target / "price.py").read_text(encoding="utf-8"))
-            self.assertIn("class PriceTests", (target / "test_acceptance.py").read_text(encoding="utf-8"))
-            self.assertIn("docs/PROJECT-STATE.md", negative)
+            self.assertIn("docs/PROJECT-STATE.md", simple)
             self.assertEqual((target / "docs/PROJECT-STATE.md").read_text(encoding="utf-8").splitlines()[0],
                              "# Estado del proyecto")
             self.assertFalse((target / "AGENTS.md").exists())

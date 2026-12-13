@@ -33,6 +33,7 @@ class SkillInventoryTests(unittest.TestCase):
             "simple-task-negative-activation", "native-delegation-positive-negative",
             "specialist-profile-identity-positive-negative",
             "contextual-tools-positive-negative", "capability-discovery-positive-negative",
+            "managed-browser-functional-positive",
             "resume-fork-compact-recovery"})
         for case in native:
             with self.subTest(native_case=case["id"]):
